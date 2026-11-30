@@ -50,7 +50,9 @@ def truncate(text: str, max_chars: int) -> str:
 
 
 def split_for(group_key: str, *, val_pct: int = 5, test_pct: int = 5) -> str:
-    bucket = int(hashlib.sha1(group_key.encode("utf-8")).hexdigest(), 16) % 100
+    bucket = (
+        int(hashlib.sha1(group_key.encode("utf-8"), usedforsecurity=False).hexdigest(), 16) % 100
+    )
     if bucket < test_pct:
         return "test"
     if bucket < test_pct + val_pct:
