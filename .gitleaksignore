@@ -1,0 +1,2 @@
+# False positive: the docstring "CLS-token, L2-normalised" matches generic-api-key.
+ddf26014af21b6000aac5406a460da4a86675a2c:app/services/ingestion/embedding.py:generic-api-key:203
