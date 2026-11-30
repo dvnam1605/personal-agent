@@ -1,0 +1,424 @@
+[
+  {
+    "id": "biz-001",
+    "query": "Thời gian thử việc trong hợp đồng lao động của nhân viên kinh doanh là bao lâu?",
+    "documents": [
+      {"title": "Hợp đồng lao động số 112/2026/HĐLĐ-MP – Nhân viên kinh doanh", "summary": "Hợp đồng lao động xác định thời hạn 24 tháng giữa Công ty TNHH Minh Phát và nhân viên kinh doanh khu vực phía Nam."},
+      {"title": "Hợp đồng thử việc – Kỹ sư phần mềm (Phòng Công nghệ)", "summary": "Hợp đồng thử việc cho vị trí kỹ sư phần mềm, quy định lương thử việc, mục tiêu và tiêu chí đánh giá."},
+      {"title": "Chính sách tuyển dụng và hội nhập nhân viên mới 2026", "summary": "Quy định quy trình tuyển dụng, đánh giá thử việc và chương trình hội nhập cho nhân viên mới của Minh Phát."},
+      {"title": "Quy chế lương thưởng khối kinh doanh", "summary": "Quy chế về lương cơ bản, hoa hồng doanh số và thưởng quý cho nhân viên kinh doanh."},
+      {"title": "Hợp đồng cộng tác viên bán hàng – mẫu 2026", "summary": "Hợp đồng dịch vụ với cộng tác viên bán hàng tự do, hưởng hoa hồng theo đơn hàng."}
+    ],
+    "relevant_documents": [0],
+    "passages": [
+      {"doc": 2, "text": "Mục 4. Đánh giá thử việc: Trước khi kết thúc thời gian thử việc ít nhất 5 ngày làm việc, quản lý trực tiếp lập phiếu đánh giá theo mẫu NS-07 và gửi Phòng Nhân sự. Kết quả gồm ba mức: đạt, gia hạn đánh giá hoặc không đạt. Nhân viên được thông báo kết quả bằng văn bản."},
+      {"doc": 1, "text": "Điều 2. Thời gian thử việc: 60 ngày, kể từ ngày 03/03/2026 đến hết ngày 01/05/2026. Trong thời gian này, kỹ sư phần mềm được hưởng 85% mức lương chính thức và tham gia dự án nội bộ do trưởng nhóm phân công để đánh giá năng lực."},
+      {"doc": 3, "text": "Điều 6. Nhân viên kinh doanh trong thời gian thử việc được hưởng hoa hồng bằng 50% tỷ lệ áp dụng cho nhân viên chính thức. Doanh số phát sinh trong thời gian thử việc được cộng dồn vào chỉ tiêu quý đầu tiên sau khi ký hợp đồng lao động."},
+      {"doc": 0, "text": "Điều 3. Thử việc: Người lao động thử việc 30 ngày, từ ngày 06/04/2026 đến hết ngày 05/05/2026, với mức lương thử việc bằng 85% lương chính thức. Hết thời gian thử việc, nếu đạt yêu cầu, hợp đồng này tiếp tục có hiệu lực mà không cần ký lại."},
+      {"doc": 0, "text": "Điều 5. Chế độ làm việc: Nhân viên kinh doanh làm việc 5,5 ngày mỗi tuần, được thanh toán phụ cấp đi lại 1.500.000 đồng mỗi tháng và phụ cấp điện thoại 300.000 đồng mỗi tháng khi phụ trách khu vực ngoài thành phố."},
+      {"doc": 4, "text": "Điều 1. Cộng tác viên không chịu thời gian thử việc và không thuộc đối tượng ký hợp đồng lao động. Quan hệ giữa hai bên là quan hệ dịch vụ, hoa hồng được tính trên mỗi đơn hàng đã thanh toán đủ."}
+    ],
+    "relevant_passages": [3]
+  },
+  {
+    "id": "biz-002",
+    "query": "BB hop giao ban thang 9 chot ngay ra mat san pham moi la ngay nao",
+    "documents": [
+      {"title": "Biên bản họp giao ban tháng 8/2026 – Khối Sản phẩm", "summary": "Biên bản họp giao ban tháng 8 về tiến độ phát triển sản phẩm và chuẩn bị ra mắt."},
+      {"title": "Biên bản họp giao ban tháng 9/2026 – Khối Sản phẩm", "summary": "Biên bản họp giao ban tháng 9, chốt kế hoạch ra mắt ứng dụng ví điện tử phiên bản 3.0."},
+      {"title": "Kế hoạch truyền thông ra mắt sản phẩm Q4/2026", "summary": "Kế hoạch truyền thông, ngân sách quảng cáo và lịch sự kiện cho các sản phẩm ra mắt trong quý 4."},
+      {"title": "Biên bản họp giao ban tháng 9/2026 – Khối Kinh doanh", "summary": "Biên bản họp giao ban tháng 9 của khối kinh doanh về doanh số và kênh phân phối."},
+      {"title": "Báo cáo kiểm thử phiên bản 3.0 RC1", "summary": "Báo cáo kết quả kiểm thử bản ứng viên phát hành đầu tiên của ứng dụng 3.0."}
+    ],
+    "relevant_documents": [1],
+    "passages": [
+      {"doc": 0, "text": "3. Tiến độ: Nhóm phát triển dự kiến hoàn thành tính năng thanh toán QR trong tuần thứ ba của tháng 9. Ngày ra mắt sản phẩm tạm đề xuất là 15/10/2026, sẽ chốt tại cuộc họp giao ban tháng sau sau khi có kết quả kiểm thử."},
+      {"doc": 3, "text": "2. Kết luận: Khối Kinh doanh thống nhất chuẩn bị chương trình ưu đãi cho đại lý trước ngày ra mắt sản phẩm mới. Chỉ tiêu tháng 10 tăng 12% so với tháng 9; trưởng vùng gửi danh sách đại lý tham gia trước ngày 30/9."},
+      {"doc": 2, "text": "Mốc thời gian: chiến dịch teaser bắt đầu hai tuần trước ngày ra mắt; sự kiện họp báo tổ chức tại khách sạn trung tâm; ngân sách quảng cáo số dự kiến 850 triệu đồng chia cho ba giai đoạn trước, trong và sau ra mắt."},
+      {"doc": 4, "text": "Tổng hợp: 312 ca kiểm thử, 297 ca đạt, 15 ca lỗi, trong đó 2 lỗi mức nghiêm trọng liên quan đến đồng bộ số dư. Nhóm QA khuyến nghị chỉ phát hành sau khi sửa xong hai lỗi này và chạy lại bộ kiểm thử hồi quy."},
+      {"doc": 1, "text": "4. Kết luận cuộc họp: Do cần thêm thời gian xử lý hai lỗi nghiêm trọng, Ban giám đốc chốt ngày ra mắt chính thức ứng dụng ví điện tử 3.0 là 29/10/2026, lùi hai tuần so với đề xuất ban đầu. Phòng Truyền thông điều chỉnh lịch sự kiện theo mốc mới."},
+      {"doc": 1, "text": "2. Báo cáo tiến độ: Tính năng thanh toán QR đã hoàn thành 100%, tính năng chia hóa đơn đạt 80%. Nhóm vận hành đề xuất bổ sung hai nhân sự trực hệ thống trong tuần đầu sau ra mắt."}
+    ],
+    "relevant_passages": [4]
+  },
+  {
+    "id": "biz-003",
+    "query": "Doanh thu và lợi nhuận gộp Q3/2026 của chi nhánh Đà Nẵng là bao nhiêu?",
+    "documents": [
+      {"title": "Báo cáo kết quả kinh doanh quý 3/2026 – Chi nhánh Đà Nẵng", "summary": "Báo cáo doanh thu, chi phí và lợi nhuận quý 3 năm 2026 của chi nhánh Đà Nẵng, Công ty CP Thương mại Sao Việt."},
+      {"title": "Báo cáo kết quả kinh doanh quý 2/2026 – Chi nhánh Đà Nẵng", "summary": "Báo cáo kết quả kinh doanh quý 2 năm 2026 của chi nhánh Đà Nẵng."},
+      {"title": "Báo cáo kết quả kinh doanh quý 3/2026 – Chi nhánh Huế", "summary": "Báo cáo doanh thu và lợi nhuận quý 3 của chi nhánh Huế."},
+      {"title": "Kế hoạch kinh doanh năm 2026 – Khu vực miền Trung", "summary": "Chỉ tiêu doanh thu, lợi nhuận theo quý cho các chi nhánh miền Trung."},
+      {"title": "Báo cáo nhân sự quý 3/2026 – Chi nhánh Đà Nẵng", "summary": "Báo cáo biến động nhân sự, tuyển dụng và nghỉ việc tại chi nhánh Đà Nẵng trong quý 3."}
+    ],
+    "relevant_documents": [0],
+    "passages": [
+      {"doc": 1, "text": "1. Tổng quan quý 2/2026: Doanh thu thuần đạt 18,4 tỷ đồng, tăng 6% so với cùng kỳ. Lợi nhuận gộp đạt 4,1 tỷ đồng, biên lợi nhuận gộp 22,3%, giảm nhẹ do giá vốn hàng điện gia dụng tăng."},
+      {"doc": 3, "text": "Chỉ tiêu quý 3/2026 cho chi nhánh Đà Nẵng: doanh thu 21 tỷ đồng, lợi nhuận gộp 4,8 tỷ đồng. Chi nhánh Huế: doanh thu 9,5 tỷ đồng, lợi nhuận gộp 2,1 tỷ đồng. Chỉ tiêu được rà soát lại vào cuối tháng 6."},
+      {"doc": 0, "text": "1. Doanh thu: Doanh thu thuần quý 3/2026 của chi nhánh Đà Nẵng đạt 22,6 tỷ đồng, vượt 7,6% so với kế hoạch và tăng 22,8% so với quý 2, chủ yếu nhờ kênh bán hàng dự án cho các khách sạn ven biển."},
+      {"doc": 2, "text": "Kết quả quý 3/2026 chi nhánh Huế: doanh thu thuần 8,9 tỷ đồng, đạt 93,7% kế hoạch; lợi nhuận gộp 1,9 tỷ đồng. Nguyên nhân chưa đạt là hai hợp đồng dự án lùi sang quý 4."},
+      {"doc": 4, "text": "Trong quý 3/2026, chi nhánh Đà Nẵng tuyển mới 9 nhân viên kinh doanh để phục vụ kênh dự án, nghỉ việc 3 người. Chi phí nhân sự quý tăng 11% so với quý trước, đã được phản ánh trong báo cáo kết quả kinh doanh."},
+      {"doc": 0, "text": "2. Lợi nhuận: Giá vốn hàng bán quý 3 là 17,3 tỷ đồng, lợi nhuận gộp đạt 5,3 tỷ đồng, biên lợi nhuận gộp 23,5%. Sau khi trừ chi phí bán hàng và quản lý, lợi nhuận trước thuế của chi nhánh đạt 1,7 tỷ đồng."}
+    ],
+    "relevant_passages": [2, 5]
+  },
+  {
+    "id": "biz-004",
+    "query": "phạt chậm giao hàng HĐ mua bán thép với Hòa Thịnh",
+    "documents": [
+      {"title": "Hợp đồng mua bán thép xây dựng số 45/2026/HĐMB – Công ty Thép Hòa Thịnh", "summary": "Hợp đồng mua 1.200 tấn thép cuộn và thép thanh từ Công ty CP Thép Hòa Thịnh cho dự án chung cư Lạc Hồng."},
+      {"title": "Hợp đồng mua bán xi măng số 46/2026/HĐMB – Công ty Xi măng Bảo Sơn", "summary": "Hợp đồng mua xi măng PCB40 cho dự án chung cư Lạc Hồng."},
+      {"title": "Phụ lục 01 Hợp đồng 45/2026/HĐMB – Điều chỉnh giá thép", "summary": "Phụ lục điều chỉnh đơn giá thép theo biến động thị trường tháng 7."},
+      {"title": "Biên bản giao nhận thép đợt 2 – Hòa Thịnh", "summary": "Biên bản giao nhận lô thép đợt 2 tại công trường, ghi nhận số lượng và chất lượng."},
+      {"title": "Quy trình mua hàng và đánh giá nhà cung cấp", "summary": "Quy trình nội bộ về lựa chọn, ký hợp đồng và đánh giá nhà cung cấp vật tư."}
+    ],
+    "relevant_documents": [0],
+    "passages": [
+      {"doc": 1, "text": "Điều 8. Phạt vi phạm: Trường hợp Bên bán giao xi măng chậm so với lịch, Bên bán chịu phạt 0,1% giá trị lô hàng giao chậm cho mỗi ngày chậm, tổng mức phạt không quá 8% giá trị phần nghĩa vụ bị vi phạm."},
+      {"doc": 3, "text": "Đợt 2 giao ngày 14/8/2026, chậm 3 ngày so với lịch tại Phụ lục giao hàng. Khối lượng thực nhận 298,6 tấn so với 300 tấn theo đơn đặt hàng. Hai bên thống nhất xử lý việc giao chậm theo điều khoản của hợp đồng gốc."},
+      {"doc": 0, "text": "Điều 4. Giao hàng: Thép được giao làm 4 đợt, mỗi đợt 300 tấn, tại công trường dự án chung cư Lạc Hồng. Bên bán thông báo lịch xe trước 48 giờ; chi phí vận chuyển và bốc dỡ đến chân công trình do Bên bán chịu."},
+      {"doc": 2, "text": "Điều 1. Kể từ đợt giao hàng thứ 3, đơn giá thép cuộn CB240 được điều chỉnh từ 14.850.000 đồng/tấn lên 15.200.000 đồng/tấn. Các điều khoản khác của Hợp đồng 45/2026/HĐMB giữ nguyên hiệu lực."},
+      {"doc": 4, "text": "Bước 6. Khi nhà cung cấp giao hàng chậm, bộ phận mua hàng lập biên bản ghi nhận, đề xuất mức phạt theo hợp đồng và cập nhật điểm đánh giá nhà cung cấp. Nhà cung cấp bị chậm quá hai lần trong năm sẽ bị xem xét loại khỏi danh sách."},
+      {"doc": 0, "text": "Điều 9. Phạt vi phạm: Nếu Bên bán giao hàng chậm, Bên bán chịu phạt 0,05% giá trị đợt hàng giao chậm cho mỗi ngày chậm. Tổng tiền phạt chậm giao không vượt quá 8% giá trị phần hợp đồng bị vi phạm. Quá 15 ngày, Bên mua có quyền đơn phương chấm dứt hợp đồng."}
+    ],
+    "relevant_passages": [5]
+  },
+  {
+    "id": "biz-005",
+    "query": "Hạn chót thanh toán hóa đơn tháng 10 của nhà cung cấp dịch vụ vệ sinh là ngày mấy?",
+    "documents": [
+      {"title": "Hóa đơn GTGT số 0002318 – Công ty Vệ sinh Công nghiệp Sạch Xanh (tháng 10/2026)", "summary": "Hóa đơn dịch vụ vệ sinh văn phòng tháng 10/2026 kèm thông báo thanh toán."},
+      {"title": "Hóa đơn GTGT số 0002201 – Công ty Vệ sinh Công nghiệp Sạch Xanh (tháng 9/2026)", "summary": "Hóa đơn dịch vụ vệ sinh văn phòng tháng 9/2026."},
+      {"title": "Hợp đồng dịch vụ vệ sinh văn phòng số 07/2026/HĐDV", "summary": "Hợp đồng dịch vụ vệ sinh định kỳ giữa tòa nhà văn phòng và Công ty Sạch Xanh."},
+      {"title": "Hóa đơn GTGT số 0005512 – Công ty Bảo vệ An Tâm (tháng 10/2026)", "summary": "Hóa đơn dịch vụ bảo vệ tòa nhà tháng 10/2026."},
+      {"title": "Quy trình thanh toán cho nhà cung cấp", "summary": "Quy trình đề nghị thanh toán, phê duyệt và chuyển khoản cho nhà cung cấp."}
+    ],
+    "relevant_documents": [0],
+    "passages": [
+      {"doc": 1, "text": "Thông báo thanh toán: Tổng số tiền phải thanh toán cho dịch vụ vệ sinh tháng 9/2026 là 46.440.000 đồng (đã gồm thuế GTGT 8%). Hạn thanh toán: 15/10/2026. Quý khách vui lòng ghi số hóa đơn trong nội dung chuyển khoản."},
+      {"doc": 3, "text": "Dịch vụ bảo vệ tòa nhà tháng 10/2026, 6 vị trí trực 24/24. Tổng tiền thanh toán 118.800.000 đồng đã bao gồm thuế GTGT. Hạn thanh toán: 10/11/2026. Đề nghị ghi rõ số hóa đơn khi chuyển khoản."},
+      {"doc": 2, "text": "Điều 5. Thanh toán: Bên A thanh toán phí dịch vụ hằng tháng trong vòng 15 ngày kể từ ngày nhận được hóa đơn hợp lệ. Thanh toán chậm quá 30 ngày, Bên B có quyền tạm ngừng cung cấp dịch vụ sau khi thông báo trước 5 ngày."},
+      {"doc": 4, "text": "Bước 3. Kế toán công nợ đối chiếu hóa đơn với biên bản nghiệm thu dịch vụ, lập đề nghị thanh toán và trình Kế toán trưởng phê duyệt. Các khoản thanh toán được chuyển khoản vào thứ Ba và thứ Sáu hằng tuần."},
+      {"doc": 0, "text": "Nội dung: Dịch vụ vệ sinh văn phòng tầng 3 đến tầng 9, kỳ 01/10/2026 – 31/10/2026, bổ sung vệ sinh kính mặt ngoài một lần. Thành tiền trước thuế 47.500.000 đồng, thuế GTGT 8%, tổng cộng 51.300.000 đồng."},
+      {"doc": 0, "text": "Thông báo thanh toán: Đề nghị Quý công ty thanh toán số tiền 51.300.000 đồng cho hóa đơn số 0002318 chậm nhất ngày 17/11/2026. Hóa đơn được gửi qua thư điện tử ngày 02/11/2026 theo Điều 5 hợp đồng dịch vụ."}
+    ],
+    "relevant_passages": [5]
+  },
+  {
+    "id": "biz-006",
+    "query": "Chính sách làm việc từ xa cho nhân viên phòng Kế toán được tối đa mấy ngày mỗi tuần?",
+    "documents": [
+      {"title": "Chính sách làm việc linh hoạt 2026 – Khối Công nghệ", "summary": "Quy định làm việc từ xa và giờ làm linh hoạt áp dụng cho Khối Công nghệ của Công ty An Khang Group."},
+      {"title": "Nội quy lao động An Khang Group", "summary": "Nội quy về thời giờ làm việc, kỷ luật lao động và chấm công."},
+      {"title": "Biên bản họp Ban Giám đốc tháng 10/2026", "summary": "Biên bản họp Ban Giám đốc về chi phí vận hành và chính sách nhân sự."},
+      {"title": "Quy trình đóng sổ kế toán cuối tháng", "summary": "Quy trình và lịch đóng sổ, đối chiếu công nợ cuối tháng của phòng Kế toán."},
+      {"title": "Khảo sát mức độ hài lòng nhân viên 2026", "summary": "Kết quả khảo sát gắn kết nhân viên, gồm nhóm câu hỏi về làm việc từ xa."}
+    ],
+    "relevant_documents": [],
+    "passages": [
+      {"doc": 0, "text": "Điều 3. Nhân viên Khối Công nghệ được đăng ký làm việc từ xa tối đa 3 ngày mỗi tuần, trên hệ thống nhân sự trước 17 giờ thứ Sáu của tuần trước. Ngày thứ Ba là ngày bắt buộc có mặt tại văn phòng để họp nhóm."},
+      {"doc": 1, "text": "Điều 7. Thời giờ làm việc: Từ 8 giờ 00 đến 17 giờ 30, nghỉ trưa 90 phút, từ thứ Hai đến thứ Sáu. Nhân viên chấm công bằng nhận diện khuôn mặt tại văn phòng; trường hợp làm việc ngoài văn phòng phải được quản lý trực tiếp phê duyệt."},
+      {"doc": 2, "text": "Mục 3. Ban Giám đốc ghi nhận đề xuất mở rộng chính sách làm việc từ xa sang các phòng ban khối hỗ trợ, trong đó có Kế toán và Hành chính. Giao Phòng Nhân sự đánh giá tác động và trình phương án tại cuộc họp quý 1/2027."},
+      {"doc": 3, "text": "Lịch đóng sổ: từ ngày 1 đến ngày 5 hằng tháng, toàn bộ nhân viên phòng Kế toán làm việc tại văn phòng để đối chiếu chứng từ gốc. Không phê duyệt nghỉ phép trong giai đoạn này, trừ trường hợp đặc biệt do Kế toán trưởng quyết định."},
+      {"doc": 4, "text": "62% nhân viên khối hỗ trợ mong muốn được làm việc từ xa ít nhất một ngày mỗi tuần; tỷ lệ này ở phòng Kế toán là 71%. Lý do chủ yếu là tiết kiệm thời gian di chuyển và tập trung khi xử lý số liệu."},
+      {"doc": 0, "text": "Điều 5. Phạm vi áp dụng: Chính sách này chỉ áp dụng cho nhân viên chính thức thuộc Khối Công nghệ đã hoàn thành thời gian thử việc. Các khối khác thực hiện theo nội quy lao động hiện hành cho đến khi có quyết định mới."}
+    ],
+    "relevant_passages": []
+  },
+  {
+    "id": "biz-007",
+    "query": "Ai chịu trách nhiệm phê duyệt đề nghị tạm ứng trên 50 triệu theo quy trình tạm ứng mới?",
+    "documents": [
+      {"title": "Quy trình tạm ứng và hoàn ứng – phiên bản 3.0 (hiệu lực 01/07/2026)", "summary": "Quy trình tạm ứng, phân cấp phê duyệt và thời hạn hoàn ứng của Công ty CP Đầu tư Phúc Lâm."},
+      {"title": "Quy trình tạm ứng và hoàn ứng – phiên bản 2.1 (2024)", "summary": "Phiên bản cũ của quy trình tạm ứng, đã hết hiệu lực từ 01/07/2026."},
+      {"title": "Quy chế phân cấp phê duyệt chi phí", "summary": "Phân cấp thẩm quyền phê duyệt chi phí mua sắm và hợp đồng theo giá trị."},
+      {"title": "Quy định công tác phí trong nước", "summary": "Định mức công tác phí, phụ cấp lưu trú và thủ tục thanh toán công tác."},
+      {"title": "Email thông báo áp dụng quy trình tạm ứng mới", "summary": "Email của Phòng Tài chính thông báo áp dụng quy trình tạm ứng phiên bản 3.0."}
+    ],
+    "relevant_documents": [0],
+    "passages": [
+      {"doc": 4, "text": "Kính gửi các anh chị, từ ngày 01/07/2026 công ty áp dụng quy trình tạm ứng phiên bản 3.0 trên phần mềm. Mọi đề nghị tạm ứng phải tạo trên hệ thống, không nhận phiếu giấy. Chi tiết phân cấp phê duyệt xem trong tài liệu đính kèm."},
+      {"doc": 1, "text": "Mục 5. Phân cấp phê duyệt: Đề nghị tạm ứng đến 20 triệu đồng do Trưởng phòng phê duyệt; trên 20 triệu đồng do Giám đốc Tài chính phê duyệt. Tạm ứng trên 100 triệu đồng phải có thêm chữ ký của Tổng Giám đốc."},
+      {"doc": 2, "text": "Điều 4. Chi phí mua sắm từ 50 triệu đến 200 triệu đồng do Phó Tổng Giám đốc phụ trách khối phê duyệt; trên 200 triệu đồng do Tổng Giám đốc phê duyệt và phải có ít nhất ba báo giá cạnh tranh."},
+      {"doc": 0, "text": "Mục 6. Thời hạn hoàn ứng: Người tạm ứng hoàn ứng trong vòng 10 ngày làm việc kể từ khi kết thúc công việc. Quá hạn mà chưa hoàn ứng, khoản tạm ứng sẽ được khấu trừ vào lương tháng kế tiếp."},
+      {"doc": 3, "text": "Điều 9. Nhân viên đi công tác được tạm ứng tối đa 80% dự toán công tác phí. Khoản tạm ứng công tác được phê duyệt theo quy trình tạm ứng hiện hành và quyết toán trong 5 ngày làm việc sau chuyến đi."},
+      {"doc": 0, "text": "Mục 5. Phân cấp phê duyệt: Đề nghị tạm ứng đến 50 triệu đồng do Trưởng bộ phận phê duyệt. Đề nghị trên 50 triệu đồng đến 300 triệu đồng do Giám đốc Tài chính phê duyệt; trên 300 triệu đồng phải được Tổng Giám đốc phê duyệt sau khi Giám đốc Tài chính thẩm định."},
+      {"doc": 0, "text": "Mục 3. Đối tượng tạm ứng: Nhân viên chính thức có khoản tạm ứng cũ đã hoàn ứng đầy đủ. Không giải quyết tạm ứng cho nhân viên đang trong thời gian thử việc hoặc đã nộp đơn nghỉ việc."}
+    ],
+    "relevant_passages": [5]
+  },
+  {
+    "id": "biz-008",
+    "query": "KPI quý 4 của team marketing số",
+    "documents": [
+      {"title": "Bảng KPI quý 4/2026 – Nhóm Digital Marketing", "summary": "Bộ chỉ số KPI quý 4 của nhóm marketing số: lượt truy cập, khách hàng tiềm năng, chi phí mỗi khách hàng."},
+      {"title": "Bảng KPI quý 3/2026 – Nhóm Digital Marketing", "summary": "Bộ chỉ số KPI và kết quả thực hiện quý 3 của nhóm marketing số."},
+      {"title": "Bảng KPI quý 4/2026 – Nhóm Trade Marketing", "summary": "KPI quý 4 của nhóm trade marketing tại điểm bán."},
+      {"title": "Kế hoạch ngân sách marketing năm 2027", "summary": "Đề xuất ngân sách marketing theo kênh cho năm 2027."},
+      {"title": "Quy chế đánh giá hiệu suất theo KPI", "summary": "Cách tính điểm KPI, trọng số và mức thưởng theo kết quả."}
+    ],
+    "relevant_documents": [0],
+    "passages": [
+      {"doc": 2, "text": "KPI quý 4/2026 nhóm Trade Marketing: phủ 1.200 điểm bán có trưng bày chuẩn, tỷ lệ điểm bán đạt chuẩn hình ảnh từ 85% trở lên, tổ chức 40 chương trình khuyến mãi tại siêu thị."},
+      {"doc": 0, "text": "KPI quý 4/2026 nhóm Digital Marketing: 450.000 lượt truy cập website, 6.000 khách hàng tiềm năng đủ điều kiện, chi phí mỗi khách hàng tiềm năng không vượt quá 95.000 đồng, tỷ lệ chuyển đổi từ khách tiềm năng sang đơn hàng đạt 4%."},
+      {"doc": 1, "text": "Kết quả quý 3/2026: 382.000 lượt truy cập (đạt 96% chỉ tiêu), 5.100 khách hàng tiềm năng (đạt 102%), chi phí mỗi khách tiềm năng 104.000 đồng, vượt trần 9%. Nguyên nhân là giá quảng cáo mạng xã hội tăng mạnh vào tháng 8."},
+      {"doc": 4, "text": "Điều 4. Điểm KPI của mỗi chỉ số được giới hạn tối đa 120%. Nhân viên có tổng điểm KPI quý từ 100% trở lên được hưởng thưởng hiệu suất bằng 0,5 tháng lương; dưới 70% không được thưởng."},
+      {"doc": 3, "text": "Đề xuất năm 2027 phân bổ 55% ngân sách cho kênh số, tăng 10 điểm phần trăm so với 2026, nhằm duy trì chỉ tiêu khách hàng tiềm năng đã đặt trong quý 4/2026."},
+      {"doc": 0, "text": "Trọng số: lượt truy cập 20%, khách hàng tiềm năng 35%, chi phí mỗi khách tiềm năng 25%, tỷ lệ chuyển đổi 20%. Kết quả được đo trên công cụ phân tích nội bộ và chốt số liệu vào ngày 5/1/2027."}
+    ],
+    "relevant_passages": [1]
+  },
+  {
+    "id": "biz-009",
+    "query": "Hợp đồng dịch vụ bảo trì thang máy hết hạn khi nào và có tự động gia hạn không?",
+    "documents": [
+      {"title": "Hợp đồng bảo trì thang máy số 19/2025/HĐBT – Công ty Kỹ thuật Thiên Long", "summary": "Hợp đồng bảo trì định kỳ 4 thang máy tại tòa nhà văn phòng Hưng Thịnh."},
+      {"title": "Hợp đồng bảo trì hệ thống điều hòa số 22/2025/HĐBT", "summary": "Hợp đồng bảo trì hệ thống điều hòa trung tâm tòa nhà Hưng Thịnh."},
+      {"title": "Hợp đồng lắp đặt thang máy số 03/2023/HĐLĐ-TM", "summary": "Hợp đồng cung cấp và lắp đặt 4 thang máy, bao gồm bảo hành 24 tháng."},
+      {"title": "Biên bản kiểm định thang máy năm 2026", "summary": "Biên bản kiểm định an toàn thang máy định kỳ năm 2026."},
+      {"title": "Danh sách hợp đồng dịch vụ tòa nhà sắp hết hạn", "summary": "Bảng theo dõi các hợp đồng dịch vụ của ban quản lý tòa nhà."}
+    ],
+    "relevant_documents": [0],
+    "passages": [
+      {"doc": 2, "text": "Điều 7. Bảo hành: Bên bán bảo hành thang máy 24 tháng kể từ ngày nghiệm thu bàn giao 15/09/2023. Sau thời gian bảo hành, hai bên có thể ký hợp đồng bảo trì riêng."},
+      {"doc": 1, "text": "Điều 2. Thời hạn hợp đồng: 12 tháng, từ 01/04/2025 đến 31/03/2026. Hợp đồng tự động gia hạn thêm 12 tháng nếu không bên nào thông báo chấm dứt bằng văn bản trước 30 ngày."},
+      {"doc": 0, "text": "Điều 2. Thời hạn hợp đồng: 24 tháng, có hiệu lực từ 01/10/2025 đến hết ngày 30/09/2027. Bên B thực hiện bảo trì định kỳ mỗi tháng một lần và cứu hộ khẩn cấp trong vòng 30 phút."},
+      {"doc": 3, "text": "Kết luận kiểm định: 4/4 thang máy đạt yêu cầu an toàn, có hiệu lực kiểm định đến tháng 8/2027. Khuyến nghị thay cáp tải thang số 2 trong kỳ bảo trì gần nhất."},
+      {"doc": 0, "text": "Điều 11. Gia hạn: Hợp đồng không tự động gia hạn. Trước ngày hết hạn ít nhất 60 ngày, Bên B gửi đề xuất gia hạn kèm báo giá; hai bên ký phụ lục hoặc hợp đồng mới nếu đồng ý tiếp tục."},
+      {"doc": 4, "text": "Hợp đồng bảo trì điều hòa: đã tự động gia hạn đến 31/03/2027. Hợp đồng vệ sinh: hết hạn 31/12/2026, cần đấu thầu lại. Hợp đồng bảo trì thang máy: theo dõi, chưa đến kỳ."}
+    ],
+    "relevant_passages": [2, 4]
+  },
+  {
+    "id": "biz-010",
+    "query": "trong email anh Quân gửi khách hàng Nam Á, bên mình đề xuất chiết khấu bao nhiêu %?",
+    "documents": [
+      {"title": "Email: Báo giá phần mềm quản lý kho cho Công ty Nam Á (Trần Minh Quân, 12/10/2026)", "summary": "Email gửi khách hàng Nam Á kèm báo giá và đề xuất ưu đãi cho gói phần mềm quản lý kho."},
+      {"title": "Email: Báo giá phần mềm quản lý kho cho Công ty Bắc Hà (Trần Minh Quân, 05/10/2026)", "summary": "Email báo giá tương tự gửi khách hàng Bắc Hà."},
+      {"title": "Email: Phản hồi của Công ty Nam Á về báo giá (15/10/2026)", "summary": "Email khách hàng Nam Á phản hồi và đề nghị đàm phán thêm."},
+      {"title": "Chính sách chiết khấu bán hàng 2026", "summary": "Khung chiết khấu theo giá trị hợp đồng và thẩm quyền duyệt chiết khấu."},
+      {"title": "Biên bản họp kinh doanh tuần 41", "summary": "Biên bản họp tuần của phòng kinh doanh về các cơ hội đang theo đuổi."}
+    ],
+    "relevant_documents": [0],
+    "passages": [
+      {"doc": 3, "text": "Điều 3. Nhân viên kinh doanh được chủ động chiết khấu tối đa 5% cho hợp đồng dưới 500 triệu đồng. Mức 5–12% cần Trưởng phòng Kinh doanh duyệt; trên 12% cần Giám đốc duyệt bằng văn bản."},
+      {"doc": 1, "text": "Kính gửi chị Hạnh, bên em gửi báo giá gói phần mềm quản lý kho 20 người dùng: 380 triệu đồng/năm. Nếu ký trước 31/10, Công ty Bắc Hà được chiết khấu 8% và miễn phí đào tạo hai buổi."},
+      {"doc": 2, "text": "Chào anh Quân, chúng tôi đã nhận báo giá. Mức giá hiện tại vượt ngân sách khoảng 15%, mong bên anh xem xét thêm ưu đãi hoặc cho phép thanh toán làm hai đợt. Chúng tôi dự kiến chốt nhà cung cấp trong tháng 11."},
+      {"doc": 0, "text": "Kính gửi anh Phong, em xin gửi báo giá gói phần mềm quản lý kho 35 người dùng cho Công ty Nam Á: 620 triệu đồng/năm, đã gồm triển khai và bảo trì năm đầu. Bên em đề xuất chiết khấu 10% nếu anh chị ký hợp đồng trong tháng 10, tương đương giá sau ưu đãi 558 triệu đồng."},
+      {"doc": 4, "text": "Cơ hội Nam Á: giá trị dự kiến khoảng 600 triệu đồng, khách hàng đang so sánh với hai nhà cung cấp khác. Anh Quân đề nghị Trưởng phòng hỗ trợ duyệt mức ưu đãi cao hơn khung thông thường nếu khách yêu cầu."},
+      {"doc": 0, "text": "Em gửi kèm tài liệu mô tả tính năng và lộ trình triển khai 8 tuần. Nếu anh cần buổi demo trực tiếp, em có thể sắp xếp vào thứ Năm hoặc thứ Sáu tuần này tại văn phòng Nam Á."}
+    ],
+    "relevant_passages": [3]
+  },
+  {
+    "id": "biz-011",
+    "query": "Mốc hoàn thành giai đoạn 2 dự án triển khai ERP là khi nào?",
+    "documents": [
+      {"title": "Kế hoạch dự án triển khai ERP – Công ty May Phương Đông", "summary": "Kế hoạch tổng thể dự án ERP gồm 4 giai đoạn, mốc thời gian, nguồn lực và rủi ro."},
+      {"title": "Báo cáo tiến độ dự án ERP tháng 9/2026", "summary": "Báo cáo tình hình thực hiện, các hạng mục trễ hạn và đề xuất điều chỉnh."},
+      {"title": "Kế hoạch dự án triển khai CRM 2026", "summary": "Kế hoạch triển khai hệ thống quản lý khách hàng cho khối kinh doanh."},
+      {"title": "Hợp đồng tư vấn triển khai ERP với Công ty Giải pháp Đông Á", "summary": "Hợp đồng với đơn vị tư vấn triển khai ERP, phạm vi công việc và lịch thanh toán."},
+      {"title": "Biên bản họp khởi động dự án ERP", "summary": "Biên bản họp kickoff, phân công vai trò và thống nhất cách làm việc."}
+    ],
+    "relevant_documents": [0],
+    "passages": [
+      {"doc": 2, "text": "Giai đoạn 2 dự án CRM: tích hợp tổng đài và cấu hình quy trình chăm sóc khách hàng, từ 01/08/2026 đến 30/09/2026. Người phụ trách: Phòng Chăm sóc khách hàng phối hợp Phòng CNTT."},
+      {"doc": 0, "text": "Giai đoạn 1 – Khảo sát và thiết kế giải pháp: từ 01/03/2026 đến 31/05/2026. Sản phẩm bàn giao gồm tài liệu phân tích nghiệp vụ hiện trạng và tài liệu thiết kế giải pháp được Ban chỉ đạo phê duyệt."},
+      {"doc": 3, "text": "Điều 6. Thanh toán: Đợt 2 thanh toán 30% giá trị hợp đồng sau khi nghiệm thu giai đoạn 2 (cấu hình và chuyển đổi dữ liệu). Đợt 3 thanh toán 30% sau khi hệ thống vận hành chính thức."},
+      {"doc": 0, "text": "Giai đoạn 2 – Cấu hình hệ thống và chuyển đổi dữ liệu: từ 01/06/2026 đến 15/09/2026. Mốc hoàn thành là ngày 15/09/2026, khi dữ liệu danh mục và số dư đầu kỳ được nhập đầy đủ và ký biên bản nghiệm thu giai đoạn."},
+      {"doc": 1, "text": "Tình hình: Giai đoạn 2 trễ khoảng 3 tuần do dữ liệu tồn kho chưa được làm sạch. Ban dự án đề xuất lùi mốc nghiệm thu giai đoạn 2 sang 06/10/2026; đề xuất sẽ trình Ban chỉ đạo phê duyệt trong tháng 10."},
+      {"doc": 4, "text": "Thống nhất: họp tiến độ vào chiều thứ Hai hằng tuần; mỗi giai đoạn kết thúc bằng biên bản nghiệm thu có chữ ký của Giám đốc dự án hai bên. Người dùng chủ chốt dành tối thiểu 40% thời gian cho dự án."}
+    ],
+    "relevant_passages": [3]
+  },
+  {
+    "id": "biz-012",
+    "query": "nhân viên nghỉ việc phải báo trước bao nhiêu ngày nếu có hợp đồng không xác định thời hạn",
+    "documents": [
+      {"title": "Sổ tay nhân viên Công ty CP Công nghệ Lam Sơn – Chương 6: Chấm dứt hợp đồng", "summary": "Quy định về nghỉ việc, thời hạn báo trước và thủ tục bàn giao khi chấm dứt hợp đồng lao động."},
+      {"title": "Sổ tay nhân viên – Chương 4: Nghỉ phép và nghỉ lễ", "summary": "Quy định về ngày nghỉ phép năm, nghỉ lễ và nghỉ không lương."},
+      {"title": "Mẫu đơn xin nghỉ việc", "summary": "Mẫu đơn và hướng dẫn điền đơn xin nghỉ việc."},
+      {"title": "Quy trình bàn giao khi nghỉ việc", "summary": "Danh mục bàn giao tài sản, tài khoản và công việc khi nhân viên nghỉ việc."},
+      {"title": "Chính sách giữ chân nhân tài 2026", "summary": "Các biện pháp phỏng vấn nghỉ việc, giữ chân và thưởng gắn bó."}
+    ],
+    "relevant_documents": [0],
+    "passages": [
+      {"doc": 2, "text": "Hướng dẫn: Nhân viên ghi rõ ngày làm việc cuối cùng dự kiến và lý do nghỉ việc, nộp đơn cho quản lý trực tiếp và Phòng Nhân sự. Ngày làm việc cuối cùng phải tuân thủ thời hạn báo trước theo loại hợp đồng."},
+      {"doc": 0, "text": "Mục 6.2. Thời hạn báo trước: Nhân viên đơn phương chấm dứt hợp đồng phải báo trước ít nhất 45 ngày đối với hợp đồng không xác định thời hạn, 30 ngày đối với hợp đồng xác định thời hạn từ 12 đến 36 tháng và 3 ngày làm việc đối với hợp đồng dưới 12 tháng."},
+      {"doc": 1, "text": "Mục 4.3. Nhân viên có ngày phép năm chưa sử dụng khi nghỉ việc được thanh toán tiền phép theo lương cơ bản. Không được dùng ngày phép để thay thế thời hạn báo trước trừ khi quản lý trực tiếp đồng ý."},
+      {"doc": 3, "text": "Bước 2. Trong thời gian báo trước, nhân viên lập danh sách công việc đang thực hiện, bàn giao cho người tiếp nhận và cùng ký biên bản. Tài khoản hệ thống bị khóa vào 18 giờ ngày làm việc cuối cùng."},
+      {"doc": 4, "text": "Khi nhận đơn nghỉ việc của nhân sự chủ chốt, Phòng Nhân sự tổ chức phỏng vấn trong 5 ngày làm việc để tìm hiểu nguyên nhân và đề xuất phương án giữ chân trước khi hết thời hạn báo trước."},
+      {"doc": 0, "text": "Mục 6.4. Nhân viên nghỉ việc không báo trước hoặc báo trước không đủ thời hạn phải bồi thường khoản tiền tương ứng với tiền lương của những ngày không báo trước và không được hưởng thưởng hiệu suất của kỳ đó."}
+    ],
+    "relevant_passages": [1]
+  },
+  {
+    "id": "biz-013",
+    "query": "Tổng chi phí tổ chức hội nghị khách hàng năm 2026 tại Nha Trang hết bao nhiêu?",
+    "documents": [
+      {"title": "Kế hoạch tổ chức hội nghị khách hàng 2026 – Nha Trang", "summary": "Kế hoạch chương trình, thời gian, địa điểm và dự toán chi phí hội nghị khách hàng."},
+      {"title": "Báo cáo quyết toán hội nghị khách hàng 2025 – Phú Quốc", "summary": "Báo cáo quyết toán chi phí thực tế hội nghị khách hàng năm 2025."},
+      {"title": "Hợp đồng dịch vụ tổ chức sự kiện với Công ty Sự kiện Ánh Dương", "summary": "Hợp đồng thuê đơn vị tổ chức sự kiện cho hội nghị khách hàng 2026."},
+      {"title": "Email: Cập nhật danh sách khách mời hội nghị Nha Trang", "summary": "Email cập nhật số lượng khách mời đã xác nhận tham dự."},
+      {"title": "Biên bản họp chuẩn bị hội nghị khách hàng 2026", "summary": "Biên bản họp phân công công việc chuẩn bị hội nghị."}
+    ],
+    "relevant_documents": [],
+    "passages": [
+      {"doc": 0, "text": "Mục 5. Dự toán chi phí: Tổng dự toán hội nghị khách hàng 2026 là 1,85 tỷ đồng, gồm lưu trú 720 triệu, hội trường và âm thanh ánh sáng 410 triệu, tiệc gala 380 triệu, vé máy bay hỗ trợ khách VIP 240 triệu và dự phòng 100 triệu. Chi phí thực tế sẽ được quyết toán sau sự kiện."},
+      {"doc": 1, "text": "Tổng chi phí thực tế hội nghị khách hàng 2025 tại Phú Quốc là 1,62 tỷ đồng, vượt dự toán 4,5% do số khách tham dự tăng thêm 18 người so với kế hoạch."},
+      {"doc": 2, "text": "Điều 3. Giá trị hợp đồng: 395.000.000 đồng chưa gồm thuế GTGT, cho hạng mục dàn dựng sân khấu, âm thanh, ánh sáng và điều phối chương trình tại Nha Trang. Thanh toán 50% khi ký, 50% sau nghiệm thu."},
+      {"doc": 3, "text": "Đến ngày 20/11, đã có 236 khách mời xác nhận tham dự hội nghị tại Nha Trang, tăng 16 người so với kế hoạch. Đề nghị Phòng Hành chính đặt thêm 10 phòng khách sạn và cập nhật dự toán lưu trú."},
+      {"doc": 4, "text": "Phân công: Phòng Marketing phụ trách nội dung và quà tặng, Phòng Hành chính phụ trách lưu trú và đưa đón, Phòng Tài chính tổng hợp chi phí và lập báo cáo quyết toán trong 15 ngày sau khi kết thúc sự kiện."},
+      {"doc": 0, "text": "Mục 2. Thời gian và địa điểm: Hội nghị diễn ra từ 11 đến 13/12/2026 tại khu nghỉ dưỡng ven biển Nha Trang, dự kiến 220 khách mời là đại lý và khách hàng doanh nghiệp."}
+    ],
+    "relevant_passages": []
+  },
+  {
+    "id": "biz-014",
+    "query": "So với tháng trước, tỷ lệ đơn hàng giao đúng hạn tháng 10 tăng hay giảm?",
+    "documents": [
+      {"title": "Báo cáo vận hành kho vận tháng 10/2026", "summary": "Báo cáo chỉ số vận hành kho và giao hàng tháng 10, có so sánh với tháng 9."},
+      {"title": "Báo cáo vận hành kho vận tháng 9/2026", "summary": "Báo cáo chỉ số vận hành kho và giao hàng tháng 9."},
+      {"title": "Báo cáo chăm sóc khách hàng tháng 10/2026", "summary": "Báo cáo khiếu nại, đánh giá dịch vụ và thời gian phản hồi khách hàng."},
+      {"title": "Hợp đồng vận chuyển với Công ty Giao vận Tốc Hành", "summary": "Hợp đồng thuê đơn vị vận chuyển nội thành, quy định thời gian giao và chế tài."},
+      {"title": "Kế hoạch cải tiến giao hàng Q4/2026", "summary": "Các giải pháp tăng tỷ lệ giao đúng hạn trong quý 4."}
+    ],
+    "relevant_documents": [0],
+    "passages": [
+      {"doc": 1, "text": "Chỉ số giao hàng tháng 9/2026: tổng 18.420 đơn, tỷ lệ giao đúng hạn 91,2%, tỷ lệ giao thất bại lần đầu 3,8%. Nguyên nhân trễ chủ yếu do mưa lớn và ùn tắc giao thông nửa cuối tháng."},
+      {"doc": 2, "text": "Khiếu nại liên quan đến giao hàng trễ tháng 10 giảm còn 142 trường hợp, chiếm 38% tổng khiếu nại. Điểm hài lòng trung bình về giao hàng đạt 4,3/5."},
+      {"doc": 4, "text": "Mục tiêu quý 4: nâng tỷ lệ giao đúng hạn lên tối thiểu 95% bằng cách mở thêm điểm trung chuyển tại quận 7, áp dụng tối ưu tuyến tự động và bổ sung ca giao buổi tối."},
+      {"doc": 3, "text": "Điều 5. Bên vận chuyển cam kết tỷ lệ giao đúng hạn hằng tháng không thấp hơn 93%. Nếu thấp hơn, Bên vận chuyển chịu giảm trừ 2% cước phí của tháng đó cho mỗi điểm phần trăm thiếu hụt."},
+      {"doc": 0, "text": "Chỉ số kho tháng 10/2026: độ chính xác tồn kho 99,4%, thời gian xử lý đơn trung bình 3,1 giờ, tỷ lệ hàng hỏng trong kho 0,12%. Kho Bình Dương đạt công suất 87%."},
+      {"doc": 0, "text": "Chỉ số giao hàng tháng 10/2026: tổng 19.950 đơn, tỷ lệ giao đúng hạn đạt 94,1%, tăng 2,9 điểm phần trăm so với tháng 9 nhờ đưa vào vận hành điểm trung chuyển mới và bổ sung ca giao buổi tối."}
+    ],
+    "relevant_passages": [5]
+  },
+  {
+    "id": "biz-015",
+    "query": "HĐ thuê văn phòng tầng 12: tiền thuê mỗi tháng và tiền đặt cọc là bao nhiêu",
+    "documents": [
+      {"title": "Hợp đồng thuê văn phòng số 08/2026/HĐTVP – Tòa nhà Bình Minh, tầng 12", "summary": "Hợp đồng thuê 320 m² văn phòng tầng 12 tòa nhà Bình Minh trong 3 năm."},
+      {"title": "Hợp đồng thuê văn phòng số 15/2023/HĐTVP – Tòa nhà Bình Minh, tầng 8", "summary": "Hợp đồng thuê cũ tại tầng 8 cùng tòa nhà, sẽ chấm dứt khi chuyển lên tầng 12."},
+      {"title": "Phụ lục 01 Hợp đồng 08/2026 – Phí dịch vụ và gửi xe", "summary": "Phụ lục quy định phí quản lý, phí gửi xe và điện ngoài giờ."},
+      {"title": "Tờ trình thuê văn phòng mới", "summary": "Tờ trình Ban Giám đốc so sánh các phương án văn phòng và đề xuất thuê tầng 12."},
+      {"title": "Biên bản bàn giao mặt bằng tầng 12", "summary": "Biên bản bàn giao hiện trạng mặt bằng để thi công nội thất."}
+    ],
+    "relevant_documents": [0],
+    "passages": [
+      {"doc": 3, "text": "Phương án A (tầng 12 tòa Bình Minh): diện tích 320 m², giá chào thuê 520.000 đồng/m²/tháng, chủ đầu tư đồng ý miễn 2 tháng thuê để thi công. Phương án B (tòa Hòa Bình): 300 m², giá 480.000 đồng/m²/tháng nhưng không có chỗ đậu ô tô."},
+      {"doc": 1, "text": "Điều 4. Giá thuê tầng 8: 450.000 đồng/m²/tháng cho 210 m², tương đương 94.500.000 đồng/tháng chưa gồm thuế GTGT. Tiền đặt cọc bằng 3 tháng tiền thuê, hoàn trả khi kết thúc hợp đồng."},
+      {"doc": 0, "text": "Điều 4. Giá thuê: 500.000 đồng/m²/tháng, tổng tiền thuê hằng tháng là 160.000.000 đồng, chưa bao gồm thuế GTGT và phí dịch vụ. Giá thuê cố định trong 24 tháng đầu, từ năm thứ ba tăng không quá 5%."},
+      {"doc": 2, "text": "Điều 1. Phí quản lý 90.000 đồng/m²/tháng, tương đương 28.800.000 đồng/tháng. Phí gửi ô tô 1.500.000 đồng/xe/tháng, xe máy 150.000 đồng/xe/tháng. Điện ngoài giờ tính theo đồng hồ riêng của từng tầng."},
+      {"doc": 4, "text": "Hiện trạng bàn giao: sàn bê tông thô, trần chưa hoàn thiện, hệ thống điều hòa trung tâm đã chờ sẵn đầu cấp. Bên thuê được thi công nội thất từ 01/03/2026 đến 30/04/2026 trong thời gian miễn tiền thuê."},
+      {"doc": 0, "text": "Điều 5. Đặt cọc: Bên thuê đặt cọc số tiền tương đương 3 tháng tiền thuê, tức 480.000.000 đồng, trong vòng 7 ngày kể từ ngày ký hợp đồng. Tiền cọc được hoàn trả không lãi trong 30 ngày sau khi bàn giao lại mặt bằng."}
+    ],
+    "relevant_passages": [2, 5]
+  },
+  {
+    "id": "biz-016",
+    "query": "Mức phụ cấp ăn trưa của nhân viên văn phòng năm 2026 có thay đổi không?",
+    "documents": [
+      {"title": "Quyết định điều chỉnh phúc lợi năm 2026 – Công ty TNHH Hưng Phát", "summary": "Quyết định điều chỉnh các khoản phụ cấp, phúc lợi cho nhân viên từ 01/01/2026."},
+      {"title": "Chính sách phúc lợi nhân viên năm 2025", "summary": "Chính sách phúc lợi năm 2025 gồm phụ cấp ăn trưa, đi lại, điện thoại và bảo hiểm sức khỏe."},
+      {"title": "Chính sách phúc lợi công nhân nhà máy 2026", "summary": "Chế độ suất ăn ca, phụ cấp độc hại và hỗ trợ nhà ở cho công nhân nhà máy."},
+      {"title": "Quy chế lương 2026", "summary": "Thang bảng lương, nguyên tắc tăng lương và các khoản thu nhập không tính đóng bảo hiểm."},
+      {"title": "Email thông báo chương trình khám sức khỏe định kỳ 2026", "summary": "Email Phòng Nhân sự thông báo lịch khám sức khỏe định kỳ."}
+    ],
+    "relevant_documents": [0],
+    "passages": [
+      {"doc": 1, "text": "Mục 2. Phụ cấp ăn trưa: Nhân viên khối văn phòng được hưởng 730.000 đồng/tháng, chi trả cùng kỳ lương. Nhân viên nghỉ không lương trên 10 ngày trong tháng được tính phụ cấp theo số ngày làm việc thực tế."},
+      {"doc": 2, "text": "Công nhân nhà máy được cung cấp suất ăn ca trị giá 35.000 đồng/suất tại căng tin, áp dụng từ 01/01/2026. Công nhân làm ca đêm được thêm một suất ăn nhẹ trị giá 15.000 đồng."},
+      {"doc": 3, "text": "Điều 9. Các khoản phụ cấp ăn trưa, điện thoại, đi lại được chi trả hằng tháng và không tính vào tiền lương đóng bảo hiểm xã hội trong giới hạn quy định của pháp luật hiện hành."},
+      {"doc": 0, "text": "Điều 2. Kể từ ngày 01/01/2026, phụ cấp ăn trưa của nhân viên khối văn phòng được điều chỉnh từ 730.000 đồng lên 900.000 đồng/tháng. Phụ cấp điện thoại và đi lại giữ nguyên như năm 2025."},
+      {"doc": 0, "text": "Điều 3. Gói bảo hiểm sức khỏe được nâng cấp từ hạng Bạc lên hạng Vàng cho nhân viên có thâm niên từ 2 năm trở lên; người thân được mua thêm với mức phí ưu đãi."},
+      {"doc": 4, "text": "Chương trình khám sức khỏe định kỳ năm 2026 diễn ra từ 10 đến 14/11 tại phòng khám đối tác. Nhân viên đăng ký khung giờ trên cổng nhân sự trước ngày 05/11."}
+    ],
+    "relevant_passages": [3]
+  },
+  {
+    "id": "biz-017",
+    "query": "quy trinh xu ly su co bao mat thong tin: phai bao cao trong bao lau",
+    "documents": [
+      {"title": "Quy trình xử lý sự cố an toàn thông tin – QT-CNTT-05", "summary": "Quy trình phát hiện, báo cáo, phân loại và khắc phục sự cố an toàn thông tin của Công ty Tài chính Việt Tín."},
+      {"title": "Quy trình xử lý sự cố hạ tầng mạng – QT-CNTT-03", "summary": "Quy trình xử lý sự cố mất kết nối, lỗi thiết bị mạng và máy chủ."},
+      {"title": "Chính sách bảo mật thông tin khách hàng", "summary": "Chính sách thu thập, lưu trữ và chia sẻ dữ liệu khách hàng."},
+      {"title": "Báo cáo sự cố lừa đảo qua email tháng 8/2026", "summary": "Báo cáo tổng hợp một sự cố email lừa đảo nhắm vào phòng Kế toán."},
+      {"title": "Kế hoạch đào tạo nhận thức an toàn thông tin 2026", "summary": "Lịch đào tạo, bài kiểm tra và diễn tập email giả mạo cho nhân viên."}
+    ],
+    "relevant_documents": [0],
+    "passages": [
+      {"doc": 1, "text": "Bước 2. Khi phát hiện sự cố mạng ảnh hưởng từ 20 người dùng trở lên, kỹ thuật viên trực báo cáo Trưởng phòng Hạ tầng trong vòng 15 phút và cập nhật trạng thái trên kênh vận hành mỗi 30 phút."},
+      {"doc": 3, "text": "Nhân viên kế toán nhận email giả mạo nhà cung cấp yêu cầu đổi số tài khoản. Sự cố được báo cáo sau 6 giờ, chưa phát sinh chuyển khoản. Bài học: cần xác minh qua điện thoại mọi yêu cầu thay đổi thông tin thanh toán."},
+      {"doc": 2, "text": "Điều 8. Dữ liệu khách hàng chỉ được truy cập bởi nhân viên có nhiệm vụ liên quan. Mọi hành vi tiết lộ trái phép đều bị xử lý kỷ luật và có thể bị chuyển cơ quan chức năng."},
+      {"doc": 0, "text": "Bước 1. Báo cáo: Bất kỳ nhân viên nào phát hiện hoặc nghi ngờ sự cố an toàn thông tin phải báo cáo ngay cho Đội ứng cứu sự cố qua đường dây nóng nội bộ hoặc cổng hỗ trợ, chậm nhất trong vòng 1 giờ kể từ khi phát hiện."},
+      {"doc": 0, "text": "Bước 3. Phân loại: Đội ứng cứu phân loại sự cố theo ba mức thấp, trung bình, nghiêm trọng. Sự cố nghiêm trọng liên quan dữ liệu khách hàng được báo cáo Ban Tổng Giám đốc trong vòng 4 giờ và cơ quan quản lý theo quy định."},
+      {"doc": 4, "text": "Quý 4/2026 tổ chức diễn tập email giả mạo cho toàn bộ nhân viên. Nhân viên bấm vào đường dẫn giả mạo phải hoàn thành lại khóa học nhận thức an toàn thông tin trong 7 ngày."}
+    ],
+    "relevant_passages": [3, 4]
+  },
+  {
+    "id": "biz-018",
+    "query": "Ai được giao lập báo cáo đánh giá nhà cung cấp và hạn nộp là ngày nào theo biên bản họp phòng Mua hàng ngày 03/11?",
+    "documents": [
+      {"title": "Biên bản họp phòng Mua hàng ngày 03/11/2026", "summary": "Biên bản họp phòng Mua hàng về đánh giá nhà cung cấp năm 2026 và kế hoạch mua sắm năm 2027."},
+      {"title": "Biên bản họp phòng Mua hàng ngày 06/10/2026", "summary": "Biên bản họp tháng 10 về tình hình giao hàng của nhà cung cấp."},
+      {"title": "Biên bản họp phòng Kho vận ngày 03/11/2026", "summary": "Biên bản họp cùng ngày của phòng Kho vận về kiểm kê cuối năm."},
+      {"title": "Mẫu báo cáo đánh giá nhà cung cấp", "summary": "Biểu mẫu chấm điểm nhà cung cấp theo chất lượng, giá, tiến độ và dịch vụ."},
+      {"title": "Danh sách nhà cung cấp đạt chuẩn 2025", "summary": "Danh sách nhà cung cấp được phê duyệt năm 2025."}
+    ],
+    "relevant_documents": [0],
+    "passages": [
+      {"doc": 1, "text": "Kết luận: Giao chị Lê Thu Hà rà soát tiến độ giao hàng của 12 nhà cung cấp vật tư chính, nộp báo cáo trước 20/10/2026. Nhà cung cấp chậm giao quá 3 lần sẽ được đưa vào danh sách theo dõi."},
+      {"doc": 2, "text": "Phân công: Anh Đỗ Văn Khải lập kế hoạch kiểm kê kho cuối năm, nộp Giám đốc vận hành trước ngày 20/11/2026. Kiểm kê thực hiện từ 26 đến 28/12/2026."},
+      {"doc": 3, "text": "Hướng dẫn chấm điểm: chất lượng 40%, giá 25%, tiến độ giao hàng 25%, dịch vụ hậu mãi 10%. Nhà cung cấp dưới 60 điểm bị loại khỏi danh sách đạt chuẩn năm sau."},
+      {"doc": 0, "text": "Mục 2. Phân công: Giao anh Phạm Quốc Trung chủ trì lập báo cáo đánh giá nhà cung cấp năm 2026, phối hợp với phòng Quản lý chất lượng để lấy số liệu lỗi hàng nhập."},
+      {"doc": 0, "text": "Mục 3. Thời hạn: Báo cáo đánh giá nhà cung cấp năm 2026 nộp Trưởng phòng Mua hàng chậm nhất ngày 25/11/2026 để kịp trình Ban Giám đốc phê duyệt danh sách nhà cung cấp đạt chuẩn năm 2027."},
+      {"doc": 4, "text": "Danh sách gồm 34 nhà cung cấp đạt chuẩn năm 2025, trong đó 9 nhà cung cấp đạt hạng A. Danh sách được cập nhật sau mỗi kỳ đánh giá nhà cung cấp hằng năm."},
+      {"doc": 0, "text": "Mục 4. Kế hoạch mua sắm 2027: Dự kiến tổng ngân sách mua vật tư 86 tỷ đồng, ưu tiên ký hợp đồng khung 12 tháng với các nhà cung cấp hạng A để ổn định giá."}
+    ],
+    "relevant_passages": [3, 4]
+  },
+  {
+    "id": "biz-019",
+    "query": "Hợp đồng dịch vụ kế toán thuê ngoài với Công ty Tín Việt quy định phí phạt khi nộp tờ khai thuế trễ do lỗi bên dịch vụ thế nào?",
+    "documents": [
+      {"title": "Hợp đồng dịch vụ kế toán số 02/2026/HĐDV – Công ty Kế toán Tín Việt", "summary": "Hợp đồng thuê ngoài dịch vụ kế toán và kê khai thuế hằng tháng."},
+      {"title": "Hợp đồng dịch vụ kiểm toán báo cáo tài chính 2026 – Công ty Kiểm toán Phương Nam", "summary": "Hợp đồng kiểm toán báo cáo tài chính năm 2026."},
+      {"title": "Email: Tín Việt xác nhận nộp tờ khai thuế GTGT tháng 9", "summary": "Email của Tín Việt xác nhận đã nộp tờ khai thuế tháng 9/2026."},
+      {"title": "Biên bản làm việc với Tín Việt về hồ sơ thuế quý 3", "summary": "Biên bản làm việc rà soát hồ sơ thuế quý 3 và các điểm cần bổ sung."},
+      {"title": "Lịch nộp tờ khai thuế năm 2026", "summary": "Lịch các hạn nộp tờ khai và nộp thuế trong năm 2026."}
+    ],
+    "relevant_documents": [],
+    "passages": [
+      {"doc": 0, "text": "Điều 2. Phạm vi dịch vụ: Bên B ghi sổ kế toán, lập và nộp tờ khai thuế GTGT hằng tháng, tờ khai thuế thu nhập cá nhân, quyết toán thuế năm và lập báo cáo tài chính năm cho Bên A."},
+      {"doc": 0, "text": "Điều 4. Phí dịch vụ: 12.000.000 đồng/tháng chưa gồm thuế GTGT, thanh toán trước ngày 10 của tháng kế tiếp. Phí quyết toán thuế năm tính riêng 25.000.000 đồng, thanh toán sau khi nộp hồ sơ quyết toán."},
+      {"doc": 1, "text": "Điều 7. Trường hợp Bên kiểm toán phát hành báo cáo kiểm toán chậm so với thời hạn cam kết do lỗi của mình, Bên kiểm toán giảm 2% phí kiểm toán cho mỗi tuần chậm, tối đa 10%."},
+      {"doc": 2, "text": "Kính gửi chị Mai, Tín Việt xác nhận đã nộp tờ khai thuế GTGT tháng 9/2026 vào ngày 18/10/2026 qua hệ thống thuế điện tử. Giấy xác nhận nộp tờ khai được đính kèm email này."},
+      {"doc": 3, "text": "Hai bên ghi nhận tờ khai thuế GTGT tháng 8 được nộp bổ sung do thiếu hai hóa đơn đầu vào. Tín Việt cam kết rà soát hóa đơn trước ngày 15 hằng tháng; vấn đề trách nhiệm chi phí phát sinh sẽ trao đổi trong cuộc họp sau."},
+      {"doc": 4, "text": "Hạn nộp tờ khai thuế GTGT theo tháng là ngày 20 của tháng tiếp theo; theo quý là ngày cuối cùng của tháng đầu quý sau. Hạn quyết toán thuế thu nhập doanh nghiệp năm 2025 là 31/03/2026."}
+    ],
+    "relevant_passages": []
+  },
+  {
+    "id": "biz-020",
+    "query": "Nếu khách hàng hủy đơn hàng sau khi đã sản xuất thì theo HĐ nguyên tắc với Siêu thị Hoàng Gia bên mua phải bồi thường bao nhiêu?",
+    "documents": [
+      {"title": "Hợp đồng nguyên tắc cung cấp bánh kẹo số 31/2026/HĐNT – Chuỗi siêu thị Hoàng Gia", "summary": "Hợp đồng nguyên tắc cung cấp bánh kẹo theo đơn đặt hàng cho chuỗi siêu thị Hoàng Gia."},
+      {"title": "Hợp đồng nguyên tắc cung cấp bánh kẹo số 27/2026/HĐNT – Chuỗi cửa hàng Thuận An", "summary": "Hợp đồng nguyên tắc với chuỗi cửa hàng tiện lợi Thuận An."},
+      {"title": "Đơn đặt hàng số ĐH-HG-0915 – Siêu thị Hoàng Gia", "summary": "Đơn đặt hàng bánh trung thu của siêu thị Hoàng Gia."},
+      {"title": "Chính sách đổi trả hàng cho nhà phân phối", "summary": "Điều kiện đổi trả hàng cận date, lỗi bao bì cho nhà phân phối và siêu thị."},
+      {"title": "Email: Hoàng Gia đề nghị hủy một phần đơn ĐH-HG-0915", "summary": "Email siêu thị Hoàng Gia đề nghị hủy 30% số lượng đơn bánh trung thu."}
+    ],
+    "relevant_documents": [0],
+    "passages": [
+      {"doc": 4, "text": "Kính gửi phòng Kinh doanh, do sức mua chậm, Hoàng Gia đề nghị hủy 30% số lượng đơn ĐH-HG-0915, tương đương 4.200 hộp bánh. Mong quý công ty phản hồi phương án xử lý trước ngày 25/8."},
+      {"doc": 1, "text": "Điều 7. Hủy đơn hàng: Bên mua được hủy đơn trong vòng 48 giờ kể từ khi đặt mà không chịu phí. Đơn hủy sau khi Bên bán đã sản xuất, Bên mua bồi thường 70% giá trị phần hàng bị hủy."},
+      {"doc": 3, "text": "Mục 3. Hàng còn hạn sử dụng dưới 30% được đổi sang lô mới với tỷ lệ tối đa 3% doanh số tháng. Chính sách đổi trả không áp dụng với hàng đặt sản xuất riêng theo yêu cầu."},
+      {"doc": 2, "text": "Đơn đặt hàng gồm 14.000 hộp bánh trung thu nhãn riêng của Hoàng Gia, đơn giá 185.000 đồng/hộp, giao trước ngày 05/9/2026 tại kho tổng Long Biên. Thanh toán trong 30 ngày kể từ ngày giao hàng."},
+      {"doc": 0, "text": "Điều 6. Đặt hàng: Bên mua gửi đơn đặt hàng trước ít nhất 15 ngày; Bên bán xác nhận trong 2 ngày làm việc. Đơn hàng đã xác nhận là một phần không tách rời của hợp đồng nguyên tắc."},
+      {"doc": 0, "text": "Điều 8. Hủy đơn hàng: Bên mua được hủy đơn trước khi Bên bán bắt đầu sản xuất mà không chịu phí. Trường hợp hủy sau khi đã sản xuất, Bên mua bồi thường 100% chi phí nguyên vật liệu và bao bì đã sử dụng, cộng 20% giá trị phần hàng bị hủy."}
+    ],
+    "relevant_passages": [5]
+  }
+]

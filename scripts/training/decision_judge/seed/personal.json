@@ -1,0 +1,1166 @@
+[
+  {
+    "id": "per-001",
+    "query": "bảo hiểm sức khỏe của mình có chi trả trám răng không",
+    "documents": [
+      {
+        "title": "Hợp đồng bảo hiểm sức khỏe An Phúc Gia - Quy tắc điều khoản 2025",
+        "summary": "Quy tắc bảo hiểm sức khỏe gói Vàng của Công ty Bảo hiểm An Phúc, gồm quyền lợi nội trú, ngoại trú, nha khoa và các điểm loại trừ."
+      },
+      {
+        "title": "Bảng quyền lợi bảo hiểm sức khỏe Minh Tâm Care",
+        "summary": "Bảng quyền lợi của một công ty bảo hiểm khác mà gia đình từng tham khảo trước khi mua."
+      },
+      {
+        "title": "Hướng dẫn yêu cầu bồi thường An Phúc",
+        "summary": "Quy trình nộp hồ sơ bồi thường, thời hạn và các chứng từ cần có."
+      },
+      {
+        "title": "Ghi chú chi phí khám răng của con năm 2025",
+        "summary": "Ghi chú cá nhân liệt kê các lần đưa con đi khám răng và số tiền đã trả."
+      },
+      {
+        "title": "Hợp đồng bảo hiểm nhân thọ Bình An Trọn Đời",
+        "summary": "Hợp đồng bảo hiểm nhân thọ có sản phẩm bổ trợ tai nạn và bệnh hiểm nghèo."
+      }
+    ],
+    "relevant_documents": [
+      0
+    ],
+    "passages": [
+      {
+        "doc": 1,
+        "text": "Quyền lợi nha khoa của gói Minh Tâm Care Bạc bao gồm khám răng, cạo vôi răng mỗi năm một lần và trám răng bằng vật liệu thông thường, giới hạn 2.000.000 đồng mỗi năm. Gói này không chi trả răng giả, cấy ghép implant hay chỉnh nha."
+      },
+      {
+        "doc": 0,
+        "text": "Điều 7. Quyền lợi điều trị ngoại trú: Công ty chi trả chi phí khám bệnh, xét nghiệm, chẩn đoán hình ảnh và thuốc theo kê đơn của bác sĩ, tối đa 1.500.000 đồng cho mỗi lần khám và 10 lần khám trong một năm hợp đồng."
+      },
+      {
+        "doc": 3,
+        "text": "Tháng 4 đưa bé Na đi nha khoa Hòa Bình trám hai răng sâu hàm dưới, hết 900.000 đồng. Bác sĩ dặn sáu tháng sau quay lại kiểm tra. Chưa hỏi bảo hiểm có trả lại khoản này không, cần gọi tổng đài."
+      },
+      {
+        "doc": 0,
+        "text": "Điều 9. Quyền lợi nha khoa (áp dụng cho gói Vàng): Công ty chi trả chi phí khám răng, chụp X-quang răng, trám răng bằng amalgam hoặc composite, nhổ răng bệnh lý và điều trị tủy, giới hạn 3.000.000 đồng mỗi năm. Cạo vôi răng được chi trả tối đa 500.000 đồng mỗi năm."
+      },
+      {
+        "doc": 0,
+        "text": "Điều 15. Các trường hợp loại trừ: điều trị thẩm mỹ, tẩy trắng răng, làm răng giả, cầu răng, cấy ghép implant và niềng răng không thuộc phạm vi bảo hiểm trong mọi trường hợp."
+      },
+      {
+        "doc": 2,
+        "text": "Đối với yêu cầu bồi thường nha khoa, khách hàng cần nộp hóa đơn tài chính, phiếu điều trị ghi rõ răng được điều trị và phim X-quang nếu có, trong vòng 60 ngày kể từ ngày điều trị."
+      }
+    ],
+    "relevant_passages": [
+      3
+    ]
+  },
+  {
+    "id": "per-002",
+    "query": "đơn thuốc tháng 3 bác sĩ kê amoxicillin uống mấy lần một ngày",
+    "documents": [
+      {
+        "title": "Đơn thuốc Phòng khám Đa khoa Thiên Phúc - 12/03/2026",
+        "summary": "Đơn thuốc điều trị viêm họng cấp cho Trần Minh Khang, gồm kháng sinh, thuốc hạ sốt và men vi sinh."
+      },
+      {
+        "title": "Đơn thuốc Bệnh viện Nhi Hồng Đức - 05/01/2026",
+        "summary": "Đơn thuốc điều trị viêm tai giữa cho bé Khang hồi đầu năm."
+      },
+      {
+        "title": "Sổ khám bệnh của Trần Minh Khang",
+        "summary": "Sổ ghi lại các lần khám, chẩn đoán và lời dặn của bác sĩ trong năm 2026."
+      },
+      {
+        "title": "Tờ hướng dẫn sử dụng thuốc Amoxicillin 500mg",
+        "summary": "Tờ hướng dẫn in kèm hộp thuốc của nhà sản xuất, nêu liều dùng tham khảo và chống chỉ định."
+      },
+      {
+        "title": "Ghi chú lịch uống thuốc của cả nhà",
+        "summary": "Ghi chú cá nhân nhắc giờ uống thuốc của bố mẹ và con."
+      }
+    ],
+    "relevant_documents": [
+      0
+    ],
+    "passages": [
+      {
+        "doc": 1,
+        "text": "Amoxicillin 250mg dạng gói bột: ngày uống 2 lần, mỗi lần 1 gói, sáng và tối sau ăn, trong 7 ngày. Paracetamol 250mg: uống khi sốt trên 38,5 độ, cách nhau ít nhất 6 giờ."
+      },
+      {
+        "doc": 0,
+        "text": "1. Amoxicillin 500mg, viên nang, số lượng 21 viên. Ngày uống 3 lần, mỗi lần 1 viên, sáng, trưa, tối sau ăn, dùng liên tục 7 ngày, không tự ý ngưng thuốc. 2. Paracetamol 500mg, 10 viên, uống khi sốt hoặc đau họng."
+      },
+      {
+        "doc": 3,
+        "text": "Liều thông thường cho người lớn: 250mg đến 500mg mỗi 8 giờ tùy mức độ nhiễm khuẩn. Trẻ em dùng theo cân nặng. Liều cụ thể phải theo chỉ định của bác sĩ điều trị."
+      },
+      {
+        "doc": 2,
+        "text": "Ngày 12/03/2026: khám tại Phòng khám Thiên Phúc, chẩn đoán viêm họng cấp, sốt 38 độ. Bác sĩ cho thuốc kháng sinh 7 ngày, hẹn tái khám nếu sau 3 ngày còn sốt."
+      },
+      {
+        "doc": 4,
+        "text": "Tuần này: bố uống thuốc huyết áp 7 giờ sáng. Khang uống kháng sinh theo đơn mới, nhớ để hộp thuốc trên tủ lạnh. Mẹ uống canxi sau bữa trưa."
+      },
+      {
+        "doc": 0,
+        "text": "3. Men vi sinh Bacillus clausii, 14 ống, ngày uống 2 lần, mỗi lần 1 ống, uống cách kháng sinh ít nhất 2 giờ. Lời dặn: uống nhiều nước ấm, tránh đồ lạnh, tái khám khi hết thuốc."
+      }
+    ],
+    "relevant_passages": [
+      1
+    ]
+  },
+  {
+    "id": "per-003",
+    "query": "phi tra no truoc han khoan vay mua nha",
+    "documents": [
+      {
+        "title": "Hợp đồng tín dụng mua nhà số HD-2024-0815 - Ngân hàng Phương Nam Thịnh",
+        "summary": "Hợp đồng vay 1,2 tỷ đồng mua căn hộ, thời hạn 20 năm, gồm lãi suất, lịch trả nợ và điều khoản trả nợ trước hạn."
+      },
+      {
+        "title": "Hợp đồng vay tiêu dùng - Công ty Tài chính Sao Việt",
+        "summary": "Khoản vay tiêu dùng 50 triệu đồng mua xe máy, thời hạn 24 tháng."
+      },
+      {
+        "title": "Biểu phí dịch vụ cá nhân Ngân hàng Phương Nam Thịnh 2026",
+        "summary": "Biểu phí chung về tài khoản, chuyển tiền, thẻ và một số phí tín dụng."
+      },
+      {
+        "title": "Lịch trả nợ khoản vay mua nhà",
+        "summary": "Bảng lịch trả gốc và lãi hằng tháng của khoản vay mua căn hộ."
+      },
+      {
+        "title": "Ghi chú so sánh lãi suất vay mua nhà các ngân hàng",
+        "summary": "Ghi chú cá nhân so sánh ưu đãi lãi suất của ba ngân hàng trước khi vay."
+      }
+    ],
+    "relevant_documents": [
+      0
+    ],
+    "passages": [
+      {
+        "doc": 1,
+        "text": "Điều 6. Trả nợ trước hạn: Bên vay được tất toán khoản vay trước hạn sau khi đã thanh toán tối thiểu 6 kỳ. Phí tất toán trước hạn bằng 5% dư nợ gốc còn lại tại thời điểm tất toán."
+      },
+      {
+        "doc": 0,
+        "text": "Điều 5. Lãi suất: Lãi suất ưu đãi 7,5%/năm cố định trong 24 tháng đầu. Sau thời gian ưu đãi, lãi suất được điều chỉnh 6 tháng một lần, bằng lãi suất tiết kiệm 12 tháng cộng biên độ 3,5%/năm."
+      },
+      {
+        "doc": 2,
+        "text": "Phí phát hành thẻ ghi nợ nội địa: 50.000 đồng. Phí chuyển tiền liên ngân hàng qua quầy: 0,02% số tiền, tối thiểu 20.000 đồng. Phí thẩm định tài sản bảo đảm: theo thỏa thuận với đơn vị định giá. Phí quản lý tài khoản thanh toán: 11.000 đồng/tháng, miễn phí nếu số dư bình quân trên 2.000.000 đồng."
+      },
+      {
+        "doc": 4,
+        "text": "Ngân hàng Đông Hải: ưu đãi 6,9% năm đầu, phạt trả trước 3% trong 3 năm đầu. Phương Nam Thịnh: 7,5% hai năm đầu nhưng phí trả trước thấp hơn. Ngân hàng Lộc Phát chưa trả lời."
+      },
+      {
+        "doc": 0,
+        "text": "Điều 8. Trả nợ trước hạn: Bên vay được trả một phần hoặc toàn bộ nợ gốc trước hạn. Phí trả nợ trước hạn tính trên số tiền gốc trả trước: 3% nếu trả trong 3 năm đầu, 1% từ năm thứ 4 đến hết năm thứ 5, miễn phí từ năm thứ 6 trở đi."
+      },
+      {
+        "doc": 3,
+        "text": "Kỳ 18, ngày 15/03/2026: gốc 5.000.000 đồng, lãi 6.912.000 đồng, tổng phải trả 11.912.000 đồng. Dư nợ gốc còn lại sau kỳ: 1.110.000.000 đồng. Khách hàng vui lòng duy trì số dư tài khoản thanh toán trước ngày đến hạn để ngân hàng trích nợ tự động."
+      }
+    ],
+    "relevant_passages": [
+      4
+    ]
+  },
+  {
+    "id": "per-004",
+    "query": "Khi hết hạn hợp đồng thuê nhà thì chủ nhà phải trả lại tiền cọc trong bao lâu, có bị trừ khoản nào không?",
+    "documents": [
+      {
+        "title": "Hợp đồng thuê căn hộ 12A Chung cư Hoàng Lan - 2025",
+        "summary": "Hợp đồng thuê căn hộ giữa bà Lê Thu Hà (bên cho thuê) và anh Phạm Quốc Bảo, thời hạn 12 tháng."
+      },
+      {
+        "title": "Hợp đồng thuê phòng trọ Ngõ 45 - 2023",
+        "summary": "Hợp đồng thuê phòng trọ cũ trước khi chuyển sang căn hộ."
+      },
+      {
+        "title": "Biên bản bàn giao căn hộ 12A",
+        "summary": "Biên bản ghi nhận tình trạng nội thất, thiết bị và chỉ số điện nước lúc nhận nhà."
+      },
+      {
+        "title": "Ghi chú chuyển nhà tháng 6",
+        "summary": "Danh sách việc cần làm khi chuyển nhà: thanh lý hợp đồng, đóng gói, cắt mạng."
+      },
+      {
+        "title": "Nội quy chung cư Hoàng Lan",
+        "summary": "Quy định của ban quản lý về giờ giấc, gửi xe, phí dịch vụ và sửa chữa căn hộ."
+      }
+    ],
+    "relevant_documents": [
+      0
+    ],
+    "passages": [
+      {
+        "doc": 1,
+        "text": "Tiền cọc 2.000.000 đồng sẽ được trả lại khi bên thuê dọn đi và báo trước ít nhất 15 ngày. Nếu bên thuê tự ý chuyển đi không báo trước thì mất toàn bộ tiền cọc."
+      },
+      {
+        "doc": 0,
+        "text": "Điều 3. Tiền đặt cọc: Bên thuê đặt cọc số tiền tương đương hai tháng tiền thuê, tức 16.000.000 đồng, ngay khi ký hợp đồng. Tiền đặt cọc không được dùng để trừ vào tiền thuê các tháng cuối."
+      },
+      {
+        "doc": 2,
+        "text": "Tình trạng lúc bàn giao: tường phòng khách có vết ố nhỏ gần cửa sổ, điều hòa phòng ngủ hoạt động bình thường, máy giặt có trầy xước mặt trên. Chỉ số điện: 10.452 kWh, nước: 318 m3."
+      },
+      {
+        "doc": 0,
+        "text": "Điều 9. Hoàn trả tiền cọc: Trong vòng 07 ngày làm việc kể từ ngày bên thuê bàn giao lại căn hộ, bên cho thuê có trách nhiệm hoàn trả tiền đặt cọc bằng chuyển khoản vào tài khoản của bên thuê."
+      },
+      {
+        "doc": 0,
+        "text": "Điều 9.2. Bên cho thuê được khấu trừ vào tiền cọc các khoản tiền điện, nước, phí dịch vụ còn nợ và chi phí sửa chữa hư hỏng do lỗi bên thuê so với biên bản bàn giao, không bao gồm hao mòn tự nhiên. Mọi khoản khấu trừ phải có hóa đơn hoặc biên bản xác nhận."
+      },
+      {
+        "doc": 3,
+        "text": "Trước 30/6: báo chị Hà thanh lý hợp đồng, hẹn ngày kiểm tra nhà, chụp ảnh lại các phòng để đối chiếu, hỏi lại chuyện tiền cọc. Cắt mạng internet và chuyển địa chỉ nhận hàng."
+      },
+      {
+        "doc": 4,
+        "text": "Cư dân thuê lại căn hộ khi chuyển đi phải đăng ký với ban quản lý trước 3 ngày để được sử dụng thang máy chở hàng. Phí dịch vụ được tính đến hết tháng chuyển đi."
+      }
+    ],
+    "relevant_passages": [
+      3,
+      4
+    ]
+  },
+  {
+    "id": "per-005",
+    "query": "diện tích thửa đất sổ đỏ ở Bình Lợi",
+    "documents": [
+      {
+        "title": "Giấy chứng nhận quyền sử dụng đất - thửa số 214, xã Bình Lợi",
+        "summary": "Bản scan giấy chứng nhận quyền sử dụng đất đứng tên ông Nguyễn Văn Thành, gồm thông tin thửa đất và sơ đồ."
+      },
+      {
+        "title": "Giấy chứng nhận quyền sử dụng đất - thửa số 87, phường Tân Mỹ",
+        "summary": "Sổ đỏ của lô đất ở thành phố mà gia đình mua năm 2019."
+      },
+      {
+        "title": "Hợp đồng chuyển nhượng quyền sử dụng đất Bình Lợi - 2018",
+        "summary": "Hợp đồng công chứng mua bán thửa đất ở xã Bình Lợi giữa gia đình và bà Võ Thị Mai."
+      },
+      {
+        "title": "Biên lai nộp thuế sử dụng đất phi nông nghiệp 2025",
+        "summary": "Biên lai nộp thuế đất hằng năm cho hai thửa đất của gia đình."
+      },
+      {
+        "title": "Ghi chú dự định xây nhà ở quê",
+        "summary": "Ghi chú cá nhân về kế hoạch xây nhà cấp 4 trên đất ở Bình Lợi."
+      }
+    ],
+    "relevant_documents": [
+      0
+    ],
+    "passages": [
+      {
+        "doc": 0,
+        "text": "I. Thửa đất: Thửa đất số 214, tờ bản đồ số 09, địa chỉ ấp Bình Hòa, xã Bình Lợi. Diện tích: 356,4 m2, trong đó đất ở nông thôn 150 m2, đất trồng cây lâu năm 206,4 m2. Hình thức sử dụng: riêng."
+      },
+      {
+        "doc": 1,
+        "text": "Thửa đất số 87, tờ bản đồ số 22, phường Tân Mỹ. Diện tích: 92,5 m2, mục đích sử dụng: đất ở tại đô thị, thời hạn sử dụng lâu dài. Nguồn gốc: nhận chuyển nhượng đất được Nhà nước giao có thu tiền."
+      },
+      {
+        "doc": 2,
+        "text": "Bên A đồng ý chuyển nhượng cho bên B toàn bộ quyền sử dụng thửa đất số 214 tại xã Bình Lợi với giá 480.000.000 đồng. Bên A cam kết thửa đất không có tranh chấp và không bị kê biên."
+      },
+      {
+        "doc": 3,
+        "text": "Thửa 214, xã Bình Lợi: diện tích tính thuế đất ở 150 m2, số thuế phải nộp năm 2025: 45.000 đồng. Thửa 87, phường Tân Mỹ: số thuế phải nộp 138.000 đồng."
+      },
+      {
+        "doc": 4,
+        "text": "Đất ở quê đủ rộng để xây nhà cấp 4 khoảng 100 m2 và chừa sân trước. Cần hỏi xã có phải xin phép xây dựng không, và phần đất trồng cây có chuyển mục đích được không."
+      },
+      {
+        "doc": 0,
+        "text": "Những thay đổi sau khi cấp giấy chứng nhận: Ngày 20/08/2018 chuyển nhượng cho ông Nguyễn Văn Thành và bà Đỗ Thị Lan theo hồ sơ số 0457, đăng ký tại Chi nhánh Văn phòng đăng ký đất đai huyện."
+      }
+    ],
+    "relevant_passages": [
+      0
+    ]
+  },
+  {
+    "id": "per-006",
+    "query": "học phí HK2 năm học 2025-2026 của con là bao nhiêu",
+    "documents": [
+      {
+        "title": "Thông báo học phí năm học 2025-2026 - Trường THCS Ngôi Sao Xanh",
+        "summary": "Thông báo mức học phí, tiền ăn bán trú và lịch nộp theo học kỳ của trường tư thục."
+      },
+      {
+        "title": "Thông báo học phí năm học 2024-2025 - Trường THCS Ngôi Sao Xanh",
+        "summary": "Thông báo học phí năm học trước của cùng trường."
+      },
+      {
+        "title": "Biên lai nộp học phí học kỳ 1 năm 2025-2026",
+        "summary": "Biên lai điện tử xác nhận đã nộp học phí học kỳ 1."
+      },
+      {
+        "title": "Bảng điểm học kỳ 1 lớp 7A3",
+        "summary": "Bảng điểm các môn học kỳ 1 của bé Phạm Gia Huy."
+      },
+      {
+        "title": "Kế hoạch chi tiêu gia đình năm 2026",
+        "summary": "Bảng dự trù các khoản chi lớn trong năm của gia đình, có mục giáo dục."
+      }
+    ],
+    "relevant_documents": [
+      0
+    ],
+    "passages": [
+      {
+        "doc": 1,
+        "text": "Học phí năm học 2024-2025 khối 7: 4.200.000 đồng/tháng, thu theo học kỳ. Học kỳ 1 nộp trước 15/8/2024, học kỳ 2 nộp trước 15/1/2025. Tiền ăn bán trú 900.000 đồng/tháng."
+      },
+      {
+        "doc": 2,
+        "text": "Đã nhận của phụ huynh học sinh Phạm Gia Huy, lớp 7A3, số tiền 20.250.000 đồng, nội dung: học phí học kỳ 1 năm học 2025-2026 (4,5 tháng). Ngày nộp: 10/08/2025."
+      },
+      {
+        "doc": 4,
+        "text": "Giáo dục: học phí của Huy khoảng 45 triệu cả năm, học thêm tiếng Anh 1,2 triệu mỗi tháng, đồng phục và sách vở 3 triệu. Dự phòng thêm cho chuyến dã ngoại cuối năm."
+      },
+      {
+        "doc": 3,
+        "text": "Kết quả học kỳ 1: Toán 8,5; Ngữ văn 7,8; Tiếng Anh 9,0; Khoa học tự nhiên 8,2. Xếp loại học lực: Tốt. Học sinh cần chú ý hơn môn Ngữ văn."
+      },
+      {
+        "doc": 0,
+        "text": "Mục 1. Mức học phí năm học 2025-2026: khối 6 và khối 7 là 4.500.000 đồng/tháng; khối 8 và khối 9 là 4.800.000 đồng/tháng. Năm học tính 9 tháng, chia thành hai học kỳ."
+      },
+      {
+        "doc": 0,
+        "text": "Mục 3. Lịch nộp học phí học kỳ 2: phụ huynh học sinh khối 6, 7 nộp 20.250.000 đồng (4,5 tháng), khối 8, 9 nộp 21.600.000 đồng, hạn chót ngày 15/01/2026. Nộp đúng hạn được giảm 2%."
+      }
+    ],
+    "relevant_passages": [
+      5
+    ]
+  },
+  {
+    "id": "per-007",
+    "query": "GPA tích lũy của mình hết năm 3 là bao nhiêu",
+    "documents": [
+      {
+        "title": "Bảng điểm học kỳ 1 năm học 2025-2026 - Đại học Kỹ thuật Hải Đăng",
+        "summary": "Bảng điểm học kỳ 1 năm thứ 3 của sinh viên Đỗ Minh Châu, ghi điểm từng học phần và điểm trung bình học kỳ."
+      },
+      {
+        "title": "Bảng điểm năm thứ 2 - Đại học Kỹ thuật Hải Đăng",
+        "summary": "Bảng điểm hai học kỳ năm thứ 2 kèm điểm trung bình tích lũy đến hết năm 2."
+      },
+      {
+        "title": "Quy chế đào tạo tín chỉ - Đại học Kỹ thuật Hải Đăng",
+        "summary": "Quy định cách tính điểm trung bình, xếp loại học lực và điều kiện học bổng."
+      },
+      {
+        "title": "Thông báo học bổng khuyến khích học tập 2026",
+        "summary": "Thông báo điều kiện xét học bổng theo điểm trung bình học kỳ."
+      },
+      {
+        "title": "Ghi chú kế hoạch học tập năm 4",
+        "summary": "Ghi chú cá nhân về các môn cần học lại và mục tiêu điểm tốt nghiệp."
+      }
+    ],
+    "relevant_documents": [],
+    "passages": [
+      {
+        "doc": 0,
+        "text": "Học kỳ 1 năm học 2025-2026: Cấu trúc dữ liệu nâng cao 3 tín chỉ, điểm A; Mạng máy tính 3 tín chỉ, điểm B+; Xác suất thống kê 3 tín chỉ, điểm B. Điểm trung bình học kỳ: 3,28/4. Số tín chỉ đạt trong kỳ: 18."
+      },
+      {
+        "doc": 1,
+        "text": "Kết thúc năm thứ 2: tổng số tín chỉ tích lũy 68, điểm trung bình tích lũy 3,12/4, xếp loại Khá. Sinh viên không có học phần nợ. Điểm rèn luyện năm học: 85, xếp loại Tốt."
+      },
+      {
+        "doc": 2,
+        "text": "Điều 22. Điểm trung bình tích lũy được tính bằng trung bình có trọng số theo số tín chỉ của tất cả học phần đã học, lấy điểm cao nhất nếu học lại. Kết quả được làm tròn đến hai chữ số thập phân."
+      },
+      {
+        "doc": 3,
+        "text": "Sinh viên có điểm trung bình học kỳ từ 3,20 trở lên, không có học phần dưới điểm C và điểm rèn luyện từ 80 được xét học bổng loại Khá. Danh sách công bố sau khi có điểm học kỳ 2."
+      },
+      {
+        "doc": 4,
+        "text": "Mục tiêu tốt nghiệp loại Giỏi cần GPA tích lũy từ 3,2. Năm 4 phải giữ mỗi kỳ trên 3,4 mới kịp. Chờ có điểm học kỳ 2 năm 3 rồi tính lại cho chính xác."
+      },
+      {
+        "doc": 0,
+        "text": "Ghi chú: Điểm học kỳ 2 năm học 2025-2026 sẽ được cập nhật trên cổng sinh viên sau ngày 30/06/2026. Bảng điểm này chưa bao gồm điểm tích lũy toàn khóa. Sinh viên cần điểm tích lũy chính thức để xét tốt nghiệp vui lòng liên hệ Phòng Đào tạo."
+      }
+    ],
+    "relevant_passages": []
+  },
+  {
+    "id": "per-008",
+    "query": "chuyến bay Hà Nội Phú Quốc tháng 7 được mang bao nhiêu kg hành lý ký gửi",
+    "documents": [
+      {
+        "title": "Vé điện tử VietSky - HAN-PQC ngày 14/07/2026",
+        "summary": "Xác nhận đặt chỗ chuyến bay Hà Nội - Phú Quốc cho gia đình 4 người, kèm điều kiện hành lý."
+      },
+      {
+        "title": "Vé điện tử VietSky - HAN-DAD ngày 30/04/2026",
+        "summary": "Vé chuyến đi Đà Nẵng dịp nghỉ lễ 30/4."
+      },
+      {
+        "title": "Quy định hành lý chung của hãng VietSky",
+        "summary": "Quy định chung về hành lý xách tay, ký gửi và phí mua thêm của hãng."
+      },
+      {
+        "title": "Lịch trình du lịch Phú Quốc hè 2026",
+        "summary": "Lịch trình 4 ngày 3 đêm ở Phú Quốc, khách sạn và các điểm tham quan."
+      },
+      {
+        "title": "Danh sách đồ cần mang đi Phú Quốc",
+        "summary": "Ghi chú cá nhân liệt kê quần áo, đồ bơi, thuốc và giấy tờ."
+      }
+    ],
+    "relevant_documents": [
+      0
+    ],
+    "passages": [
+      {
+        "doc": 2,
+        "text": "Hành lý xách tay: mỗi hành khách được mang 1 kiện không quá 7 kg và 1 phụ kiện nhỏ. Hành lý ký gửi được mua theo các gói 15 kg, 20 kg, 25 kg tùy hạng vé và đường bay."
+      },
+      {
+        "doc": 1,
+        "text": "Mã đặt chỗ K7TQMB. Hà Nội - Đà Nẵng, khởi hành 07:05 ngày 30/04/2026. Hạng Phổ thông Tiết kiệm. Hành lý: xách tay 7 kg, ký gửi 15 kg cho mỗi hành khách người lớn."
+      },
+      {
+        "doc": 0,
+        "text": "Mã đặt chỗ P4XNVR. Hà Nội - Phú Quốc, khởi hành 09:40 ngày 14/07/2026. Hạng Phổ thông Linh hoạt. Hành lý: xách tay 7 kg; ký gửi 23 kg cho mỗi hành khách, trẻ em dưới 2 tuổi được 10 kg."
+      },
+      {
+        "doc": 3,
+        "text": "Ngày 1 (14/7): bay sáng, đến Phú Quốc khoảng 11:50, nhận phòng khách sạn Sóng Biển, chiều tắm biển Bãi Trường. Ngày 2: tour 4 đảo bằng cano, ăn trưa trên đảo."
+      },
+      {
+        "doc": 4,
+        "text": "Mỗi người một vali nhỏ thôi, ký gửi chung một vali lớn đựng đồ bơi, áo phao cho bé, kem chống nắng. Nhớ mang theo giấy khai sinh bản sao của con khi làm thủ tục."
+      },
+      {
+        "doc": 2,
+        "text": "Phí mua thêm hành lý ký gửi tại sân bay cao hơn 30% so với mua trực tuyến. Mỗi kiện ký gửi không vượt quá 32 kg và tổng ba chiều không quá 203 cm."
+      }
+    ],
+    "relevant_passages": [
+      2
+    ]
+  },
+  {
+    "id": "per-009",
+    "query": "may giat bao hanh bao lau, dong co co bao hanh rieng ko",
+    "documents": [
+      {
+        "title": "Phiếu bảo hành máy giặt cửa trước Lumora 9kg",
+        "summary": "Phiếu bảo hành điện tử của máy giặt mua tháng 3/2025, gồm thời hạn và điều kiện bảo hành."
+      },
+      {
+        "title": "Phiếu bảo hành tủ lạnh Lumora 360 lít",
+        "summary": "Phiếu bảo hành tủ lạnh cùng hãng mua cùng đợt."
+      },
+      {
+        "title": "Hướng dẫn sử dụng máy giặt Lumora 9kg",
+        "summary": "Sách hướng dẫn vận hành, vệ sinh lồng giặt và xử lý lỗi thường gặp."
+      },
+      {
+        "title": "Hóa đơn mua hàng Điện máy Thành Đạt",
+        "summary": "Hóa đơn mua máy giặt, tủ lạnh và chi phí lắp đặt."
+      },
+      {
+        "title": "Ghi chú sửa chữa đồ điện trong nhà",
+        "summary": "Ghi chú cá nhân các lần gọi thợ sửa đồ điện và chi phí."
+      }
+    ],
+    "relevant_documents": [
+      0
+    ],
+    "passages": [
+      {
+        "doc": 1,
+        "text": "Tủ lạnh Lumora 360 lít được bảo hành toàn bộ sản phẩm 24 tháng kể từ ngày mua. Riêng máy nén được bảo hành 10 năm, chỉ thay thế linh kiện, không bao gồm chi phí nạp gas."
+      },
+      {
+        "doc": 0,
+        "text": "Thời hạn bảo hành: máy giặt Lumora 9kg được bảo hành toàn bộ sản phẩm 24 tháng kể từ ngày kích hoạt bảo hành điện tử, ngày kích hoạt 18/03/2025. Bảo hành tại nhà trong bán kính 30 km tính từ trung tâm bảo hành."
+      },
+      {
+        "doc": 2,
+        "text": "Mã lỗi E21: nước không thoát được. Kiểm tra bộ lọc bơm xả ở góc dưới bên phải máy và vệ sinh định kỳ mỗi tháng. Nếu lỗi vẫn còn, liên hệ trung tâm bảo hành."
+      },
+      {
+        "doc": 0,
+        "text": "Bảo hành động cơ: động cơ Inverter truyền động trực tiếp được bảo hành 12 năm. Sau thời hạn bảo hành toàn bộ sản phẩm, khách hàng chỉ được miễn phí linh kiện động cơ, chi phí công thợ và vận chuyển tính theo bảng giá dịch vụ."
+      },
+      {
+        "doc": 3,
+        "text": "Máy giặt cửa trước Lumora 9kg: 9.490.000 đồng. Tủ lạnh Lumora 360 lít: 11.990.000 đồng. Phí lắp đặt và chân kê: 250.000 đồng. Tặng kèm gói gia hạn bảo hành 12 tháng cho tủ lạnh."
+      },
+      {
+        "doc": 4,
+        "text": "Tháng 9/2025 máy giặt kêu to khi vắt, thợ bảo hành đến kiểm tra báo do chân máy không cân, chỉnh lại miễn phí. Lần sau nếu kêu nữa thì hỏi xem có phải lỗi động cơ không."
+      }
+    ],
+    "relevant_passages": [
+      1,
+      3
+    ]
+  },
+  {
+    "id": "per-010",
+    "query": "mình hẹn mang xe đi bảo dưỡng ngày nào nhỉ",
+    "documents": [
+      {
+        "title": "Ghi chú việc cần làm tháng 11/2026",
+        "summary": "Danh sách việc cá nhân trong tháng 11: thanh toán hóa đơn, lịch hẹn, mua sắm."
+      },
+      {
+        "title": "Sổ bảo dưỡng xe ô tô Kia Morning",
+        "summary": "Sổ ghi các lần bảo dưỡng định kỳ, số km và hạng mục đã thay."
+      },
+      {
+        "title": "Hợp đồng bảo hiểm vật chất xe ô tô 2026",
+        "summary": "Hợp đồng bảo hiểm thân vỏ xe, thời hạn một năm."
+      },
+      {
+        "title": "Ghi chú việc cần làm tháng 10/2026",
+        "summary": "Danh sách việc cá nhân trong tháng 10."
+      },
+      {
+        "title": "Lịch học thêm của các con",
+        "summary": "Lịch đưa đón các con đi học thêm trong tuần."
+      }
+    ],
+    "relevant_documents": [
+      0
+    ],
+    "passages": [
+      {
+        "doc": 1,
+        "text": "Lần bảo dưỡng gần nhất: 15/06/2026 tại xưởng Đức Minh, số km 40.120. Thay dầu máy, lọc dầu, kiểm tra phanh. Lần tiếp theo khuyến nghị ở mốc 50.000 km hoặc sau 6 tháng."
+      },
+      {
+        "doc": 3,
+        "text": "Tháng 10: thứ Bảy 12/10 đưa xe đi rửa và hút bụi. Gọi xưởng Đức Minh hỏi giá thay lốp trước, họ báo khoảng 1,6 triệu một lốp, để tháng sau tính."
+      },
+      {
+        "doc": 2,
+        "text": "Bảo hiểm vật chất xe có hiệu lực từ 01/03/2026 đến 01/03/2027. Khi xảy ra sự cố, chủ xe không tự ý sửa chữa mà phải thông báo cho công ty bảo hiểm trong vòng 24 giờ."
+      },
+      {
+        "doc": 4,
+        "text": "Thứ Ba và thứ Năm: đón Bin ở lớp tiếng Anh lúc 19:30. Thứ Bảy: Na học vẽ 8:00 đến 10:00 sáng, chiều nghỉ. Chủ nhật cả nhà về ngoại."
+      },
+      {
+        "doc": 0,
+        "text": "Thanh toán tiền điện và internet trước ngày 20. Mua quà sinh nhật mẹ. Đóng tiền học thêm tiếng Anh cho Bin tháng 12. Hỏi lại chị Lan lịch họp phụ huynh cuối tháng. Gia hạn thẻ thư viện cho Na trước ngày 30."
+      },
+      {
+        "doc": 0,
+        "text": "Đã gọi xưởng Đức Minh đặt lịch bảo dưỡng 6 tháng: 8 giờ sáng thứ Bảy, 23/11/2026. Nhớ mang sổ bảo dưỡng, nhờ thay luôn hai lốp trước và kiểm tra điều hòa."
+      }
+    ],
+    "relevant_passages": [
+      5
+    ]
+  },
+  {
+    "id": "per-011",
+    "query": "tháng 10 nhà mình hết bao nhiêu tiền điện",
+    "documents": [
+      {
+        "title": "Sổ chi tiêu gia đình tháng 10/2026",
+        "summary": "Bảng ghi các khoản chi trong tháng 10 theo nhóm: ăn uống, hóa đơn, giáo dục, đi lại."
+      },
+      {
+        "title": "Sổ chi tiêu gia đình tháng 9/2026",
+        "summary": "Bảng ghi các khoản chi trong tháng 9."
+      },
+      {
+        "title": "Kế hoạch chi tiêu gia đình năm 2026",
+        "summary": "Dự trù ngân sách theo tháng cho từng nhóm chi tiêu."
+      },
+      {
+        "title": "Ghi chú tiết kiệm điện mùa nóng",
+        "summary": "Ghi chú cá nhân về cách giảm tiền điện, đặt nhiệt độ điều hòa."
+      },
+      {
+        "title": "Hợp đồng thuê căn hộ 12A Chung cư Hoàng Lan",
+        "summary": "Hợp đồng thuê nhà có điều khoản về giá điện nước."
+      }
+    ],
+    "relevant_documents": [
+      0
+    ],
+    "passages": [
+      {
+        "doc": 1,
+        "text": "Hóa đơn tháng 9: tiền điện 1.865.000 đồng (dùng điều hòa nhiều do nắng nóng), tiền nước 210.000 đồng, internet và truyền hình 280.000 đồng, phí dịch vụ chung cư 650.000 đồng."
+      },
+      {
+        "doc": 2,
+        "text": "Ngân sách hóa đơn hằng tháng: điện dự kiến 1.200.000 đồng vào mùa mát, 1.800.000 đồng vào mùa nóng; nước 200.000 đồng; internet 280.000 đồng. Nếu vượt quá 10% thì xem lại thói quen dùng điện."
+      },
+      {
+        "doc": 0,
+        "text": "Hóa đơn tháng 10: tiền điện 1.342.000 đồng, tiền nước 195.000 đồng, internet và truyền hình 280.000 đồng, phí dịch vụ chung cư 650.000 đồng. Tổng nhóm hóa đơn: 2.467.000 đồng."
+      },
+      {
+        "doc": 3,
+        "text": "Đặt điều hòa 27 độ kèm quạt, tắt bình nóng lạnh khi không dùng, đổi đèn sang LED. Tháng nào tiền điện trên 1,5 triệu thì kiểm tra lại tủ lạnh và máy bơm."
+      },
+      {
+        "doc": 4,
+        "text": "Điều 5. Giá điện tính theo biểu giá bậc thang của điện lực, bên thuê thanh toán theo hóa đơn thực tế hằng tháng. Giá nước 18.000 đồng/m3. Bên thuê tự đăng ký và thanh toán dịch vụ internet, truyền hình với nhà cung cấp."
+      },
+      {
+        "doc": 0,
+        "text": "Ăn uống tháng 10: đi chợ và siêu thị 7.850.000 đồng, ăn ngoài 1.420.000 đồng. Giáo dục: học thêm tiếng Anh 1.200.000 đồng. Tổng chi tháng 10: 18.960.000 đồng. Chi phí đi lại: xăng xe và gửi xe 1.150.000 đồng. Tiền hiếu hỉ 1.000.000 đồng."
+      }
+    ],
+    "relevant_passages": [
+      2
+    ]
+  },
+  {
+    "id": "per-012",
+    "query": "sao ke the tin dung thang 10 so tien thanh toan toi thieu",
+    "documents": [
+      {
+        "title": "Sao kê thẻ tín dụng Ngân hàng Phương Nam Thịnh - kỳ 10/2026",
+        "summary": "Sao kê thẻ tín dụng kỳ tháng 10, gồm tổng dư nợ, số tiền thanh toán tối thiểu và hạn thanh toán."
+      },
+      {
+        "title": "Sao kê thẻ tín dụng Ngân hàng Phương Nam Thịnh - kỳ 09/2026",
+        "summary": "Sao kê thẻ tín dụng kỳ tháng 9 của cùng thẻ."
+      },
+      {
+        "title": "Sao kê thẻ tín dụng Ngân hàng Đông Hải - kỳ 10/2026",
+        "summary": "Sao kê thẻ tín dụng thứ hai ở ngân hàng khác."
+      },
+      {
+        "title": "Điều khoản sử dụng thẻ tín dụng Phương Nam Thịnh",
+        "summary": "Điều khoản chung về hạn mức, lãi suất, phí phạt chậm thanh toán và cách tính số tiền tối thiểu."
+      },
+      {
+        "title": "Sao kê tài khoản thanh toán tháng 10/2026",
+        "summary": "Sao kê tài khoản lương, có giao dịch trích nợ thẻ tín dụng tự động."
+      }
+    ],
+    "relevant_documents": [
+      0
+    ],
+    "passages": [
+      {
+        "doc": 0,
+        "text": "Kỳ sao kê: 26/09/2026 - 25/10/2026. Tổng dư nợ cuối kỳ: 14.380.000 đồng. Số tiền thanh toán tối thiểu: 719.000 đồng. Ngày đến hạn thanh toán: 10/11/2026. Hạn mức tín dụng: 50.000.000 đồng. Hạn mức còn lại: 35.620.000 đồng."
+      },
+      {
+        "doc": 1,
+        "text": "Kỳ sao kê: 26/08/2026 - 25/09/2026. Tổng dư nợ cuối kỳ: 9.650.000 đồng. Số tiền thanh toán tối thiểu: 482.500 đồng. Ngày đến hạn: 10/10/2026. Khoản thanh toán kỳ trước 12.300.000 đồng đã được ghi nhận ngày 09/09/2026."
+      },
+      {
+        "doc": 2,
+        "text": "Kỳ sao kê tháng 10/2026. Dư nợ cuối kỳ: 3.120.000 đồng. Thanh toán tối thiểu: 156.000 đồng, hạn thanh toán ngày 05/11/2026. Điểm thưởng tích lũy: 1.240 điểm. Chủ thẻ vui lòng thanh toán đúng hạn để tránh phí phạt và ảnh hưởng lịch sử tín dụng."
+      },
+      {
+        "doc": 3,
+        "text": "Số tiền thanh toán tối thiểu bằng 5% tổng dư nợ cuối kỳ, cộng toàn bộ số tiền vượt hạn mức và các khoản quá hạn kỳ trước. Nếu không thanh toán đủ số tối thiểu, chủ thẻ chịu phí chậm thanh toán 4% số tiền tối thiểu."
+      },
+      {
+        "doc": 0,
+        "text": "Chi tiết giao dịch: 02/10 Siêu thị Mai Linh 1.250.000 đồng; 08/10 Vé máy bay VietSky 6.480.000 đồng; 15/10 Nhà sách Phương Đông 420.000 đồng; 21/10 Nhà hàng Bếp Quê 1.130.000 đồng."
+      },
+      {
+        "doc": 4,
+        "text": "10/11/2026: Trích nợ tự động thanh toán thẻ tín dụng, số tiền 14.380.000 đồng. Số dư sau giao dịch: 22.415.000 đồng. 05/11/2026: Nhận lương tháng 10 từ Công ty TNHH Gỗ Việt Phát, số tiền 28.500.000 đồng."
+      }
+    ],
+    "relevant_passages": [
+      0
+    ]
+  },
+  {
+    "id": "per-013",
+    "query": "Nằm viện thì cần chuẩn bị giấy tờ gì để làm hồ sơ bồi thường bảo hiểm và nộp trong thời hạn bao lâu?",
+    "documents": [
+      {
+        "title": "Hướng dẫn yêu cầu bồi thường - Bảo hiểm An Phúc",
+        "summary": "Hướng dẫn chuẩn bị hồ sơ và quy trình bồi thường cho các quyền lợi nội trú, ngoại trú, tai nạn."
+      },
+      {
+        "title": "Hướng dẫn bồi thường - Bảo hiểm Minh Tâm Care",
+        "summary": "Hướng dẫn bồi thường của công ty bảo hiểm khác mà công ty cũ của chồng mua cho nhân viên."
+      },
+      {
+        "title": "Hợp đồng bảo hiểm sức khỏe An Phúc Gia - Quy tắc điều khoản 2025",
+        "summary": "Quy tắc bảo hiểm gồm quyền lợi nằm viện, phẫu thuật và loại trừ."
+      },
+      {
+        "title": "Giấy ra viện Bệnh viện Đa khoa Tâm An - 08/2026",
+        "summary": "Giấy ra viện sau đợt điều trị viêm phổi 5 ngày."
+      },
+      {
+        "title": "Ghi chú chi phí nằm viện tháng 8",
+        "summary": "Ghi chú cá nhân các khoản đã chi trong đợt nằm viện."
+      }
+    ],
+    "relevant_documents": [
+      0
+    ],
+    "passages": [
+      {
+        "doc": 2,
+        "text": "Điều 6. Quyền lợi điều trị nội trú: chi trả tiền giường tối đa 2.000.000 đồng/ngày, chi phí xét nghiệm, thuốc và phẫu thuật theo chi phí thực tế, giới hạn 200.000.000 đồng mỗi năm."
+      },
+      {
+        "doc": 1,
+        "text": "Hồ sơ bồi thường nội trú gồm giấy yêu cầu bồi thường, giấy ra viện, bảng kê chi phí và hóa đơn gốc. Thời hạn nộp hồ sơ là 30 ngày kể từ ngày ra viện; quá hạn công ty có quyền từ chối."
+      },
+      {
+        "doc": 0,
+        "text": "Mục 2. Hồ sơ bồi thường điều trị nội trú: giấy yêu cầu bồi thường theo mẫu của An Phúc; bản sao giấy ra viện; bảng kê chi tiết viện phí; hóa đơn tài chính bản gốc; đơn thuốc và kết quả xét nghiệm; giấy chứng nhận phẫu thuật nếu có phẫu thuật."
+      },
+      {
+        "doc": 3,
+        "text": "Chẩn đoán: viêm phổi cộng đồng. Vào viện ngày 11/08/2026, ra viện ngày 16/08/2026. Phương pháp điều trị: kháng sinh đường tĩnh mạch, khí dung. Lời dặn: tái khám sau 1 tuần."
+      },
+      {
+        "doc": 0,
+        "text": "Mục 4. Thời hạn yêu cầu bồi thường: người được bảo hiểm phải nộp đầy đủ hồ sơ trong vòng 365 ngày kể từ ngày ra viện. An Phúc giải quyết bồi thường trong 15 ngày làm việc kể từ khi nhận đủ hồ sơ hợp lệ."
+      },
+      {
+        "doc": 4,
+        "text": "Viện phí đợt nằm viện tháng 8: 14.600.000 đồng, tiền thuốc mua ngoài 850.000 đồng. Giữ lại tất cả hóa đơn đỏ, bảng kê để làm bồi thường bảo hiểm sau."
+      },
+      {
+        "doc": 0,
+        "text": "Mục 5. Hình thức nộp hồ sơ: khách hàng có thể nộp trực tuyến qua ứng dụng An Phúc Care bằng ảnh chụp chứng từ, sau đó gửi bản gốc hóa đơn qua bưu điện về văn phòng khu vực."
+      }
+    ],
+    "relevant_passages": [
+      2,
+      4
+    ]
+  },
+  {
+    "id": "per-014",
+    "query": "khách sạn ở Đà Lạt nhận phòng mấy giờ",
+    "documents": [
+      {
+        "title": "Xác nhận đặt phòng Khách sạn Đồi Thông Xanh - Đà Lạt",
+        "summary": "Email xác nhận đặt phòng 2 đêm cho 4 người, gồm loại phòng, giá và chính sách hủy."
+      },
+      {
+        "title": "Xác nhận đặt phòng Resort Sóng Biển - Phú Quốc",
+        "summary": "Xác nhận đặt phòng khu nghỉ dưỡng ở Phú Quốc dịp hè."
+      },
+      {
+        "title": "Lịch trình tour Đà Lạt 3 ngày 2 đêm",
+        "summary": "Lịch trình tham quan Đà Lạt của gia đình dịp cuối năm."
+      },
+      {
+        "title": "Vé xe giường nằm Sài Gòn - Đà Lạt",
+        "summary": "Vé xe khách khứ hồi đi Đà Lạt."
+      },
+      {
+        "title": "Ghi chú chuẩn bị đi Đà Lạt",
+        "summary": "Ghi chú cá nhân về đồ mang theo và các quán ăn muốn thử."
+      }
+    ],
+    "relevant_documents": [],
+    "passages": [
+      {
+        "doc": 0,
+        "text": "Mã đặt phòng DTX-58213. Khách sạn Đồi Thông Xanh, Đà Lạt. Ngày đến 27/12/2026, ngày đi 29/12/2026. Phòng Gia đình hướng đồi, 2 giường đôi, bao gồm bữa sáng. Tổng tiền: 3.600.000 đồng."
+      },
+      {
+        "doc": 0,
+        "text": "Chính sách hủy phòng: miễn phí hủy trước 7 ngày so với ngày nhận phòng. Hủy trong vòng 7 ngày tính phí 50% tổng tiền phòng, không đến nhận phòng tính phí 100%."
+      },
+      {
+        "doc": 1,
+        "text": "Resort Sóng Biển, Phú Quốc. Giờ nhận phòng từ 14:00, trả phòng trước 12:00. Nhận phòng sớm tùy tình trạng phòng trống, phụ thu 50% giá phòng nếu nhận trước 9:00."
+      },
+      {
+        "doc": 3,
+        "text": "Xe khởi hành từ bến Miền Đông mới lúc 22:30 ngày 26/12, dự kiến đến Đà Lạt khoảng 5:30 sáng 27/12. Ghế giường nằm số A07, A08, B07, B08. Giá vé 320.000 đồng mỗi ghế, đã thanh toán qua ví điện tử."
+      },
+      {
+        "doc": 2,
+        "text": "Ngày 1: đến Đà Lạt sáng sớm, ăn sáng bánh căn, gửi hành lý ở khách sạn rồi đi hồ Tuyền Lâm. Chiều về khách sạn nghỉ, tối đi chợ đêm. Nếu trời mưa thì đổi sang tham quan bảo tàng và quán cà phê trong nhà."
+      },
+      {
+        "doc": 4,
+        "text": "Xe đến sớm quá, cần hỏi khách sạn có cho gửi đồ hoặc nhận phòng sớm không. Mang áo ấm, găng tay cho các bé. Muốn thử lẩu gà lá é và bánh tráng nướng."
+      }
+    ],
+    "relevant_passages": []
+  },
+  {
+    "id": "per-015",
+    "query": "kết quả xét nghiệm mỡ máu lần khám sức khỏe năm nay, cholesterol có cao không",
+    "documents": [
+      {
+        "title": "Kết quả khám sức khỏe định kỳ 2026 - Phòng khám Thiên Phúc",
+        "summary": "Kết quả khám sức khỏe tổng quát tháng 5/2026 gồm xét nghiệm máu, nước tiểu, siêu âm và kết luận của bác sĩ."
+      },
+      {
+        "title": "Kết quả khám sức khỏe định kỳ 2025 - Phòng khám Thiên Phúc",
+        "summary": "Kết quả khám sức khỏe tổng quát năm trước."
+      },
+      {
+        "title": "Sổ khám bệnh của Nguyễn Thị Hồng",
+        "summary": "Sổ ghi các lần khám nội khoa và đơn thuốc điều trị."
+      },
+      {
+        "title": "Ghi chú thực đơn giảm mỡ máu",
+        "summary": "Ghi chú cá nhân về chế độ ăn sau khi được bác sĩ khuyên."
+      },
+      {
+        "title": "Bảng giá gói khám sức khỏe tổng quát",
+        "summary": "Bảng giá các gói khám của phòng khám, liệt kê danh mục xét nghiệm."
+      }
+    ],
+    "relevant_documents": [
+      0
+    ],
+    "passages": [
+      {
+        "doc": 1,
+        "text": "Xét nghiệm sinh hóa máu năm 2025: Cholesterol toàn phần 5,4 mmol/L (bình thường dưới 5,2); Triglycerid 1,9 mmol/L; HDL-C 1,2 mmol/L; LDL-C 3,3 mmol/L. Glucose lúc đói 5,3 mmol/L."
+      },
+      {
+        "doc": 4,
+        "text": "Gói khám tiêu chuẩn: công thức máu, đường huyết, mỡ máu 4 chỉ số, chức năng gan thận, tổng phân tích nước tiểu, siêu âm bụng. Giá 1.450.000 đồng mỗi người."
+      },
+      {
+        "doc": 0,
+        "text": "Kết luận chung: sức khỏe loại II. Siêu âm bụng: gan nhiễm mỡ độ 1. Đề nghị giảm cân, tăng vận động và tái khám chuyên khoa nội tiết sau 3 tháng."
+      },
+      {
+        "doc": 0,
+        "text": "Xét nghiệm sinh hóa máu ngày 14/05/2026: Cholesterol toàn phần 6,1 mmol/L (cao, bình thường dưới 5,2); Triglycerid 2,4 mmol/L (cao); HDL-C 1,1 mmol/L; LDL-C 4,0 mmol/L (cao). Glucose lúc đói 5,5 mmol/L."
+      },
+      {
+        "doc": 3,
+        "text": "Bác sĩ dặn bớt mỡ động vật, đồ chiên, nội tạng. Mỗi tuần ăn cá ít nhất ba bữa, ăn nhiều rau, yến mạch buổi sáng. Đi bộ 30 phút mỗi tối."
+      },
+      {
+        "doc": 2,
+        "text": "Ngày 20/08/2026: tái khám nội tiết. Bác sĩ kê Atorvastatin 10mg, uống 1 viên buổi tối trong 30 ngày, hẹn xét nghiệm lại mỡ máu sau 1 tháng dùng thuốc."
+      }
+    ],
+    "relevant_passages": [
+      3
+    ]
+  },
+  {
+    "id": "per-016",
+    "query": "hop dong thue nha chu nha co duoc tang gia giua chung khong",
+    "documents": [
+      {
+        "title": "Hợp đồng thuê nhà nguyên căn số 18 đường Lý Thái - 2026",
+        "summary": "Hợp đồng thuê nhà nguyên căn 2 năm giữa ông Hồ Đức Long và vợ chồng anh Phạm Quốc Bảo."
+      },
+      {
+        "title": "Hợp đồng thuê căn hộ 12A Chung cư Hoàng Lan - 2025",
+        "summary": "Hợp đồng thuê căn hộ trước đó, thời hạn 12 tháng, đã thanh lý."
+      },
+      {
+        "title": "Phụ lục hợp đồng thuê nhà số 18 Lý Thái",
+        "summary": "Phụ lục bổ sung danh mục nội thất bàn giao và việc lắp thêm điều hòa."
+      },
+      {
+        "title": "Tin nhắn trao đổi với chủ nhà",
+        "summary": "Ghi chép lại các tin nhắn trao đổi với chủ nhà về sửa chữa và tiền thuê."
+      },
+      {
+        "title": "Kế hoạch chi tiêu gia đình năm 2026",
+        "summary": "Dự trù ngân sách trong năm, có khoản tiền thuê nhà."
+      }
+    ],
+    "relevant_documents": [
+      0
+    ],
+    "passages": [
+      {
+        "doc": 1,
+        "text": "Điều 4. Giá thuê: 8.000.000 đồng/tháng, cố định trong suốt thời hạn hợp đồng 12 tháng. Khi gia hạn, hai bên thỏa thuận lại giá thuê nhưng mức tăng không quá 10%. Bên thuê thanh toán vào ngày 01 hằng tháng bằng tiền mặt hoặc chuyển khoản."
+      },
+      {
+        "doc": 0,
+        "text": "Điều 3. Giá thuê và phương thức thanh toán: giá thuê 15.000.000 đồng/tháng, chưa bao gồm điện nước. Bên thuê thanh toán ba tháng một lần vào ngày 05 của tháng đầu kỳ bằng chuyển khoản."
+      },
+      {
+        "doc": 3,
+        "text": "Chú Long nhắn: giá điện nước khu này tăng, chú tính sang năm điều chỉnh tiền nhà cho phù hợp. Mình trả lời để xem lại hợp đồng rồi bàn sau, chưa đồng ý gì."
+      },
+      {
+        "doc": 2,
+        "text": "Bên cho thuê lắp thêm một máy điều hòa 12.000 BTU tại phòng ngủ tầng 2, chi phí do bên cho thuê chịu. Giá thuê giữ nguyên theo hợp đồng gốc, không phát sinh thêm."
+      },
+      {
+        "doc": 0,
+        "text": "Điều 4. Điều chỉnh giá thuê: giá thuê được giữ cố định trong 12 tháng đầu. Từ tháng thứ 13, bên cho thuê được điều chỉnh tăng một lần, mức tăng không vượt quá 5% và phải báo trước cho bên thuê ít nhất 30 ngày bằng văn bản."
+      },
+      {
+        "doc": 4,
+        "text": "Tiền thuê nhà cả năm 2026: 180 triệu đồng, đóng theo quý. Dự phòng thêm 10 triệu nếu năm sau chủ nhà tăng giá hoặc phải chuyển nhà. Tiền điện nước dự kiến khoảng 2 triệu mỗi tháng."
+      }
+    ],
+    "relevant_passages": [
+      4
+    ]
+  },
+  {
+    "id": "per-017",
+    "query": "lệ phí trước bạ khi sang tên sổ đỏ lô đất Tân Mỹ đã nộp bao nhiêu",
+    "documents": [
+      {
+        "title": "Giấy chứng nhận quyền sử dụng đất - thửa số 87, phường Tân Mỹ",
+        "summary": "Sổ đỏ lô đất ở thành phố đứng tên vợ chồng ông Nguyễn Văn Thành."
+      },
+      {
+        "title": "Hợp đồng chuyển nhượng quyền sử dụng đất Tân Mỹ - 2019",
+        "summary": "Hợp đồng công chứng mua lô đất ở phường Tân Mỹ, gồm giá chuyển nhượng và nghĩa vụ tài chính của các bên."
+      },
+      {
+        "title": "Biên lai nộp thuế sử dụng đất phi nông nghiệp 2025",
+        "summary": "Biên lai thuế đất hằng năm của hai thửa đất."
+      },
+      {
+        "title": "Ghi chú thủ tục sang tên đất",
+        "summary": "Ghi chú cá nhân các bước làm thủ tục sang tên sau khi mua đất."
+      },
+      {
+        "title": "Thông báo nộp lệ phí trước bạ xe ô tô",
+        "summary": "Thông báo lệ phí trước bạ khi đăng ký xe ô tô mới."
+      }
+    ],
+    "relevant_documents": [],
+    "passages": [
+      {
+        "doc": 1,
+        "text": "Điều 5. Nghĩa vụ tài chính: thuế thu nhập cá nhân do bên chuyển nhượng chịu; lệ phí trước bạ, phí thẩm định hồ sơ và phí công chứng do bên nhận chuyển nhượng chịu. Các bên cam kết phối hợp hoàn thiện thủ tục đăng ký biến động trong thời hạn 30 ngày."
+      },
+      {
+        "doc": 3,
+        "text": "Thủ tục sang tên: công chứng hợp đồng, nộp hồ sơ ở bộ phận một cửa, chờ thông báo thuế, nộp thuế và lệ phí trước bạ ở kho bạc, rồi nhận sổ mới. Biên lai trước bạ để chung trong bìa hồ sơ đất màu xanh."
+      },
+      {
+        "doc": 4,
+        "text": "Lệ phí trước bạ xe ô tô con dưới 9 chỗ đăng ký lần đầu: 12% giá tính lệ phí. Số tiền phải nộp: 46.080.000 đồng. Hạn nộp trong 30 ngày kể từ ngày nhận thông báo."
+      },
+      {
+        "doc": 0,
+        "text": "Thửa đất số 87, tờ bản đồ số 22, phường Tân Mỹ. Diện tích 92,5 m2, đất ở tại đô thị. Ngày 15/04/2019 chuyển nhượng cho ông Nguyễn Văn Thành và bà Đỗ Thị Lan theo hồ sơ số 1283."
+      },
+      {
+        "doc": 2,
+        "text": "Thửa 87, phường Tân Mỹ: diện tích tính thuế 92,5 m2, giá đất theo bảng giá 12.000.000 đồng/m2, thuế suất 0,03%. Số thuế phải nộp năm 2025: 333.000 đồng. Đã nộp tại Kho bạc Nhà nước ngày 12/09/2025."
+      },
+      {
+        "doc": 1,
+        "text": "Giá chuyển nhượng thửa đất số 87 là 2.350.000.000 đồng. Bên B thanh toán 30% khi ký hợp đồng đặt cọc, phần còn lại thanh toán khi ký hợp đồng công chứng."
+      }
+    ],
+    "relevant_passages": []
+  },
+  {
+    "id": "per-018",
+    "query": "BH laptop có bao rơi vỡ k",
+    "documents": [
+      {
+        "title": "Chính sách bảo hành laptop Novatek ProBook 14",
+        "summary": "Chính sách bảo hành tiêu chuẩn của hãng cho dòng laptop ProBook, gồm phạm vi và loại trừ."
+      },
+      {
+        "title": "Gói bảo hành mở rộng VIP Care - Siêu thị Tin học Bách Việt",
+        "summary": "Gói bảo hành mua thêm tại cửa hàng khi mua laptop, có quyền lợi rơi vỡ, vào nước."
+      },
+      {
+        "title": "Chính sách bảo hành điện thoại Novatek Z5",
+        "summary": "Chính sách bảo hành điện thoại cùng hãng."
+      },
+      {
+        "title": "Hóa đơn mua laptop Bách Việt",
+        "summary": "Hóa đơn mua laptop ProBook 14 kèm gói bảo hành mở rộng."
+      },
+      {
+        "title": "Ghi chú sửa laptop tháng 9",
+        "summary": "Ghi chú cá nhân lần làm rơi laptop và báo giá sửa."
+      }
+    ],
+    "relevant_documents": [
+      1
+    ],
+    "passages": [
+      {
+        "doc": 0,
+        "text": "Bảo hành tiêu chuẩn 12 tháng cho lỗi phần cứng do nhà sản xuất. Không bảo hành các trường hợp rơi vỡ, cấn móp, vào nước, cháy nổ do nguồn điện hoặc thiết bị đã bị tháo mở bởi đơn vị không được ủy quyền."
+      },
+      {
+        "doc": 2,
+        "text": "Điện thoại Novatek Z5 được bảo hành 18 tháng. Gói Bảo vệ màn hình mua kèm hỗ trợ thay màn hình một lần khi rơi vỡ, khách hàng đồng chi trả 20% giá linh kiện."
+      },
+      {
+        "doc": 1,
+        "text": "Quyền lợi gói VIP Care 24 tháng: hỗ trợ sửa chữa hư hỏng do rơi vỡ, va đập và vào chất lỏng tối đa 2 lần trong thời hạn gói, giới hạn 70% giá trị hóa đơn. Khách hàng đồng chi trả 10% chi phí mỗi lần sửa."
+      },
+      {
+        "doc": 3,
+        "text": "Laptop Novatek ProBook 14, i5, 16GB RAM: 18.990.000 đồng. Gói VIP Care 24 tháng: 1.490.000 đồng. Ngày mua: 02/02/2026. Mã khách hàng: BV-30917. Hình thức thanh toán: thẻ tín dụng, trả góp 0% trong 6 tháng."
+      },
+      {
+        "doc": 4,
+        "text": "Làm rơi laptop ở quán cà phê, vỏ góc trái bị nứt, màn hình vẫn lên. Trung tâm hãng báo không bảo hành, sửa vỏ hết 1,8 triệu. Phải hỏi lại cửa hàng Bách Việt xem gói mua thêm có dùng được không."
+      },
+      {
+        "doc": 1,
+        "text": "Thủ tục yêu cầu VIP Care: mang máy cùng hóa đơn đến bất kỳ chi nhánh Bách Việt nào, nhân viên lập biên bản tình trạng máy. Thời gian sửa chữa từ 7 đến 15 ngày làm việc."
+      }
+    ],
+    "relevant_passages": [
+      2
+    ]
+  },
+  {
+    "id": "per-019",
+    "query": "sổ tiết kiệm 12 tháng gửi ở ngân hàng nào lãi suất bao nhiêu và khi nào đáo hạn",
+    "documents": [
+      {
+        "title": "Sổ tiết kiệm có kỳ hạn số TK-0623 - Ngân hàng Đông Hải",
+        "summary": "Thẻ tiết kiệm 300 triệu đồng kỳ hạn 12 tháng, gồm ngày gửi, lãi suất và ngày đến hạn."
+      },
+      {
+        "title": "Sổ tiết kiệm có kỳ hạn số TK-1104 - Ngân hàng Phương Nam Thịnh",
+        "summary": "Sổ tiết kiệm 100 triệu đồng kỳ hạn 6 tháng."
+      },
+      {
+        "title": "Biểu lãi suất tiền gửi Ngân hàng Đông Hải tháng 11/2026",
+        "summary": "Biểu lãi suất niêm yết hiện tại cho các kỳ hạn tiền gửi."
+      },
+      {
+        "title": "Kế hoạch chi tiêu gia đình năm 2026",
+        "summary": "Dự trù ngân sách và kế hoạch dùng tiền tiết kiệm."
+      },
+      {
+        "title": "Điều khoản tiền gửi tiết kiệm Ngân hàng Đông Hải",
+        "summary": "Điều khoản chung về tái tục, rút trước hạn và tính lãi."
+      }
+    ],
+    "relevant_documents": [
+      0
+    ],
+    "passages": [
+      {
+        "doc": 1,
+        "text": "Sổ tiết kiệm số TK-1104, Ngân hàng Phương Nam Thịnh. Số tiền gửi 100.000.000 đồng, kỳ hạn 6 tháng, lãi suất 4,8%/năm. Ngày gửi 10/07/2026, ngày đến hạn 10/01/2027. Hình thức lĩnh lãi: cuối kỳ, đến hạn tự động tái tục cả gốc và lãi."
+      },
+      {
+        "doc": 2,
+        "text": "Lãi suất tiền gửi tại quầy áp dụng từ 01/11/2026: kỳ hạn 6 tháng 4,6%/năm; kỳ hạn 12 tháng 5,3%/năm; kỳ hạn 24 tháng 5,6%/năm. Gửi trực tuyến cộng thêm 0,2%/năm."
+      },
+      {
+        "doc": 0,
+        "text": "Thẻ tiết kiệm số TK-0623, Ngân hàng Đông Hải, chi nhánh Bến Thành. Số tiền gửi: 300.000.000 đồng. Kỳ hạn: 12 tháng. Lãi suất: 5,5%/năm, lĩnh lãi cuối kỳ. Thẻ tiết kiệm không có giá trị chuyển nhượng và cầm cố tại tổ chức khác."
+      },
+      {
+        "doc": 4,
+        "text": "Khi đến hạn, nếu khách hàng không đến tất toán, tiền gửi được tự động tái tục cùng kỳ hạn với lãi suất hiện hành tại ngày tái tục. Rút trước hạn hưởng lãi suất không kỳ hạn 0,1%/năm."
+      },
+      {
+        "doc": 3,
+        "text": "Sổ tiết kiệm 300 triệu khi đáo hạn sẽ rút 100 triệu để sửa nhà, phần còn lại gửi tiếp. Nếu lãi suất kỳ hạn 24 tháng cao hơn thì chuyển sang 24 tháng. Khoản 100 triệu sửa nhà dự kiến chi vào tháng 1, trả cho đội thợ theo ba đợt."
+      },
+      {
+        "doc": 0,
+        "text": "Ngày gửi: 15/12/2025. Ngày đến hạn: 15/12/2026. Hình thức đáo hạn: tự động tái tục gốc, lãi chuyển vào tài khoản thanh toán. Người gửi: Nguyễn Thị Hồng. Thẻ tiết kiệm được bảo hiểm tiền gửi theo quy định."
+      }
+    ],
+    "relevant_passages": [
+      2,
+      5
+    ]
+  },
+  {
+    "id": "per-020",
+    "query": "ngày thứ 3 tour Đà Lạt đi những đâu",
+    "documents": [
+      {
+        "title": "Lịch trình tour Đà Lạt 3 ngày 2 đêm - tháng 12/2026",
+        "summary": "Lịch trình chi tiết theo từng ngày của chuyến đi Đà Lạt cuối năm."
+      },
+      {
+        "title": "Lịch trình du lịch Phú Quốc hè 2026",
+        "summary": "Lịch trình 4 ngày 3 đêm ở Phú Quốc."
+      },
+      {
+        "title": "Lịch trình Đà Lạt năm 2024",
+        "summary": "Lịch trình chuyến đi Đà Lạt hai năm trước, có ghi chú điểm nên quay lại."
+      },
+      {
+        "title": "Ghi chú chuẩn bị đi Đà Lạt",
+        "summary": "Ghi chú cá nhân về đồ mang theo và quán ăn."
+      },
+      {
+        "title": "Vé xe giường nằm Sài Gòn - Đà Lạt",
+        "summary": "Vé xe khách khứ hồi đi Đà Lạt."
+      }
+    ],
+    "relevant_documents": [
+      0
+    ],
+    "passages": [
+      {
+        "doc": 2,
+        "text": "Ngày 3 (2024): sáng đi thác Datanla chơi máng trượt, trưa ăn cơm lam gà nướng, chiều ghé vườn dâu rồi ra bến xe. Lần sau nên đi thêm Đồi chè Cầu Đất."
+      },
+      {
+        "doc": 0,
+        "text": "Ngày 1 (27/12): đến Đà Lạt sáng sớm, ăn sáng, gửi đồ ở khách sạn Đồi Thông Xanh, tham quan hồ Tuyền Lâm và Thiền viện Trúc Lâm. Tối dạo chợ đêm."
+      },
+      {
+        "doc": 1,
+        "text": "Ngày 3: tham quan Grand World và Vinpearl Safari buổi sáng, chiều tắm biển Bãi Sao, tối ngắm hoàng hôn ở Sunset Town. Ngày 4: trả phòng lúc 12:00, ra sân bay Phú Quốc bay về Hà Nội chuyến 15:20."
+      },
+      {
+        "doc": 0,
+        "text": "Ngày 2 (28/12): đi Đồi chè Cầu Đất ngắm bình minh, trưa ăn lẩu gà lá é, chiều tham quan làng hoa Vạn Thành và vườn dâu tây. Tối nghỉ ngơi ở khách sạn."
+      },
+      {
+        "doc": 3,
+        "text": "Ngày cuối nhớ để dành thời gian mua đặc sản mang về: mứt, atiso, dâu tây sấy. Kiểm tra lại giờ xe về để không bị trễ. Mang theo túi giữ nhiệt nếu mua dâu tươi, đi xe đêm dễ bị dập."
+      },
+      {
+        "doc": 0,
+        "text": "Ngày 3 (29/12): trả phòng lúc 11:00, sáng ghé thác Datanla và ga Đà Lạt cũ, trưa ăn bánh ướt lòng gà, chiều mua đặc sản ở chợ Đà Lạt. 21:00 lên xe về Sài Gòn."
+      },
+      {
+        "doc": 4,
+        "text": "Chiều về: xe khởi hành từ bến xe Liên tỉnh Đà Lạt lúc 21:00 ngày 29/12, dự kiến đến bến Miền Đông mới khoảng 4:30 sáng 30/12. Hành khách có mặt tại bến trước giờ xuất phát 30 phút để làm thủ tục gửi hành lý."
+      }
+    ],
+    "relevant_passages": [
+      5
+    ]
+  }
+]
