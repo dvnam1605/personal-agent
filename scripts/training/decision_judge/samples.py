@@ -45,7 +45,9 @@ def tokenize(text: str) -> list[str]:
 
 
 def truncate(text: str, max_chars: int) -> str:
-    text = " ".join(text.split())
+    """Collapse whitespace inside each line, keep line breaks (multi-line descriptions)."""
+    lines = (" ".join(line.split()) for line in text.splitlines())
+    text = "\n".join(line for line in lines if line)
     return text if len(text) <= max_chars else text[: max_chars - 1].rstrip() + "…"
 
 
@@ -98,6 +100,49 @@ def relevance_rows(
             }
         )
     return rows
+
+
+def grouped_rows(
+    query: str,
+    candidates: Sequence[Candidate],
+    *,
+    source: str,
+    group_key: str,
+    rng: random.Random,
+    group_size: int = 8,
+    max_negative_groups: int | None = None,
+    neg_per_pos: int = 3,
+    max_chars: int = 900,
+) -> list[dict[str, Any]]:
+    """Shuffle sections into navigator-sized groups and turn each kept group into one state.
+
+    Every group holding a relevant section is kept. Groups without one are
+    ranked by their most confusable member and only the first
+    ``max_negative_groups`` survive (all of them when ``None``), so a 500-article
+    law does not flood the data with easy all-"No" states.
+    """
+    order = list(candidates)
+    rng.shuffle(order)
+    groups = [order[start : start + group_size] for start in range(0, len(order), group_size)]
+    positive = [g for g in groups if any(c.relevant for c in g)]
+    negative = sorted(
+        (g for g in groups if not any(c.relevant for c in g)),
+        key=lambda g: min(c.hardness for c in g),
+    )
+    kept = positive + negative[:max_negative_groups]
+    return [
+        row
+        for group in kept
+        for row in relevance_rows(
+            query,
+            group,
+            source=source,
+            group_key=group_key,
+            rng=rng,
+            neg_per_pos=neg_per_pos,
+            max_chars=max_chars,
+        )
+    ]
 
 
 class BM25:

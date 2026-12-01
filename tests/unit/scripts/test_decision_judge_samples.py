@@ -86,8 +86,8 @@ def test_bm25_ranks_term_overlap_and_honours_exclude() -> None:
     assert 0 not in bm25.top("hạn nộp thuế", 2, exclude={0})
 
 
-def test_truncate_collapses_whitespace() -> None:
-    assert samples.truncate("a   b\nc", 10) == "a b c"
+def test_truncate_collapses_whitespace_but_keeps_lines() -> None:
+    assert samples.truncate("a   b\n\n c ", 10) == "a b\nc"
     assert samples.truncate("x" * 20, 10).endswith("…")
 
 
@@ -156,3 +156,48 @@ def test_mix_keeps_all_seed_train_and_whole_eval_states() -> None:
     test_states = Counter(export_kaggle.state_key(r) for r in out["test"])
     assert set(test_states.values()) == {4}
     assert all(r["split"] == "val" for r in out["val"])
+
+
+build_seed_tree = _load("build_seed_tree")
+
+
+def test_tree_scenario_yields_document_and_grouped_section_rows() -> None:
+    doc = {
+        "title": "Quy chế A",
+        "doc_number": "1/QĐ",
+        "doc_category": "administrative",
+        "doc_date": None,
+        "subject": "Về quy chế A",
+        "sections": [{"heading_path": ["Điều 1"], "text": f"nội dung {i}"} for i in range(5)],
+    }
+    scenario = {
+        "id": "t-1",
+        "documents": [doc, {**doc, "title": "Quy chế B"}],
+        "queries": [
+            {"query": "q?", "gold_sections": [[0, 3]], "type": "fact"},
+            {"query": "none?", "gold_sections": [], "type": "no_answer"},
+        ],
+    }
+    rows = build_seed_tree.scenario_rows(scenario, random.Random(0), group_size=4)
+    by_source = Counter((r["source"], r["label"]) for r in rows)
+    assert by_source[("seedtree:document", "Yes")] == 1
+    assert by_source[("seedtree:section", "Yes")] == 1
+    assert by_source[("seedtree:section", "No")] > 0
+    assert "Sections: Điều 1" in rows[0]["messages"][1]["content"]
+    assert {r["group"] for r in rows} == {"seedtree:t-1"}
+
+
+@pytest.mark.parametrize("path", sorted((_DIR / "seed_tree").glob("*.json")), ids=lambda p: p.name)
+def test_tree_seed_files_are_consistent(path: Path) -> None:
+    scenarios = json.loads(path.read_text(encoding="utf-8"))
+    assert len({s["id"] for s in scenarios}) == len(scenarios)
+    for s in scenarios:
+        docs = s["documents"]
+        assert all(d["sections"] and all(x["text"].strip() for x in d["sections"]) for d in docs)
+        for q in s["queries"]:
+            assert q["query"].strip()
+            assert (q["type"] == "no_answer") == (not q["gold_sections"])
+            assert all(
+                0 <= d < len(docs) and 0 <= j < len(docs[d]["sections"])
+                for d, j in q["gold_sections"]
+            )
