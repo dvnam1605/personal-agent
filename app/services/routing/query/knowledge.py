@@ -117,11 +117,19 @@ class KnowledgeMixin(FollowupMixin):
             logger.warning("run_evidence_record_failed", extra={"run_id": run_id}, exc_info=True)
 
     def _live_pipeline(self) -> Any:
+        """Hybrid RRF by default; with ``DECISION_JUDGE__ENABLED`` the judge reranks the first stage."""
         if self._pipeline is None:
-            from app.services.retrieval.factory import build_retrieval_pipeline
+            from app.core.config import settings
+            from app.services.retrieval.factory import (
+                build_decision_reranker,
+                build_retrieval_pipeline,
+            )
 
+            judge = settings.decision_judge
             self._pipeline = build_retrieval_pipeline(
                 use_viranker=False,
+                reranker=build_decision_reranker() if judge.enabled else None,
+                first_stage=judge.first_stage if judge.enabled else "hybrid",
                 per_document_cap=_RAG_PER_DOCUMENT_CAP,
                 rerank_top_k_max=_RAG_MAX_CANDIDATES,
             )

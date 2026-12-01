@@ -26,6 +26,7 @@ from app.core.settings.infrastructure import (
 )
 from app.core.settings.knowledge import (
     ChunkingSettings,
+    DecisionJudgeSettings,
     EmbeddingSettings,
     ParsingSettings,
     ProfilingSettings,
@@ -53,6 +54,7 @@ __all__ = [
     "ProfilingSettings",
     "ReActBudgetSettings",
     "RedisSettings",
+    "DecisionJudgeSettings",
     "RerankerSettings",
     "RouteBudget",
     "SecuritySettings",
@@ -121,6 +123,7 @@ class Settings(BaseSettings):
     langsmith: LangSmithSettings = Field(default_factory=LangSmithSettings)
     embedding: EmbeddingSettings = Field(default_factory=EmbeddingSettings)
     reranker: RerankerSettings = Field(default_factory=RerankerSettings)
+    decision_judge: DecisionJudgeSettings = Field(default_factory=DecisionJudgeSettings)
     parsing: ParsingSettings = Field(default_factory=ParsingSettings)
     profiling: ProfilingSettings = Field(default_factory=ProfilingSettings)
     chunking: ChunkingSettings = Field(default_factory=ChunkingSettings)

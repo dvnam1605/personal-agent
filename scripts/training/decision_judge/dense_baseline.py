@@ -4,9 +4,11 @@ The rankings mirror the baselines of the DecisionRAG paper on this corpus:
 
 - ``dense``: top-100 CHILD chunks by embedding distance;
 - ``hybrid``: dense + sparse fused by RRF (top-100 each);
-- ``production``: what the knowledge route really runs — hybrid with its
-  default depths, diversity hygiene capped per document, no cross-encoder
-  (the route builds its pipeline with ``use_viranker=False``), at most 16 chunks.
+- ``production``: what the knowledge route really runs — hybrid with the
+  route's depths (dense 50, sparse 60), diversity hygiene capped per document,
+  no cross-encoder (the route builds its pipeline with ``use_viranker=False``),
+  at most 16 chunks;
+- ``production_dense``: the same route with the sparse branch removed.
 
 Cross-encoder baselines (ViRanker, Qwen3-Reranker) run in the Kaggle notebook,
 where the models fit next to the judge.
@@ -37,7 +39,12 @@ from app.services.retrieval.provider import SqlAlchemyRowProvider
 from app.services.retrieval.search.dense import DenseRetrievalService
 from app.services.retrieval.search.hybrid import HybridRetrievalService
 from app.services.retrieval.search.sparse import SparseRetrievalService
-from app.services.routing.query.knowledge import _RAG_MAX_CANDIDATES, _RAG_PER_DOCUMENT_CAP
+from app.services.routing.query.knowledge import (
+    _RAG_MAX_CANDIDATES,
+    _RAG_PER_DOCUMENT_CAP,
+    _RAG_TOP_K_DENSE,
+    _RAG_TOP_K_SPARSE,
+)
 
 TOP_K = 100
 
@@ -57,10 +64,23 @@ async def rank_all(queries: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
             original_query=text, search_query=text, top_k_dense=TOP_K, top_k_sparse=TOP_K
         )
 
+    def live(text: str) -> RetrievalQuery:
+        return RetrievalQuery(
+            original_query=text,
+            search_query=text,
+            top_k_dense=_RAG_TOP_K_DENSE,
+            top_k_sparse=_RAG_TOP_K_SPARSE,
+        )
+
     async def production(text: str) -> list[RetrievedChunk]:
-        default = RetrievalQuery(original_query=text, search_query=text)
         diverse = apply_diversity(
-            await hybrid.retrieve(default), per_document_cap=_RAG_PER_DOCUMENT_CAP
+            await hybrid.retrieve(live(text)), per_document_cap=_RAG_PER_DOCUMENT_CAP
+        )
+        return diverse[:_RAG_MAX_CANDIDATES]
+
+    async def production_dense(text: str) -> list[RetrievedChunk]:
+        diverse = apply_diversity(
+            await dense.retrieve(live(text)), per_document_cap=_RAG_PER_DOCUMENT_CAP
         )
         return diverse[:_RAG_MAX_CANDIDATES]
 
@@ -68,6 +88,7 @@ async def rank_all(queries: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
         "dense": lambda text: dense.retrieve(deep(text)),
         "hybrid": lambda text: hybrid.retrieve(deep(text)),
         "production": production,
+        "production_dense": production_dense,
     }
     out: dict[str, dict[str, Any]] = {}
     for item in queries:
