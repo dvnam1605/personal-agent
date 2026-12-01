@@ -9,9 +9,9 @@ The rankings mirror the baselines of the DecisionRAG paper on this corpus:
   no cross-encoder (the route builds its pipeline with ``use_viranker=False``),
   at most 16 chunks;
 - ``production_dense``: the same route with the sparse branch removed;
-- with ``DECISION_JUDGE__ENABLED=true`` (a served judge), also ``dense_judge``
-  (dense top-100, the judge reorders the top ``rerank_depth``) and
-  ``production_judge`` (the knowledge route with the judge switched on).
+- with ``DECISION_JUDGE__ENABLED=true`` (a served judge), also ``dense_judge``:
+  dense top-100 with the judge reordering the top ``rerank_depth`` — what the
+  knowledge route returns with the judge on (no per-document cap, top 16).
 
 Cross-encoder baselines (ViRanker, Qwen3-Reranker) run in the Kaggle notebook,
 where the models fit next to the judge.
@@ -104,14 +104,7 @@ async def rank_all(queries: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
             chunks = await dense.retrieve(deep(text))
             return await judge.rerank(text, chunks, top_k=len(chunks))
 
-        async def production_judge(text: str) -> list[RetrievedChunk]:
-            diverse = apply_diversity(
-                await dense.retrieve(live(text)), per_document_cap=_RAG_PER_DOCUMENT_CAP
-            )
-            return await judge.rerank(text, diverse, top_k=_RAG_MAX_CANDIDATES)
-
         systems["dense_judge"] = dense_judge
-        systems["production_judge"] = production_judge
     out: dict[str, dict[str, Any]] = {}
     for item in queries:
         entry: dict[str, Any] = {"seconds": {}}
