@@ -1,8 +1,9 @@
 """Mix the built sources into one train/val/test set small enough for a Kaggle session.
 
 Inputs are the ``*.jsonl`` files written by ``build_seed.py`` / ``build_public.py``
-(already split by document). Train keeps every hand-written seed row and fills
-the rest of ``--train-rows`` from the public sources by ``--weights``. Val and
+(already split by document). Train keeps every row of the hand-written sources
+(``--keep-all``) and fills the rest of ``--train-rows`` from the public sources
+by ``--weights``. Val and
 test are sampled by whole states (every question asked about one candidate
 list stays together), so group metrics such as Hit@1 can be computed on them.
 
@@ -11,6 +12,9 @@ Run:
     uv run --with pyarrow python scripts/training/decision_judge/build_public.py zalo viquad \\
         --group-size 6 --max-chars 500
     uv run python scripts/training/decision_judge/export_kaggle.py --train-rows 22000
+
+Round 2 (hierarchical seed + more public sources):
+    uv run python scripts/training/decision_judge/export_kaggle.py --train-rows 28000         --keep-all seed,seed_tree --weights zalo=0.15,viquad=0.2,bkai=0.25,vilegal=0.2,qasper=0.2         --out-dir data/training/decision_judge/kaggle_r2
 """
 
 from __future__ import annotations
@@ -20,6 +24,7 @@ import json
 import random
 import sys
 from collections import Counter, defaultdict
+from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
@@ -64,23 +69,23 @@ def sample_states(
 def mix(
     sources: dict[str, list[dict[str, Any]]],
     *,
-    seed_name: str,
+    keep_all: Sequence[str],
     weights: dict[str, float],
     train_rows: int,
     eval_rows: int,
     rng: random.Random,
 ) -> dict[str, list[dict[str, Any]]]:
-    """Train = all seed rows + weighted public rows; val/test = state-sampled from every source."""
+    """Train = every ``keep_all`` row + weighted public rows; val/test = state-sampled per source."""
     by_split: dict[str, dict[str, list[dict[str, Any]]]] = defaultdict(lambda: defaultdict(list))
     for name, rows in sources.items():
         for row in rows:
             by_split[row["split"]][name].append(row)
 
-    train = list(by_split["train"].get(seed_name, []))
+    train = [row for name in keep_all for row in by_split["train"].get(name, [])]
     budget = max(0, train_rows - len(train))
-    total_weight = sum(weights.get(n, 0.0) for n in sources if n != seed_name) or 1.0
+    total_weight = sum(weights.get(n, 0.0) for n in sources if n not in keep_all) or 1.0
     for name in sources:
-        if name == seed_name:
+        if name in keep_all:
             continue
         pool = by_split["train"].get(name, [])
         take = min(len(pool), round(budget * weights.get(name, 0.0) / total_weight))
@@ -106,15 +111,17 @@ def main() -> None:
     parser.add_argument("--train-rows", type=int, default=22000)
     parser.add_argument("--eval-rows", type=int, default=2400, help="val and test size each")
     parser.add_argument("--weights", default="zalo=0.5,viquad=0.5", help="public source mix")
+    parser.add_argument("--keep-all", default="seed", help="sources kept whole in train")
     parser.add_argument("--random-seed", type=int, default=13)
     args = parser.parse_args()
 
     weights = {k: float(v) for k, v in (item.split("=") for item in args.weights.split(","))}
-    names = ["seed", *weights]
+    keep_all = [n for n in args.keep_all.split(",") if n]
+    names = [*keep_all, *weights]
     sources = {name: load(args.data_dir / f"{name}.jsonl") for name in names}
     splits = mix(
         sources,
-        seed_name="seed",
+        keep_all=keep_all,
         weights=weights,
         train_rows=args.train_rows,
         eval_rows=args.eval_rows,

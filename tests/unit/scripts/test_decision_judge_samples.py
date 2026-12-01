@@ -144,7 +144,7 @@ def test_mix_keeps_all_seed_train_and_whole_eval_states() -> None:
     }
     out = export_kaggle.mix(
         sources,
-        seed_name="seed",
+        keep_all=["seed"],
         weights={"zalo": 0.5, "viquad": 0.5},
         train_rows=60,
         eval_rows=30,
