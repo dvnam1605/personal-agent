@@ -10,17 +10,24 @@ Sources (pinned Hub revisions, downloaded into the Hugging Face cache):
   passage group is the gold paragraph, other paragraphs of the same article and
   BM25 neighbours; unanswerable questions become all-"No" groups. A
   document-level group asks which article titles lead to the answer.
+- ``bkai``: hotamago/SoICT-Hackathon-2024-Legal-Document-Retrieval. Legal
+  articles (first line = title) with questions labelled by gold article ids;
+  each question gets its gold articles and BM25 neighbours (8000 questions by
+  default).
 
 ViQuAD ships as parquet, so run with pyarrow added on the fly:
     uv run --with pyarrow python scripts/training/decision_judge/build_public.py zalo viquad
     uv run --with pyarrow python scripts/training/decision_judge/build_public.py zalo --max-queries 500
+    uv run --with pyarrow python scripts/training/decision_judge/build_public.py bkai --group-size 6 --max-chars 500
 """
 
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import random
+import re
 import sys
 from collections import Counter, defaultdict
 from collections.abc import Iterator
@@ -37,6 +44,10 @@ from samples import BM25, Candidate, relevance_rows, write_jsonl  # noqa: E402
 
 ZALO = ("GreenNode/zalo-ai-legal-text-retrieval-vn", "12d76d4d04b94ceada970fcfbe7fec20bfa97389")
 VIQUAD = ("taidng/UIT-ViQuAD2.0", "406f09a45cc106a8f7b7fd0c25078883fe58cb1f")
+BKAI = (
+    "hotamago/SoICT-Hackathon-2024-Legal-Document-Retrieval",
+    "b6bf51d956fd44907e1ff3365b0543f13c338b3c",
+)
 OUT_DIR = REPO_ROOT / "data" / "training" / "decision_judge"
 
 
@@ -194,7 +205,70 @@ def build_viquad(
     return rows
 
 
-BUILDERS = {"zalo": build_zalo, "viquad": build_viquad}
+def parse_cids(value: str) -> list[str]:
+    """Gold article ids from a train.csv cell: a stringified list, space- or comma-separated ("[31682 31677]")."""
+    return re.findall(r"\d+", value)
+
+
+def _csv_rows(path: Path) -> Iterator[dict[str, str]]:
+    csv.field_size_limit(1 << 30)
+    with path.open(encoding="utf-8", newline="") as fh:
+        yield from csv.DictReader(fh)
+
+
+def build_bkai(
+    rng: random.Random,
+    max_queries: int | None,
+    shape: Shape,
+    *,
+    default_queries: int = 8000,
+    index_size: int = 60_000,
+    index_chars: int = 1500,
+) -> list[dict[str, Any]]:
+    """Flat article retrieval like ``zalo``: gold articles plus BM25 neighbours.
+
+    The corpus holds ~260k articles. The pure-Python :class:`BM25` would need
+    several GB and minutes to index all of them, so negatives are mined from a
+    random ``index_size`` subset that always contains the gold articles of the
+    sampled questions; each article is indexed on its first ``index_chars``
+    characters (title line plus opening), which is all the judge sees anyway.
+    """
+    texts = {row["cid"]: row["text"] for row in _csv_rows(_download(BKAI, "corpus.csv"))}
+    questions = [
+        (row["question"], cids)
+        for row in _csv_rows(_download(BKAI, "train.csv"))
+        if (cids := parse_cids(row["cid"])) and all(c in texts for c in cids)
+    ]
+    rng.shuffle(questions)
+    chosen = questions[: default_queries if max_queries is None else max_queries]
+
+    gold_cids = {c for _, cids in chosen for c in cids}
+    others = sorted(set(texts) - gold_cids)
+    pool = sorted(gold_cids) + rng.sample(
+        others, max(0, min(len(others), index_size - len(gold_cids)))
+    )
+    index_of = {cid: i for i, cid in enumerate(pool)}
+    pool_texts = [texts[cid] for cid in pool]
+    bm25 = BM25(text[:index_chars] for text in pool_texts)
+
+    rows: list[dict[str, Any]] = []
+    for question, cids in chosen:
+        relevant = {index_of[c] for c in cids}
+        positives = [index_of[c] for c in cids][:2]
+        neighbours = bm25.top(question, shape.group_size * 2, exclude=relevant)
+        group = _fill_group(positives, [], neighbours, pool_texts, relevant, shape.group_size)
+        rows += relevance_rows(
+            question,
+            group,
+            source="bkai:passage",
+            group_key=f"bkai:{cids[0]}",
+            rng=rng,
+            max_chars=shape.max_chars,
+        )
+    return rows
+
+
+BUILDERS = {"zalo": build_zalo, "viquad": build_viquad, "bkai": build_bkai}
 
 
 def main() -> None:

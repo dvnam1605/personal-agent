@@ -1,8 +1,8 @@
 """Pack the navigation evaluation into a folder ready to upload as a private Kaggle dataset.
 
 Merges the hand-written ``queries_*.json`` files and checks every gold id against
-the tree, drops full section texts from the tree (the judge reads descriptions
-only), and copies the ``decision`` package with stub parent packages so the
+the tree, replaces full section texts by their opening (the judge reads
+descriptions; the cross-encoder baseline reads ``rerank_text``), and copies the ``decision`` package with stub parent packages so the
 notebook imports exactly the code the pipeline runs. ``baselines.json`` comes
 from ``dense_baseline.py`` and is copied when present.
 
@@ -21,6 +21,7 @@ from typing import Any
 REPO_ROOT = Path(__file__).resolve().parents[3]
 EVAL_DIR = REPO_ROOT / "data" / "eval" / "decision_judge"
 DECISION_PACKAGE = REPO_ROOT / "app" / "services" / "retrieval" / "search" / "decision"
+RERANK_TEXT_CHARS = 2000  # about a 512-token cross-encoder window of Vietnamese text
 STUB_PACKAGES = ("app", "app/services", "app/services/retrieval", "app/services/retrieval/search")
 
 
@@ -42,14 +43,20 @@ def merge_queries(eval_dir: Path, tree: dict[str, Any]) -> list[dict[str, Any]]:
     return merged
 
 
+def _slim_section(section: dict[str, Any]) -> dict[str, Any]:
+    """Description for the judge plus the opening text a cross-encoder baseline reads."""
+    slim = {k: v for k, v in section.items() if k != "text"}
+    slim["rerank_text"] = " ".join(section.get("text", "").split())[:RERANK_TEXT_CHARS]
+    return slim
+
+
 def pack(eval_dir: Path, out_dir: Path, dataset_id: str) -> int:
     tree = json.loads((eval_dir / "tree.json").read_text(encoding="utf-8"))
     queries = merge_queries(eval_dir, tree)
     out_dir.mkdir(parents=True, exist_ok=True)
     slim = {
         "documents": [
-            {**d, "sections": [{k: v for k, v in s.items() if k != "text"} for s in d["sections"]]}
-            for d in tree["documents"]
+            {**d, "sections": [_slim_section(s) for s in d["sections"]]} for d in tree["documents"]
         ]
     }
     (out_dir / "tree.json").write_text(json.dumps(slim, ensure_ascii=False), encoding="utf-8")

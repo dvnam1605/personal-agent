@@ -1,13 +1,24 @@
-"""Rank sections for every evaluation query with the production first stage.
+"""Rank sections for every evaluation query with the production retrieval stack.
 
-Runs dense and hybrid (dense + sparse, RRF) retrieval over CHILD chunks, then
-maps chunks to their PARENT sections in rank order, which is the list the
-navigator is compared against and later merged with. Reads the queries as JSON
-on stdin and writes ``{query_id: {"dense": [...], "hybrid": [...]}}`` (section
-ids, best first) on stdout, so it runs inside the backend container:
+The rankings mirror the baselines of the DecisionRAG paper on this corpus:
 
-    cat data/eval/decision_judge/queries.json | wsl -e docker exec -i assistant_backend \\
-        sh -c "cat > /tmp/q.json && python - /tmp/q.json" < scripts/training/decision_judge/dense_baseline.py
+- ``dense``: top-100 CHILD chunks by embedding distance;
+- ``hybrid``: dense + sparse fused by RRF (top-100 each);
+- ``production``: what the knowledge route really runs — hybrid with its
+  default depths, diversity hygiene capped per document, no cross-encoder
+  (the route builds its pipeline with ``use_viranker=False``), at most 16 chunks.
+
+Cross-encoder baselines (ViRanker, Qwen3-Reranker) run in the Kaggle notebook,
+where the models fit next to the judge.
+
+Chunks are mapped to their PARENT sections in rank order, the unit the
+navigator returns. Reads the queries as a JSON file path and writes
+``{query_id: {ranking: [section ids], "seconds": {ranking: s}}}`` on stdout, so it
+runs inside the backend container:
+
+    wsl -e docker exec -i assistant_backend sh -c "cat > /tmp/q.json" < queries.json
+    wsl -e docker exec -i assistant_backend python - /tmp/q.json \\
+        < scripts/training/decision_judge/dense_baseline.py > baselines.json
 """
 
 from __future__ import annotations
@@ -15,15 +26,18 @@ from __future__ import annotations
 import asyncio
 import json
 import sys
-from collections.abc import Sequence
+import time
+from collections.abc import Awaitable, Callable, Sequence
 from typing import Any
 
 from app.domain.models.retrieval import RetrievalQuery, RetrievedChunk
+from app.services.retrieval.evidence.diversity import apply_diversity
 from app.services.retrieval.factory import get_shared_embedding_service
 from app.services.retrieval.provider import SqlAlchemyRowProvider
 from app.services.retrieval.search.dense import DenseRetrievalService
 from app.services.retrieval.search.hybrid import HybridRetrievalService
 from app.services.retrieval.search.sparse import SparseRetrievalService
+from app.services.routing.query.knowledge import _RAG_MAX_CANDIDATES, _RAG_PER_DOCUMENT_CAP
 
 TOP_K = 100
 
@@ -33,23 +47,36 @@ def parent_ranking(chunks: Sequence[RetrievedChunk]) -> list[str]:
     return list(dict.fromkeys(c.parent_id or c.chunk_id for c in chunks))
 
 
-async def rank_all(queries: list[dict[str, Any]]) -> dict[str, dict[str, list[str]]]:
+async def rank_all(queries: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
     provider = SqlAlchemyRowProvider()
     dense = DenseRetrievalService(get_shared_embedding_service(), provider=provider)
     hybrid = HybridRetrievalService(dense, SparseRetrievalService(provider=provider))
-    out: dict[str, dict[str, list[str]]] = {}
-    for item in queries:
-        query = RetrievalQuery(
-            original_query=item["query"],
-            search_query=item["query"],
-            top_k_dense=TOP_K,
-            top_k_sparse=TOP_K,
-            limit=TOP_K,
+
+    def deep(text: str) -> RetrievalQuery:
+        return RetrievalQuery(
+            original_query=text, search_query=text, top_k_dense=TOP_K, top_k_sparse=TOP_K
         )
-        out[item["id"]] = {
-            "dense": parent_ranking(await dense.retrieve(query)),
-            "hybrid": parent_ranking(await hybrid.retrieve(query)),
-        }
+
+    async def production(text: str) -> list[RetrievedChunk]:
+        default = RetrievalQuery(original_query=text, search_query=text)
+        diverse = apply_diversity(
+            await hybrid.retrieve(default), per_document_cap=_RAG_PER_DOCUMENT_CAP
+        )
+        return diverse[:_RAG_MAX_CANDIDATES]
+
+    systems: dict[str, Callable[[str], Awaitable[list[RetrievedChunk]]]] = {
+        "dense": lambda text: dense.retrieve(deep(text)),
+        "hybrid": lambda text: hybrid.retrieve(deep(text)),
+        "production": production,
+    }
+    out: dict[str, dict[str, Any]] = {}
+    for item in queries:
+        entry: dict[str, Any] = {"seconds": {}}
+        for name, run in systems.items():
+            started = time.perf_counter()
+            entry[name] = parent_ranking(await run(item["query"]))
+            entry["seconds"][name] = time.perf_counter() - started
+        out[item["id"]] = entry
     return out
 
 
