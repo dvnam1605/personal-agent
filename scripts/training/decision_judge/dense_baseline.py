@@ -8,7 +8,10 @@ The rankings mirror the baselines of the DecisionRAG paper on this corpus:
   route's depths (dense 50, sparse 60), diversity hygiene capped per document,
   no cross-encoder (the route builds its pipeline with ``use_viranker=False``),
   at most 16 chunks;
-- ``production_dense``: the same route with the sparse branch removed.
+- ``production_dense``: the same route with the sparse branch removed;
+- with ``DECISION_JUDGE__ENABLED=true`` (a served judge), also ``dense_judge``
+  (dense top-100, the judge reorders the top ``rerank_depth``) and
+  ``production_judge`` (the knowledge route with the judge switched on).
 
 Cross-encoder baselines (ViRanker, Qwen3-Reranker) run in the Kaggle notebook,
 where the models fit next to the judge.
@@ -32,9 +35,13 @@ import time
 from collections.abc import Awaitable, Callable, Sequence
 from typing import Any
 
+from app.core.config import settings
 from app.domain.models.retrieval import RetrievalQuery, RetrievedChunk
 from app.services.retrieval.evidence.diversity import apply_diversity
-from app.services.retrieval.factory import get_shared_embedding_service
+from app.services.retrieval.factory import (
+    build_decision_reranker,
+    get_shared_embedding_service,
+)
 from app.services.retrieval.provider import SqlAlchemyRowProvider
 from app.services.retrieval.search.dense import DenseRetrievalService
 from app.services.retrieval.search.hybrid import HybridRetrievalService
@@ -90,6 +97,21 @@ async def rank_all(queries: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
         "production": production,
         "production_dense": production_dense,
     }
+    if settings.decision_judge.enabled:
+        judge = build_decision_reranker()
+
+        async def dense_judge(text: str) -> list[RetrievedChunk]:
+            chunks = await dense.retrieve(deep(text))
+            return await judge.rerank(text, chunks, top_k=len(chunks))
+
+        async def production_judge(text: str) -> list[RetrievedChunk]:
+            diverse = apply_diversity(
+                await dense.retrieve(live(text)), per_document_cap=_RAG_PER_DOCUMENT_CAP
+            )
+            return await judge.rerank(text, diverse, top_k=_RAG_MAX_CANDIDATES)
+
+        systems["dense_judge"] = dense_judge
+        systems["production_judge"] = production_judge
     out: dict[str, dict[str, Any]] = {}
     for item in queries:
         entry: dict[str, Any] = {"seconds": {}}

@@ -117,7 +117,12 @@ class KnowledgeMixin(FollowupMixin):
             logger.warning("run_evidence_record_failed", extra={"run_id": run_id}, exc_info=True)
 
     def _live_pipeline(self) -> Any:
-        """Hybrid RRF by default; with ``DECISION_JUDGE__ENABLED`` the judge reranks the first stage."""
+        """Hybrid RRF by default; with ``DECISION_JUDGE__ENABLED`` the judge reranks the first stage.
+
+        With the judge on, the per-document cap is dropped: the judge orders the
+        candidates itself, and on the evaluation set the cap cut R@10 from 0.94 to 0.84
+        by removing gold sections of long documents.
+        """
         if self._pipeline is None:
             from app.core.config import settings
             from app.services.retrieval.factory import (
@@ -130,7 +135,7 @@ class KnowledgeMixin(FollowupMixin):
                 use_viranker=False,
                 reranker=build_decision_reranker() if judge.enabled else None,
                 first_stage=judge.first_stage if judge.enabled else "hybrid",
-                per_document_cap=_RAG_PER_DOCUMENT_CAP,
+                per_document_cap=None if judge.enabled else _RAG_PER_DOCUMENT_CAP,
                 rerank_top_k_max=_RAG_MAX_CANDIDATES,
             )
         return self._pipeline
