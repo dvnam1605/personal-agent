@@ -24,11 +24,10 @@ from .parsing import retrieval_requester_id
 # Records keep the orchestrator's logger name.
 logger = logging.getLogger("app.services.routing.query.orchestrator")
 
-# With the reranker disabled RRF order is final, so keep only the strongest chunks.
+# Without the judge the first-stage order is final, so keep only the strongest chunks.
 _RAG_TOP_K_DENSE = 50
 _RAG_TOP_K_SPARSE = 60
 _RAG_MAX_CANDIDATES = 16
-_RAG_PER_DOCUMENT_CAP = 4
 _RAG_CONTEXT_TOKEN_BUDGET = 8192
 
 
@@ -117,11 +116,13 @@ class KnowledgeMixin(FollowupMixin):
             logger.warning("run_evidence_record_failed", extra={"run_id": run_id}, exc_info=True)
 
     def _live_pipeline(self) -> Any:
-        """Hybrid RRF by default; with ``DECISION_JUDGE__ENABLED`` the judge reranks the first stage.
+        """Dense first stage, no per-document cap; ``DECISION_JUDGE__ENABLED`` adds the judge rerank.
 
-        With the judge on, the per-document cap is dropped: the judge orders the
-        candidates itself, and on the evaluation set the cap cut R@10 from 0.94 to 0.84
-        by removing gold sections of long documents.
+        Measured on the 201-query evaluation set (169 answerable): dense beat hybrid
+        RRF (Hit@1 0.734 vs 0.657) and dropping the cap of 4 chunks per document
+        raised R@10 from 0.828 to 0.921, because answers sit in several neighbouring
+        chunks of one long document. Compare requests still get their balanced cap
+        from ``apply_diversity``.
         """
         if self._pipeline is None:
             from app.core.config import settings
@@ -134,8 +135,8 @@ class KnowledgeMixin(FollowupMixin):
             self._pipeline = build_retrieval_pipeline(
                 use_viranker=False,
                 reranker=build_decision_reranker() if judge.enabled else None,
-                first_stage=judge.first_stage if judge.enabled else "hybrid",
-                per_document_cap=None if judge.enabled else _RAG_PER_DOCUMENT_CAP,
+                first_stage=judge.first_stage if judge.enabled else "dense",
+                per_document_cap=None,
                 rerank_top_k_max=_RAG_MAX_CANDIDATES,
             )
         return self._pipeline
