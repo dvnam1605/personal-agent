@@ -53,6 +53,7 @@ from app.services.routing.query.knowledge import (
 )
 
 TOP_K = 100
+JUDGE_ATTEMPTS = 3
 PREVIOUS_PER_DOCUMENT_CAP = 4
 
 
@@ -98,8 +99,14 @@ async def rank_all(queries: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
         judge = build_decision_reranker()
 
         async def dense_judge(text: str) -> list[RetrievedChunk]:
+            """Judge-reranked dense ranking; retried so a transient outage never scores as dense."""
             chunks = await dense.retrieve(deep(text))
-            return await judge.rerank(text, chunks, top_k=len(chunks))
+            for _ in range(JUDGE_ATTEMPTS):
+                ranked = await judge.rerank(text, chunks, top_k=len(chunks))
+                if not ranked or ranked[0].rerank_score is not None:
+                    return ranked
+            print(f"dense_judge_fallback {text[:60]!r}", file=sys.stderr)
+            return ranked
 
         systems["dense_judge"] = dense_judge
     out: dict[str, dict[str, Any]] = {}
