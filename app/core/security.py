@@ -1,7 +1,6 @@
 """Core security and cryptographic helpers."""
 
 import os
-import secrets
 import subprocess
 from pathlib import Path
 
@@ -46,18 +45,8 @@ def _restrict_windows_key_acl(key_path: Path) -> None:
         )
 
 
-def generate_secure_token(nbytes: int = 32) -> str:
-    """Generate a cryptographically secure random URL-safe token."""
-    return secrets.token_urlsafe(nbytes)
-
-
 class TokenEncryptionError(ValueError):
     """Raised when an encrypted application token cannot be decrypted."""
-
-
-def generate_fernet_key() -> str:
-    """Generate a URL-safe Fernet key suitable for local secret storage."""
-    return Fernet.generate_key().decode("ascii")
 
 
 class FernetTokenCipher:

@@ -53,10 +53,3 @@ class PreferenceService:
         if category is not None:
             return [p for p in prefs if p.metadata.get("category") == category]
         return prefs
-
-    async def reject_stale_preference(self, user_id: str, preference_id: str) -> bool:
-        """Explicitly invalidate or reject an outdated preference."""
-        item = await self._store.get_memory(preference_id)
-        if item is not None and item.user_id == user_id:
-            return await self._store.mark_stale(preference_id)
-        return False

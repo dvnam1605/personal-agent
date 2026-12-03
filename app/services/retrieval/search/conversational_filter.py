@@ -87,21 +87,6 @@ FOLLOWUP_PATTERNS = [
     ),
 ]
 
-# Patterns that signal an inventory / listing intent (retrieving all matching items)
-LISTING_PATTERNS = [
-    re.compile(
-        r"\b(?:những\s+văn\s+bản\s+nào|các\s+văn\s+bản\s+nào|những\s+quyết\s+định\s+nào)\b",
-        re.IGNORECASE,
-    ),
-    re.compile(
-        r"\b(?:đã\s+kí|đã\s+ký|kí\s+những|ký\s+những|ai\s+ký|ai\s+kí|do\s+ai\s+ký)\b", re.IGNORECASE
-    ),
-    re.compile(r"\b(?:danh\s+sách|liệt\s+kê|tất\s+cả|toàn\s+bộ|tổng\s+hợp)\b", re.IGNORECASE),
-    re.compile(
-        r"\b(?:còn\s+văn\s+bản\s+nào|còn\s+gì\s+nữa\s+không|còn\s+nữa\s+không)\b", re.IGNORECASE
-    ),
-]
-
 
 def clean_conversational_phrasing(query: str) -> str:
     """Strip conversational filler, polite prefixes, and interrogative markers.
@@ -136,15 +121,3 @@ def extract_potential_honorific_names(query: str) -> list[str]:
         ):
             names.append(raw_name)
     return names
-
-
-def is_listing_intent(query: str) -> bool:
-    """Return True if the query asks to enumerate, list, or check signed documents."""
-    normalized = normalize_unicode(query)
-    return any(pat.search(normalized) for pat in LISTING_PATTERNS)
-
-
-def is_followup_intent(query: str) -> bool:
-    """Return True if the query is a multi-turn follow-up continuing the prior conversation."""
-    normalized = normalize_unicode(query)
-    return any(pat.search(normalized) for pat in FOLLOWUP_PATTERNS)

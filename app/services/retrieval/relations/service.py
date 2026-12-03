@@ -83,9 +83,6 @@ class RelationLookupService:
             self._session_factory = get_session_factory()
         return self._session_factory
 
-    def invalidate(self) -> None:
-        self._catalog.clear()
-
     @staticmethod
     def _visible(requester_id: str | None) -> list[Any]:
         owner = (

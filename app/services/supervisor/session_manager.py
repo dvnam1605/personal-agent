@@ -100,10 +100,3 @@ class ContinuableSessionManager:
             self._sessions[session_id].is_active = False
             del self._sessions[session_id]
             logger.info("subagent_session_closed", extra={"session_id": session_id})
-
-    def list_active_sessions(self, user_id: str | None = None) -> list[SubagentSessionState]:
-        """List active sessions, optionally filtered by user."""
-        active = [s for s in self._sessions.values() if s.is_active]
-        if user_id is not None:
-            active = [s for s in active if s.user_id == user_id]
-        return active

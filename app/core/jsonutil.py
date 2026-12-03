@@ -12,11 +12,6 @@ def dumps_canonical(value: object) -> bytes:
     return orjson.dumps(value, option=_SORT)
 
 
-def dumps_utf8(value: object) -> str:
-    """Serialize *value* to a UTF-8 JSON string (Redis / HTTP bodies)."""
-    return dumps_canonical(value).decode("utf-8")
-
-
 def loads(data: bytes | str) -> object:
     """Parse JSON bytes or text."""
     if isinstance(data, str):

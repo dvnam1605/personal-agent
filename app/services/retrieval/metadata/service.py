@@ -46,9 +46,6 @@ class MetadataLookupService:
             self._session_factory = get_session_factory()
         return self._session_factory
 
-    def invalidate(self) -> None:
-        self._catalog.clear()
-
     async def known_names(
         self, requester_id: str | None
     ) -> tuple[list[tuple[str, str]], list[tuple[str, str]]]:

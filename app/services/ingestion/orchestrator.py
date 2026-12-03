@@ -353,18 +353,6 @@ class IngestionOrchestrator:
             return "UNCHANGED", state
         return "MODIFIED", state
 
-    async def check_legacy_fingerprint(
-        self, source: SourceDocument
-    ) -> tuple[bool, StoredFingerprintState | None]:
-        """Check if stored document has an active legacy fp_v1 fingerprint requiring upgrade."""
-        inputs = self._fingerprint_inputs(source)
-        logical_id = logical_document_id_for(source.source_id)
-        state = await self._repository.latest_state(logical_id)
-        if state is None:
-            return False, None
-        unchanged, is_legacy = fingerprint_matches_stored(state.fingerprint, inputs)
-        return (unchanged and is_legacy), state
-
     async def deactivate_source(self, source_id: str) -> bool:
         """Deleted-source policy: archive versions, never hard-delete."""
         logical_id = logical_document_id_for(source_id)
