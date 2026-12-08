@@ -48,7 +48,9 @@ Rules:
    - "dependencies": array of task IDs that MUST complete before this task can start.
      - If tasks can run concurrently (e.g. searching calendar and searching documents independently), DO NOT make them depend on each other.
      - A task that uses what other tasks find (e.g. drafting an email that reports research or calendar results) MUST depend on those tasks; it receives their outputs.
-     - Write each "description" in the user's language and include every detail the specialist needs (recipients, dates, topics), because it sees only its own task.
+     - Write each "name" and "description" in the user's language and include every detail the specialist needs (recipients, dates, topics), because it sees only its own task.
+     - For a question about documents, the "description" is that question itself in the user's own words (keep document numbers, dates, names and the question form such as "là bao nhiêu", "là ai"); do not turn it into an instruction like "search for information about ...".
+     - Everything one specialist can answer alone is ONE task: comparing or summarising several documents is a single document task, not one task per document plus a task that combines them.
    - "input_data": dict of input parameters (e.g. query, attendee emails, keywords)
 3. Return ONLY a valid JSON object with the following schema:
 {{

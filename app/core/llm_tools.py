@@ -24,6 +24,7 @@ import httpx
 
 from app.core.config import settings
 from app.core.http import llm_http_timeout
+from app.core.request_metrics import count_call
 from app.domain.errors import ExternalServiceError
 from app.domain.models.platform.tool import ToolDefinition
 from app.domain.models.supervisor.specialist import AssistantTurn, ChatMessage, ToolCallRequest
@@ -167,6 +168,7 @@ class GatewayChatBackend:
         return parse_turn(payload, known)
 
     async def _post(self, body: dict[str, Any], api_key: str) -> dict[str, Any]:
+        count_call("agent")
         attempts = self._max_retries + 1
         for attempt in range(1, attempts + 1):
             try:

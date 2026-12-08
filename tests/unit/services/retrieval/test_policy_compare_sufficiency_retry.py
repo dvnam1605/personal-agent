@@ -246,3 +246,17 @@ class TestBoundedRetry:
         query = make_query(source_filters={})  # already empty — nothing to relax
         result = apply_retry_strategy(query, verdict, attempt=1, policy=policy)
         assert result is None
+
+
+class TestRetryOnPartialSwitch:
+    """A fixed-size pipeline skips the retry that cannot change its evidence."""
+
+    def test_partial_is_not_retried_when_switched_off(self) -> None:
+        policy = RetryPolicy(retry_on_partial=False)
+        partial = SufficiencyVerdict(status=SufficiencyStatus.PARTIAL, missing_document_ids=["d2"])
+        assert apply_retry_strategy(make_query(), partial, attempt=1, policy=policy) is None
+
+    def test_insufficient_is_still_retried(self) -> None:
+        policy = RetryPolicy(retry_on_partial=False)
+        empty = SufficiencyVerdict(status=SufficiencyStatus.INSUFFICIENT, reason="empty")
+        assert apply_retry_strategy(make_query(), empty, attempt=1, policy=policy) is not None

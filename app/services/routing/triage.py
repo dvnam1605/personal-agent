@@ -28,7 +28,10 @@ from app.services.routing.triage_rules import (
     CALENDAR_WEDNESDAY,
     CALENDAR_WEEKDAY,
     CASUAL_PATTERN,
+    CLAUSE_LOOKUP_PATTERN,
+    CLAUSE_SPLIT_PATTERN,
     COMMUNICATION_PATTERN,
+    COMPOSE_VERB_PATTERN,
     DEFINITIONAL_INQUIRY_PATTERN,
     DESTRUCTIVE_COMMAND_PATTERN,
     DOC_DURATION_PATTERN,
@@ -65,6 +68,42 @@ _MULTI_STEP_CONJUNCTIONS = re.compile(
 
 # Accented "hợp" is never "họp" (meeting); match it before unaccenting merges the two.
 _ACCENTED_HOP = re.compile(r"(?<!\w)h[ợỢ]p(?!\w)", re.IGNORECASE)
+
+
+# Accented "mới" (new) is never "mời" (invite): "email mới" is not an invitation.
+_ACCENTED_MOI_NEW = re.compile(r"(?<!\w)m[ớỚ]i(?!\w)", re.IGNORECASE)
+
+_CLAUSE_MIN_WORDS = 4
+
+
+def _has_calendar_words(text: str) -> bool:
+    return bool(
+        CALENDAR_CORE.search(text)
+        or CALENDAR_INQUIRY.search(text)
+        or CALENDAR_RELATIVE.search(text)
+        or CALENDAR_WEEKDAY.search(text)
+        or TIME_SIGNAL_TIGHT.search(text)
+    )
+
+
+def _has_separate_lookup_clause(unaccented_cal: str) -> bool:
+    """True when one part of a request asks for a fact and names no mail or calendar.
+
+    "Mức quà 8/3 là bao nhiêu, và tuần này tôi có lịch họp nào?" carries a knowledge
+    question beside the calendar one although it names no document. Without this the
+    request goes to one specialist and its other half is dropped silently. A request
+    that writes a message is left alone: its other parts are the message's content.
+    """
+    if COMPOSE_VERB_PATTERN.search(unaccented_cal):
+        return False
+    for clause in CLAUSE_SPLIT_PATTERN.split(unaccented_cal):
+        if len(clause.split()) < _CLAUSE_MIN_WORDS:
+            continue
+        if _has_calendar_words(clause) or COMMUNICATION_PATTERN.search(clause):
+            continue
+        if CLAUSE_LOOKUP_PATTERN.search(clause):
+            return True
+    return False
 
 
 def _is_meeting_only_calendar(unaccented_cal: str) -> bool:
@@ -185,7 +224,11 @@ class FastTriage:
         )
 
         is_meeting_followup = is_followup_after_meeting(unaccented)
-        is_invitation_comm = bool(INVITATION_PATTERN.search(unaccented))
+        is_invitation_comm = bool(
+            INVITATION_PATTERN.search(
+                unaccent_vietnamese(_ACCENTED_MOI_NEW.sub("moix", normalized))
+            )
+        )
         has_comm = (
             bool(COMMUNICATION_PATTERN.search(unaccented))
             or is_meeting_followup
@@ -202,7 +245,9 @@ class FastTriage:
         has_effective_lookup = has_lookup_verbs or has_tim_doc
         if has_comm or has_calendar:
             # Alongside mail/calendar, research needs both a doc term and a lookup verb.
-            has_research = has_doc_terms and has_effective_lookup
+            has_research = (has_doc_terms and has_effective_lookup) or _has_separate_lookup_clause(
+                unaccented_cal
+            )
         else:
             has_research = has_doc_terms or has_lookup_verbs
 

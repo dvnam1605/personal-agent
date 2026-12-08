@@ -7,15 +7,21 @@ candidate. Candidates are reordered by P(relevant). Only the top ``depth``
 first-stage candidates are judged; the rest keep their first-stage order
 behind them. Each candidate is described like a navigation section (document
 title, heading path, text), so the judge sees the same text shape as in
-training.
+training. With ``min_score`` set, judged candidates below it are dropped (the
+best one always stays), which shortens the answer prompt.
 
-A judge outage must not break answering: on :class:`DecisionJudgeError` the
-first-stage order is kept and the failure is logged.
+A judge outage must not break answering, nor slow every question down: a
+failed or overdue rerank keeps the first-stage order, and after
+``breaker_failures`` failures in a row the judge is skipped for
+``breaker_cooldown_seconds`` before one question tries it again.
 """
 
 from __future__ import annotations
 
+import asyncio
 import logging
+import time
+from collections.abc import Callable
 
 from app.domain.models.retrieval import RetrievedChunk
 from app.services.retrieval.search.decision.describe import section_description
@@ -38,12 +44,32 @@ def chunk_description(chunk: RetrievedChunk, *, max_chars: int = 500) -> str:
 class DecisionReranker:
     """``Reranker`` that orders first-stage candidates by a decision judge's P(relevant)."""
 
-    def __init__(self, judge: DecisionJudge, *, group_size: int = 8, depth: int = 40) -> None:
+    def __init__(
+        self,
+        judge: DecisionJudge,
+        *,
+        group_size: int = 8,
+        depth: int = 40,
+        deadline_seconds: float | None = None,
+        breaker_failures: int = 2,
+        breaker_cooldown_seconds: float = 60.0,
+        min_score: float = 0.0,
+        clock: Callable[[], float] = time.monotonic,
+    ) -> None:
         if group_size <= 0 or depth <= 0:
             raise ValueError("group_size and depth must be positive")
+        if breaker_failures <= 0:
+            raise ValueError("breaker_failures must be positive")
         self._judge = judge
         self._group_size = group_size
         self._depth = depth
+        self._deadline = deadline_seconds
+        self._breaker_failures = breaker_failures
+        self._breaker_cooldown = breaker_cooldown_seconds
+        self._min_score = min_score
+        self._clock = clock
+        self._failures = 0
+        self._skip_until = 0.0
 
     @property
     def model_name(self) -> str:
@@ -55,20 +81,26 @@ class DecisionReranker:
         """Judged candidates best first, then the unjudged tail; the best ``top_k`` of them."""
         if not candidates or top_k <= 0:
             return []
+        if self._clock() < self._skip_until:
+            return candidates[:top_k]
         pool = candidates[: self._depth]
         nodes = [NavNode(str(i), chunk_description(c)) for i, c in enumerate(pool)]
         try:
-            scored = await judge_relevance(self._judge, query, nodes, group_size=self._group_size)
-        except DecisionJudgeError:
-            logger.warning("decision_rerank_failed_keeping_first_stage_order", exc_info=True)
+            async with asyncio.timeout(self._deadline):
+                scored = await judge_relevance(
+                    self._judge, query, nodes, group_size=self._group_size
+                )
+        except (DecisionJudgeError, TimeoutError):
+            self._record_failure()
             return candidates[:top_k]
+        self._failures = 0
         judged = sorted(
             ((s.score, int(s.node.node_id)) for s in scored), key=lambda item: item[0], reverse=True
         )
-        ordered: list[tuple[float | None, int]] = [
-            *judged,
-            *((None, index) for index in range(len(pool), len(candidates))),
-        ]
+        kept = [item for item in judged if item[0] >= self._min_score] or judged[:1]
+        # With a score cut the unjudged tail would only refill the slots it freed.
+        tail = range(len(pool), len(candidates)) if self._min_score <= 0.0 else range(0)
+        ordered: list[tuple[float | None, int]] = [*kept, *((None, index) for index in tail)]
         return [
             candidates[index].model_copy(
                 update={
@@ -80,3 +112,16 @@ class DecisionReranker:
             )
             for position, (score, index) in enumerate(ordered[:top_k], start=1)
         ]
+
+    def _record_failure(self) -> None:
+        """Count a failed rerank and open the breaker once the limit is reached."""
+        self._failures += 1
+        opened = self._failures >= self._breaker_failures
+        if opened:
+            self._skip_until = self._clock() + self._breaker_cooldown
+            self._failures = 0
+        logger.warning(
+            "decision_rerank_failed_keeping_first_stage_order",
+            extra={"breaker_opened": opened, "cooldown_seconds": self._breaker_cooldown},
+            exc_info=True,
+        )

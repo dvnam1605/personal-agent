@@ -29,6 +29,7 @@ from app.domain.models.platform.tool import (
 from app.domain.models.supervisor.specialist import AssistantTurn, ToolCallRequest
 from app.harness.graph import SpecialistGraphBuilder
 from app.harness.supervisor import SupervisorGraphBuilder, build_delegation_task_executor
+from app.harness.supervisor.knowledge_shortcut import knowledge_first_executor
 from app.services.context.compaction import ContextCompactor
 from app.services.context.consolidation import BackgroundConsolidationWorker
 from app.services.context.context_builder import ContextBuilder
@@ -296,6 +297,7 @@ def build_live_supervisor_graph_builder(chat: Any, executor: Any) -> SupervisorG
         chat,
         executor,
         observation_truncate=settings.agentic.observation_chars,
+        prepared_observation_truncate=settings.agentic.evidence_observation_chars,
         compactor=get_default_context_runtime().compactor,
         offer_proposals=True,
     )
@@ -304,23 +306,26 @@ def build_live_supervisor_graph_builder(chat: Any, executor: Any) -> SupervisorG
         timeout_seconds=settings.agentic.dag_timeout_seconds,
         max_supervisor_iterations=settings.supervisor_budget.max_iterations,
     )
+    specialists = build_delegation_task_executor(
+        delegation,
+        parent_agent=KNOWLEDGE_RESEARCH_AGENT_NAME,
+        preambles=live_agent_preambles(),
+        task_budget=ExecutionBudget(
+            max_llm_calls=8,
+            max_tool_calls=10,
+            max_react_steps=8,
+            timeout_seconds=settings.agentic.dag_timeout_seconds,
+            max_prompt_tokens=settings.agentic.specialist_max_total_tokens,
+            max_completion_tokens=8_000,
+            max_total_tokens=settings.agentic.specialist_max_total_tokens,
+        ),
+    )
     return SupervisorGraphBuilder(
         planner=SupervisorPlanner(chat),
         catalog=build_capability_catalog(agents),
         budget=budget,
-        task_executor=build_delegation_task_executor(
-            delegation,
-            parent_agent=KNOWLEDGE_RESEARCH_AGENT_NAME,
-            preambles=live_agent_preambles(),
-            task_budget=ExecutionBudget(
-                max_llm_calls=8,
-                max_tool_calls=10,
-                max_react_steps=8,
-                timeout_seconds=settings.agentic.dag_timeout_seconds,
-                max_prompt_tokens=settings.agentic.specialist_max_total_tokens,
-                max_completion_tokens=8_000,
-                max_total_tokens=settings.agentic.specialist_max_total_tokens,
-            ),
+        task_executor=knowledge_first_executor(
+            specialists, executor.execute, agent_name=KNOWLEDGE_RESEARCH_AGENT_NAME
         ),
         budget_manager=BudgetManager(budget=budget),
         max_replans=settings.supervisor_budget.max_replans,

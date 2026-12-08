@@ -194,3 +194,37 @@ async def test_navigate_validates_levels() -> None:
 
     with pytest.raises(ValueError):
         await navigate(_KeywordJudge("x"), "q", [], [expand], [1])
+
+
+async def test_local_judge_retries_one_server_error_and_reuses_its_client() -> None:
+    inner = _local_handler({"Yes": math.log(0.9), "No": math.log(0.1)})
+    statuses: list[int] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        response = httpx.Response(503) if not statuses else inner(request)
+        statuses.append(response.status_code)
+        return response
+
+    client = _client(handler)
+    judge = LocalDecisionJudge("http://vllm/v1", "qwen", client=client)
+    answers = await judge.decide("s", {"q": NoulQuestion(instructions="?")})
+    assert isinstance(answers["q"], NoulAnswer) and statuses == [503, 200]
+    assert judge._shared_client() is client
+
+    await judge.aclose()
+    assert judge._shared_client() is not client
+    await judge.aclose()
+
+
+async def test_local_judge_does_not_retry_a_timeout() -> None:
+    calls = 0
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        nonlocal calls
+        calls += 1
+        raise httpx.ReadTimeout("slow", request=request)
+
+    judge = LocalDecisionJudge("http://vllm/v1", "qwen", client=_client(handler))
+    with pytest.raises(DecisionJudgeError):
+        await judge.decide("s", {"q": NoulQuestion(instructions="?")})
+    assert calls == 1

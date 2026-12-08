@@ -20,6 +20,8 @@ from dataclasses import dataclass, field
 from app.agents.specialist.guard import RepeatToolGuard, normalize_arguments
 from app.agents.specialist.protocols import ChatBackend, ToolExecutor
 from app.agents.specialist.report import (
+    ACCOUNT_NOT_CONNECTED_ERROR,
+    ACCOUNT_NOT_CONNECTED_SUMMARY,
     PROPOSE_TOOL_DEFINITION,
     PROPOSE_TOOL_NAME,
     REPORT_TOOL_DEFINITION,
@@ -83,10 +85,23 @@ class ModeSelector:
         return agent.default_execution_mode
 
 
-def _summarize_output(output: object, *, limit: int) -> str:
-    """Render a tool output as a bounded observation string."""
+PREPARED_OBSERVATION_KEY = "observation"
+
+
+def _summarize_output(output: object, *, limit: int, prepared_limit: int | None = None) -> str:
+    """Render a tool output as a bounded observation string.
+
+    A tool whose result is long text (retrieved evidence) puts the text the model
+    should read under ``observation`` and bounds it itself; that text is used as is,
+    up to ``prepared_limit``. Cutting the JSON of such a result at ``limit`` kept
+    only the first item's metadata and none of the evidence.
+    """
     if output is None:
         return ""
+    if isinstance(output, dict) and isinstance(output.get(PREPARED_OBSERVATION_KEY), str):
+        text = output[PREPARED_OBSERVATION_KEY].strip()
+        cap = prepared_limit or limit
+        return text if len(text) <= cap else text[:cap] + "…"
     if isinstance(output, str):
         text = output
     else:
@@ -130,6 +145,7 @@ class SpecialistRunner:
         repeat_remind_after: int = 2,
         repeat_breaker_after: int = 3,
         observation_truncate: int = 500,
+        prepared_observation_truncate: int | None = None,
         compactor: ContextCompactor | None = None,
         offer_proposals: bool = False,
     ) -> None:
@@ -147,6 +163,7 @@ class SpecialistRunner:
         self._repeat_remind_after = repeat_remind_after
         self._repeat_breaker_after = repeat_breaker_after
         self._observation_truncate = observation_truncate
+        self._prepared_observation_truncate = prepared_observation_truncate or observation_truncate
         self._offer_proposals = offer_proposals
         self._compactor = compactor
 
@@ -491,7 +508,11 @@ class SpecialistRunner:
         if result is not None and result.success:
             observation = wrap_untrusted_tool_result(
                 call.tool_name,
-                _summarize_output(result.output, limit=self._observation_truncate),
+                _summarize_output(
+                    result.output,
+                    limit=self._observation_truncate,
+                    prepared_limit=self._prepared_observation_truncate,
+                ),
             )
             guard_output: object = result.output
             guard_error: str | None = None
@@ -529,6 +550,12 @@ class SpecialistRunner:
             "specialist_tool_done",
             extra={"agent": agent.name, "tool": call.tool_name, "elapsed_ms": elapsed_ms},
         )
+        if result is not None and (result.error or "").startswith(ACCOUNT_NOT_CONNECTED_ERROR):
+            return (
+                report_from_stop(StopReason.POLICY, ACCOUNT_NOT_CONNECTED_SUMMARY),
+                StopReason.POLICY,
+                False,
+            )
         if decision.tripped:
             state.circuit_broken = True
             summary = (

@@ -31,6 +31,7 @@ from app.core.settings.knowledge import (
     ParsingSettings,
     ProfilingSettings,
     RerankerSettings,
+    RetrievalSettings,
 )
 from app.core.settings.llm import LLMMode, LLMProviderSettings
 from app.core.settings.paths import PROJECT_ROOT, resolve_project_path
@@ -56,6 +57,7 @@ __all__ = [
     "RedisSettings",
     "DecisionJudgeSettings",
     "RerankerSettings",
+    "RetrievalSettings",
     "RouteBudget",
     "SecuritySettings",
     "Settings",
@@ -123,6 +125,7 @@ class Settings(BaseSettings):
     langsmith: LangSmithSettings = Field(default_factory=LangSmithSettings)
     embedding: EmbeddingSettings = Field(default_factory=EmbeddingSettings)
     reranker: RerankerSettings = Field(default_factory=RerankerSettings)
+    retrieval: RetrievalSettings = Field(default_factory=RetrievalSettings)
     decision_judge: DecisionJudgeSettings = Field(default_factory=DecisionJudgeSettings)
     parsing: ParsingSettings = Field(default_factory=ParsingSettings)
     profiling: ProfilingSettings = Field(default_factory=ProfilingSettings)

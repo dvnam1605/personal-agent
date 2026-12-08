@@ -152,7 +152,7 @@ def is_followup_after_meeting(text: str) -> bool:
 
 
 INVITATION_PATTERN = re.compile(
-    r"\b(thu\s+moi|email\s+moi|mail\s+moi|soan\s+thu\s+moi|gui\s+thu\s+moi|phan\s+hoi\s+email\s+moi|moi\s+tham\s+du)\b",
+    r"\b((thu|email|mail)\s+moi(?!\s+nhat)|moi\s+tham\s+du)\b",
     re.IGNORECASE,
 )
 
@@ -190,6 +190,22 @@ RESEARCH_LOOKUP_PATTERN = re.compile(
 )
 
 TIM_PREFIX_PATTERN = re.compile(r"\btim\s+", re.IGNORECASE)
+
+# A request joins its parts with these; each part is checked for its own domain.
+CLAUSE_SPLIT_PATTERN = re.compile(r"[,;?]|\b(?:va|roi|sau do|dong thoi)\b", re.IGNORECASE)
+
+# Question forms that ask for a fact by themselves. Bare "ai"/"cho biet" are left out:
+# next to a mail or calendar request they usually refer to that mail or event.
+CLAUSE_LOOKUP_PATTERN = re.compile(
+    r"\b(tra cuu|tim hieu|bao nhieu|nhu the nao|ra sao|quy dinh ve|thong tin ve|"
+    r"la ai|voi ai|cho ai|ai duoc|don vi nao|ca nhan nao)\b",
+    re.IGNORECASE,
+)
+
+# Writing a message: the other parts of the request are its content, not a lookup.
+COMPOSE_VERB_PATTERN = re.compile(
+    r"\b(soan|viet|gui|tra loi|phan hoi|chuyen tiep|reply|draft)\b", re.IGNORECASE
+)
 
 
 # --- 5. Document-topic guard: meeting nouns inside document titles ---

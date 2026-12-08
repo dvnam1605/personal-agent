@@ -34,6 +34,11 @@ class AgenticSettings(BaseModel):
         ge=200,
         description="Longest tool result a specialist sees per call.",
     )
+    evidence_observation_chars: int = Field(
+        default=12_000,
+        ge=1_000,
+        description="Longest retrieved-evidence text a specialist sees per retrieval call.",
+    )
     specialist_max_total_tokens: int = Field(
         default=80_000,
         ge=1_000,

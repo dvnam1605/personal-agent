@@ -132,7 +132,44 @@ def build_decision_reranker(settings_obj: Settings | None = None) -> Reranker:
         max_concurrency=cfg.max_concurrency,
         timeout_seconds=cfg.timeout_seconds,
     )
-    return DecisionReranker(judge, group_size=cfg.group_size, depth=cfg.rerank_depth)
+    return DecisionReranker(
+        judge,
+        group_size=cfg.group_size,
+        depth=cfg.rerank_depth,
+        deadline_seconds=cfg.deadline_seconds or 2 * cfg.timeout_seconds,
+        breaker_failures=cfg.breaker_failures,
+        breaker_cooldown_seconds=cfg.breaker_cooldown_seconds,
+        min_score=cfg.min_score,
+    )
+
+
+KNOWLEDGE_MAX_CANDIDATES = 16
+
+
+def build_knowledge_pipeline(
+    settings_obj: Settings | None = None, *, max_candidates: int = KNOWLEDGE_MAX_CANDIDATES
+) -> RetrievalPipeline:
+    """The pipeline every knowledge answer uses: chat route and agentic retrieval tool alike.
+
+    Dense first stage, no per-document cap; ``DECISION_JUDGE__ENABLED`` adds the judge
+    rerank. Measured on the 201-query evaluation set (169 answerable): dense beat hybrid
+    RRF (Hit@1 0.734 vs 0.657) and dropping the cap of 4 chunks per document raised
+    R@10 from 0.828 to 0.921, because answers sit in several neighbouring chunks of one
+    long document. Compare requests still get their balanced cap from
+    ``apply_diversity``. Partial coverage is not retried: the same ``max_candidates``
+    best chunks would be kept from a deeper pool, so a second round (and a second judge
+    pass) could not bring a missing document in.
+    """
+    judge = (settings_obj or global_settings).decision_judge
+    return build_retrieval_pipeline(
+        settings_obj,
+        use_viranker=False,
+        reranker=build_decision_reranker(settings_obj) if judge.enabled else None,
+        first_stage=judge.first_stage if judge.enabled else "dense",
+        per_document_cap=None,
+        rerank_top_k_max=max_candidates,
+        retry_policy=RetryPolicy(retry_on_partial=False),
+    )
 
 
 def build_retrieval_pipeline(

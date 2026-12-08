@@ -17,6 +17,7 @@ import './AssistantWorkspace.css'
 interface AssistantWorkspaceProps {
   turns: ChatTurn[]
   isLoading: boolean
+  progress?: string | null
   isStreaming: boolean
   onStopStreaming?: () => void
   onSendMessage: (query: string) => void
@@ -35,6 +36,7 @@ interface AssistantWorkspaceProps {
 export const AssistantWorkspace: React.FC<AssistantWorkspaceProps> = ({
   turns,
   isLoading,
+  progress,
   isStreaming,
   onStopStreaming,
   onSendMessage,
@@ -121,6 +123,7 @@ export const AssistantWorkspace: React.FC<AssistantWorkspaceProps> = ({
             <MessageList
               turns={turns}
               isLoading={isLoading}
+              progress={progress}
               onQuickPrompt={onSendMessage}
               onSelectCitation={onSelectCitation}
               onSelectEmailMessage={onSelectEmailMessage}

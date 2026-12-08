@@ -57,7 +57,9 @@ class SparseRetrievalService:
         )
         catalog = get_entity_catalog(query.requester_id)
         await catalog.ensure_loaded()
-        _, fts_query = await areformulate_query(query.search_query, catalog=catalog)
+        _, fts_query = await areformulate_query(
+            query.search_query, catalog=catalog, use_llm_fallback=query.llm_rewrite
+        )
         sql = _SPARSE_SQL_TEMPLATE.format(
             tsquery=fts_query_expression(fts_query),
             filters=filters,

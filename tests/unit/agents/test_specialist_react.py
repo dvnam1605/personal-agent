@@ -525,3 +525,29 @@ class TestToolAdvertLeastPrivilege:
         # H2: Token is not in trace steps
         for step in outcome.trace.steps:
             assert fake_secret_token not in str(step.arguments)
+
+
+class TestAccountNotConnected:
+    async def test_the_loop_stops_at_the_first_not_connected_error(self) -> None:
+        from app.agents.specialist.report import (
+            ACCOUNT_NOT_CONNECTED_ERROR,
+            ACCOUNT_NOT_CONNECTED_SUMMARY,
+        )
+
+        chat = ScriptedChat([fakes.calls_turn(("test.search", {"q": "a"}))], repeat_last=True)
+        executor = DictExecutor(
+            {
+                "test.search": lambda _args: fakes.err_result(
+                    "test.search", f"{ACCOUNT_NOT_CONNECTED_ERROR} Google chưa kết nối."
+                )
+            }
+        )
+        runner, gate, _ = _harness(chat, executor)
+        agent = fakes.make_agent(mode=ExecutionMode.BOUNDED_REACT)
+        outcome = await runner.run(
+            _task(), agent, gate.for_agent(agent.name), run_id="r1", user_id="u1"
+        )
+        assert outcome.report.status.value == "blocked"
+        assert outcome.report.summary == ACCOUNT_NOT_CONNECTED_SUMMARY
+        assert outcome.usage.llm_calls == 1
+        assert outcome.usage.tool_calls == 1

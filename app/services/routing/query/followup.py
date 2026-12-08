@@ -15,6 +15,7 @@ from contextvars import ContextVar
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.request_metrics import stage
 from app.domain.enums import RouteType
 from app.domain.models.routing.route import RouteDecision
 
@@ -33,6 +34,9 @@ _HISTORY_CHARS = 4000
 _FOLLOWUP_SCOPE: ContextVar[tuple[list[str], str] | None] = ContextVar(
     "_FOLLOWUP_SCOPE", default=None
 )
+# Per-request: the turn was already rewritten into a standalone question, so
+# retrieval must not spend a second LLM call rewriting it again.
+_FOLLOWUP_REWRITTEN: ContextVar[bool] = ContextVar("_FOLLOWUP_REWRITTEN", default=False)
 
 
 FOLLOWUP_PATTERNS: list[re.Pattern[str]] = [
@@ -237,6 +241,7 @@ class FollowupMixin(OrchestratorBase):
     ) -> None:
         """Scope a follow-up's retrieval to what the caller's previous answer cited."""
         _FOLLOWUP_SCOPE.set(None)
+        _FOLLOWUP_REWRITTEN.set(bool(anchor))
         if not anchor or not conversation_id:
             return
         try:
@@ -308,7 +313,8 @@ class FollowupMixin(OrchestratorBase):
         effective_query = query
         anchor = answer_anchor(query, history) if history else None
         if history and anchor:
-            effective_query = await standalone_followup(query, history, anchor)
+            with stage("followup_rewrite"):
+                effective_query = await standalone_followup(query, history, anchor)
             logger.info(
                 "followup_resolved_from_answer",
                 extra={"original": query, "standalone": effective_query},
@@ -320,7 +326,8 @@ class FollowupMixin(OrchestratorBase):
                 extra={"original": query, "condensed": effective_query},
             )
         # Triage is CPU-bound regex work and may make a blocking LLM call; keep it off the event loop.
-        decision = await asyncio.to_thread(self._triage.triage, effective_query)
+        with stage("triage"):
+            decision = await asyncio.to_thread(self._triage.triage, effective_query)
         if decision.route_type is RouteType.CLARIFICATION and history and effective_query == query:
             condensed = condense_query_with_history(query, history, force=True)
             if condensed != query:

@@ -135,3 +135,113 @@ async def test_ensure_user_creates_a_placeholder_once(db_session: AsyncSession) 
     await QueryOrchestrator.ensure_user(db_session, "user_b")
     user = await db_session.get(User, "user_b")
     assert user is not None and user.email == "user_b@users.local"
+
+
+async def test_finished_text_is_paced_in_a_bounded_number_of_pieces(
+    db_session: AsyncSession, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from app.services.routing.query import streaming
+    from app.services.routing.query.models import route_info
+
+    slept: list[float] = []
+
+    async def record(delay: float) -> None:
+        slept.append(delay)
+
+    monkeypatch.setattr(streaming.asyncio, "sleep", record)
+    orchestrator = _orchestrator()
+    long_text = " ".join(f"từ{i}" for i in range(900))
+
+    async def reply(*_args: Any, **_kwargs: Any) -> QueryResult:
+        return QueryResult(
+            run_id="r",
+            status="completed",
+            message=long_text,
+            route=route_info(_calendar_decision()),
+        )
+
+    orchestrator._handle_command = reply  # type: ignore[method-assign]
+    chunks = [c async for c in orchestrator.handle_stream(db_session, "user_a", "xin chào")]
+    tokens = [c for c in chunks if c.startswith("event: token")]
+    assert len(tokens) <= streaming._PACED_PIECES_MAX
+    assert sum(slept) <= streaming._PACED_SECONDS + 1e-6
+    assert "từ0 " in tokens[0] and "từ899" in tokens[-1]
+
+
+async def test_done_event_reports_stage_timings_and_model_calls(db_session: AsyncSession) -> None:
+    import json
+
+    chunks = [
+        c
+        async for c in _orchestrator().handle_stream(db_session, "user_a", "việc cần làm hôm nay?")
+    ]
+    measured = json.loads(chunks[-1].split("data: ", 1)[1])["metrics"]
+    assert {"history", "triage"} <= measured["stage_seconds"].keys()
+    assert measured["llm_calls"] == sum(measured["llm_calls_by_kind"].values())
+    assert measured["judge_calls"] == 0
+    assert measured["total_seconds"] >= measured["first_token_seconds"] >= 0
+
+
+@pytest.mark.parametrize("final", ["Xin chào bạn", "Bản tóm tắt thay thế"])
+async def test_text_a_handler_writes_live_is_streamed_once(
+    db_session: AsyncSession, final: str
+) -> None:
+    """Live pieces reach the client as written; a different final text replaces them."""
+    import json
+
+    from app.core.live_tokens import emit_token
+
+    orchestrator = _orchestrator()
+
+    async def triage(query: str, _history: Any) -> tuple[str, RouteDecision, None]:
+        return query, _calendar_decision(), None
+
+    async def calendar(
+        _session: AsyncSession, _user: str, _query: str, run_id: str, route: QueryRouteInfo
+    ) -> QueryResult:
+        emit_token("Xin chào ")
+        emit_token("bạn")
+        return QueryResult(run_id=run_id, status="completed", message=final, route=route)
+
+    orchestrator._triage_in_context = triage  # type: ignore[method-assign]
+    orchestrator._handle_calendar = calendar  # type: ignore[method-assign]
+    chunks = [c async for c in orchestrator.handle_stream(db_session, "user_a", "lịch mai?")]
+    tokens = [json.loads(c.split("data: ", 1)[1])["delta"] for c in chunks if "event: token" in c]
+    assert tokens == ["Xin chào ", "bạn"]
+    replaced = [json.loads(c.split("data: ", 1)[1]) for c in chunks if "event: citations" in c]
+    assert [r.get("answer") for r in replaced] == ([] if final == "Xin chào bạn" else [final])
+
+
+async def test_progress_a_handler_reports_is_sent_as_status_events(
+    db_session: AsyncSession,
+) -> None:
+    """Status lines arrive before the answer and are not part of its text."""
+    import json
+
+    from app.core.live_tokens import emit_status
+
+    orchestrator = _orchestrator()
+
+    async def triage(query: str, _history: Any) -> tuple[str, RouteDecision, None]:
+        return query, _calendar_decision(), None
+
+    async def calendar(
+        _session: AsyncSession, _user: str, _query: str, run_id: str, route: QueryRouteInfo
+    ) -> QueryResult:
+        emit_status("Đang lập kế hoạch các bước…")
+        emit_status("Đang thực hiện: Xem lịch")
+        return QueryResult(run_id=run_id, status="completed", message="Không có lịch.", route=route)
+
+    orchestrator._triage_in_context = triage  # type: ignore[method-assign]
+    orchestrator._handle_calendar = calendar  # type: ignore[method-assign]
+    chunks = [c async for c in orchestrator.handle_stream(db_session, "user_a", "lịch mai?")]
+    events = [c.split("\n", 1)[0].removeprefix("event: ") for c in chunks]
+    statuses = [
+        json.loads(c.split("data: ", 1)[1])["message"] for c in chunks if "event: status" in c
+    ]
+    assert statuses == ["Đang lập kế hoạch các bước…", "Đang thực hiện: Xem lịch"]
+    assert events.index("status") < events.index("token")
+    text = "".join(
+        json.loads(c.split("data: ", 1)[1])["delta"] for c in chunks if "event: token" in c
+    )
+    assert text == "Không có lịch."

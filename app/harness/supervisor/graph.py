@@ -19,6 +19,7 @@ from typing import Any, cast
 from langgraph.graph import END, StateGraph
 from langgraph.types import Send
 
+from app.core.live_tokens import emit_status
 from app.domain.enums import SpecialistStatus, TaskStatus
 from app.domain.errors import AppTimeoutError, BudgetExceededError, ConfigurationError
 from app.domain.models.platform.budget import ExecutionBudget
@@ -224,6 +225,7 @@ class SupervisorGraphBuilder:
             logger.info(
                 "executing_supervisor_task", extra={"task_id": task_id, "agent": agent_name}
             )
+            emit_status(f"Đang thực hiện: {payload.get('task_name') or task_id}")
 
             restriction_error = payload.get("restriction_error")
             if restriction_error:

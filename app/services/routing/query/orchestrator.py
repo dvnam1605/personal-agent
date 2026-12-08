@@ -10,11 +10,13 @@ through the same helpers as the SSE path (``_handle_command``, ``_dispatch_route
 
 from __future__ import annotations
 
+import logging
 import time
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.agents.declarations import KNOWLEDGE_RESEARCH_AGENT_NAME
+from app.core.request_metrics import start_request_metrics
 from app.domain.enums import RouteType, RunStatus
 from app.domain.errors import (
     AuthenticationError,
@@ -58,6 +60,8 @@ from .parsing import (
 from .specialists import fixed_reply
 from .streaming import StreamMixin
 
+logger = logging.getLogger(__name__)
+
 
 class QueryOrchestrator(StreamMixin):
     """Triage a natural-language query and execute the matching live specialist."""
@@ -73,6 +77,34 @@ class QueryOrchestrator(StreamMixin):
     ) -> QueryResult:
         """Persist a run, execute the routed specialist, and return a QueryResult."""
         started = time.perf_counter()
+        metrics = start_request_metrics()
+        try:
+            return await self._handle_measured(
+                session,
+                user_id,
+                query,
+                started,
+                correlation_id=correlation_id,
+                conversation_id=conversation_id,
+            )
+        finally:
+            measured = {
+                "total_seconds": round(time.perf_counter() - started, 3),
+                **metrics.snapshot(),
+            }
+            logger.info("request_metrics path=json %s", measured)
+
+    async def _handle_measured(
+        self,
+        session: AsyncSession,
+        user_id: str,
+        query: str,
+        started: float,
+        *,
+        correlation_id: str | None,
+        conversation_id: str | None,
+    ) -> QueryResult:
+        """The body of ``handle``; ``started`` is when the request arrived."""
         resume = await self._resume_pending(session, conversation_id, user_id, query)
         resumed = resume.query != query
         query = resume.query

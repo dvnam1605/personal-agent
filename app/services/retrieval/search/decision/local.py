@@ -7,7 +7,8 @@ score label options with single-token labels (A, B, ... / 0..9) and softmax over
 those labels. The state comes first and the question last, so vLLM prefix
 caching encodes the shared state once and every question only pays for its own
 tokens. ``temperature`` divides logprobs before normalising — the calibration
-knob fitted on a held-out set (temperature scaling).
+knob fitted on a held-out set (temperature scaling). All calls share one
+keep-alive HTTP client, and a dropped connection or 5xx is retried once.
 """
 
 from __future__ import annotations
@@ -20,6 +21,7 @@ from typing import Any
 
 import httpx
 
+from app.core.request_metrics import JUDGE_CALL, count_call
 from app.services.retrieval.search.decision.types import (
     Answer,
     ChoiceAnswer,
@@ -156,11 +158,18 @@ class LocalDecisionJudge:
         self._client = client
 
     async def decide(self, state: State, questions: dict[str, Question]) -> dict[str, Answer]:
-        state_text = render_state(state)
-        if self._client is not None:
-            return await self._decide_all(self._client, state_text, questions)
-        async with httpx.AsyncClient(timeout=self._timeout) as client:
-            return await self._decide_all(client, state_text, questions)
+        return await self._decide_all(self._shared_client(), render_state(state), questions)
+
+    def _shared_client(self) -> httpx.AsyncClient:
+        """One keep-alive client for every call, so a rerank does not reconnect per group."""
+        if self._client is None or self._client.is_closed:
+            self._client = httpx.AsyncClient(timeout=self._timeout)
+        return self._client
+
+    async def aclose(self) -> None:
+        """Close the pooled connections (shutdown, tests)."""
+        if self._client is not None and not self._client.is_closed:
+            await self._client.aclose()
 
     async def _decide_all(
         self, client: httpx.AsyncClient, state_text: str, questions: dict[str, Question]
@@ -186,13 +195,30 @@ class LocalDecisionJudge:
         }
         headers = {"Authorization": f"Bearer {self._api_key}"} if self._api_key else {}
         async with self._semaphore:
+            count_call(JUDGE_CALL)
             try:
-                resp = await client.post(
-                    self._url, json=body, headers=headers, timeout=self._timeout
-                )
+                resp = await self._post(client, body, headers)
                 resp.raise_for_status()
                 entries = resp.json()["choices"][0]["logprobs"]["content"][0]["top_logprobs"]
                 top = {str(e["token"]): float(e["logprob"]) for e in entries}
             except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError) as exc:
                 raise DecisionJudgeError(f"local judge call failed: {exc}") from exc
         return to_answer(question, label_distribution(top, labels, self._temperature))
+
+    async def _post(
+        self, client: httpx.AsyncClient, body: dict[str, Any], headers: dict[str, str]
+    ) -> httpx.Response:
+        """One call, sent again once when the connection dropped or the server answered 5xx.
+
+        A rerank is dozens of calls and one failure discards them all, so a blip is
+        worth a second try; a timeout is not, since the server is already too slow.
+        """
+        try:
+            resp = await client.post(self._url, json=body, headers=headers, timeout=self._timeout)
+        except httpx.TimeoutException:
+            raise
+        except httpx.TransportError:
+            resp = None
+        if resp is not None and resp.status_code < 500:
+            return resp
+        return await client.post(self._url, json=body, headers=headers, timeout=self._timeout)

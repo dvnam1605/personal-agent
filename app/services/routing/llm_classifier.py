@@ -13,6 +13,7 @@ from app.agents.declarations import (
     COMMUNICATION_AGENT_NAME,
     KNOWLEDGE_RESEARCH_AGENT_NAME,
 )
+from app.core.request_metrics import count_call
 from app.domain.enums import Complexity, Domain, RouteType
 from app.domain.models.routing.route import RouteDecision
 
@@ -162,6 +163,7 @@ def classify_with_llm(query: str) -> RouteDecision | None:
             "max_tokens": _MAX_TOKENS,
             "stream": False,
         }
+        count_call("classifier")
         with httpx.Client(timeout=_TIMEOUT_SECONDS) as client:
             resp = client.post(
                 url,

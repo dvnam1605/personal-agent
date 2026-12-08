@@ -6,8 +6,11 @@ instead of raising.
 
 from __future__ import annotations
 
+import asyncio
 import base64
+import json
 import logging
+from collections.abc import AsyncGenerator
 from typing import Any
 
 import httpx
@@ -15,6 +18,7 @@ import httpx
 from app.core.config import settings
 from app.core.http import llm_http_timeout
 from app.core.jsonutil import extract_json_object
+from app.core.request_metrics import count_call
 
 logger = logging.getLogger(__name__)
 
@@ -30,6 +34,7 @@ async def llm_text(
     api_key = str(settings.llm.openai_api_key or "")
     if not api_key:
         return None
+    count_call("helper")
     try:
         async with httpx.AsyncClient(timeout=llm_http_timeout(timeout)) as client:
             resp = await client.post(
@@ -52,6 +57,52 @@ async def llm_text(
         logger.warning("document_llm_call_failed error=%s", exc)
         return None
     return content.strip() or None
+
+
+async def llm_text_stream(
+    system: str, user: str, *, timeout: float, temperature: float = 0.2
+) -> AsyncGenerator[str, None]:
+    """The same call as ``llm_text``, yielding the answer piece by piece.
+
+    Raises on a gateway failure or when ``timeout`` passes before the answer ends;
+    the caller decides what to do with the pieces it already has.
+    """
+    api_key = str(settings.llm.openai_api_key or "")
+    if not api_key:
+        return
+    count_call("helper")
+    deadline = asyncio.get_running_loop().time() + timeout
+    async with httpx.AsyncClient(timeout=llm_http_timeout(timeout)) as client:
+        async with client.stream(
+            "POST",
+            settings.llm.chat_completions_url(),
+            headers={"Authorization": f"Bearer {api_key}"},
+            json={
+                "model": settings.llm.primary_model,
+                "messages": [
+                    {"role": "system", "content": system},
+                    {"role": "user", "content": user},
+                ],
+                "temperature": temperature,
+                "stream": True,
+            },
+        ) as response:
+            response.raise_for_status()
+            async for line in response.aiter_lines():
+                if asyncio.get_running_loop().time() > deadline:
+                    raise TimeoutError("LLM stream exceeded its deadline")
+                data = line.strip().removeprefix("data:").strip()
+                if not line.startswith("data:") or not data:
+                    continue
+                if data == "[DONE]":
+                    break
+                try:
+                    choices = json.loads(data).get("choices") or []
+                except ValueError:
+                    continue
+                delta = choices[0].get("delta", {}).get("content") if choices else None
+                if delta:
+                    yield delta
 
 
 async def llm_describe_image(

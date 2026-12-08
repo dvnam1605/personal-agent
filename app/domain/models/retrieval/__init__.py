@@ -55,6 +55,9 @@ class RetrievalQuery(BaseModel):
     context_token_budget: int = Field(default=8192, ge=128, le=100_000)
     require_source_diversity: bool = False
     expansion_policy: ExpansionPolicy | None = None
+    # False when the question is already retrieval-ready (a follow-up an LLM just
+    # rewrote): the search branches then keep to their rule-based rewrite.
+    llm_rewrite: bool = True
 
     @model_validator(mode="before")
     @classmethod

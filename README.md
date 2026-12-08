@@ -231,7 +231,9 @@ DECISION_JUDGE__TEMPERATURE=1.2949
 DECISION_JUDGE__TIMEOUT_SECONDS=120   # remote GPU over a tunnel
 ```
 
-The session stops after `SERVE_HOURS` (3 h) and counts against the account's weekly Kaggle GPU quota. Each run gets a new tunnel URL, so update `DECISION_JUDGE__BASE_URL` and restart the backend. When the session ends, set `DECISION_JUDGE__ENABLED=false` (or leave it on: answers fall back to dense, but every question waits for the timeout first).
+The session stops after `SERVE_HOURS` (3 h) and counts against the account's weekly Kaggle GPU quota. Each run gets a new tunnel URL, so update `DECISION_JUDGE__BASE_URL` and restart the backend. When the session ends, set `DECISION_JUDGE__ENABLED=false`. Left on, answers fall back to dense: after `DECISION_JUDGE__BREAKER_FAILURES` (2) failed reranks in a row the judge is skipped for `DECISION_JUDGE__BREAKER_COOLDOWN_SECONDS` (60), then one question tries it again. One rerank never waits longer than `DECISION_JUDGE__DEADLINE_SECONDS` (twice the per-request timeout when unset).
+
+`DECISION_JUDGE__MIN_SCORE` (default `0`, off) drops candidates the judge scores below it, which shortens the answer prompt; the best candidate is always kept. Choose the value from the judge scores on the evaluation set before turning it on.
 
 ## Connecting Google
 

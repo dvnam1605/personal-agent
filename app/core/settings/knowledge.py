@@ -63,6 +63,19 @@ class RerankerSettings(BaseModel):
     )
 
 
+class RetrievalSettings(BaseModel):
+    """Knowledge-route retrieval switches that trade answer latency against recall."""
+
+    llm_query_rewrite: bool = Field(
+        default=True,
+        description=(
+            "Let an LLM rewrite a question in which the rules found no exact phrase "
+            "(name, number, year) before it is embedded. Costs one LLM call ahead of "
+            "the search; turn off only after re-running the evaluation set."
+        ),
+    )
+
+
 class DecisionJudgeSettings(BaseModel):
     """Decision-judge reranking (DecisionRAG): a fine-tuned LLM served behind an OpenAI API.
 
@@ -93,6 +106,26 @@ class DecisionJudgeSettings(BaseModel):
     )
     timeout_seconds: float = Field(default=10.0, gt=0.0, description="Per-request timeout")
     max_concurrency: int = Field(default=16, ge=1, description="Concurrent judge requests")
+    deadline_seconds: float | None = Field(
+        default=None,
+        gt=0.0,
+        description="Limit for judging one question; unset means twice ``timeout_seconds``",
+    )
+    breaker_failures: int = Field(
+        default=2, ge=1, description="Failed reranks in a row before the judge is skipped"
+    )
+    breaker_cooldown_seconds: float = Field(
+        default=60.0, ge=0.0, description="How long a failing judge is skipped before a retry"
+    )
+    min_score: float = Field(
+        default=0.0,
+        ge=0.0,
+        le=1.0,
+        description=(
+            "Drop judged candidates whose P(relevant) is below this; 0 keeps all. "
+            "Calibrate on the evaluation set before raising it."
+        ),
+    )
 
 
 class ParsingSettings(BaseModel):

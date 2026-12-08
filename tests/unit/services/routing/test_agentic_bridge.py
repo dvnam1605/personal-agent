@@ -15,7 +15,16 @@ ROUTE = QueryRouteInfo(route_type="supervisor", domains=["knowledge", "calendar"
 PLAN = SimpleNamespace(
     tasks=[
         SimpleNamespace(id="t1", name="Tra quy chế", assigned_agent="KnowledgeResearchAgent"),
-        SimpleNamespace(id="t2", name="Soạn email", assigned_agent="CommunicationAgent"),
+        SimpleNamespace(
+            id="t2", name="Soạn email", assigned_agent="CommunicationAgent", dependencies=["t1"]
+        ),
+    ]
+)
+LOOKUPS = SimpleNamespace(
+    tasks=[
+        SimpleNamespace(id="t1", name="Quyết định 80", assigned_agent="KnowledgeResearchAgent"),
+        SimpleNamespace(id="t2", name="Quyết định 87", assigned_agent="KnowledgeResearchAgent"),
+        SimpleNamespace(id="t3", name="Lịch hôm nay", assigned_agent="CalendarAgent"),
     ]
 )
 
@@ -79,6 +88,49 @@ async def test_synthesis_failure_falls_back_to_the_raw_outputs() -> None:
         synthesize=synthesize,
     )
     assert "Mức A" in result.message
+
+
+async def test_independent_results_are_joined_without_a_rewrite_and_keep_citations() -> None:
+    async def synthesize(query: str, evidence: str) -> str:
+        raise AssertionError("independent results must not be rewritten")
+
+    result = await _run(
+        {
+            "status": "partial_failure",
+            "plan": LOOKUPS,
+            "task_results": {
+                "t1": {
+                    "status": "completed",
+                    "output": "Chấm dứt hợp đồng với bà Hương [1].",
+                    "citations": [{"evidence_id": "a", "document_id": "d80"}],
+                },
+                "t2": {
+                    "status": "completed",
+                    "output": "Khen thưởng tập thể [1] và cá nhân [2].",
+                    "citations": [
+                        {"evidence_id": "b", "document_id": "d87"},
+                        {"evidence_id": "c", "document_id": "d87"},
+                    ],
+                },
+                "t3": {"status": "failed", "error": "calendar not connected"},
+            },
+        },
+        synthesize=synthesize,
+    )
+    assert result.message == (
+        "### Quyết định 80\nChấm dứt hợp đồng với bà Hương [1].\n\n"
+        "### Quyết định 87\nKhen thưởng tập thể [2] và cá nhân [3].\n\n"
+        "### Lịch hôm nay\nKhông thực hiện được bước này."
+    )
+    assert [c["evidence_id"] for c in result.data["citations"]] == ["a", "b", "c"]
+
+
+async def test_a_single_independent_result_is_the_answer() -> None:
+    plan = SimpleNamespace(tasks=[SimpleNamespace(id="t1", name="Tra cứu", assigned_agent="K")])
+    result = await _run(
+        {"status": "completed", "plan": plan, "task_results": {"t1": {"output": "Mức A"}}}
+    )
+    assert result.message == "Mức A"
 
 
 @pytest.mark.parametrize("status", ["failed", "validation_failed", "no_progress_halted"])
@@ -153,3 +205,55 @@ async def test_a_proposal_other_than_an_email_draft_is_refused() -> None:
                 ],
             }
         )
+
+
+async def test_final_answer_is_streamed_when_someone_is_listening(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from app.core.live_tokens import token_sink
+
+    async def pieces(system: str, user: str, **_kwargs: Any) -> Any:
+        for piece in ("Kết ", "quả"):
+            yield piece
+
+    async def broken(system: str, user: str, **_kwargs: Any) -> Any:
+        yield "Kết "
+        raise RuntimeError("gateway down")
+
+    seen: list[str] = []
+    monkeypatch.setattr(agentic_bridge, "llm_text_stream", pieces)
+    with token_sink(seen.append):
+        assert await agentic_bridge._synthesize("q", "evidence") == "Kết quả"
+    assert seen == ["Kết ", "quả"]
+
+    monkeypatch.setattr(agentic_bridge, "llm_text_stream", broken)
+    with token_sink(seen.append):
+        assert await agentic_bridge._synthesize("q", "evidence") is None
+
+
+async def test_stop_notes_are_hidden_but_a_missing_connection_is_explained() -> None:
+    from app.agents.specialist.report import ACCOUNT_NOT_CONNECTED_SUMMARY
+
+    result = await _run(
+        {
+            "status": "partial_failure",
+            "plan": LOOKUPS,
+            "task_results": {
+                "t1": {"status": "completed", "output": "Bà Hương."},
+                "t2": {"status": "failed", "output": "No progress: repeated tool-call pattern."},
+                "t3": {"status": "failed", "output": ACCOUNT_NOT_CONNECTED_SUMMARY},
+            },
+        }
+    )
+    assert "No progress" not in result.message
+    assert "### Quyết định 87\nKhông thực hiện được bước này." in result.message
+    assert f"### Lịch hôm nay\n{ACCOUNT_NOT_CONNECTED_SUMMARY}" in result.message
+
+
+def test_every_run_gets_its_own_budget_clock_and_shares_the_tool_executor() -> None:
+    """A budget kept for the process would time out every run after the first minutes."""
+    first = agentic_bridge._default_builder()
+    executor = agentic_bridge._executor
+    second = agentic_bridge._default_builder()
+    assert first._budget_manager is not second._budget_manager
+    assert agentic_bridge._executor is executor

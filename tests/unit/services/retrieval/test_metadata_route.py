@@ -251,3 +251,21 @@ async def test_number_matches_across_separator_styles(
     service = MetadataLookupService(sessions)
     result = await service.run(MetadataFilterSpec(doc_number="1119-QĐ/TNVN"), None)
     assert [r["document_id"] for r in result.rows] == ["doc-1"]
+
+
+def test_every_number_named_in_a_comparison_is_kept(planner: KnowledgeQueryPlanner) -> None:
+    plan = planner.plan(
+        "So sánh nội dung Quyết định 87/QĐ-TNVN và Quyết định 862/QĐ-TNVN", today=TODAY
+    )
+    assert plan.spec.doc_number == "87/QĐ-TNVN"
+    assert plan.spec.more_doc_numbers == ("862/QĐ-TNVN",)
+    assert plan.intent is KnowledgeIntent.METADATA_THEN_CONTENT
+
+
+async def test_documents_matching_any_named_number_are_found(
+    sessions: async_sessionmaker[AsyncSession],
+) -> None:
+    service = MetadataLookupService(sessions)
+    spec = MetadataFilterSpec(doc_number="1119/QĐ-TNVN", more_doc_numbers=("11190/QĐ-TNVN",))
+    result = await service.run(spec, None)
+    assert {r["document_id"] for r in result.rows} == {"doc-1", "doc-2"}

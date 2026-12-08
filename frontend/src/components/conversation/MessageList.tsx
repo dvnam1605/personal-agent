@@ -20,7 +20,8 @@ const LOADING_STEPS = [
   "Đang tổng hợp và hoàn thiện câu trả lời...",
 ]
 
-const LoadingIndicator: React.FC = () => {
+/** Shows the step the server reports; until it reports one, cycles through generic steps. */
+const LoadingIndicator: React.FC<{ progress?: string | null }> = ({ progress }) => {
   const [stepIndex, setStepIndex] = useState(0)
   const [elapsed, setElapsed] = useState(0)
 
@@ -44,8 +45,8 @@ const LoadingIndicator: React.FC = () => {
       <div className="loading-spinner-wrap">
         <Loader2 size={16} className="spin-anim" />
       </div>
-      <span className="loading-text" key={stepIndex}>
-        {LOADING_STEPS[stepIndex]}
+      <span className="loading-text" key={progress || stepIndex}>
+        {progress || LOADING_STEPS[stepIndex]}
       </span>
       <span className="loading-timer-badge">
         ⏱️ {elapsed.toFixed(1)}s
@@ -59,6 +60,7 @@ const LoadingIndicator: React.FC = () => {
 interface MessageListProps {
   turns: ChatTurn[]
   isLoading: boolean
+  progress?: string | null
   onQuickPrompt: (prompt: string) => void
   onSelectCitation: (citation: RAGCitation) => void
   onSelectEmailMessage?: (msg: GmailMessage) => void
@@ -72,6 +74,7 @@ interface MessageListProps {
 export const MessageList: React.FC<MessageListProps> = ({
   turns,
   isLoading,
+  progress,
   onQuickPrompt,
   onSelectCitation,
   onSelectEmailMessage,
@@ -162,7 +165,7 @@ export const MessageList: React.FC<MessageListProps> = ({
         />
       ))}
 
-      {isLoading && <LoadingIndicator />}
+      {isLoading && <LoadingIndicator progress={progress} />}
 
 
       <div ref={bottomRef} />

@@ -34,13 +34,15 @@ function pickApproval(
  * Stream events are handled strictly in order (the client awaits each handler), and everything the
  * saved turn needs — message, merged data, approval id — is accumulated in local variables as the
  * events arrive, never inside a state updater, so the persisted turn always matches what was shown.
- * `isLoading` covers the wait for the first token (the typing indicator); `isStreaming` lasts until
+ * `isLoading` covers the wait for the first token (the typing indicator), during which `progress`
+ * holds the step the server last reported, if any; `isStreaming` lasts until
  * `done` or an error, and the composer stays locked for that whole time. One stream runs at a time:
  * `stop()` aborts it, and so does unmounting.
  */
 export function useQueryStream({ setTurns, setConversations, showToast }: UseQueryStreamOptions) {
   const [isLoading, setIsLoading] = useState(false)
   const [isStreaming, setIsStreaming] = useState(false)
+  const [progress, setProgress] = useState<string | null>(null)
   const controllerRef = useRef<AbortController | null>(null)
 
   const stop = useCallback(() => {
@@ -63,6 +65,7 @@ export function useQueryStream({ setTurns, setConversations, showToast }: UseQue
     setTurns((prev) => [...prev, { id: turnId, userQuery: queryText, timestamp }])
     setIsLoading(true)
     setIsStreaming(true)
+    setProgress(null)
 
     const startTime = Date.now()
     let firstTokenTime: number | null = null
@@ -89,6 +92,7 @@ export function useQueryStream({ setTurns, setConversations, showToast }: UseQue
               },
             }))
           },
+          onStatus: (message) => setProgress(message),
           onToken: (delta) => {
             const now = Date.now()
             if (firstTokenTime === null) {
@@ -232,5 +236,5 @@ export function useQueryStream({ setTurns, setConversations, showToast }: UseQue
     }
   }
 
-  return { isLoading, isStreaming, streamQuery, stop }
+  return { isLoading, isStreaming, progress, streamQuery, stop }
 }

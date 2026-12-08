@@ -17,6 +17,7 @@ import httpx
 
 from app.core.config import settings
 from app.core.http import llm_http_timeout
+from app.core.request_metrics import count_call
 
 logger = logging.getLogger(__name__)
 
@@ -49,6 +50,7 @@ def build_default_generate() -> GenerateCallback | None:
                 str(settings.llm.mode),
             )
             timeout = settings.timeouts.llm_request_seconds
+            count_call("synthesis")
             chunks: list[str] = []
             stream_status: int | None = None
             # Use streaming under the hood so intermediate chunks keep proxy connection alive
@@ -153,6 +155,7 @@ def build_default_stream_generate() -> StreamGenerateCallback | None:
                 str(settings.llm.mode),
             )
             timeout = settings.timeouts.llm_request_seconds
+            count_call("synthesis")
             async with httpx.AsyncClient(timeout=llm_http_timeout(timeout)) as client:
                 async with client.stream(
                     "POST",

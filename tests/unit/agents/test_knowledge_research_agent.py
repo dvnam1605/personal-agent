@@ -496,3 +496,73 @@ class TestKnowledgeToolEdgeCases:
         assert via_invoke.success is True
         assert via_invoke.output is not None
         assert via_invoke.output["total"] == 0
+
+
+async def test_retrieval_tool_searches_as_the_calling_user() -> None:
+    """The tool passes the caller as requester, so their own documents are searched."""
+    seen: list[RetrievalQuery] = []
+
+    class _Recording(_FixedHybrid):
+        async def retrieve(self, query: RetrievalQuery) -> list[RetrievedChunk]:
+            seen.append(query)
+            return self.chunks
+
+    tools = RetrievalTools(RetrievalPipeline(_Recording([_chunk("c1")]), _FakeProvider()))
+    call = ToolInput(tool_name="retrieval.retrieve", arguments={"query": "nội dung c1"})
+    user = "0b6f3c1e-7a52-4d0c-9d0e-2f6f1c8f9a11"
+    await tools.execute(
+        call, ToolContext(run_id="r", user_id=user, agent_name="KnowledgeResearchAgent")
+    )
+    await tools.execute(call, _context())
+    assert seen[0].requester_id == user and seen[0].top_k_dense == 50
+    assert seen[1].requester_id is None  # not a UUID: shared documents only
+
+
+async def test_retrieve_prepares_the_evidence_text_the_model_reads() -> None:
+    """Every evidence item stays visible within the budget, inside closed markers."""
+    from app.agents.specialist.react import _summarize_output
+    from app.tools.knowledge import RETRIEVAL_OBSERVATION_CHARS
+
+    chunks = [_chunk(f"c{i}", content=f"NỘI DUNG {i} " + "x" * 4000) for i in range(4)]
+    result = await RetrievalTools(_pipeline(chunks)).execute(
+        ToolInput(tool_name="retrieval.retrieve", arguments={"query": "nội dung"}), _context()
+    )
+    assert result.output is not None
+    observation = result.output["observation"]
+    assert len(observation) <= RETRIEVAL_OBSERVATION_CHARS
+    assert all(f"NỘI DUNG {i}" in observation for i in range(4))
+    assert observation.count("<retrieved_document") == observation.count("</retrieved_document>")
+    seen = _summarize_output(result.output, limit=500, prepared_limit=RETRIEVAL_OBSERVATION_CHARS)
+    assert seen == observation.strip()
+    assert len(_summarize_output({"big": "y" * 5000}, limit=500, prepared_limit=9000)) == 501
+
+
+async def test_retrieval_tools_follow_the_knowledge_route_when_given_one() -> None:
+    """Numbers and names are resolved by the route, not by the vector search alone."""
+    from app.services.retrieval.answer.synthesis import SynthesisResult
+
+    planned: list[RetrievalQuery] = []
+
+    class _Recording(_FixedHybrid):
+        async def retrieve(self, query: RetrievalQuery) -> list[RetrievedChunk]:
+            planned.append(query)
+            return self.chunks
+
+    class _Router:
+        async def answer_knowledge(self, query: str, user_id: str) -> SynthesisResult:
+            return SynthesisResult(answer=f"routed:{query}", citations=[])
+
+        async def plan_knowledge_search(self, query: str, user_id: str) -> RetrievalQuery:
+            return RetrievalQuery(original_query=query, search_query=query, document_ids=["d87"])
+
+    tools = RetrievalTools(
+        RetrievalPipeline(_Recording([_chunk("c1")]), _FakeProvider()), _Router()
+    )
+    answer = await tools.execute(
+        ToolInput(tool_name="retrieval.synthesize", arguments={"query": "QĐ 87"}), _context()
+    )
+    assert answer.output is not None and answer.output["answer"] == "routed:QĐ 87"
+    await tools.execute(
+        ToolInput(tool_name="retrieval.retrieve", arguments={"query": "QĐ 87"}), _context()
+    )
+    assert planned[-1].document_ids == ["d87"]
