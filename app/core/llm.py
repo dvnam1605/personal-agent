@@ -59,6 +59,23 @@ async def llm_text(
     return content.strip() or None
 
 
+def _frame_text(data: str) -> str | None:
+    """The text of one stream frame, or None for a frame that carries none.
+
+    Gateways send frames without text (role, usage, keep-alive) and now and then a
+    frame of another shape; such a frame is skipped so it cannot end the stream.
+    """
+    try:
+        frame = json.loads(data)
+    except ValueError:
+        return None
+    choices = frame.get("choices") if isinstance(frame, dict) else None
+    choice = choices[0] if isinstance(choices, list) and choices else None
+    delta = choice.get("delta") if isinstance(choice, dict) else None
+    content = delta.get("content") if isinstance(delta, dict) else None
+    return content if isinstance(content, str) else None
+
+
 async def llm_text_stream(
     system: str, user: str, *, timeout: float, temperature: float = 0.2
 ) -> AsyncGenerator[str, None]:
@@ -96,11 +113,7 @@ async def llm_text_stream(
                     continue
                 if data == "[DONE]":
                     break
-                try:
-                    choices = json.loads(data).get("choices") or []
-                except ValueError:
-                    continue
-                delta = choices[0].get("delta", {}).get("content") if choices else None
+                delta = _frame_text(data)
                 if delta:
                     yield delta
 

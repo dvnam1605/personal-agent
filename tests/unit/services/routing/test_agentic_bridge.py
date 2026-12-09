@@ -257,3 +257,26 @@ def test_every_run_gets_its_own_budget_clock_and_shares_the_tool_executor() -> N
     second = agentic_bridge._default_builder()
     assert first._budget_manager is not second._budget_manager
     assert agentic_bridge._executor is executor
+
+
+async def test_bracketed_numbers_that_are_not_citations_stay_as_written() -> None:
+    result = await _run(
+        {
+            "status": "completed",
+            "plan": LOOKUPS,
+            "task_results": {
+                "t1": {
+                    "status": "completed",
+                    "output": "Chấm dứt hợp đồng [1].",
+                    "citations": [{"evidence_id": "a", "document_id": "d80"}],
+                },
+                "t2": {
+                    "status": "completed",
+                    "output": "Phần tử [0] và mục [7] của bảng, theo quyết định [1].",
+                    "citations": [{"evidence_id": "b", "document_id": "d87"}],
+                },
+            },
+        },
+    )
+
+    assert "Phần tử [0] và mục [7] của bảng, theo quyết định [2]." in result.message

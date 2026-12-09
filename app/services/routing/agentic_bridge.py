@@ -25,6 +25,7 @@ import asyncio
 import logging
 import re
 from collections.abc import Callable
+from functools import partial
 from typing import Any
 
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -185,10 +186,20 @@ def _task_outputs(
         cited = [c for c in result.get("citations") or [] if isinstance(c, dict)]
         offset = len(citations)
         if cited and offset:
-            text = _BADGE.sub(lambda m, shift=offset: f"[{int(m.group(1)) + shift}]", text)
+            text = _BADGE.sub(partial(_shifted, count=len(cited), shift=offset), text)
         citations.extend(cited)
         out.append((names.get(task_id, task_id), str(result.get("status") or ""), text))
     return out, citations
+
+
+def _shifted(badge: re.Match[str], count: int, shift: int) -> str:
+    """The badge moved by ``shift`` when it numbers one of the task's ``count`` citations.
+
+    A bracketed number outside that range (``[0]``, an array index, a year) is text,
+    not a citation, and stays as written.
+    """
+    number = int(badge.group(1))
+    return f"[{number + shift}]" if 1 <= number <= count else badge.group(0)
 
 
 def _independent_tasks(state: dict[str, Any]) -> bool:
