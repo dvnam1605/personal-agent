@@ -184,3 +184,17 @@ def test_punctuation_around_a_name_does_not_hide_it() -> None:
 
     assert named is not None and named["name"] == "Senior Data Engineer"
     assert memory.recall("vị trí Senior Data Engineer, lương bao nhiêu?") is not None
+
+
+def test_the_words_of_an_ordinary_section_head_recall_nothing() -> None:
+    memory = ConversationMemory()
+    memory.note(
+        "communication",
+        "**Yêu cầu công việc**\n- Thông tin chi tiết\n- **Senior Backend Engineer SearchApi**",
+        None,
+    )
+
+    assert memory.recall("yêu cầu công việc của vị trí kế toán theo quy chế là gì") is None
+    assert memory.recall("thông tin chi tiết về nghỉ phép") is None
+    named = memory.recall("kể thêm về senior backend engineer")
+    assert named is not None and named["name"].startswith("Senior Backend")

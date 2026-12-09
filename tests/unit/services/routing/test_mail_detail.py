@@ -467,3 +467,17 @@ def test_only_the_real_site_gets_its_public_path() -> None:
     )
     lookalike = "https://evil-linkedin.com/comm/jobs/view/1/"
     assert anonymous_link(lookalike) == lookalike
+
+
+def test_the_fallback_answer_shows_anonymous_links() -> None:
+    from app.services.routing.query.mail.detail import MailDetail, fallback_mail_detail
+
+    detail = MailDetail(
+        message={"subject": "Việc làm", "from": "LinkedIn", "when": "hôm nay"},
+        body="Xem https://www.linkedin.com/comm/jobs/view/123/?trackingId=abc&midToken=xyz ngay",
+    )
+
+    text = fallback_mail_detail(detail)
+
+    assert "https://www.linkedin.com/jobs/view/123/" in text
+    assert "trackingId" not in text and "midToken" not in text

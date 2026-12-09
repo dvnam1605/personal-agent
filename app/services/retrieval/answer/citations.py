@@ -8,7 +8,7 @@ footnote number in order of first use; labels that are not in the bundle
 inline ``[n]`` badges always match the returned citation list. Legacy 32-hex
 ids are still accepted for older prompts and tools. A bracket that opens with
 labels and then describes the source (``[E7, Hướng dẫn …, phần 3]``) cites
-those labels; the description is dropped. A bracket with no label that describes
+every label in it (``[E1, E2 và E3]`` cites three); the description is dropped. A bracket with no label that describes
 its source (``[Theo phần "…" của tài liệu …, trang 14-15]``) is a citation only
 when the quoted section and the pages single out one evidence unit.
 """
@@ -26,6 +26,7 @@ CITATION_BRACKET_RE = re.compile(
 _TOKEN_RE = re.compile(_TOKEN)
 _LABEL = r"E\d{1,3}"
 _LED_BRACKET_RE = re.compile(rf"\[\s*({_LABEL}(?:\s*[,;]\s*{_LABEL})*)\s*[,;:–—-]\s*[^\[\]]*\]")
+_LABEL_RE = re.compile(rf"\b{_LABEL}\b")
 _ORPHAN_HEX_RE = re.compile(r"\b[0-9a-fA-F]{32}\b")
 _DESCRIBED_RE = re.compile(r"\[\s*Theo\s[^\[\]]{5,300}\]", re.IGNORECASE)
 _ANY_BRACKET_RE = re.compile(r"\[[^\[\]]{1,700}\]")
@@ -42,8 +43,9 @@ def _labels_only(bracket: str) -> str:
     """A label-led bracket reduced to its labels; a plain citation or other text unchanged."""
     if CITATION_BRACKET_RE.fullmatch(bracket):
         return bracket
-    led = _LED_BRACKET_RE.fullmatch(bracket)
-    return f"[{led.group(1)}]" if led else bracket
+    if not _LED_BRACKET_RE.fullmatch(bracket):
+        return bracket
+    return f"[{', '.join(dict.fromkeys(_LABEL_RE.findall(bracket)))}]"
 
 
 def _unit_pages(item: Evidence) -> tuple[int, int] | None:

@@ -278,3 +278,41 @@ async def test_a_short_item_is_still_put_into_the_request(monkeypatch: pytest.Mo
 
     assert reading is not None
     assert reading.question == 'nói rõ hơn về ý 2: "API / SQL"'
+
+
+def test_a_weekday_after_a_list_word_is_not_an_item() -> None:
+    from app.services.routing.query.turn_reading import pointed_item
+
+    assert pointed_item("tin thứ sáu có gì", LONG_HISTORY) is None
+    assert pointed_item("bài thứ năm tuần này", LONG_HISTORY) is None
+    assert pointed_item("nói rõ ý thứ bảy", LONG_HISTORY) is not None
+
+
+def test_an_item_past_the_history_cut_is_read_from_the_full_answer() -> None:
+    from app.services.routing.query.turn_reading import pointed_item
+
+    cut = LONG_ANSWER[: LONG_ANSWER.index("7.")]
+    history = [
+        LONG_HISTORY[0],
+        {"role": "assistant", "content": cut, "full": LONG_ANSWER, "source": "knowledge_research"},
+    ]
+
+    item = pointed_item("nói rõ hơn về ý 7", history)
+
+    assert item is not None and item[0] == 7
+    assert pointed_item("nói rõ hơn về ý 7", [history[0], {**history[1], "full": ""}]) is None
+
+
+def test_the_last_item_is_the_last_line_when_an_answer_holds_two_lists() -> None:
+    from app.services.routing.query.turn_reading import pointed_item
+
+    history = [
+        {"role": "user", "content": "So sánh"},
+        {
+            "role": "assistant",
+            "content": "Ưu điểm:\n1. Nhanh\n2. Rẻ\n3. Gọn\n\nNhược điểm:\n1. Khó cài\n2. Ít tài liệu",
+        },
+    ]
+
+    assert pointed_item("giải thích mục cuối", history) == (2, "Ít tài liệu")
+    assert pointed_item("giải thích mục đầu tiên", history) == (1, "Nhanh")

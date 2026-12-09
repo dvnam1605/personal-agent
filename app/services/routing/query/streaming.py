@@ -368,7 +368,10 @@ class StreamMixin(SpecialistMixin):
                         result = await work
                     finally:
                         if not work.done():
+                            # The handler shares this request's database session; it
+                            # must have stopped before the cleanup below uses it.
                             work.cancel()
+                            await asyncio.gather(work, return_exceptions=True)
             await self._remember_pending(session, conversation_id, user_id, result)
             turn_data = result.data
             async for item in _stream_result(result, "".join(shown)):

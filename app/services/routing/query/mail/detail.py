@@ -459,7 +459,7 @@ def fallback_mail_detail(detail: MailDetail) -> str:
         f"**{message.get('subject')}**",
         f"Từ: {message.get('from')} · {message.get('when')}",
         "",
-        detail.body[:BODY_CHARS].strip() or "(Email không có nội dung văn bản.)",
+        _anonymous_text(detail.body[:BODY_CHARS]).strip() or "(Email không có nội dung văn bản.)",
     ]
     if detail.pages:
         lines += ["", "Các trang được dẫn tới:"]

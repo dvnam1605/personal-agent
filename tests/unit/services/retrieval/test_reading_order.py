@@ -163,3 +163,13 @@ def test_footnotes_are_numbered_in_reading_order_whatever_their_form() -> None:
 
     assert text == "Chạy lệnh [1]. Trước đó mở cmd [2]."
     assert numberer.cited_ids == [office.evidence_id, bundle.items[0].evidence_id]
+
+
+def test_a_label_led_bracket_cites_every_label_it_names() -> None:
+    from app.services.retrieval.answer.citations import _labels_only
+
+    assert _labels_only("[E1, E2 và E3]") == "[E1, E2, E3]"
+    assert _labels_only("[E1-E3]") == "[E1, E3]"
+    assert _labels_only("[E7, Hướng dẫn cài đặt, phần 3]") == "[E7]"
+    assert _labels_only("[E3, E1]") == "[E3, E1]"
+    assert _labels_only("[xem phụ lục]") == "[xem phụ lục]"

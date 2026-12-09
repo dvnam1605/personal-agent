@@ -64,6 +64,7 @@ from app.services.retrieval.answer.synthesis_llm import (
 from app.services.retrieval.evidence.packing import in_reading_order
 
 __all__ = [
+    "LLM_DOWN_NOTE",
     "AnswerSynthesizer",
     "GenerateCallback",
     "PromptAnswerSynthesizer",
@@ -205,7 +206,7 @@ class PromptAnswerSynthesizer:
             logger.error("synthesis_generate_failed error=%s", gen_err)
             citations = _fallback_citations(ranked)
             return SynthesisResult(
-                answer=_LLM_DOWN_NOTE,
+                answer=LLM_DOWN_NOTE,
                 citations=citations,
                 status=SufficiencyStatus.PARTIAL if citations else SufficiencyStatus.INSUFFICIENT,
                 retrieval_trace_id=bundle.retrieval_trace_id,
@@ -367,7 +368,7 @@ class PromptAnswerSynthesizer:
             status = SufficiencyStatus.PARTIAL
             yield {
                 "type": "token",
-                "delta": _INTERRUPTED_NOTE if emitted_any else _LLM_DOWN_NOTE + "\n",
+                "delta": _INTERRUPTED_NOTE if emitted_any else LLM_DOWN_NOTE + "\n",
             }
 
         citations = (
@@ -449,7 +450,7 @@ def _grounded_status(status: SufficiencyStatus, grounding: GroundingReport) -> S
     return status
 
 
-_LLM_DOWN_NOTE = (
+LLM_DOWN_NOTE = (
     "⚠️ Không thể kết nối đến mô hình AI để tạo tóm tắt chi tiết. "
     "Dưới đây là các tài liệu liên quan được trích xuất từ kho tri thức:"
 )

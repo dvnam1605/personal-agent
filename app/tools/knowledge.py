@@ -317,7 +317,9 @@ class RetrievalTools:
             args.get("top_k"), RETRIEVAL_TOP_K_DEFAULT, RETRIEVAL_TOP_K_MAX, "top_k"
         )
         planned = (
-            await self._router.plan_knowledge_search(query, user_id)
+            (await self._router.plan_knowledge_search(query, user_id)).model_copy(
+                update={"limit": top_k}
+            )
             if self._router is not None
             else _retrieval_query(query, top_k, user_id)
         )

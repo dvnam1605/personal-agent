@@ -38,6 +38,7 @@ _RAG_MAX_SCOPED_DOCUMENTS = 8
 
 # Longest stored turn fed back into follow-up rewriting and triage (prompts cut further).
 _HISTORY_CHARS = 4000
+_LAST_ANSWER_CHARS = 40_000
 
 # Per-request follow-up scope: (documents the previous answer cited, the line pointed at).
 _FOLLOWUP_SCOPE: ContextVar[tuple[list[str], str] | None] = ContextVar(
@@ -226,6 +227,8 @@ class FollowupMixin(OrchestratorBase):
 
         An answer also carries ``source``: the domains of the run that produced it, so
         a later turn can be read knowing whether it follows mail, documents or calendar.
+        The latest answer also keeps its ``full`` text, which a turn pointing at one of
+        its numbered items is resolved against.
         """
         if not conversation_id:
             return []
@@ -244,7 +247,7 @@ class FollowupMixin(OrchestratorBase):
             async with session.begin_nested():
                 res = await session.execute(stmt)
                 rows = list(reversed(res.all()))
-            return [
+            history = [
                 {
                     "role": message.role,
                     "content": message.content[:_HISTORY_CHARS],
@@ -252,6 +255,11 @@ class FollowupMixin(OrchestratorBase):
                 }
                 for message, domains in rows
             ]
+            for turn, (message, _domains) in zip(reversed(history), reversed(rows), strict=True):
+                if message.role == "assistant":
+                    turn["full"] = message.content[:_LAST_ANSWER_CHARS]
+                    break
+            return history
         except Exception:  # noqa: BLE001 - a turn without history is still answerable
             logger.warning("load_conversation_history_failed", exc_info=True)
             return []

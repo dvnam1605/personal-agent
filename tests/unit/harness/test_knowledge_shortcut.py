@@ -92,3 +92,14 @@ async def test_other_agents_and_dependent_tasks_go_straight_to_the_specialist() 
         out = await execute(payload)
         assert out["task_results"]["t1"]["output"] == "specialist"
     assert tool.calls == []
+
+
+async def test_an_uncited_answer_or_a_model_outage_note_goes_to_the_specialist() -> None:
+    from app.services.retrieval.answer.synthesis import LLM_DOWN_NOTE
+
+    for tool in (
+        _Tool({"answer": "Có lẽ là bà Hương.", "status": "PARTIAL", "citations": []}),
+        _Tool({"answer": LLM_DOWN_NOTE, "status": "PARTIAL", "citations": [{"evidence_id": "a"}]}),
+    ):
+        out = await knowledge_first_executor(_specialist, tool, agent_name=AGENT)(_payload())
+        assert out["task_results"]["t1"]["output"] == "specialist"

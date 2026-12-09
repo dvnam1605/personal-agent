@@ -15,10 +15,21 @@ import asyncio
 import json
 import logging
 import time
-from dataclasses import dataclass, field
 
 from app.agents.specialist.guard import RepeatToolGuard, normalize_arguments
 from app.agents.specialist.protocols import ChatBackend, ToolExecutor
+from app.agents.specialist.react_support import (
+    PREPARED_OBSERVATION_KEY as PREPARED_OBSERVATION_KEY,
+)
+from app.agents.specialist.react_support import (
+    STOP_SUMMARIES,
+    TurnSignature,
+    _RunState,
+    _summarize_output,
+    _tool_message,
+    _with_call_ids,
+)
+from app.agents.specialist.react_support import ModeSelector as ModeSelector
 from app.agents.specialist.report import (
     ACCOUNT_NOT_CONNECTED_ERROR,
     ACCOUNT_NOT_CONNECTED_SUMMARY,
@@ -58,77 +69,6 @@ from app.services.retrieval.answer.injection_boundary import wrap_untrusted_tool
 from app.tools.registry import ToolRegistryView
 
 logger = logging.getLogger(__name__)
-
-# One turn signature: per-call (tool, canonical args, success) tuples.
-TurnSignature = tuple[tuple[str, str, bool], ...]
-
-
-@dataclass
-class _RunState:
-    """Mutable per-activation progress, owned by run() (timeout-safe)."""
-
-    usage: BudgetUsage = field(default_factory=BudgetUsage)
-    steps: list[ReActTraceStep] = field(default_factory=list)
-    escalated: bool = False
-    circuit_broken: bool = False
-    turn_signature_counts: dict[TurnSignature, int] = field(default_factory=dict)
-
-
-class ModeSelector:
-    """Resolve DIRECT vs BOUNDED_REACT (spec P11-06)."""
-
-    @staticmethod
-    def select(task: SpecialistTask, agent: AgentDefinition) -> ExecutionMode:
-        """Explicit task mode wins; otherwise the agent declaration default applies."""
-        if task.mode is not None:
-            return task.mode
-        return agent.default_execution_mode
-
-
-PREPARED_OBSERVATION_KEY = "observation"
-
-
-def _summarize_output(output: object, *, limit: int, prepared_limit: int | None = None) -> str:
-    """Render a tool output as a bounded observation string.
-
-    A tool whose result is long text (retrieved evidence) puts the text the model
-    should read under ``observation`` and bounds it itself; that text is used as is,
-    up to ``prepared_limit``. Cutting the JSON of such a result at ``limit`` kept
-    only the first item's metadata and none of the evidence.
-    """
-    if output is None:
-        return ""
-    if isinstance(output, dict) and isinstance(output.get(PREPARED_OBSERVATION_KEY), str):
-        text = output[PREPARED_OBSERVATION_KEY].strip()
-        cap = prepared_limit or limit
-        return text if len(text) <= cap else text[:cap] + "…"
-    if isinstance(output, str):
-        text = output
-    else:
-        try:
-            text = json.dumps(output, ensure_ascii=False, sort_keys=True, default=str)
-        except (TypeError, ValueError):
-            text = str(output)
-    text = text.strip()
-    if len(text) > limit:
-        return text[:limit] + "…"
-    return text
-
-
-def _with_call_ids(turn: AssistantTurn, iteration: int) -> AssistantTurn:
-    """Give every tool call an id so its result can be paired with it in the transcript."""
-    if all(call.call_id for call in turn.tool_calls):
-        return turn
-    calls = [
-        call if call.call_id else call.model_copy(update={"call_id": f"call_{iteration}_{index}"})
-        for index, call in enumerate(turn.tool_calls)
-    ]
-    return turn.model_copy(update={"tool_calls": calls})
-
-
-def _tool_message(call: ToolCallRequest, observation: str) -> ChatMessage:
-    """The tool result answering ``call``, linked by its call id."""
-    return ChatMessage(role="tool", content=observation, tool_call_id=call.call_id)
 
 
 class SpecialistRunner:
@@ -658,15 +598,7 @@ class SpecialistRunner:
 
     @staticmethod
     def _stop_summary(stop: StopReason) -> str:
-        return {
-            StopReason.MAX_STEPS: "ReAct step budget exhausted.",
-            StopReason.MAX_TOOL_CALLS: "Tool call budget exhausted.",
-            StopReason.BUDGET: "Execution budget exhausted.",
-            StopReason.TIMEOUT: "Specialist execution timed out.",
-            StopReason.NO_PROGRESS: "No progress detected.",
-            StopReason.POLICY: "Stopped by execution policy.",
-            StopReason.SUCCESS: "Completed.",
-        }[stop]
+        return STOP_SUMMARIES[stop]
 
     def _report_from_text(self, text: str) -> SpecialistReport:
         summary = text.strip() or "Specialist completed without tool calls."

@@ -6,8 +6,8 @@ call, checks that the evidence is sufficient and returns citations; a ReAct spec
 spends two calls (pick the tool, then write) and loses the citations. So the task is
 first put to that route through the read-only ``retrieval.synthesize`` tool, and the
 specialist runs only when the route cannot answer: no internal evidence
-(the task may need the web or Drive), a failed tool call, or a task that builds on
-earlier results.
+(the task may need the web or Drive), an answer without citations, a failed tool or
+model call, or a task that builds on earlier results.
 """
 
 from __future__ import annotations
@@ -19,6 +19,7 @@ from typing import Any
 from app.domain.models.platform.tool import ToolContext, ToolInput, ToolResult
 from app.domain.models.retrieval.sufficiency import SufficiencyStatus
 from app.harness.supervisor.channels import TaskDispatchChannel
+from app.services.retrieval.answer.synthesis import LLM_DOWN_NOTE
 
 logger = logging.getLogger(__name__)
 
@@ -64,7 +65,10 @@ async def _direct_answer(
         return None
     output = result.output if result.success and isinstance(result.output, dict) else {}
     answer = str(output.get("answer") or "").strip()
+    citations = list(output.get("citations") or [])
     if not answer or output.get("status") == SufficiencyStatus.INSUFFICIENT.value:
+        return None
+    if not citations or answer.startswith(LLM_DOWN_NOTE):
         return None
     return {
         "task_results": {
@@ -73,7 +77,7 @@ async def _direct_answer(
                 "status": "completed",
                 "success": True,
                 "missing_context": [],
-                "citations": list(output.get("citations") or []),
+                "citations": citations,
                 "grounded": True,
             }
         },

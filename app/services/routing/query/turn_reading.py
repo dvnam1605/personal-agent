@@ -37,11 +37,15 @@ _ORDINALS = {
 }  # fmt: skip
 # Words for a part of a list. "tin 5", "bài 3", "câu 2" may name something else, so
 # those count only with "thứ" or "đầu"/"cuối"; a spelled-out number always needs "thứ".
+# "thứ hai" … "thứ bảy" are also weekdays: "tin thứ sáu" is Friday's news, and after
+# any part word an ordinal followed by a word of time is a day, not an item.
 _PART = r"(?:y|muc|diem|phan|buoc|cai|vi tri|lua chon|phuong an)"
+_COUNTED = r"(?:y|muc|diem|phan|buoc|cai|vi tri|lua chon|phuong an|bai|cau)"
 _PART_OR_THING = r"(?:y|muc|diem|phan|buoc|cai|vi tri|lua chon|phuong an|tin|bai|cau)"
+_NOT_A_DAY = r"(?!\s+(?:tuan|nay|toi|vua|truoc|sau|hom|ngay|sang|chieu|toi)\b)"
 _POINTER = re.compile(
     rf"\b{_PART}\s+(?:so\s+)?(?P<plain>\d{{1,2}})\b"
-    rf"|\b{_PART_OR_THING}\s+thu\s+(?P<ordinal>\d{{1,2}}|" + "|".join(_ORDINALS) + r")\b"
+    rf"|\b{_COUNTED}\s+thu\s+(?P<ordinal>\d{{1,2}}|" + "|".join(_ORDINALS) + rf")\b{_NOT_A_DAY}"
     rf"|\b{_PART_OR_THING}\s+(?P<edge>dau tien|dau|cuoi cung|cuoi)\b"
 )
 # A pointer turn says little besides the pointer; more words of its own mean a new topic.
@@ -179,30 +183,34 @@ def pointed_item(query: str, history: list[dict[str, str]]) -> tuple[int, str] |
 
     folded = unaccent_vietnamese(query).lower()
     pointer = _POINTER.search(folded)
-    answer = next((m.get("content", "") for m in reversed(history) if m.get("role") != "user"), "")
+    last = next((m for m in reversed(history) if m.get("role") != "user"), {})
+    answer = last.get("full") or last.get("content", "")
     if pointer is None or not answer:
         return None
     lines = answer.splitlines()
-    numbers = [int(head.group(1)) for line in lines if (head := _ITEM_LINE.match(line))]
-    if not numbers or _brings_its_own_topic(folded, answer):
+    heads = [
+        (index, int(head.group(1)), head.group(2))
+        for index, line in enumerate(lines)
+        if (head := _ITEM_LINE.match(line))
+    ]
+    if not heads or _brings_its_own_topic(folded, answer):
         return None
     if edge := pointer.group("edge"):
-        number = numbers[0] if edge.startswith("dau") else numbers[-1]
+        found = heads[0] if edge.startswith("dau") else heads[-1]
     else:
         named = pointer.group("plain") or pointer.group("ordinal")
         number = int(named) if named.isdigit() else _ORDINALS[named]
-    for index, line in enumerate(lines):
-        head = _ITEM_LINE.match(line)
-        if head is None or int(head.group(1)) != number:
-            continue
-        body: list[str] = [head.group(2)]
-        for following in lines[index + 1 :]:
-            if _ITEM_LINE.match(following) or following.lstrip().startswith("#"):
-                break
-            body.append(following.strip())
-        text = " ".join(part.strip("*_ ") for part in body if part.strip("*_ "))
-        return number, text[:_ITEM_CHARS]
-    return None
+        found = next((head for head in heads if head[1] == number), None)
+    if found is None:
+        return None
+    index, number, first_line = found
+    body: list[str] = [first_line]
+    for following in lines[index + 1 :]:
+        if _ITEM_LINE.match(following) or following.lstrip().startswith("#"):
+            break
+        body.append(following.strip())
+    text = " ".join(part.strip("*_ ") for part in body if part.strip("*_ "))
+    return number, text[:_ITEM_CHARS]
 
 
 def _brings_its_own_topic(folded_query: str, answer: str) -> bool:

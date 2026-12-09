@@ -36,6 +36,15 @@ _NAME_CHARS = 90
 _DIGEST_ITEMS = 25
 _RECALL_WORDS = 2
 _RECALL_SHARE = 0.75
+# Words of section heads every answer has ("Yêu cầu công việc", "Thông tin chi tiết");
+# a request sharing only these with an item does not name that item.
+_COMMON_WORDS = frozenset(
+    "yeu cau cong viec mo quyen loi thong tin chi tiet noi dung dia diem thoi gian tong quan "
+    "luu quan trong cac nhung cua cho voi trong ngoai theo duoc khong phai nay kia mot hai "
+    "ket qua tom tat danh sach muc phan buoc cach thuc hien dieu kien doi tuong ly do muc "
+    "tieu ghi chu ket luan gioi thieu lien quan khac chung chinh them moi nhat hien tai "
+    "email thu tai lieu van ban lich hop nguoi gui nhan ngay thang nam tuan".split()
+)
 
 # Domains a remembered item can come from, and how they are named to the model.
 SOURCES = {
@@ -132,14 +141,19 @@ class ConversationMemory:
     def recall(self, query: str) -> dict[str, str] | None:
         """The remembered item a request names, if it names one.
 
-        An item is named when the request holds most of its words (at least two): a
-        title is rarely repeated by accident, while single shared words mean nothing.
+        An item is named when the request holds most of its distinctive words (at
+        least two): a title is rarely repeated by accident, while single shared words
+        and the words of ordinary section heads mean nothing.
         The item sharing the most words wins.
         """
         words = set(re.findall(r"\w+", _fold(query)))
         best: tuple[int, dict[str, str]] | None = None
         for item in self.items:
-            name = {word for word in re.findall(r"\w+", _fold(item["name"])) if len(word) >= 3}
+            name = {
+                word
+                for word in re.findall(r"\w+", _fold(item["name"]))
+                if len(word) >= 3 and word not in _COMMON_WORDS
+            }
             shared = len(name & words)
             if shared >= _RECALL_WORDS and shared >= _RECALL_SHARE * len(name):
                 if best is None or shared > best[0]:
