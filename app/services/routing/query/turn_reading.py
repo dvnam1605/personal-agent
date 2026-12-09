@@ -32,13 +32,25 @@ _TIMEOUT_SECONDS = 10.0
 _ITEM_CHARS = 600
 _ITEM_IN_QUESTION_CHARS = 260
 _ORDINALS = {
-    "nhat": 1, "dau tien": 1, "hai": 2, "ba": 3, "tu": 4, "bon": 4, "nam": 5,
+    "nhat": 1, "hai": 2, "ba": 3, "tu": 4, "bon": 4, "nam": 5,
     "sau": 6, "bay": 7, "tam": 8, "chin": 9, "muoi": 10,
 }  # fmt: skip
-# "ý 7", "mục số 3", "điểm thứ hai": a spelled-out number counts only after "thứ".
+# Words for a part of a list. "tin 5", "bài 3", "câu 2" may name something else, so
+# those count only with "thứ" or "đầu"/"cuối"; a spelled-out number always needs "thứ".
+_PART = r"(?:y|muc|diem|phan|buoc|cai|vi tri|lua chon|phuong an)"
+_PART_OR_THING = r"(?:y|muc|diem|phan|buoc|cai|vi tri|lua chon|phuong an|tin|bai|cau)"
 _POINTER = re.compile(
-    r"\b(?:y|muc|diem|phan|buoc|cau|so|cai|tin|bai|vi tri|lua chon)\s+"
-    r"(?:(?:thu\s+|so\s+)?(\d{1,2})|thu\s+(" + "|".join(_ORDINALS) + r"))\b"
+    rf"\b{_PART}\s+(?:so\s+)?(?P<plain>\d{{1,2}})\b"
+    rf"|\b{_PART_OR_THING}\s+thu\s+(?P<ordinal>\d{{1,2}}|" + "|".join(_ORDINALS) + r")\b"
+    rf"|\b{_PART_OR_THING}\s+(?P<edge>dau tien|dau|cuoi cung|cuoi)\b"
+)
+# A pointer turn says little besides the pointer; more words of its own mean a new topic.
+_OWN_TOPIC_WORDS = 3
+_REQUEST_WORDS = frozenset(
+    "noi ro hon ve giai thich them chi tiet cu the cho toi minh di nhe nha thi sao con la gi "
+    "nhu the nao hay giup voi trinh bay phan tich mo ta ke lai xem biet duoc khong va cua o "
+    "tren vua roi truoc do nay kia ay trong cau tra loi danh sach neu day du hoi ve cai thu so "
+    "y muc diem phan buoc vi tri lua chon phuong an tin bai dau tien cuoi cung ban anh chi em".split()
 )
 _ITEM_LINE = re.compile(r"^\s{0,3}(?:#{1,6}\s*)?[*_]{0,2}(\d{1,2})[.)]\s+(.*\S)")
 _ORIGIN_WORDS = 2
@@ -165,12 +177,20 @@ def pointed_item(query: str, history: list[dict[str, str]]) -> tuple[int, str] |
     """
     from app.core.text import unaccent_vietnamese
 
-    pointer = _POINTER.search(unaccent_vietnamese(query).lower())
+    folded = unaccent_vietnamese(query).lower()
+    pointer = _POINTER.search(folded)
     answer = next((m.get("content", "") for m in reversed(history) if m.get("role") != "user"), "")
     if pointer is None or not answer:
         return None
-    number = int(pointer.group(1)) if pointer.group(1) else _ORDINALS[pointer.group(2)]
     lines = answer.splitlines()
+    numbers = [int(head.group(1)) for line in lines if (head := _ITEM_LINE.match(line))]
+    if not numbers or _brings_its_own_topic(folded, answer):
+        return None
+    if edge := pointer.group("edge"):
+        number = numbers[0] if edge.startswith("dau") else numbers[-1]
+    else:
+        named = pointer.group("plain") or pointer.group("ordinal")
+        number = int(named) if named.isdigit() else _ORDINALS[named]
     for index, line in enumerate(lines):
         head = _ITEM_LINE.match(line)
         if head is None or int(head.group(1)) != number:
@@ -185,6 +205,17 @@ def pointed_item(query: str, history: list[dict[str, str]]) -> tuple[int, str] |
     return None
 
 
+def _brings_its_own_topic(folded_query: str, answer: str) -> bool:
+    """Whether a turn names several things the previous answer never mentions.
+
+    "Phần 2 của quy chế chi tiêu quy định gì" has a number after "phần" but asks
+    about a document, not about the second item of the answer above it.
+    """
+    known = set(_folded(answer)) | _REQUEST_WORDS
+    own = {word for word in re.findall(r"[a-z]{2,}", folded_query) if word not in known}
+    return len(own) >= _OWN_TOPIC_WORDS
+
+
 def _with_item(reading: TurnReading, query: str, item: tuple[int, str], source: str) -> TurnReading:
     """``reading`` as a follow-up about ``item``, whose text the request must carry.
 
@@ -192,10 +223,10 @@ def _with_item(reading: TurnReading, query: str, item: tuple[int, str], source: 
     completed with the item itself, since a search for "ý 7" finds nothing.
     """
     _number, text = item
-    words = {word for word in _folded(text) if len(word) >= 4}
+    words = {word for word in _folded(text) if len(word) >= 2}
     asked = set(_folded(reading.question))
     question = reading.question
-    if len(words & asked) < min(3, len(words)):
+    if not words or len(words & asked) < min(3, len(words)):
         question = f'{query}: "{text[:_ITEM_IN_QUESTION_CHARS]}"'
     label = reading.label if reading.followup or source not in LABELS else source
     return replace(reading, followup=True, label=label, question=question)

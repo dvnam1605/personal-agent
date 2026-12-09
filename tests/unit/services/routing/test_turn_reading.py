@@ -235,3 +235,46 @@ async def test_a_turn_pointing_at_an_item_asks_about_that_item(
     assert reading.label == "knowledge_research"
     assert reading.question.startswith("nói rõ hơn về ý 7: ")
     assert "Các kỹ thuật từ nghiên cứu khoa học" in reading.question
+
+
+def test_first_and_last_items_can_be_pointed_at_without_a_number() -> None:
+    from app.services.routing.query.turn_reading import pointed_item
+
+    first = pointed_item("nói rõ hơn về ý đầu tiên", LONG_HISTORY)
+    last = pointed_item("giải thích thêm mục cuối", LONG_HISTORY)
+
+    assert first is not None and first[0] == 1
+    assert last is not None and last[0] == 8 and last[1].startswith("Hybrid retrieval")
+    assert pointed_item("tin thứ hai thì sao", LONG_HISTORY) is None  # the list has no item 2
+
+
+def test_a_new_topic_with_a_number_is_not_a_pointer() -> None:
+    from app.services.routing.query.turn_reading import pointed_item
+
+    assert pointed_item("Phần 7 của quy chế chi tiêu nội bộ quy định gì", LONG_HISTORY) is None
+    assert pointed_item("tin 7 ngày qua có gì mới", LONG_HISTORY) is None
+    assert pointed_item("bài 7 trong sách nói gì", LONG_HISTORY) is None
+    assert pointed_item("số 7 Tràng Tiền ở đâu", LONG_HISTORY) is None
+    assert pointed_item("nói rõ hơn về ý 7 đi", LONG_HISTORY) is not None
+
+
+@pytest.mark.asyncio
+async def test_a_short_item_is_still_put_into_the_request(monkeypatch: pytest.MonkeyPatch) -> None:
+    history = [
+        {"role": "user", "content": "Dùng công nghệ gì?"},
+        {
+            "role": "assistant",
+            "content": "1. RAG và LLM\n2. API / SQL",
+            "source": "knowledge_research",
+        },
+    ]
+
+    async def reply(_system: str, _user: str, **_kwargs: Any) -> str:
+        return "DOMAIN: knowledge_research\nFOLLOWUP: yes\nQUESTION: nói rõ hơn về ý 2"
+
+    monkeypatch.setattr("app.core.llm.llm_text", reply)
+
+    reading = await read_turn("nói rõ hơn về ý 2", history)
+
+    assert reading is not None
+    assert reading.question == 'nói rõ hơn về ý 2: "API / SQL"'
