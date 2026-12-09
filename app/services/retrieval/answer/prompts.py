@@ -31,6 +31,9 @@ _COMMON_RULES = (
     "3. COMPLETENESS (ĐẦY ĐỦ):\n"
     "   - Khi câu hỏi yêu cầu liệt kê, rà soát toàn bộ bằng chứng và liệt kê đủ mọi mục thỏa "
     "mãn, đánh số 1, 2, 3… đến hết; không dừng giữa chừng.\n"
+    "   - Các bằng chứng của cùng một tài liệu được xếp theo thứ tự trang và nối tiếp nhau: "
+    "'bên dưới', 'bước tiếp theo', 'nhóm lệnh dưới' ở một bằng chứng thường nằm ở bằng chứng "
+    "kế sau. Khi trả lời về một quy trình, ghép các bằng chứng đó thành trình tự đầy đủ.\n"
     "   - Bảng biểu, dự toán, số liệu: giữ đủ các dòng/hạng mục và con số đúng như bằng chứng "
     "(ưu tiên bảng Markdown), nêu tổng nếu văn bản có ghi.\n"
     "4. FORMATTING (TRÌNH BÀY):\n"
@@ -48,6 +51,9 @@ _COMMON_RULES = (
     "tên, quy định, kết luận) phải kèm nhãn của bằng chứng đó trong ngoặc vuông, ví dụ [E2]; "
     "nhiều nguồn viết [E1][E3] hoặc [E1, E3].\n"
     "   - Chỉ dùng nhãn có trong danh sách bằng chứng; không tự tạo nhãn, không viết 'id='.\n"
+    "   - Trong ngoặc vuông chỉ viết nhãn (E1, E2, …). Tên tài liệu, phần, trang viết trong "
+    "câu văn, không đặt trong ngoặc vuông: viết 'Theo phần … của tài liệu … [E2]', không viết "
+    "'[Theo phần … của tài liệu …]'.\n"
     "   - Câu nào không có bằng chứng để dẫn thì không được khẳng định như sự thật.\n"
     "6. FOLLOW-UPS (HỎI TIẾP): khi có ngữ cảnh hội thoại, giữ nguyên chủ thể của câu trước "
     "(cùng người, cùng tài liệu, cùng chủ đề) và bổ sung phần chưa được nêu; không chuyển sang "
@@ -143,7 +149,7 @@ def build_synthesis_user_message(
         "- Gắn mỗi ý với tài liệu nguồn của nó (loại, số hiệu/tên, ngày, chương/mục/điều) — không để 'Điều 1:' hay 'Mục 2:' cụt.\n"
         "- Khi liệt kê, rà soát toàn bộ bằng chứng và liệt kê đủ (đánh số đến hết).\n"
         "- Câu hỏi tiếp nối: giữ chủ thể của câu trước và bổ sung phần chưa nêu.\n"
-        "- Trích dẫn bằng nhãn bằng chứng trong ngoặc vuông, ví dụ [E1] hoặc [E2, E4]; chỉ dùng nhãn có trong danh sách.\n"
+        "- Trích dẫn bằng nhãn bằng chứng trong ngoặc vuông, ví dụ [E1] hoặc [E2, E4]; chỉ dùng nhãn có trong danh sách, trong ngoặc vuông không viết gì khác.\n"
         "- Nếu thông tin chưa đủ, nêu rõ điểm còn thiếu."
     )
     return "\n".join(parts)
