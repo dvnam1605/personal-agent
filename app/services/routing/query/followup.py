@@ -2,7 +2,10 @@
 
 A turn that points into the previous answer is rewritten into a self-contained
 question and its retrieval is scoped to the documents that answer cited; other
-follow-ups are condensed with the previous question before triage.
+follow-ups are condensed with the previous question before triage. Which specialist
+a turn belongs to is read from the conversation, not from the turn's words alone: a
+turn asking more about mail read earlier stays with mail, which the document store
+knows nothing about.
 """
 
 from __future__ import annotations
@@ -15,14 +18,20 @@ from contextvars import ContextVar
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.agents.declarations import COMMUNICATION_AGENT_NAME, KNOWLEDGE_RESEARCH_AGENT_NAME
 from app.core.request_metrics import stage
 from app.domain.enums import RouteType
 from app.domain.models.routing.route import RouteDecision
+from app.services.routing.llm_classifier import decision_from_label, needs_llm_fallback
 
 from .base import OrchestratorBase
+from .mail.detail import FOLLOWUP_MAIL_DETAIL
+from .parsing import is_communication_draft, is_communication_mutation
+from .turn_reading import TurnReading, read_turn
 
 # Records keep the orchestrator's logger name.
 logger = logging.getLogger("app.services.routing.query.orchestrator")
+
 
 # Profile-selected documents read together in one scoped RAG pass.
 _RAG_MAX_SCOPED_DOCUMENTS = 8
@@ -213,15 +222,20 @@ class FollowupMixin(OrchestratorBase):
         user_id: str,
         limit: int = 6,
     ) -> list[dict[str, str]]:
-        """The caller's own recent turns, each cut to a bounded length."""
+        """The caller's own recent turns, each cut to a bounded length.
+
+        An answer also carries ``source``: the domains of the run that produced it, so
+        a later turn can be read knowing whether it follows mail, documents or calendar.
+        """
         if not conversation_id:
             return []
         try:
-            from app.infrastructure.db.models import Conversation, Message
+            from app.infrastructure.db.models import AssistantRun, Conversation, Message
 
             stmt = (
-                select(Message)
+                select(Message, AssistantRun.domains)
                 .join(Conversation, Conversation.id == Message.conversation_id)
+                .outerjoin(AssistantRun, AssistantRun.id == Message.run_id)
                 .where(Message.conversation_id == conversation_id, Conversation.user_id == user_id)
                 .order_by(Message.created_at.desc())
                 .limit(limit)
@@ -229,8 +243,15 @@ class FollowupMixin(OrchestratorBase):
             # A savepoint, so a failed read leaves the request's transaction usable.
             async with session.begin_nested():
                 res = await session.execute(stmt)
-                msgs = list(reversed(res.scalars().all()))
-            return [{"role": m.role, "content": m.content[:_HISTORY_CHARS]} for m in msgs]
+                rows = list(reversed(res.all()))
+            return [
+                {
+                    "role": message.role,
+                    "content": message.content[:_HISTORY_CHARS],
+                    "source": ",".join(domains or []) if message.role == "assistant" else "",
+                }
+                for message, domains in rows
+            ]
         except Exception:  # noqa: BLE001 - a turn without history is still answerable
             logger.warning("load_conversation_history_failed", exc_info=True)
             return []
@@ -302,14 +323,73 @@ class FollowupMixin(OrchestratorBase):
             )
         return list(dict.fromkeys(i for i in ids if i))[:_RAG_MAX_SCOPED_DOCUMENTS]
 
+    async def _route_reading(
+        self, query: str, history: list[dict[str, str]], reading: TurnReading
+    ) -> tuple[str, RouteDecision, str | None]:
+        """Route a turn from its reading of the conversation.
+
+        A turn that stands on its own is routed by the rules; the reading only settles
+        what they leave open. A follow-up is routed as its standalone question, and
+        there the conversation wins over the rules when they name different
+        specialists: the words of a follow-up say little about where it belongs. A
+        follow-up about mail goes to the mail specialist's detail path, except for
+        drafts and mailbox changes, which keep their approval flow.
+        """
+        effective = reading.question
+        with stage("triage"):
+            rules = await asyncio.to_thread(self._triage.triage, effective, use_llm=False)
+        read = decision_from_label(effective, reading.label)
+        logger.info(
+            "turn_read_in_conversation label=%s followup=%s rules=%s standalone=%r",
+            reading.label,
+            reading.followup,
+            rules.reason_code,
+            effective[:160],
+        )
+        if not reading.followup:
+            return effective, (read if needs_llm_fallback(rules) and read else rules), None
+        writes_mail = any(
+            is_communication_draft(text) or is_communication_mutation(text)
+            for text in (query, effective)
+        )
+        if read is not None and read.target_agent == COMMUNICATION_AGENT_NAME and not writes_mail:
+            mail = read.model_copy(
+                update={
+                    "reason_code": FOLLOWUP_MAIL_DETAIL,
+                    "reasoning": "Follow-up about mail read earlier in the conversation.",
+                }
+            )
+            return effective, mail, None
+        decision = rules
+        if read is not None and (
+            needs_llm_fallback(rules)
+            or (
+                rules.route_type is RouteType.DIRECT_SPECIALIST
+                and read.route_type is RouteType.DIRECT_SPECIALIST
+                and rules.target_agent != read.target_agent
+                and not writes_mail
+            )
+        ):
+            decision = read
+        scoped = decision.target_agent == KNOWLEDGE_RESEARCH_AGENT_NAME
+        return effective, decision, (answer_anchor(query, history) or effective) if scoped else None
+
     async def _triage_in_context(
         self, query: str, history: list[dict[str, str]] | None
     ) -> tuple[str, RouteDecision, str | None]:
         """Route a turn with its conversation: resolve follow-ups, never ask twice.
 
-        A turn pointing into the previous answer becomes a standalone question; other
-        follow-ups and too-vague turns are condensed with the previous question.
+        With earlier turns, the model first reads the new turn against them (see
+        ``turn_reading``) and the route follows that reading. When the model cannot be
+        used, the older word-based resolution applies: a turn pointing into the
+        previous answer becomes a standalone question, other follow-ups and too-vague
+        turns are condensed with the previous question.
         """
+        if history:
+            with stage("followup_rewrite"):
+                reading = await read_turn(query, history)
+            if reading is not None:
+                return await self._route_reading(query, history, reading)
         effective_query = query
         anchor = answer_anchor(query, history) if history else None
         if history and anchor:

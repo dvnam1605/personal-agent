@@ -135,8 +135,12 @@ class FastTriage:
         self._skills = skill_registry or load_production_skills()
         self._classifier = classifier
 
-    def triage(self, query: str) -> RouteDecision:
-        """Route query directly to specialist, static workflow, or supervisor."""
+    def triage(self, query: str, *, use_llm: bool = True) -> RouteDecision:
+        """Route query directly to specialist, static workflow, or supervisor.
+
+        ``use_llm=False`` keeps the rules' own decision, for callers that only need to
+        know what the rules recognise.
+        """
         started = time.perf_counter()
 
         if not isinstance(query, str):
@@ -452,7 +456,7 @@ class FastTriage:
                 reason_code="AMBIGUOUS_QUERY_CLARIFICATION",
             )
 
-        if needs_llm_fallback(decision):
+        if use_llm and needs_llm_fallback(decision):
             llm_decision = classify_with_llm(normalized)
             if llm_decision is not None:
                 decision = llm_decision

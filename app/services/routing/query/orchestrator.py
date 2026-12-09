@@ -27,6 +27,7 @@ from app.domain.errors import (
 from app.domain.models.routing.route import RouteDecision
 from app.services.platform.run_persistence import RunPersistenceService
 
+from .conversation_memory import load_memory, remember_turn
 from .followup import (
     FOLLOWUP_PATTERNS,
     answer_anchor,
@@ -109,6 +110,7 @@ class QueryOrchestrator(StreamMixin):
         resumed = resume.query != query
         query = resume.query
         history = await self._load_conversation_history(session, conversation_id, user_id)
+        await load_memory(session, conversation_id, user_id)
         # A resumed request is complete on its own; it must not be re-read as a follow-up.
         effective_query, decision, anchor = await self._triage_in_context(
             query, None if resumed else history
@@ -176,6 +178,15 @@ class QueryOrchestrator(StreamMixin):
             raise
 
         await self._remember_pending(session, conversation_id, user_id, result)
+        if result.status == "completed":
+            await remember_turn(
+                session,
+                conversation_id,
+                user_id,
+                domains=[domain.value for domain in decision.domains],
+                answer=result.message or "",
+                data=result.data,
+            )
         if result.status != "needs_approval":
             await self._complete(session, run_id, started, status=RunStatus.COMPLETED)
         return result

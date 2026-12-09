@@ -25,6 +25,14 @@ from app.domain.models.routing.route import RouteDecision
 from app.services.approvals import ApprovalRequestService
 
 from .commands.routines import RoutineMixin
+from .mail.detail import (
+    FOLLOWUP_MAIL_DETAIL,
+    MailDetail,
+    PageReader,
+    answer_mail_detail,
+    gather_mail_detail,
+    wants_mail_detail,
+)
 from .mail.drafting import ask_recipients, prepare_draft, review_note
 from .mail.email_synthesis import compose_email_draft, summarize_emails
 from .models import QueryResult, QueryRouteInfo, route_info
@@ -572,6 +580,25 @@ class SpecialistMixin(RoutineMixin):
             approval_id=approval.id,
         )
 
+    # Tests replace the reader; production reads public pages only.
+    _page_reader: PageReader | None = None
+
+    async def _mail_detail(
+        self, session: AsyncSession, user_id: str, query: str, reason_code: str | None
+    ) -> MailDetail | None:
+        """One message read in full with its linked pages, when the turn asks for that.
+
+        None for an ordinary inbox request, and when no recent message matches the
+        turn; the caller then answers with the inbox summary.
+        """
+        if reason_code != FOLLOWUP_MAIL_DETAIL and not wants_mail_detail(query):
+            return None
+        from app.integrations.web_page import PublicPageReader
+
+        service = await self._communication(session, user_id)
+        reader = self._page_reader or PublicPageReader(settings.web_pages)
+        return await gather_mail_detail(service, query, reader, settings.web_pages)
+
     async def _handle_communication(
         self,
         session: AsyncSession,
@@ -580,15 +607,26 @@ class SpecialistMixin(RoutineMixin):
         run_id: str,
         route: QueryRouteInfo,
     ) -> QueryResult:
-        if is_communication_draft(query):
+        # A follow-up quotes lines of the previous answer; words in them are not a request.
+        followup = route.reason_code == FOLLOWUP_MAIL_DETAIL
+        if not followup and is_communication_draft(query):
             return await self._handle_communication_draft(session, user_id, query, run_id, route)
 
-        if is_communication_mutation(query):
+        if not followup and is_communication_mutation(query):
             return QueryResult(
                 run_id=run_id,
                 status="routed",
                 message=MAIL_MUTATION_MESSAGE,
                 route=route,
+            )
+        detail = await self._mail_detail(session, user_id, query, route.reason_code)
+        if detail is not None:
+            return QueryResult(
+                run_id=run_id,
+                status="completed",
+                message=await answer_mail_detail(query, detail),
+                route=route,
+                data=detail.data(),
             )
         gmail_query, page_size = build_gmail_search_query(query)
         service = await self._communication(session, user_id)

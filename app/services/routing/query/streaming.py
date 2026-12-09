@@ -29,6 +29,8 @@ from app.domain.errors import (
 from app.services.platform.run_persistence import RunPersistenceService
 from app.services.retrieval.answer.numbering import renumber
 
+from .conversation_memory import load_memory, remember_turn
+from .mail.detail import FOLLOWUP_MAIL_DETAIL, answer_mail_detail_stream
 from .mail.email_synthesis import summarize_emails_stream
 from .models import QueryResult, route_info
 from .parsing import (
@@ -81,6 +83,7 @@ class StreamMixin(SpecialistMixin):
             resumed = resume.query != query
             query = resume.query
             history = await self._load_conversation_history(session, conversation_id, user_id)
+            await load_memory(session, conversation_id, user_id)
         effective_query, decision, anchor = await self._triage_in_context(
             query, None if resumed else history
         )
@@ -106,6 +109,8 @@ class StreamMixin(SpecialistMixin):
         first_token_at: float | None = None
         last_token_at: float | None = None
         total_tokens: int = 0
+        spoken: list[str] = []
+        turn_data: dict[str, Any] | None = None
 
         def _sse(event: str, data: dict[str, Any]) -> str:
             return f"event: {event}\ndata: {json.dumps(data, ensure_ascii=False)}\n\n"
@@ -114,6 +119,7 @@ class StreamMixin(SpecialistMixin):
             nonlocal first_token_at, last_token_at, total_tokens
             if not delta:
                 return
+            spoken.append(delta)
             now = time.perf_counter()
             if first_token_at is None:
                 first_token_at = now
@@ -293,9 +299,27 @@ class StreamMixin(SpecialistMixin):
             if (
                 direct
                 and agent == COMMUNICATION_AGENT_NAME
-                and not is_communication_draft(effective_query)
-                and not is_communication_mutation(effective_query)
+                and (
+                    decision.reason_code == FOLLOWUP_MAIL_DETAIL
+                    or not (
+                        is_communication_draft(effective_query)
+                        or is_communication_mutation(effective_query)
+                    )
+                )
             ):
+                yield _sse("status", {"message": "Đang đọc hộp thư…"})
+                detail = await self._mail_detail(
+                    session, user_id, effective_query, decision.reason_code
+                )
+                if detail is not None:
+                    async for delta in answer_mail_detail_stream(effective_query, detail):
+                        async for item in _yield_token(delta):
+                            yield item
+                    turn_data = detail.data()
+                    yield _sse("citations", {"data": turn_data})
+                    final_status = RunStatus.COMPLETED
+                    yield _emit_done("completed")
+                    return
                 gmail_query, page_size = build_gmail_search_query(effective_query)
                 service = await self._communication(session, user_id)
                 page = await service.search_messages(gmail_query, page_size=page_size)
@@ -346,6 +370,7 @@ class StreamMixin(SpecialistMixin):
                         if not work.done():
                             work.cancel()
             await self._remember_pending(session, conversation_id, user_id, result)
+            turn_data = result.data
             async for item in _stream_result(result, "".join(shown)):
                 yield item
             final_status = (
@@ -372,6 +397,15 @@ class StreamMixin(SpecialistMixin):
             yield _sse("error", {"message": "Đã xảy ra lỗi khi xử lý yêu cầu."})
             raise
         finally:
+            if final_status == RunStatus.COMPLETED:
+                await remember_turn(
+                    session,
+                    conversation_id,
+                    user_id,
+                    domains=[domain.value for domain in decision.domains],
+                    answer="".join(spoken),
+                    data=turn_data,
+                )
             try:
                 if final_status != RunStatus.WAITING_APPROVAL:
                     await self._complete(

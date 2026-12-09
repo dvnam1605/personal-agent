@@ -8,6 +8,7 @@ import pytest
 
 from app.core import llm as llm_module
 from app.domain.enums.enums import RouteType
+from app.services.routing.query import followup as followup_module
 from app.services.routing.query.orchestrator import (
     QueryOrchestrator,
     answer_anchor,
@@ -75,7 +76,15 @@ async def test_llm_rewrite_is_used_when_available(monkeypatch: pytest.MonkeyPatc
     assert q == "Trình bày chi tiết giai đoạn 3 (Integration) trong điều phối hệ đa tác tử"
 
 
-async def test_vague_followup_is_routed_to_the_knowledge_base() -> None:
+async def test_vague_followup_is_routed_to_the_knowledge_base(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Without a reading of the conversation, the word-based resolution still applies."""
+
+    async def unavailable(_query: str, _history: list[dict[str, str]]) -> None:
+        return None
+
+    monkeypatch.setattr(followup_module, "read_turn", unavailable)
     effective, decision, anchor = await QueryOrchestrator()._triage_in_context(
         "trình bày chi tiết cho tôi giai đoạn 3 đi", HISTORY
     )
