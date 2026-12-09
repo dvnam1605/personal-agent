@@ -47,7 +47,7 @@ def test_an_answer_names_its_bold_phrases_and_list_heads() -> None:
     assert "Senior AI Engineer" in names
     assert "AI Engineer - Foundation Models & Auto-Labeling for Autonomous Driving" in names
     assert "Địa điểm" in names
-    assert not any("linkedin.com" in name for name in names)
+    assert not any(name.startswith(("http://", "https://")) for name in names)
     assert names_in("Câu trả lời một dòng, không có danh sách.") == []
 
 

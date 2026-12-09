@@ -459,3 +459,11 @@ def test_the_answer_closes_with_the_named_pages_that_could_not_be_opened() -> No
     assert note.endswith(f"- [AI Engineer  LLM]({unread})")
     assert "Không mở được trang sau" in note
     assert mail_detail.unread_note(mail_detail.MailDetail(message={}, body="")) == ""
+
+
+def test_only_the_real_site_gets_its_public_path() -> None:
+    assert anonymous_link("https://www.linkedin.com/comm/jobs/view/1/") == (
+        "https://www.linkedin.com/jobs/view/1/"
+    )
+    lookalike = "https://evil-linkedin.com/comm/jobs/view/1/"
+    assert anonymous_link(lookalike) == lookalike

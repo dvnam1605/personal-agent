@@ -152,7 +152,8 @@ def anonymous_link(url: str) -> str:
         return url
     path = parts.path
     # LinkedIn mail links use /comm/…, which needs the recipient's token; the public page drops it.
-    if (parts.hostname or "").endswith("linkedin.com") and path.startswith("/comm/"):
+    host = (parts.hostname or "").lower()
+    if (host == "linkedin.com" or host.endswith(".linkedin.com")) and path.startswith("/comm/"):
         path = path[len("/comm") :]
     return urlunsplit((parts.scheme, parts.netloc, path, urlencode(kept), ""))
 
