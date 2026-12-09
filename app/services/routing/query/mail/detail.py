@@ -65,6 +65,20 @@ _PERSONAL_PARAM = re.compile(
     re.IGNORECASE,
 )
 _PARAM_VALUE_CHARS = 80
+# Navigation and footer pages of a site: never what a message is about.
+_SITE_PAGE = re.compile(
+    r"/(?:feed|home|messaging|mynetwork|notifications|help|support|premium|settings|"
+    r"privacy|terms|legal|policy|policies|about|alerts|widgets|account|contact)(?:/|$)",
+    re.IGNORECASE,
+)
+_ITEM_SEGMENT = re.compile(r"/[^/]*\d{4,}[^/]*(?:/|$)|/[^/]{25,}(?:/|$)")
+# Where a site sends a visitor it will not show the page to.
+_SIGN_IN_PAGE = re.compile(
+    r"/(?:login|log-in|signin|sign-in|authwall|checkpoint|sso|oauth)\b", re.IGNORECASE
+)
+_SPARE_LINKS = 3
+_NOTE_LINKS = 3
+_NOTE_NAME_CHARS = 90
 _TEXT_URL = re.compile(r"https?://[^\s<>\"')\]]+")
 _TOKEN = re.compile(r"\w+", re.UNICODE)
 # Words of the request itself; they do not identify a message or a link.
@@ -151,29 +165,61 @@ def mail_links(body_html: str | None, body_text: str) -> list[tuple[str, str]]:
 
 
 def readable_links(found: list[tuple[str, str]]) -> list[tuple[str, str]]:
-    """Keep the links that are pages to read, made anonymous, in order, without repeats."""
-    seen: set[str] = set()
-    links: list[tuple[str, str]] = []
+    """Keep the links that are pages to read, made anonymous, in order, without repeats.
+
+    A page is often linked twice, first from a picture and then from its title;
+    the link keeps the first text it is given.
+    """
+    texts: dict[str, str] = {}
     for text, raw in found:
         url = anonymous_link(raw)
         parts = urlsplit(url)
-        if parts.scheme not in ("http", "https") or not parts.hostname or url in seen:
+        if parts.scheme not in ("http", "https") or not parts.hostname:
             continue
         if _ACTION_LINK.search(f"{text} {url}") or _ASSET_LINK.search(parts.path):
             continue
-        seen.add(url)
-        links.append((text, url))
-    return links
+        label = " ".join(text.split())
+        if not texts.get(url):
+            texts[url] = label
+    return [(text, url) for url, text in texts.items()]
 
 
 def choose_links(query: str, links: list[tuple[str, str]], limit: int) -> list[tuple[str, str]]:
-    """The links to open: those sharing the request's topic words first, then document order."""
+    """The links to open, best first.
+
+    Links sharing the request's topic words come first, then the pages of one
+    item (an id or a long slug in the path) before section pages, and the
+    site's own navigation last; ties keep the order of the message. A mail
+    often opens with its sender's menu, so document order alone picks that.
+    """
     topic = _topic_tokens(query)
     ranked = sorted(
         enumerate(links),
-        key=lambda item: (-len(topic & set(_tokens(f"{item[1][0]} {item[1][1]}"))), item[0]),
+        key=lambda item: (
+            -len(topic & set(_tokens(f"{item[1][0]} {item[1][1]}"))),
+            -_specificity(item[1][1]),
+            item[0],
+        ),
     )
     return [link for _index, link in ranked[:limit]]
+
+
+def _specificity(url: str) -> int:
+    """How likely ``url`` is one piece of content: 3 an item, 2 a section, 0 site navigation."""
+    parts = urlsplit(url)
+    if _SITE_PAGE.search(parts.path):
+        return 0
+    if _ITEM_SEGMENT.search(parts.path):
+        return 3
+    segments = [segment for segment in parts.path.split("/") if segment]
+    if len(segments) >= 2:
+        return 2
+    return 1 if segments or parts.query else 0
+
+
+def _is_sign_in(page: WebPage) -> bool:
+    """The site answered with its sign-in page instead of the page asked for."""
+    return bool(_SIGN_IN_PAGE.search(urlsplit(page.final_url).path))
 
 
 class PageReader(Protocol):
@@ -190,6 +236,7 @@ class MailDetail:
     body: str
     pages: list[WebPage] = field(default_factory=list)
     unread_links: list[str] = field(default_factory=list)
+    link_names: dict[str, str] = field(default_factory=dict)
 
     def data(self) -> dict[str, Any]:
         """What the chat API returns beside the answer."""
@@ -224,27 +271,31 @@ async def gather_mail_detail(
     message = {**serialize_message(full), "snippet": picked.get("snippet") or ""}
     if reader is None or not settings.enabled:
         return MailDetail(message=message, body=body)
-    chosen = choose_links(
-        f"{query} {message['subject']}",
-        mail_links(getattr(full, "body_html", None), body),
-        settings.max_pages,
-    )
+    links = mail_links(getattr(full, "body_html", None), body)
+    names = {url: text for text, url in links if text}
+    chosen = choose_links(f"{query} {message['subject']}", links, settings.max_pages + _SPARE_LINKS)
     pages: list[WebPage] = []
     unread: list[str] = []
+    opened: set[str] = set()
     for _text, url in chosen:
+        if len(pages) >= settings.max_pages:
+            break
+        opened.add(url)
         page = await _read_page(reader, url)
-        if page is None:
+        if page is None or _is_sign_in(page):
             unread.append(url)
         elif page.text.strip():
             pages.append(page)
-    opened = {url for _text, url in chosen} | {p.final_url for p in pages}
+    opened |= {p.final_url for p in pages}
     for url in await detail_links(query, pages, opened, settings.max_followed_pages):
         page = await _read_page(reader, url)
-        if page is None:
+        if page is None or _is_sign_in(page):
             unread.append(url)
         elif page.text.strip():
             pages.append(page)
-    return MailDetail(message=message, body=body, pages=pages, unread_links=unread)
+    return MailDetail(
+        message=message, body=body, pages=pages, unread_links=unread, link_names=names
+    )
 
 
 def _site(url: str) -> str:
@@ -338,8 +389,23 @@ _SYSTEM_PROMPT = (
     "khi nội dung dài; khi có trang chi tiết của từng mục (tin tuyển dụng, bài viết...) thì "
     "nêu nội dung chi tiết của từng mục: mô tả, yêu cầu, quyền lợi, địa điểm. Thông tin lấy "
     "từ trang web nào thì ghi tên hoặc địa chỉ trang đó. Không bịa: điều gì email và các trang "
-    "không nêu thì nói rõ là không có. Nếu có trang không mở được, nói rõ trang nào."
+    "không nêu thì nói rõ là không có. Nếu có trang không mở được, nói rõ trang nào.\n"
+    "Mỗi trang web nói về một mục riêng (xem tiêu đề và địa chỉ trang). Chỉ dùng một trang "
+    "để mô tả đúng mục của nó. Khi trang của mục được hỏi nằm trong danh sách không mở được "
+    "hoặc không có trong các trang đã đọc, nói rõ là không mở được trang đó, chỉ nêu những gì "
+    "email viết về mục ấy và đưa đường dẫn để người dùng tự mở; không lấy mô tả, yêu cầu, "
+    "quyền lợi hay cách ứng tuyển của mục khác (kể cả cùng công ty) gán cho nó. Các mục liên "
+    "quan đã đọc được thì nêu riêng, ghi rõ đó là mục khác."
 )
+
+
+def _anonymous_text(text: str) -> str:
+    """``text`` with every link as an anonymous visitor would ask for it.
+
+    The model quotes links from the mail in its answer; the recipient's sign-in
+    tokens and tracking ids must not travel with them.
+    """
+    return _TEXT_URL.sub(lambda match: anonymous_link(match.group(0)), text)
 
 
 def _evidence(detail: MailDetail) -> str:
@@ -348,20 +414,41 @@ def _evidence(detail: MailDetail) -> str:
         wrap_untrusted_tool_result(
             "email",
             f"Từ: {message.get('from')}\nTiêu đề: {message.get('subject')}\n"
-            f"Thời gian: {message.get('when')}\n\n{detail.body[:BODY_CHARS]}",
+            f"Thời gian: {message.get('when')}\n\n{_anonymous_text(detail.body[:BODY_CHARS])}",
         )
     ]
     share = _EVIDENCE_CHARS // max(len(detail.pages), 1)
     blocks.extend(
         wrap_untrusted_tool_result(
             "web_page",
-            f"Địa chỉ: {page.final_url}\nTiêu đề: {page.title}\n\n{page.text[:share]}",
+            f"{_origin(detail, page)}\nĐịa chỉ: {page.final_url}\nTiêu đề: {page.title}\n\n"
+            f"{page.text[:share]}",
         )
         for page in detail.pages
     )
     if detail.unread_links:
-        blocks.append("Các trang không mở được: " + ", ".join(detail.unread_links))
+        unread = [
+            f'- "{detail.link_names[url]}": {url}' if url in detail.link_names else f"- {url}"
+            for url in detail.unread_links
+        ]
+        blocks.append(
+            wrap_untrusted_tool_result(
+                "unread_pages",
+                "KHÔNG MỞ ĐƯỢC các trang sau, nên không có nội dung chi tiết của chúng:\n"
+                + "\n".join(unread),
+            )
+        )
     return "\n\n".join(blocks)
+
+
+def _origin(detail: MailDetail, page: WebPage) -> str:
+    """Where a page came from: the mail link that names it, or a page opened further on."""
+    name = detail.link_names.get(page.url)
+    if name:
+        return f'Trang của liên kết "{name}" trong email.'
+    if page.url in detail.link_names or not detail.link_names:
+        return "Trang của một liên kết trong email."
+    return "Trang mở tiếp từ một trang khác; email không dẫn thẳng tới trang này."
 
 
 def fallback_mail_detail(detail: MailDetail) -> str:
@@ -379,6 +466,25 @@ def fallback_mail_detail(detail: MailDetail) -> str:
     return "\n".join(lines)
 
 
+def unread_note(detail: MailDetail) -> str:
+    """A fixed closing note naming the mail's items whose page could not be opened.
+
+    The model is told to say so, but does not always; the reader must know which
+    part of the answer rests on the mail alone.
+    """
+    named = [
+        (re.sub(r"[\[\]()]", " ", detail.link_names[url])[:_NOTE_NAME_CHARS].strip(), url)
+        for url in detail.unread_links
+        if detail.link_names.get(url)
+    ][:_NOTE_LINKS]
+    if not named:
+        return ""
+    lines = "\n".join(f"- [{name}]({url})" for name, url in named)
+    return (
+        f"\n\n⚠️ Không mở được trang sau, nên phần về mục này chỉ dựa trên nội dung email:\n{lines}"
+    )
+
+
 async def answer_mail_detail_stream(query: str, detail: MailDetail) -> AsyncGenerator[str, None]:
     """Stream the answer; fall back to the message text when the model call fails early."""
     user = f"Yêu cầu của người dùng: {query}\n\n{_evidence(detail)}"
@@ -393,6 +499,8 @@ async def answer_mail_detail_stream(query: str, detail: MailDetail) -> AsyncGene
         logger.exception("mail_detail_answer_failed")
     if not yielded:
         yield fallback_mail_detail(detail)
+    if note := unread_note(detail):
+        yield note
 
 
 async def answer_mail_detail(query: str, detail: MailDetail) -> str:

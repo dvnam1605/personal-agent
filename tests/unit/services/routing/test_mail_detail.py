@@ -348,3 +348,114 @@ async def test_the_mail_a_conversation_is_about_comes_from_its_memory() -> None:
         assert await gather_mail_detail(mail, "còn gì nữa không", None, WebPageSettings()) is None
     finally:
         CURRENT_MEMORY.reset(token)
+
+
+JOB_ALERT_LINKS = [
+    ("", "https://www.linkedin.example/feed/"),
+    ("", "https://www.linkedin.example/messaging/"),
+    ("", "https://www.linkedin.example/jobs/view/4492555495/"),
+    ("", "https://www.linkedin.example/jobs/view/4496834741/"),
+    ("Help", "https://www.linkedin.example/help/answer/4788"),
+]
+
+
+def test_item_pages_are_opened_before_the_senders_menu() -> None:
+    chosen = choose_links("tin CMC tuyển dụng", JOB_ALERT_LINKS, 2)
+
+    assert [url for _text, url in chosen] == [
+        "https://www.linkedin.example/jobs/view/4492555495/",
+        "https://www.linkedin.example/jobs/view/4496834741/",
+    ]
+
+
+class SignInReader(FakeReader):
+    """A site that sends the visitor of one page to its sign-in page."""
+
+    async def read(self, url: str) -> WebPage:
+        self.urls.append(url)
+        if url.endswith("/private"):
+            final = "https://jobs.searchapi.example/uas/login?session_redirect=x"
+            return WebPage(url=url, final_url=final, title="Sign in", text="Sign in to continue")
+        return WebPage(url=url, final_url=url, title="Job", text="Mô tả công việc đầy đủ.")
+
+
+@pytest.mark.asyncio
+async def test_a_sign_in_page_is_not_read_and_the_next_link_is_tried(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    private = "https://jobs.searchapi.example/jobs/12345/private"
+    monkeypatch.setattr(
+        mail_detail,
+        "mail_links",
+        lambda _html, _text: [("AI Loop", private), ("AI Loop", JOB_URL)],
+    )
+    reader = SignInReader()
+
+    detail = await gather_mail_detail(
+        FakeMail(),
+        "chi tiết email SearchApi",
+        reader,
+        WebPageSettings(max_pages=1, max_followed_pages=0),
+    )
+
+    assert detail is not None
+    assert [page.final_url for page in detail.pages] == [JOB_URL]
+    assert detail.unread_links == [private]
+
+
+def test_links_quoted_from_the_mail_carry_no_tracking() -> None:
+    body = "Xem tin: https://www.linkedin.com/comm/jobs/view/42/?trackingId=abc%3D%3D&refId=xyz"
+    detail = mail_detail.MailDetail(message={"from": "LinkedIn", "subject": "Job"}, body=body)
+
+    evidence = mail_detail._evidence(detail)
+
+    assert "https://www.linkedin.com/jobs/view/42/" in evidence
+    assert "trackingId" not in evidence and "/comm/" not in evidence
+
+
+def test_a_link_keeps_the_title_given_by_a_later_anchor() -> None:
+    html = (
+        '<a href="https://jobs.example/view/1234567"><img src="logo.png"></a>'
+        '<a href="https://jobs.example/view/1234567">AI Engineer – LLM</a>'
+    )
+
+    assert mail_links(html, "") == [("AI Engineer – LLM", "https://jobs.example/view/1234567")]
+
+
+def test_pages_and_unread_links_are_named_by_their_mail_link() -> None:
+    read = "https://jobs.example/view/2222222"
+    unread = "https://jobs.example/view/1111111"
+    followed = "https://jobs.example/view/3333333"
+    detail = mail_detail.MailDetail(
+        message={"from": "Jobs", "subject": "CMC is hiring"},
+        body="CMC is hiring an AI Engineer.",
+        pages=[
+            WebPage(url=read, final_url=read, title="ML Engineer at FPT", text="FPT job"),
+            WebPage(url=followed, final_url=followed, title="Data Scientist", text="Other job"),
+        ],
+        unread_links=[unread],
+        link_names={read: "ML Engineer", unread: "AI Engineer – LLM"},
+    )
+
+    evidence = mail_detail._evidence(detail)
+
+    assert 'Trang của liên kết "ML Engineer" trong email.' in evidence
+    assert "email không dẫn thẳng tới trang này" in evidence
+    assert f'- "AI Engineer – LLM": {unread}' in evidence
+    assert "KHÔNG MỞ ĐƯỢC" in evidence
+
+
+def test_the_answer_closes_with_the_named_pages_that_could_not_be_opened() -> None:
+    unread = "https://jobs.example/view/1111111"
+    detail = mail_detail.MailDetail(
+        message={"from": "Jobs", "subject": "CMC is hiring"},
+        body="CMC is hiring.",
+        unread_links=[unread, "https://jobs.example/search?q=ai"],
+        link_names={unread: "AI Engineer [LLM]"},
+    )
+
+    note = mail_detail.unread_note(detail)
+
+    assert note.endswith(f"- [AI Engineer  LLM]({unread})")
+    assert "Không mở được trang sau" in note
+    assert mail_detail.unread_note(mail_detail.MailDetail(message={}, body="")) == ""
