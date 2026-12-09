@@ -6,16 +6,19 @@ pages: http(s) on the standard ports, a host that resolves to public addresses o
 no credentials in the URL and no cookies. Redirects are followed by hand so every hop
 passes the same checks, and the address the connection really reached is checked
 again before the body is read (a name may resolve differently the second time).
-The body is cut at a byte limit and returned as text; whatever it says is data for
+The body is cut at a byte limit that also bounds what a compressed response may
+expand to, and returned as text; whatever it says is data for
 the model, never instructions.
 """
 
 from __future__ import annotations
 
 import asyncio
+import codecs
 import ipaddress
 import re
 import socket
+import zlib
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
 from html.parser import HTMLParser
@@ -101,6 +104,14 @@ def _is_public(address: str) -> bool:
         return False
 
 
+def _known_charset(name: str | None) -> str:
+    """The charset a server declares, or UTF-8 when Python does not know that name."""
+    try:
+        return codecs.lookup(name or "utf-8").name
+    except LookupError:
+        return "utf-8"
+
+
 class PublicPageReader:
     """Fetch public pages only; see the module docstring for the rules it enforces."""
 
@@ -125,10 +136,14 @@ class PublicPageReader:
                     transport=self._transport,
                     follow_redirects=False,
                     trust_env=False,
-                    headers={"User-Agent": _USER_AGENT, "Accept": "text/html,text/plain"},
+                    headers={
+                        "User-Agent": _USER_AGENT,
+                        "Accept": "text/html,text/plain",
+                        "Accept-Encoding": "gzip, deflate",
+                    },
                 ) as client:
                     return await self._follow(client, url)
-        except (httpx.HTTPError, TimeoutError, OSError) as exc:
+        except (httpx.HTTPError, TimeoutError, OSError, zlib.error) as exc:
             raise PageReadError(f"Page could not be loaded: {type(exc).__name__}") from exc
 
     async def _follow(self, client: httpx.AsyncClient, url: str) -> WebPage:
@@ -149,7 +164,7 @@ class PublicPageReader:
                 if not content_type.startswith(_TEXT_TYPES):
                     raise PageReadError("Page is not a text document.")
                 raw = await self._read_capped(response)
-                body = raw.decode(response.encoding or "utf-8", errors="replace")
+                body = raw.decode(_known_charset(response.encoding), errors="replace")
             return self._page(url, current, body, is_html="html" in content_type)
         raise PageReadError("Too many redirects.")
 
@@ -180,14 +195,33 @@ class PublicPageReader:
             raise PageReadError("Host is not on the public internet.")
 
     async def _read_capped(self, response: httpx.Response) -> bytes:
+        """The body up to the byte limit, decompressed here so the limit holds for the output.
+
+        httpx would inflate each network chunk in full before handing it over; a
+        small compressed body from an untrusted server could then fill memory.
+        """
+        encoding = response.headers.get("content-encoding", "").strip().lower()
+        if encoding not in ("", "identity", "gzip", "x-gzip", "deflate"):
+            raise PageReadError("Page uses an unsupported compression.")
+        inflater = (
+            zlib.decompressobj(zlib.MAX_WBITS | 32) if encoding not in ("", "identity") else None
+        )
+        limit = self._settings.max_bytes
         chunks: list[bytes] = []
         size = 0
-        async for chunk in response.aiter_bytes():
-            chunks.append(chunk)
-            size += len(chunk)
-            if size >= self._settings.max_bytes:
+        async for chunk in response.aiter_raw():
+            if inflater is None:
+                chunks.append(chunk)
+                size += len(chunk)
+            else:
+                while chunk and size < limit:
+                    piece = inflater.decompress(chunk, limit - size)
+                    chunks.append(piece)
+                    size += len(piece)
+                    chunk = inflater.unconsumed_tail
+            if size >= limit:
                 break
-        return b"".join(chunks)[: self._settings.max_bytes]
+        return b"".join(chunks)[:limit]
 
     def _page(self, url: str, final_url: str, body: str, *, is_html: bool) -> WebPage:
         title = ""

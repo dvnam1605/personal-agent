@@ -136,7 +136,7 @@ class ConversationMemory:
         title is rarely repeated by accident, while single shared words mean nothing.
         The item sharing the most words wins.
         """
-        words = set(_fold(query).replace("/", " ").split())
+        words = set(re.findall(r"\w+", _fold(query)))
         best: tuple[int, dict[str, str]] | None = None
         for item in self.items:
             name = {word for word in re.findall(r"\w+", _fold(item["name"])) if len(word) >= 3}

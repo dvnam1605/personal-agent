@@ -150,3 +150,16 @@ def test_a_description_that_fits_no_single_unit_is_left_as_text() -> None:
     assert numberer.rewrite(f"Xem {vague}.") == f"Xem {vague}."
     assert numberer.render_described("[Theo quy định chung của đơn vị]") is None
     assert numberer.cited_ids == []
+
+
+def test_footnotes_are_numbered_in_reading_order_whatever_their_form() -> None:
+    office = _item("Version Office 2016\n\nCscript.exe /dstatus", "guide", (14, 15))
+    bundle = _bundle(_item("Mở Command Prompt", "guide", (13, 13)), office)
+    numberer = CitationNumberer(bundle)
+
+    text = numberer.rewrite(
+        'Chạy lệnh [Theo phần "Version Office 2016" của tài liệu, trang 14-15]. Trước đó mở cmd [E1].'
+    )
+
+    assert text == "Chạy lệnh [1]. Trước đó mở cmd [2]."
+    assert numberer.cited_ids == [office.evidence_id, bundle.items[0].evidence_id]

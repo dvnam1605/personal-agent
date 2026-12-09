@@ -26,7 +26,23 @@ async def _resolve(host: str) -> list[str]:
 
 def _reader(handler: httpx.MockTransport, **overrides: int) -> PublicPageReader:
     settings = WebPageSettings(**overrides)  # type: ignore[arg-type]
-    return PublicPageReader(settings, transport=handler, resolver=_resolve)
+    inner = handler.handler
+
+    def streamed(request: httpx.Request) -> httpx.Response:
+        return _as_stream(inner(request))  # type: ignore[arg-type]
+
+    return PublicPageReader(settings, transport=httpx.MockTransport(streamed), resolver=_resolve)
+
+
+def _as_stream(response: httpx.Response) -> httpx.Response:
+    """A preloaded test response as a body still to be read, like one from the network."""
+    if not response.is_stream_consumed:
+        return response
+    return httpx.Response(
+        response.status_code,
+        headers=response.headers,
+        stream=httpx.ByteStream(response.content),
+    )
 
 
 def _html(body: str, title: str = "Tuyển dụng") -> httpx.Response:
@@ -134,3 +150,50 @@ async def test_links_on_the_page_are_returned_as_absolute_addresses() -> None:
         ("Senior AI Engineer", "https://news.example.com/jobs/view/1"),
         ("X", "https://x.example/a"),
     )
+
+
+async def test_an_unknown_charset_is_read_as_utf8() -> None:
+    def handler(_request: httpx.Request) -> httpx.Response:
+        return httpx.Response(
+            200,
+            headers={"content-type": "text/html; charset=no-such-charset"},
+            content="<html><body><p>Tuyển kỹ sư</p></body></html>".encode(),
+        )
+
+    page = await _reader(httpx.MockTransport(handler)).read("https://news.example.com/a")
+
+    assert "Tuyển kỹ sư" in page.text
+
+
+async def test_a_compressed_page_is_read_and_cannot_expand_past_the_limit() -> None:
+    import gzip
+
+    bomb = gzip.compress(b"<html><body>" + b"A" * 5_000_000 + b"</body></html>")
+    seen: list[httpx.Request] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append(request)
+        return httpx.Response(
+            200,
+            headers={"content-type": "text/html", "content-encoding": "gzip"},
+            stream=httpx.ByteStream(bomb),
+        )
+
+    reader = _reader(httpx.MockTransport(handler), max_bytes=50_000, max_chars=100_000)
+    page = await reader.read("https://news.example.com/big")
+
+    assert len(bomb) < 50_000
+    assert 0 < len(page.text) <= 50_000
+    assert seen[0].headers["accept-encoding"] == "gzip, deflate"
+
+
+async def test_a_compression_that_cannot_be_bounded_is_refused() -> None:
+    def handler(_request: httpx.Request) -> httpx.Response:
+        return httpx.Response(
+            200,
+            headers={"content-type": "text/html", "content-encoding": "br"},
+            stream=httpx.ByteStream(b"x"),
+        )
+
+    with pytest.raises(PageReadError):
+        await _reader(httpx.MockTransport(handler)).read("https://news.example.com/br")

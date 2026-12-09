@@ -174,3 +174,13 @@ async def test_other_users_and_multi_domain_turns_leave_no_trace(
     assert conversation is not None and MEMORY_KEY not in conversation.metadata_
     assert await load_memory(db_session, "conv-1", "user_b") is None
     assert await load_memory(db_session, None, "user_a") is None and CURRENT_MEMORY.get() is None
+
+
+def test_punctuation_around_a_name_does_not_hide_it() -> None:
+    memory = ConversationMemory()
+    memory.note("communication", "- **Senior Data Engineer**: tuyển tại Hà Nội", {})
+
+    named = memory.recall('còn "Senior Data Engineer" thì sao?')
+
+    assert named is not None and named["name"] == "Senior Data Engineer"
+    assert memory.recall("vị trí Senior Data Engineer, lương bao nhiêu?") is not None
