@@ -178,3 +178,60 @@ async def test_the_reading_follows_the_origin_of_its_subject(
         "còn Senior Data Engineer/ Data Scientist – Self-Driving thì sao", MIXED
     )
     assert reading is not None and reading.label == "communication" and reading.followup
+
+
+LONG_ANSWER = (
+    "Hệ thống dùng các công nghệ sau:\n\n"
+    + "1. Mô hình ngôn ngữ lớn:\n\n* "
+    + "Giải thích dài. " * 160
+    + "\n\n"
+    "6. Giao diện:\n\n* Giao diện trực quan.\n\n"
+    "7. Các kỹ thuật từ nghiên cứu khoa học:\n\n"
+    "* Hệ thống áp dụng Readi cho suy luận theo lộ trình và TK-Table cho bảng thông số.\n\n"
+    "8. Hybrid retrieval:\n\n* Truy hồi lai hợp nhất bằng RRF.\n"
+)
+LONG_HISTORY = [
+    {"role": "user", "content": "Đồ án dùng những công nghệ gì?"},
+    {"role": "assistant", "content": LONG_ANSWER, "source": "knowledge_research"},
+]
+
+
+def test_the_numbered_item_a_turn_points_at_is_found_past_the_transcript_cut() -> None:
+    from app.services.routing.query.turn_reading import pointed_item
+
+    item = pointed_item("nói rõ hơn về ý 7", LONG_HISTORY)
+
+    assert item is not None and item[0] == 7
+    assert item[1].startswith("Các kỹ thuật từ nghiên cứu khoa học")
+    assert "Readi" in item[1] and "Hybrid retrieval" not in item[1]
+    assert pointed_item("giải thích điểm thứ tám", LONG_HISTORY) == (
+        8,
+        "Hybrid retrieval: Truy hồi lai hợp nhất bằng RRF.",
+    )
+    assert pointed_item("nói rõ hơn về ý 12", LONG_HISTORY) is None
+    assert pointed_item("tin năm 2024 có gì mới", LONG_HISTORY) is None
+
+
+@pytest.mark.asyncio
+async def test_a_turn_pointing_at_an_item_asks_about_that_item(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The model guessed another item and dropped the number: the item itself is asked."""
+    seen: list[str] = []
+
+    async def reply(_system: str, user: str, **_kwargs: Any) -> str:
+        seen.append(user)
+        return (
+            "DOMAIN: knowledge_research\nFOLLOWUP: yes\n"
+            "QUESTION: Nói rõ hơn về khả năng duy trì ngữ cảnh hội thoại"
+        )
+
+    monkeypatch.setattr("app.core.llm.llm_text", reply)
+
+    reading = await read_turn("nói rõ hơn về ý 7", LONG_HISTORY)
+
+    assert "Mục 7 của câu trả lời trước" in seen[0] and "Readi" in seen[0]
+    assert reading is not None and reading.followup
+    assert reading.label == "knowledge_research"
+    assert reading.question.startswith("nói rõ hơn về ý 7: ")
+    assert "Các kỹ thuật từ nghiên cứu khoa học" in reading.question

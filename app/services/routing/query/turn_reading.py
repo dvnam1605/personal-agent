@@ -6,6 +6,10 @@ model call reads the recent turns and returns the domain the new turn belongs to
 whether it depends on the earlier turns, and the turn rewritten as a request that
 stands on its own. Routing then works on that reading instead of on shared words.
 
+A turn can also point at a numbered item of the previous answer ("nói rõ hơn về ý 7").
+The transcript the model reads is cut short, so that item is taken from the full
+answer and the request is completed with it whatever the model writes.
+
 Earlier answers may quote mail or documents, so they are passed as data only and the
 reply is accepted only in the fixed three-line form.
 """
@@ -25,6 +29,18 @@ _TURNS_READ = 4
 _TURN_CHARS = 2000
 _QUESTION_CHARS = 400
 _TIMEOUT_SECONDS = 10.0
+_ITEM_CHARS = 600
+_ITEM_IN_QUESTION_CHARS = 260
+_ORDINALS = {
+    "nhat": 1, "dau tien": 1, "hai": 2, "ba": 3, "tu": 4, "bon": 4, "nam": 5,
+    "sau": 6, "bay": 7, "tam": 8, "chin": 9, "muoi": 10,
+}  # fmt: skip
+# "ý 7", "mục số 3", "điểm thứ hai": a spelled-out number counts only after "thứ".
+_POINTER = re.compile(
+    r"\b(?:y|muc|diem|phan|buoc|cau|so|cai|tin|bai|vi tri|lua chon)\s+"
+    r"(?:(?:thu\s+|so\s+)?(\d{1,2})|thu\s+(" + "|".join(_ORDINALS) + r"))\b"
+)
+_ITEM_LINE = re.compile(r"^\s{0,3}(?:#{1,6}\s*)?[*_]{0,2}(\d{1,2})[.)]\s+(.*\S)")
 _ORIGIN_WORDS = 2
 
 _PROMPT = (
@@ -142,6 +158,49 @@ def _folded(text: str) -> list[str]:
     return re.findall(r"\w+", unaccent_vietnamese(text).lower())
 
 
+def pointed_item(query: str, history: list[dict[str, str]]) -> tuple[int, str] | None:
+    """The numbered item of the previous answer that ``query`` points at, with its text.
+
+    None when the turn names no number or the last answer has no item of that number.
+    """
+    from app.core.text import unaccent_vietnamese
+
+    pointer = _POINTER.search(unaccent_vietnamese(query).lower())
+    answer = next((m.get("content", "") for m in reversed(history) if m.get("role") != "user"), "")
+    if pointer is None or not answer:
+        return None
+    number = int(pointer.group(1)) if pointer.group(1) else _ORDINALS[pointer.group(2)]
+    lines = answer.splitlines()
+    for index, line in enumerate(lines):
+        head = _ITEM_LINE.match(line)
+        if head is None or int(head.group(1)) != number:
+            continue
+        body: list[str] = [head.group(2)]
+        for following in lines[index + 1 :]:
+            if _ITEM_LINE.match(following) or following.lstrip().startswith("#"):
+                break
+            body.append(following.strip())
+        text = " ".join(part.strip("*_ ") for part in body if part.strip("*_ "))
+        return number, text[:_ITEM_CHARS]
+    return None
+
+
+def _with_item(reading: TurnReading, query: str, item: tuple[int, str], source: str) -> TurnReading:
+    """``reading`` as a follow-up about ``item``, whose text the request must carry.
+
+    A rewrite that already names the item is kept; otherwise the user's words are
+    completed with the item itself, since a search for "ý 7" finds nothing.
+    """
+    _number, text = item
+    words = {word for word in _folded(text) if len(word) >= 4}
+    asked = set(_folded(reading.question))
+    question = reading.question
+    if len(words & asked) < min(3, len(words)):
+        question = f'{query}: "{text[:_ITEM_IN_QUESTION_CHARS]}"'
+    label = reading.label if reading.followup or source not in LABELS else source
+    return replace(reading, followup=True, label=label, question=question)
+
+
 def _transcript(history: list[dict[str, str]]) -> str:
     lines = []
     for message in history[-_TURNS_READ:]:
@@ -166,6 +225,12 @@ async def read_turn(query: str, history: list[dict[str, str]]) -> TurnReading | 
     memory = CURRENT_MEMORY.get()
     remembered = memory.digest() if memory else ""
     notes = f"\n\nTrí nhớ hội thoại (mục đã nêu, kèm nguồn):\n{remembered}" if remembered else ""
+    item = pointed_item(query, history)
+    if item is not None:
+        notes += (
+            f"\n\nMục {item[0]} của câu trả lời trước mà lượt mới nhắc tới (FOLLOWUP yes; "
+            f"QUESTION phải nêu rõ nội dung mục này và giữ số {item[0]}):\n{item[1]}"
+        )
     try:
         from app.core.llm import llm_text
 
@@ -182,6 +247,9 @@ async def read_turn(query: str, history: list[dict[str, str]]) -> TurnReading | 
     if reading is None:
         logger.warning("turn_reading_unparsed", extra={"reply": (reply or "")[:120]})
         return None
+    if item is not None:
+        last = next((m for m in reversed(history) if m.get("role") != "user"), {})
+        return _with_item(reading, query, item, last.get("source", ""))
     named = memory.recall(query) if memory else None
     if named is not None and (not reading.followup or named["source"] != reading.label):
         logger.info("turn_reading_recalled item=%r source=%s", named["name"], named["source"])
@@ -194,4 +262,4 @@ async def read_turn(query: str, history: list[dict[str, str]]) -> TurnReading | 
     return reading
 
 
-__all__ = ["LABELS", "TurnReading", "origin_of", "parse_reading", "read_turn"]
+__all__ = ["LABELS", "TurnReading", "origin_of", "parse_reading", "pointed_item", "read_turn"]
