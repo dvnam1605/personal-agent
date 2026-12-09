@@ -26,16 +26,18 @@ from app.core.settings.infrastructure import (
 )
 from app.core.settings.knowledge import (
     ChunkingSettings,
+    DecisionJudgeSettings,
     EmbeddingSettings,
     ParsingSettings,
     ProfilingSettings,
     RerankerSettings,
+    RetrievalSettings,
 )
 from app.core.settings.llm import LLMMode, LLMProviderSettings
 from app.core.settings.paths import PROJECT_ROOT, resolve_project_path
 from app.core.settings.proactive import ProactiveSettings
 from app.core.settings.telegram import TelegramSettings
-from app.core.settings.web import WebSearchSettings
+from app.core.settings.web import WebPageSettings, WebSearchSettings
 
 __all__ = [
     "PROJECT_ROOT",
@@ -53,7 +55,9 @@ __all__ = [
     "ProfilingSettings",
     "ReActBudgetSettings",
     "RedisSettings",
+    "DecisionJudgeSettings",
     "RerankerSettings",
+    "RetrievalSettings",
     "RouteBudget",
     "SecuritySettings",
     "Settings",
@@ -121,6 +125,8 @@ class Settings(BaseSettings):
     langsmith: LangSmithSettings = Field(default_factory=LangSmithSettings)
     embedding: EmbeddingSettings = Field(default_factory=EmbeddingSettings)
     reranker: RerankerSettings = Field(default_factory=RerankerSettings)
+    retrieval: RetrievalSettings = Field(default_factory=RetrievalSettings)
+    decision_judge: DecisionJudgeSettings = Field(default_factory=DecisionJudgeSettings)
     parsing: ParsingSettings = Field(default_factory=ParsingSettings)
     profiling: ProfilingSettings = Field(default_factory=ProfilingSettings)
     chunking: ChunkingSettings = Field(default_factory=ChunkingSettings)
@@ -132,6 +138,7 @@ class Settings(BaseSettings):
     security: SecuritySettings = Field(default_factory=SecuritySettings)
     proactive: ProactiveSettings = Field(default_factory=ProactiveSettings)
     web_search: WebSearchSettings = Field(default_factory=WebSearchSettings)
+    web_pages: WebPageSettings = Field(default_factory=WebPageSettings)
     telegram: TelegramSettings = Field(default_factory=TelegramSettings)
 
     @property

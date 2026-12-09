@@ -46,6 +46,9 @@ class MetadataFilterSpec(BaseModel):
     issuer: str | None = Field(default=None, max_length=160)
     person: str | None = Field(default=None, max_length=120)
     doc_number: str | None = Field(default=None, max_length=64)
+    # Further numbers named in the same question ("so sánh 87/QĐ và 862/QĐ"): a document
+    # matches when it carries any of them.
+    more_doc_numbers: tuple[str, ...] = ()
     limit: int = Field(default=20, ge=1, le=50)
     # Human-readable pieces used to explain the answer ("năm 2025", "do X ký").
     descriptions: tuple[str, ...] = ()

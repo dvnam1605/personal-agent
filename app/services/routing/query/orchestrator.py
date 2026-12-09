@@ -10,11 +10,13 @@ through the same helpers as the SSE path (``_handle_command``, ``_dispatch_route
 
 from __future__ import annotations
 
+import logging
 import time
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.agents.declarations import KNOWLEDGE_RESEARCH_AGENT_NAME
+from app.core.request_metrics import start_request_metrics
 from app.domain.enums import RouteType, RunStatus
 from app.domain.errors import (
     AuthenticationError,
@@ -25,6 +27,7 @@ from app.domain.errors import (
 from app.domain.models.routing.route import RouteDecision
 from app.services.platform.run_persistence import RunPersistenceService
 
+from .conversation_memory import load_memory, remember_turn
 from .followup import (
     FOLLOWUP_PATTERNS,
     answer_anchor,
@@ -58,6 +61,8 @@ from .parsing import (
 from .specialists import fixed_reply
 from .streaming import StreamMixin
 
+logger = logging.getLogger(__name__)
+
 
 class QueryOrchestrator(StreamMixin):
     """Triage a natural-language query and execute the matching live specialist."""
@@ -73,10 +78,39 @@ class QueryOrchestrator(StreamMixin):
     ) -> QueryResult:
         """Persist a run, execute the routed specialist, and return a QueryResult."""
         started = time.perf_counter()
+        metrics = start_request_metrics()
+        try:
+            return await self._handle_measured(
+                session,
+                user_id,
+                query,
+                started,
+                correlation_id=correlation_id,
+                conversation_id=conversation_id,
+            )
+        finally:
+            measured = {
+                "total_seconds": round(time.perf_counter() - started, 3),
+                **metrics.snapshot(),
+            }
+            logger.info("request_metrics path=json %s", measured)
+
+    async def _handle_measured(
+        self,
+        session: AsyncSession,
+        user_id: str,
+        query: str,
+        started: float,
+        *,
+        correlation_id: str | None,
+        conversation_id: str | None,
+    ) -> QueryResult:
+        """The body of ``handle``; ``started`` is when the request arrived."""
         resume = await self._resume_pending(session, conversation_id, user_id, query)
         resumed = resume.query != query
         query = resume.query
         history = await self._load_conversation_history(session, conversation_id, user_id)
+        await load_memory(session, conversation_id, user_id)
         # A resumed request is complete on its own; it must not be re-read as a follow-up.
         effective_query, decision, anchor = await self._triage_in_context(
             query, None if resumed else history
@@ -144,6 +178,15 @@ class QueryOrchestrator(StreamMixin):
             raise
 
         await self._remember_pending(session, conversation_id, user_id, result)
+        if result.status == "completed":
+            await remember_turn(
+                session,
+                conversation_id,
+                user_id,
+                domains=[domain.value for domain in decision.domains],
+                answer=result.message or "",
+                data=result.data,
+            )
         if result.status != "needs_approval":
             await self._complete(session, run_id, started, status=RunStatus.COMPLETED)
         return result

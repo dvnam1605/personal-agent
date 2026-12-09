@@ -195,15 +195,17 @@ class KnowledgeQueryPlanner:
             descriptions.append(date_desc)
 
         doc_number = None
-        m = _DOC_NUMBER.search(question)
-        if m:
-            doc_number = re.sub(r"\s+", "", m.group(1))
+        named = list(
+            dict.fromkeys(re.sub(r"\s+", "", m.group(1)) for m in _DOC_NUMBER.finditer(question))
+        )
+        if named:
+            doc_number = named[0]
         else:
             mb = _BARE_NUMBER.search(folded)
             if mb and not re.fullmatch(r"(19|20)\d\d", mb.group(1)):
                 doc_number = mb.group(1)
         if doc_number:
-            descriptions.append(f"số {doc_number}")
+            descriptions.append(f"số {', '.join(named or [doc_number])}")
 
         person = _match_known(folded, known_people)
         if person is None:
@@ -225,6 +227,7 @@ class KnowledgeQueryPlanner:
             issuer=issuer,
             person=person,
             doc_number=doc_number,
+            more_doc_numbers=tuple(named[1:]),
             limit=1 if operation is MetadataOperation.LATEST else 20,
             descriptions=tuple(descriptions),
         )

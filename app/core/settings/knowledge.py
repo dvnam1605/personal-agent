@@ -1,5 +1,7 @@
 """Document pipeline settings: embedding, reranking, parsing, profiling and chunking."""
 
+from typing import Literal
+
 from pydantic import BaseModel, Field, model_validator
 
 
@@ -57,6 +59,71 @@ class RerankerSettings(BaseModel):
         description=(
             "Air-gapped safety: when False (default), the reranker never contacts the HuggingFace "
             "hub at runtime if the local snapshot is missing, failing loud instead of hanging."
+        ),
+    )
+
+
+class RetrievalSettings(BaseModel):
+    """Knowledge-route retrieval switches that trade answer latency against recall."""
+
+    llm_query_rewrite: bool = Field(
+        default=True,
+        description=(
+            "Let an LLM rewrite a question in which the rules found no exact phrase "
+            "(name, number, year) before it is embedded. Costs one LLM call ahead of "
+            "the search; turn off only after re-running the evaluation set."
+        ),
+    )
+
+
+class DecisionJudgeSettings(BaseModel):
+    """Decision-judge reranking (DecisionRAG): a fine-tuned LLM served behind an OpenAI API.
+
+    Off by default: the judge needs its own vLLM server (``vllm serve <merged model>
+    --served-model-name decision-judge --enable-prefix-caching --max-logprobs 20``).
+    When on, the knowledge route takes the first stage ``first_stage`` deep and lets
+    the judge reorder the top ``rerank_depth`` candidates.
+    """
+
+    enabled: bool = Field(default=False, description="Rerank RAG candidates with the judge")
+    base_url: str = Field(
+        default="http://localhost:8001/v1", description="OpenAI-compatible endpoint of the judge"
+    )
+    model: str = Field(default="decision-judge", description="Served model name")
+    api_key: str = Field(
+        default="", repr=False, description="Bearer token, if the server needs one"
+    )
+    temperature: float = Field(
+        default=1.0, gt=0.0, description="Calibration temperature from the training metrics.json"
+    )
+    group_size: int = Field(
+        default=8, ge=1, le=50, description="Candidates per shared state (the training regime)"
+    )
+    rerank_depth: int = Field(default=40, ge=1, le=100, description="First-stage candidates judged")
+    first_stage: Literal["hybrid", "dense"] = Field(
+        default="dense",
+        description="Candidate generator in front of the judge (dense measured best on the corpus)",
+    )
+    timeout_seconds: float = Field(default=10.0, gt=0.0, description="Per-request timeout")
+    max_concurrency: int = Field(default=16, ge=1, description="Concurrent judge requests")
+    deadline_seconds: float | None = Field(
+        default=None,
+        gt=0.0,
+        description="Limit for judging one question; unset means twice ``timeout_seconds``",
+    )
+    breaker_failures: int = Field(
+        default=2, ge=1, description="Failed reranks in a row before the judge is skipped"
+    )
+    breaker_cooldown_seconds: float = Field(
+        default=60.0, ge=0.0, description="How long a failing judge is skipped before a retry"
+    )
+    min_score: float = Field(
+        default=0.0,
+        ge=0.0,
+        le=1.0,
+        description=(
+            "Drop judged candidates whose P(relevant) is below this; 0 keeps all. "
+            "Calibrate on the evaluation set before raising it."
         ),
     )
 

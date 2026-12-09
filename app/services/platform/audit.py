@@ -451,27 +451,3 @@ class AuditService:
         return await AuditOutboxService.enqueue(
             session, event_kind="llm_execution", payload=record_data, run_id=run_id
         )
-
-    @staticmethod
-    async def record_audit_event(
-        session: AsyncSession,
-        event_type: str,
-        component: str,
-        severity: str,
-        payload: dict[str, Any],
-        run_id: str | None = None,
-        user_id: str | None = None,
-    ) -> AuditOutbox:
-        """Queue a bounded security or policy audit event."""
-        record_data = {
-            "run_id": run_id,
-            "user_id": user_id,
-            "event_type": _sanitize_column(event_type, 64) or "unknown",
-            "component": _sanitize_column(component, 64) or "unknown",
-            "severity": _sanitize_column(severity, 16) or "INFO",
-            "payload": sanitize_payload(payload),
-            "created_at": datetime.now(UTC),
-        }
-        return await AuditOutboxService.enqueue(
-            session, event_kind="audit_event", payload=record_data, run_id=run_id
-        )

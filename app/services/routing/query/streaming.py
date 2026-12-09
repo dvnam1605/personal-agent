@@ -17,6 +17,8 @@ from typing import Any
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.agents.declarations import COMMUNICATION_AGENT_NAME, KNOWLEDGE_RESEARCH_AGENT_NAME
+from app.core.live_tokens import status_sink, token_sink
+from app.core.request_metrics import stage, start_request_metrics
 from app.domain.enums import RouteType, RunStatus
 from app.domain.errors import (
     AuthenticationError,
@@ -27,6 +29,8 @@ from app.domain.errors import (
 from app.services.platform.run_persistence import RunPersistenceService
 from app.services.retrieval.answer.numbering import renumber
 
+from .conversation_memory import load_memory, remember_turn
+from .mail.detail import FOLLOWUP_MAIL_DETAIL, answer_mail_detail_stream
 from .mail.email_synthesis import summarize_emails_stream
 from .models import QueryResult, route_info
 from .parsing import (
@@ -40,6 +44,11 @@ from .specialists import SpecialistMixin, fixed_reply
 
 # Records keep the orchestrator's logger name.
 logger = logging.getLogger("app.services.routing.query.orchestrator")
+
+# Pacing of text that is already complete when it is streamed (canned replies,
+# calendar lists, drafts, multi-domain answers): at most this many pieces over this long.
+_PACED_PIECES_MAX = 60
+_PACED_SECONDS = 1.0
 
 
 def _final_answer(streamed: str, placed: str | None) -> dict[str, str]:
@@ -68,10 +77,13 @@ class StreamMixin(SpecialistMixin):
         import json
 
         started = time.perf_counter()
-        resume = await self._resume_pending(session, conversation_id, user_id, query)
-        resumed = resume.query != query
-        query = resume.query
-        history = await self._load_conversation_history(session, conversation_id, user_id)
+        metrics = start_request_metrics()
+        with stage("history"):
+            resume = await self._resume_pending(session, conversation_id, user_id, query)
+            resumed = resume.query != query
+            query = resume.query
+            history = await self._load_conversation_history(session, conversation_id, user_id)
+            await load_memory(session, conversation_id, user_id)
         effective_query, decision, anchor = await self._triage_in_context(
             query, None if resumed else history
         )
@@ -97,6 +109,8 @@ class StreamMixin(SpecialistMixin):
         first_token_at: float | None = None
         last_token_at: float | None = None
         total_tokens: int = 0
+        spoken: list[str] = []
+        turn_data: dict[str, Any] | None = None
 
         def _sse(event: str, data: dict[str, Any]) -> str:
             return f"event: {event}\ndata: {json.dumps(data, ensure_ascii=False)}\n\n"
@@ -105,6 +119,7 @@ class StreamMixin(SpecialistMixin):
             nonlocal first_token_at, last_token_at, total_tokens
             if not delta:
                 return
+            spoken.append(delta)
             now = time.perf_counter()
             if first_token_at is None:
                 first_token_at = now
@@ -120,13 +135,15 @@ class StreamMixin(SpecialistMixin):
             chunks = re.findall(r"\S+|\s+", text)
             if not chunks:
                 return
-            # Fast pacing for long answers, typewriter pacing for short ones.
-            delay = min(0.018, max(0.004, 3.2 / max(1, len(chunks))))
-            for chunk in chunks:
-                async for sse_event in _yield_token(chunk):
+            # Typewriter pacing for short texts; a long one goes out in larger pieces,
+            # so a finished answer never spends more than about a second on animation.
+            step = -(-len(chunks) // _PACED_PIECES_MAX)
+            pieces = ["".join(chunks[i : i + step]) for i in range(0, len(chunks), step)]
+            delay = min(0.018, _PACED_SECONDS / len(pieces))
+            for piece in pieces:
+                async for sse_event in _yield_token(piece):
                     yield sse_event
-                if delay > 0:
-                    await asyncio.sleep(delay)
+                await asyncio.sleep(delay)
 
         def _emit_done(status: str, extra: dict[str, Any] | None = None) -> str:
             now = time.perf_counter()
@@ -170,6 +187,14 @@ class StreamMixin(SpecialistMixin):
                 stream_duration,
                 tok_per_sec,
             )
+            measured = {
+                "total_seconds": round(now - started, 3),
+                "first_token_seconds": round(
+                    (first_token_at if first_token_at is not None else now) - started, 3
+                ),
+                **metrics.snapshot(),
+            }
+            logger.info("request_metrics run_id=%s route=%s %s", run_id, route_name, measured)
 
             done_payload: dict[str, Any] = {
                 "run_id": run_id,
@@ -178,20 +203,32 @@ class StreamMixin(SpecialistMixin):
                 "token_count": total_tokens,
                 "duration": round(stream_duration, 3),
                 "tok_per_sec": round(tok_per_sec, 1),
+                "metrics": measured,
             }
             if extra:
                 done_payload.update(extra)
             return _sse("done", done_payload)
 
-        async def _stream_result(result: QueryResult) -> AsyncGenerator[str, None]:
-            """Stream a finished result like the JSON path returns it: text, then its data."""
-            async for item in _stream_text(result.message):
-                yield item
+        async def _stream_result(result: QueryResult, shown: str = "") -> AsyncGenerator[str, None]:
+            """Stream a finished result like the JSON path returns it: text, then its data.
+
+            ``shown`` is what the handler already streamed live; a result that differs
+            from it replaces it through the ``answer`` of the citations event.
+            """
+            if not shown:
+                async for item in _stream_text(result.message):
+                    yield item
+            replaced = (
+                {"answer": result.message} if shown and shown.strip() != result.message else {}
+            )
             document = (result.data or {}).get("generated_document")
             if document is not None:
                 yield _sse("document", document)
-            elif result.data or result.approval_id:
-                yield _sse("citations", {"data": result.data, "approval_id": result.approval_id})
+            elif result.data or result.approval_id or replaced:
+                yield _sse(
+                    "citations",
+                    {"data": result.data, "approval_id": result.approval_id, **replaced},
+                )
 
         # Anything that ends the stream before an explicit outcome (the client went away,
         # the task was cancelled) leaves the run CANCELLED, never COMPLETED.
@@ -262,9 +299,27 @@ class StreamMixin(SpecialistMixin):
             if (
                 direct
                 and agent == COMMUNICATION_AGENT_NAME
-                and not is_communication_draft(effective_query)
-                and not is_communication_mutation(effective_query)
+                and (
+                    decision.reason_code == FOLLOWUP_MAIL_DETAIL
+                    or not (
+                        is_communication_draft(effective_query)
+                        or is_communication_mutation(effective_query)
+                    )
+                )
             ):
+                yield _sse("status", {"message": "Đang đọc hộp thư…"})
+                detail = await self._mail_detail(
+                    session, user_id, effective_query, decision.reason_code
+                )
+                if detail is not None:
+                    async for delta in answer_mail_detail_stream(effective_query, detail):
+                        async for item in _yield_token(delta):
+                            yield item
+                    turn_data = detail.data()
+                    yield _sse("citations", {"data": turn_data})
+                    final_status = RunStatus.COMPLETED
+                    yield _emit_done("completed")
+                    return
                 gmail_query, page_size = build_gmail_search_query(effective_query)
                 service = await self._communication(session, user_id)
                 page = await service.search_messages(gmail_query, page_size=page_size)
@@ -283,12 +338,43 @@ class StreamMixin(SpecialistMixin):
                 yield _emit_done("completed")
                 return
 
+            shown: list[str] = []
             if result is None:
-                result = await self._dispatch_routed(
-                    session, user_id, effective_query, run_id, decision, route
-                )
+                # The handler runs as a task so text and progress it writes live reach
+                # the client while it is still working.
+                live: asyncio.Queue[tuple[str, str]] = asyncio.Queue()
+                with stage("dispatch"):
+                    with (
+                        token_sink(lambda delta: live.put_nowait(("token", delta))),
+                        status_sink(lambda message: live.put_nowait(("status", message))),
+                    ):
+                        work = asyncio.create_task(
+                            self._dispatch_routed(
+                                session, user_id, effective_query, run_id, decision, route
+                            )
+                        )
+                    try:
+                        while not (work.done() and live.empty()):
+                            try:
+                                kind, delta = await asyncio.wait_for(live.get(), timeout=0.1)
+                            except TimeoutError:
+                                continue
+                            if kind == "status":
+                                yield _sse("status", {"message": delta})
+                                continue
+                            shown.append(delta)
+                            async for item in _yield_token(delta):
+                                yield item
+                        result = await work
+                    finally:
+                        if not work.done():
+                            # The handler shares this request's database session; it
+                            # must have stopped before the cleanup below uses it.
+                            work.cancel()
+                            await asyncio.gather(work, return_exceptions=True)
             await self._remember_pending(session, conversation_id, user_id, result)
-            async for item in _stream_result(result):
+            turn_data = result.data
+            async for item in _stream_result(result, "".join(shown)):
                 yield item
             final_status = (
                 RunStatus.WAITING_APPROVAL
@@ -314,6 +400,15 @@ class StreamMixin(SpecialistMixin):
             yield _sse("error", {"message": "Đã xảy ra lỗi khi xử lý yêu cầu."})
             raise
         finally:
+            if final_status == RunStatus.COMPLETED:
+                await remember_turn(
+                    session,
+                    conversation_id,
+                    user_id,
+                    domains=[domain.value for domain in decision.domains],
+                    answer="".join(spoken),
+                    data=turn_data,
+                )
             try:
                 if final_status != RunStatus.WAITING_APPROVAL:
                     await self._complete(

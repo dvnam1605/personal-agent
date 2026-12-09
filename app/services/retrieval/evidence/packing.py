@@ -9,6 +9,7 @@ hex unless the caller supplies one.
 from __future__ import annotations
 
 import logging
+import math
 import uuid
 from typing import Any
 
@@ -101,3 +102,45 @@ def build_bundle(
         ),
         retrieval_trace_id=trace_id or uuid.uuid4().hex,
     )
+
+
+def in_reading_order(bundle: EvidenceBundle) -> EvidenceBundle:
+    """The same evidence, grouped by document and ordered by page inside each one.
+
+    Packing fills the budget in relevance order, which scatters the pieces of
+    one procedure: a step that ends "run the commands below" can sit after
+    the commands it points to, with another document in between. The answer
+    model reads the bundle as text, so each document's units are put back in
+    page order; documents keep the order of their best unit, and units
+    without a page keep their relevance order.
+    """
+    first_rank: dict[str, int] = {}
+    for rank, item in enumerate(bundle.items):
+        first_rank.setdefault(_document_key(item), rank)
+
+    def key(ranked: tuple[int, Evidence]) -> tuple[int, float, float, int]:
+        rank, item = ranked
+        return (
+            first_rank[_document_key(item)],
+            _page(item, "page_start"),
+            _page(item, "page_end"),
+            rank,
+        )
+
+    ordered = [item for _, item in sorted(enumerate(bundle.items), key=key)]
+    return bundle.model_copy(update={"items": ordered})
+
+
+def _document_key(item: Evidence) -> str:
+    return str(item.document_version_id or item.document_id)
+
+
+def _page(item: Evidence, anchor: str) -> float:
+    """The page anchor as a number; units without one sort after the paged ones."""
+    value = item.anchors.get(anchor)
+    if value is None:
+        return math.inf
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return math.inf

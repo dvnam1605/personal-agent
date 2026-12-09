@@ -15,11 +15,24 @@ import asyncio
 import json
 import logging
 import time
-from dataclasses import dataclass, field
 
 from app.agents.specialist.guard import RepeatToolGuard, normalize_arguments
 from app.agents.specialist.protocols import ChatBackend, ToolExecutor
+from app.agents.specialist.react_support import (
+    PREPARED_OBSERVATION_KEY as PREPARED_OBSERVATION_KEY,
+)
+from app.agents.specialist.react_support import (
+    STOP_SUMMARIES,
+    TurnSignature,
+    _RunState,
+    _summarize_output,
+    _tool_message,
+    _with_call_ids,
+)
+from app.agents.specialist.react_support import ModeSelector as ModeSelector
 from app.agents.specialist.report import (
+    ACCOUNT_NOT_CONNECTED_ERROR,
+    ACCOUNT_NOT_CONNECTED_SUMMARY,
     PROPOSE_TOOL_DEFINITION,
     PROPOSE_TOOL_NAME,
     REPORT_TOOL_DEFINITION,
@@ -57,64 +70,6 @@ from app.tools.registry import ToolRegistryView
 
 logger = logging.getLogger(__name__)
 
-# One turn signature: per-call (tool, canonical args, success) tuples.
-TurnSignature = tuple[tuple[str, str, bool], ...]
-
-
-@dataclass
-class _RunState:
-    """Mutable per-activation progress, owned by run() (timeout-safe)."""
-
-    usage: BudgetUsage = field(default_factory=BudgetUsage)
-    steps: list[ReActTraceStep] = field(default_factory=list)
-    escalated: bool = False
-    circuit_broken: bool = False
-    turn_signature_counts: dict[TurnSignature, int] = field(default_factory=dict)
-
-
-class ModeSelector:
-    """Resolve DIRECT vs BOUNDED_REACT (spec P11-06)."""
-
-    @staticmethod
-    def select(task: SpecialistTask, agent: AgentDefinition) -> ExecutionMode:
-        """Explicit task mode wins; otherwise the agent declaration default applies."""
-        if task.mode is not None:
-            return task.mode
-        return agent.default_execution_mode
-
-
-def _summarize_output(output: object, *, limit: int) -> str:
-    """Render a tool output as a bounded observation string."""
-    if output is None:
-        return ""
-    if isinstance(output, str):
-        text = output
-    else:
-        try:
-            text = json.dumps(output, ensure_ascii=False, sort_keys=True, default=str)
-        except (TypeError, ValueError):
-            text = str(output)
-    text = text.strip()
-    if len(text) > limit:
-        return text[:limit] + "…"
-    return text
-
-
-def _with_call_ids(turn: AssistantTurn, iteration: int) -> AssistantTurn:
-    """Give every tool call an id so its result can be paired with it in the transcript."""
-    if all(call.call_id for call in turn.tool_calls):
-        return turn
-    calls = [
-        call if call.call_id else call.model_copy(update={"call_id": f"call_{iteration}_{index}"})
-        for index, call in enumerate(turn.tool_calls)
-    ]
-    return turn.model_copy(update={"tool_calls": calls})
-
-
-def _tool_message(call: ToolCallRequest, observation: str) -> ChatMessage:
-    """The tool result answering ``call``, linked by its call id."""
-    return ChatMessage(role="tool", content=observation, tool_call_id=call.call_id)
-
 
 class SpecialistRunner:
     """Execute one specialist activation under explicit bounds."""
@@ -130,6 +85,7 @@ class SpecialistRunner:
         repeat_remind_after: int = 2,
         repeat_breaker_after: int = 3,
         observation_truncate: int = 500,
+        prepared_observation_truncate: int | None = None,
         compactor: ContextCompactor | None = None,
         offer_proposals: bool = False,
     ) -> None:
@@ -147,6 +103,7 @@ class SpecialistRunner:
         self._repeat_remind_after = repeat_remind_after
         self._repeat_breaker_after = repeat_breaker_after
         self._observation_truncate = observation_truncate
+        self._prepared_observation_truncate = prepared_observation_truncate or observation_truncate
         self._offer_proposals = offer_proposals
         self._compactor = compactor
 
@@ -491,7 +448,11 @@ class SpecialistRunner:
         if result is not None and result.success:
             observation = wrap_untrusted_tool_result(
                 call.tool_name,
-                _summarize_output(result.output, limit=self._observation_truncate),
+                _summarize_output(
+                    result.output,
+                    limit=self._observation_truncate,
+                    prepared_limit=self._prepared_observation_truncate,
+                ),
             )
             guard_output: object = result.output
             guard_error: str | None = None
@@ -529,6 +490,12 @@ class SpecialistRunner:
             "specialist_tool_done",
             extra={"agent": agent.name, "tool": call.tool_name, "elapsed_ms": elapsed_ms},
         )
+        if result is not None and (result.error or "").startswith(ACCOUNT_NOT_CONNECTED_ERROR):
+            return (
+                report_from_stop(StopReason.POLICY, ACCOUNT_NOT_CONNECTED_SUMMARY),
+                StopReason.POLICY,
+                False,
+            )
         if decision.tripped:
             state.circuit_broken = True
             summary = (
@@ -631,15 +598,7 @@ class SpecialistRunner:
 
     @staticmethod
     def _stop_summary(stop: StopReason) -> str:
-        return {
-            StopReason.MAX_STEPS: "ReAct step budget exhausted.",
-            StopReason.MAX_TOOL_CALLS: "Tool call budget exhausted.",
-            StopReason.BUDGET: "Execution budget exhausted.",
-            StopReason.TIMEOUT: "Specialist execution timed out.",
-            StopReason.NO_PROGRESS: "No progress detected.",
-            StopReason.POLICY: "Stopped by execution policy.",
-            StopReason.SUCCESS: "Completed.",
-        }[stop]
+        return STOP_SUMMARIES[stop]
 
     def _report_from_text(self, text: str) -> SpecialistReport:
         summary = text.strip() or "Specialist completed without tool calls."

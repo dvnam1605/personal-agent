@@ -71,13 +71,6 @@ class CapabilityCatalog(BaseModel):
         description="List of registered agent capability descriptors.",
     )
 
-    def get_agent(self, name: str) -> AgentCapabilityDescriptor | None:
-        """Find an agent descriptor by exact name."""
-        for ag in self.agents:
-            if ag.agent_name == name:
-                return ag
-        return None
-
     def get_agent_for_capability(self, capability: str) -> str | None:
         """Find an agent name that provides the requested capability (glob-aware)."""
         normalized = capability.strip().lower()

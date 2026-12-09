@@ -148,10 +148,6 @@ class SectionParentChunker:
 
         return drafts
 
-    @staticmethod
-    def _texts_of(nodes: list[ParsedNode]) -> list[str]:
-        return [normalized for node in nodes if (normalized := normalize_text(node.text))]
-
     def _draft(
         self,
         heading_path: tuple[str, ...],
@@ -221,10 +217,6 @@ class SectionParentChunker:
         if buffer:
             pieces.append("\n".join(buffer))
         return [piece for piece in (normalize_text(p) for p in pieces) if piece]
-
-    @staticmethod
-    def _candidate_texts(nodes: list[ParsedNode]) -> list[str]:
-        return SectionParentChunker._texts_of(nodes)
 
 
 def _min_page(anchors: tuple[SegmentAnchor, ...]) -> int | None:

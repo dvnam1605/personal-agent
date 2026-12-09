@@ -1,0 +1,3962 @@
+[
+ {
+  "id": "tree-biz-001",
+  "documents": [
+   {
+    "title": "Báo cáo tuần 23 — Dự án ERP Bến Nghé",
+    "doc_number": "BCT-ERP-23",
+    "doc_category": "report",
+    "doc_date": "2025-06-06",
+    "subject": "Tiến độ triển khai ERP tuần 02/06–06/06/2025",
+    "sections": [
+     {
+      "heading_path": [
+       "Báo cáo tuần 23",
+       "Tổng quan tiến độ"
+      ],
+      "text": "Trong tuần 23 (02/06–06/06/2025), dự án ERP Bến Nghé đạt 41% khối lượng tổng thể. Module kho đạt 68%, module mua hàng đạt 35%, module kế toán mới đạt 22% do chờ khách hàng xác nhận hệ thống tài khoản. Đội dự án gồm 9 người làm việc đủ công, không có nghỉ phép đột xuất."
+     },
+     {
+      "heading_path": [
+       "Báo cáo tuần 23",
+       "Công việc hoàn thành"
+      ],
+      "text": "Hoàn thành cấu hình danh mục vật tư cho kho Thủ Đức với 4.120 mã hàng. Chạy thử quy trình nhập kho theo lô và in tem mã vạch. Đã tổ chức một buổi đào tạo cho 6 thủ kho về thao tác kiểm kê trên máy quét cầm tay. Biên bản nghiệm thu giai đoạn phân tích đã được hai bên ký."
+     },
+     {
+      "heading_path": [
+       "Báo cáo tuần 23",
+       "Vướng mắc và rủi ro"
+      ],
+      "text": "Khách hàng chưa gửi bảng hệ thống tài khoản kế toán đã điều chỉnh, khiến module kế toán bị chậm khoảng một tuần. Rủi ro thứ hai là máy chủ thử nghiệm thường xuyên hết dung lượng ổ đĩa; đội hạ tầng đã đề xuất nâng thêm 200 GB và đang chờ phê duyệt."
+     },
+     {
+      "heading_path": [
+       "Báo cáo tuần 23",
+       "Kế hoạch tuần tới"
+      ],
+      "text": "Tuần 24 sẽ tập trung hoàn thiện quy trình xuất kho, bắt đầu cấu hình phê duyệt đơn mua hàng hai cấp và nhận bảng hệ thống tài khoản từ phòng kế toán khách hàng. Dự kiến tổ chức họp rà soát với giám đốc tài chính vào chiều thứ Năm."
+     }
+    ]
+   },
+   {
+    "title": "Báo cáo tuần 24 — Dự án ERP Bến Nghé",
+    "doc_number": "BCT-ERP-24",
+    "doc_category": "report",
+    "doc_date": "2025-06-13",
+    "subject": "Tiến độ triển khai ERP tuần 09/06–13/06/2025",
+    "sections": [
+     {
+      "heading_path": [
+       "Báo cáo tuần 24",
+       "Tổng quan tiến độ"
+      ],
+      "text": "Tuần 24 (09/06–13/06/2025), tiến độ tổng thể của dự án ERP Bến Nghé tăng lên 47%. Module kho đạt 81%, module mua hàng đạt 44%, module kế toán đạt 30% sau khi nhận được hệ thống tài khoản vào thứ Ba. Một lập trình viên nghỉ ốm hai ngày nhưng không ảnh hưởng mốc chính."
+     },
+     {
+      "heading_path": [
+       "Báo cáo tuần 24",
+       "Công việc hoàn thành"
+      ],
+      "text": "Hoàn thành quy trình xuất kho bán hàng và xuất chuyển kho nội bộ giữa Thủ Đức và Bình Dương. Cấu hình xong luồng phê duyệt đơn mua hàng hai cấp, ngưỡng phê duyệt cấp hai là đơn trên 150 triệu đồng. Máy chủ thử nghiệm đã được nâng thêm 200 GB ổ đĩa."
+     },
+     {
+      "heading_path": [
+       "Báo cáo tuần 24",
+       "Vướng mắc và rủi ro"
+      ],
+      "text": "Phát sinh vướng mắc mới: hệ thống hóa đơn điện tử hiện tại của khách hàng do nhà cung cấp Viễn Tín triển khai không có API công khai, nên việc tích hợp phải chuyển sang trao đổi file XML theo lô mỗi 15 phút. Ngoài ra, phòng mua hàng yêu cầu thêm trường mã dự án trên đơn mua, cần xác nhận lại phạm vi."
+     },
+     {
+      "heading_path": [
+       "Báo cáo tuần 24",
+       "Kế hoạch tuần tới"
+      ],
+      "text": "Tuần 25 sẽ viết đặc tả trao đổi file XML với Viễn Tín, cấu hình kỳ kế toán và số dư đầu kỳ, đồng thời chuẩn bị kịch bản kiểm thử chấp nhận người dùng cho module kho. Cuộc họp với giám đốc tài chính được dời sang sáng thứ Hai tuần 25."
+     }
+    ]
+   },
+   {
+    "title": "Biên bản họp khởi động dự án ERP Bến Nghé",
+    "doc_number": null,
+    "doc_category": "other",
+    "doc_date": "2025-05-12",
+    "subject": "Họp kickoff giữa Lam Sơn và Thực phẩm Bến Nghé",
+    "sections": [
+     {
+      "heading_path": [
+       "Thành phần tham dự"
+      ],
+      "text": "Cuộc họp khởi động dự án ERP Bến Nghé diễn ra lúc 9h00 ngày 12/05/2025 tại văn phòng Công ty CP Thực phẩm Bến Nghé. Phía khách hàng có ông Trịnh Quốc Bảo, Phó Tổng giám đốc, và bà Lê Thị Hạnh, Kế toán trưởng. Phía Công ty Phần mềm Lam Sơn có ông Đỗ Minh Khôi, Giám đốc dự án, cùng bốn thành viên nhóm triển khai."
+     },
+     {
+      "heading_path": [
+       "Nội dung thống nhất",
+       "Phạm vi dự án"
+      ],
+      "text": "Phạm vi gồm bốn module: kho, mua hàng, bán hàng và kế toán tổng hợp, triển khai cho hai kho Thủ Đức, Bình Dương và văn phòng chính. Module nhân sự tiền lương không nằm trong phạm vi giai đoạn này. Dữ liệu lịch sử chỉ chuyển đổi số dư, không chuyển chứng từ chi tiết của các năm trước."
+     },
+     {
+      "heading_path": [
+       "Nội dung thống nhất",
+       "Mốc thời gian"
+      ],
+      "text": "Các mốc chính đã thống nhất: hoàn thành phân tích yêu cầu ngày 06/06/2025; hoàn thành cấu hình và kiểm thử nội bộ ngày 15/08/2025; kiểm thử chấp nhận người dùng từ 18/08 đến 05/09/2025; vận hành chính thức ngày 01/10/2025, trùng với ngày đầu quý IV."
+     },
+     {
+      "heading_path": [
+       "Nội dung thống nhất",
+       "Phân công"
+      ],
+      "text": "Ông Đỗ Minh Khôi chịu trách nhiệm chung. Bà Phan Thu Trang phụ trách module kho và mua hàng. Ông Vũ Đức Lộc phụ trách module kế toán và tích hợp hóa đơn điện tử. Phía khách hàng, bà Lê Thị Hạnh là đầu mối xác nhận nghiệp vụ kế toán, ông Ngô Văn Tài là đầu mối nghiệp vụ kho."
+     }
+    ]
+   },
+   {
+    "title": "Kế hoạch dự án ERP Bến Nghé",
+    "doc_number": "KH-LS-2025/14",
+    "doc_category": "other",
+    "doc_date": "2025-05-05",
+    "subject": "Kế hoạch tổng thể triển khai ERP cho Công ty CP Thực phẩm Bến Nghé",
+    "sections": [
+     {
+      "heading_path": [
+       "1. Mục tiêu"
+      ],
+      "text": "Mục tiêu của dự án là thay thế phần mềm kế toán rời rạc và các file Excel quản lý kho bằng một hệ thống ERP thống nhất, giảm thời gian chốt sổ cuối tháng từ 9 ngày xuống còn 4 ngày, và giảm sai lệch tồn kho giữa sổ sách và thực tế xuống dưới 0,5%."
+     },
+     {
+      "heading_path": [
+       "2. Ngân sách"
+      ],
+      "text": "Tổng ngân sách dự án là 2,85 tỷ đồng, trong đó phí bản quyền phần mềm 1,1 tỷ, phí triển khai và tư vấn 1,35 tỷ, phần cứng máy quét và máy in mã vạch 0,25 tỷ, dự phòng 0,15 tỷ. Thanh toán chia thành bốn đợt gắn với các mốc nghiệm thu."
+     },
+     {
+      "heading_path": [
+       "3. Nhân sự"
+      ],
+      "text": "Nhóm triển khai gồm 9 người: 1 giám đốc dự án, 3 chuyên gia tư vấn nghiệp vụ, 3 lập trình viên, 1 chuyên viên hạ tầng và 1 kiểm thử viên. Ông Vũ Đức Lộc, chuyên gia tư vấn kế toán, đồng thời đảm nhận tích hợp hóa đơn điện tử với hệ thống hiện có của khách hàng."
+     },
+     {
+      "heading_path": [
+       "4. Quản lý rủi ro"
+      ],
+      "text": "Rủi ro được nhận diện gồm: khách hàng chậm cung cấp dữ liệu danh mục, người dùng kho lớn tuổi khó thích nghi với máy quét, và thay đổi yêu cầu giữa chừng. Biện pháp: lập lịch cung cấp dữ liệu có hạn chót, đào tạo theo nhóm nhỏ, mọi thay đổi phạm vi phải qua phiếu yêu cầu thay đổi có chữ ký."
+     }
+    ]
+   }
+  ],
+  "queries": [
+   {
+    "query": "Tuần 24 dự án ERP Bến Nghé phát sinh trở ngại gì mới?",
+    "gold_sections": [
+     [
+      1,
+      2
+     ]
+    ],
+    "type": "disambiguate"
+   },
+   {
+    "query": "Ở báo cáo tuần 23, module kho đã đạt được bao nhiêu phần trăm?",
+    "gold_sections": [
+     [
+      0,
+      0
+     ]
+    ],
+    "type": "disambiguate"
+   },
+   {
+    "query": "Tổng kinh phí dự kiến cho dự án ERP là bao nhiêu tiền?",
+    "gold_sections": [
+     [
+      3,
+      1
+     ]
+    ],
+    "type": "fact"
+   },
+   {
+    "query": "Ai lo phần kết nối với hệ thống hóa đơn điện tử?",
+    "gold_sections": [
+     [
+      2,
+      3
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    "type": "multi_section"
+   },
+   {
+    "query": "Ngày nào hệ thống ERP chính thức đi vào vận hành?",
+    "gold_sections": [
+     [
+      2,
+      2
+     ]
+    ],
+    "type": "fact"
+   },
+   {
+    "query": "Khách hàng đã chuyển tiền đợt thanh toán thứ hai cho Lam Sơn chưa?",
+    "gold_sections": [],
+    "type": "no_answer"
+   }
+  ]
+ },
+ {
+  "id": "tree-biz-002",
+  "documents": [
+   {
+    "title": "Đánh giá hệ thống camera AI — Nhà máy Tân Định",
+    "doc_number": null,
+    "doc_category": "spreadsheet",
+    "doc_date": "2025-08-04",
+    "subject": "Kết quả đánh giá 7 ngày hệ thống camera tại nhà máy Tân Định",
+    "sections": [
+     {
+      "heading_path": [
+       "Sheet: Tổng hợp"
+      ],
+      "text": "Địa điểm: Nhà máy Tân Định; Tổng số vị trí đánh giá: 6; Tổng số camera: 38; Tỉ lệ nhận diện khuôn mặt trung bình: 93,4%; Tỉ lệ nhận diện biển số trung bình: 96,1%; Số cảnh báo sai trong 7 ngày: 57; Người đánh giá: Trần Gia Huy; Kỳ đánh giá: 28/07–03/08/2025."
+     },
+     {
+      "heading_path": [
+       "Sheet: Đánh giá camera — Khu A",
+       "Hàng 1–3"
+      ],
+      "text": "Vị trí: Cổng chính; Số camera: 8; Loại: bullet 4MP; Tỉ lệ nhận diện: 97,2%; Ghi chú: ổn định ngày và đêm. Vị trí: Nhà xe công nhân; Số camera: 10; Loại: dome 2MP; Tỉ lệ nhận diện: 88,5%; Ghi chú: ngược sáng buổi chiều. Vị trí: Kho thành phẩm; Số camera: 6; Loại: bullet 4MP; Tỉ lệ nhận diện: 94,0%; Ghi chú: một camera mất nét."
+     },
+     {
+      "heading_path": [
+       "Sheet: Đánh giá camera — Khu A",
+       "Hàng 4–6"
+      ],
+      "text": "Vị trí: Hàng rào phía Đông; Số camera: 7; Loại: PTZ; Tỉ lệ nhận diện: 91,3%; Ghi chú: mưa làm giảm chất lượng hình ảnh. Vị trí: Căng tin; Số camera: 4; Loại: dome 2MP; Tỉ lệ nhận diện: 95,8%; Ghi chú: không có. Vị trí: Phòng máy chủ; Số camera: 3; Loại: dome 4MP; Tỉ lệ nhận diện: 99,1%; Ghi chú: ánh sáng ổn định."
+     },
+     {
+      "heading_path": [
+       "Sheet: Lỗi và đề xuất"
+      ],
+      "text": "Lỗi 1: Nhà xe công nhân bị ngược sáng từ 15h đến 17h, đề xuất bật chế độ WDR và hạ góc camera 10 độ. Lỗi 2: Camera K-03 tại kho thành phẩm mất nét, đề xuất vệ sinh ống kính và lấy nét lại. Lỗi 3: Hàng rào phía Đông báo động giả do chó mèo, đề xuất nâng ngưỡng kích thước đối tượng. Chi phí khắc phục dự kiến: 18,5 triệu đồng."
+     }
+    ]
+   },
+   {
+    "title": "Đánh giá hệ thống camera AI — Kho Long Hậu",
+    "doc_number": null,
+    "doc_category": "spreadsheet",
+    "doc_date": "2025-08-11",
+    "subject": "Kết quả đánh giá 7 ngày hệ thống camera tại kho Long Hậu",
+    "sections": [
+     {
+      "heading_path": [
+       "Sheet: Tổng hợp"
+      ],
+      "text": "Địa điểm: Kho Long Hậu; Tổng số vị trí đánh giá: 5; Tổng số camera: 29; Tỉ lệ nhận diện khuôn mặt trung bình: 89,7%; Tỉ lệ nhận diện biển số trung bình: 97,8%; Số cảnh báo sai trong 7 ngày: 112; Người đánh giá: Nguyễn Thảo Vy; Kỳ đánh giá: 04/08–10/08/2025."
+     },
+     {
+      "heading_path": [
+       "Sheet: Đánh giá camera — Khu B",
+       "Hàng 1–3"
+      ],
+      "text": "Vị trí: Cổng chính; Số camera: 6; Loại: bullet 4MP; Tỉ lệ nhận diện: 95,5%; Ghi chú: đọc tốt biển số đầu kéo container. Vị trí: Bãi container; Số camera: 9; Loại: PTZ; Tỉ lệ nhận diện: 84,2%; Ghi chú: khoảng cách xa, sương sớm. Vị trí: Kho lạnh; Số camera: 5; Loại: dome chịu lạnh; Tỉ lệ nhận diện: 90,1%; Ghi chú: hơi nước đọng trên ống kính."
+     },
+     {
+      "heading_path": [
+       "Sheet: Đánh giá camera — Khu B",
+       "Hàng 4–5"
+      ],
+      "text": "Vị trí: Cầu cân; Số camera: 4; Loại: bullet 4MP; Tỉ lệ nhận diện: 98,6%; Ghi chú: đọc biển số xe tải chính xác cả ban đêm. Vị trí: Văn phòng điều hành; Số camera: 5; Loại: dome 2MP; Tỉ lệ nhận diện: 92,4%; Ghi chú: nhiều nhân viên đeo khẩu trang nên điểm nhận diện khuôn mặt thấp hơn."
+     },
+     {
+      "heading_path": [
+       "Sheet: Lỗi và đề xuất"
+      ],
+      "text": "Lỗi 1: Bãi container có 71 cảnh báo sai do bóng cần cẩu di chuyển, đề xuất vẽ lại vùng loại trừ quanh đường ray cần cẩu. Lỗi 2: Kho lạnh đọng hơi nước, đề xuất lắp quạt sưởi ống kính cho 5 camera. Lỗi 3: Camera cổng chính chưa đồng bộ thời gian NTP, lệch 3 phút. Chi phí khắc phục dự kiến: 32 triệu đồng."
+     }
+    ]
+   },
+   {
+    "title": "Hợp đồng cung cấp và lắp đặt hệ thống camera AI",
+    "doc_number": "HĐ-MV/2025-031",
+    "doc_category": "contract",
+    "doc_date": "2025-03-10",
+    "subject": "Minh Viễn cung cấp camera AI cho nhà máy Tân Định và kho Long Hậu",
+    "sections": [
+     {
+      "heading_path": [
+       "Điều 1. Phạm vi cung cấp"
+      ],
+      "text": "Bên B (Công ty TNHH Giải pháp Thị giác Minh Viễn) cung cấp, lắp đặt và cấu hình 67 camera IP có tích hợp phân tích AI cho hai địa điểm của Bên A: Nhà máy Tân Định với 38 camera và Kho Long Hậu với 29 camera, kèm 2 máy chủ phân tích và phần mềm quản lý tập trung bản quyền 3 năm."
+     },
+     {
+      "heading_path": [
+       "Điều 4. Tiêu chuẩn nghiệm thu"
+      ],
+      "text": "Hệ thống được nghiệm thu khi tỉ lệ nhận diện khuôn mặt trung bình tại mỗi địa điểm đạt từ 90% trở lên và tỉ lệ nhận diện biển số đạt từ 95% trở lên, đo trong 7 ngày liên tục. Số cảnh báo sai không vượt quá 80 lần mỗi tuần cho mỗi địa điểm. Nếu không đạt, Bên B phải khắc phục trong 15 ngày."
+     },
+     {
+      "heading_path": [
+       "Điều 6. Bảo hành"
+      ],
+      "text": "Thời hạn bảo hành thiết bị là 24 tháng kể từ ngày ký biên bản nghiệm thu. Bên B có mặt xử lý trong vòng 4 giờ làm việc đối với sự cố nghiêm trọng và 24 giờ đối với sự cố thông thường. Bảo hành không áp dụng cho hư hỏng do sét đánh, ngập nước hoặc can thiệp của bên thứ ba."
+     }
+    ]
+   },
+   {
+    "title": "Hướng dẫn vận hành phần mềm giám sát VisionHub",
+    "doc_number": null,
+    "doc_category": "guide",
+    "doc_date": "2025-04-02",
+    "subject": "Hướng dẫn sử dụng VisionHub cho quản trị viên và bảo vệ",
+    "sections": [
+     {
+      "heading_path": [
+       "1. Đăng nhập và phân quyền"
+      ],
+      "text": "Truy cập VisionHub qua trình duyệt tại địa chỉ nội bộ do bộ phận IT cấp. Tài khoản quản trị có quyền thêm camera, chỉnh vùng cảnh báo và xuất báo cáo; tài khoản bảo vệ chỉ xem trực tiếp và xác nhận cảnh báo. Mật khẩu phải đổi sau lần đăng nhập đầu tiên và định kỳ mỗi 90 ngày."
+     },
+     {
+      "heading_path": [
+       "3. Cấu hình vùng loại trừ"
+      ],
+      "text": "Vào mục Camera, chọn camera cần chỉnh rồi bấm Vùng phân tích. Dùng công cụ đa giác để vẽ vùng loại trừ quanh các vật thể chuyển động thường xuyên như cần cẩu, cây xanh hoặc cờ. Bấm Lưu và theo dõi số cảnh báo sai trong 24 giờ tiếp theo để đánh giá hiệu quả của vùng vừa vẽ."
+     },
+     {
+      "heading_path": [
+       "4. Xuất báo cáo tỉ lệ nhận diện"
+      ],
+      "text": "Vào Báo cáo, chọn Thống kê nhận diện, chọn địa điểm và khoảng thời gian. Hệ thống tính tỉ lệ nhận diện bằng số lượt nhận diện đúng chia cho tổng lượt có đối tượng hợp lệ. Báo cáo xuất được dưới dạng Excel, mỗi sheet ứng với một khu vực và mỗi hàng ứng với một vị trí lắp camera."
+     }
+    ]
+   }
+  ],
+  "queries": [
+   {
+    "query": "Kho Long Hậu có tỉ lệ nhận diện khuôn mặt trung bình bao nhiêu?",
+    "gold_sections": [
+     [
+      1,
+      0
+     ]
+    ],
+    "type": "disambiguate"
+   },
+   {
+    "query": "Camera ở nhà xe công nhân đang gặp vấn đề gì và đề xuất xử lý ra sao?",
+    "gold_sections": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      3
+     ]
+    ],
+    "type": "multi_section"
+   },
+   {
+    "query": "Hợp đồng yêu cầu tỉ lệ nhận diện tối thiểu bao nhiêu thì mới nghiệm thu?",
+    "gold_sections": [
+     [
+      2,
+      1
+     ]
+    ],
+    "type": "fact"
+   },
+   {
+    "query": "Cổng chính ở nhà máy Tân Định gắn mấy camera?",
+    "gold_sections": [
+     [
+      0,
+      1
+     ]
+    ],
+    "type": "disambiguate"
+   },
+   {
+    "query": "Muốn bớt báo động giả do bóng cần cẩu ở bãi container thì làm thế nào?",
+    "gold_sections": [
+     [
+      1,
+      3
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "type": "multi_section"
+   },
+   {
+    "query": "Đơn giá mỗi camera trong hợp đồng với Minh Viễn là bao nhiêu?",
+    "gold_sections": [],
+    "type": "no_answer"
+   }
+  ]
+ },
+ {
+  "id": "tree-biz-003",
+  "documents": [
+   {
+    "title": "Hợp đồng thuê văn phòng (dự thảo lần 1)",
+    "doc_number": "HĐTVP-2025/09-DT1",
+    "doc_category": "contract",
+    "doc_date": "2025-09-02",
+    "subject": "Dự thảo thuê văn phòng tầng 7 Thiên Phúc Tower cho Mây Xanh",
+    "sections": [
+     {
+      "heading_path": [
+       "Điều 1. Đối tượng thuê"
+      ],
+      "text": "Bên cho thuê đồng ý cho Bên thuê thuê diện tích 420 m² sàn văn phòng tại tầng 7, tòa nhà Thiên Phúc Tower, số 88 đường Nguyễn Văn Linh, Quận 7, TP. Hồ Chí Minh, kèm 3 chỗ đậu ô tô và 30 chỗ đậu xe máy dưới tầng hầm. Thời hạn thuê là 3 năm."
+     },
+     {
+      "heading_path": [
+       "Điều 3. Giá thuê và phương thức thanh toán"
+      ],
+      "text": "Giá thuê là 520.000 đồng/m²/tháng, chưa bao gồm VAT và phí quản lý. Phí quản lý là 90.000 đồng/m²/tháng. Tiền thuê thanh toán theo quý, trong vòng 7 ngày đầu tiên của mỗi quý, bằng chuyển khoản. Giá thuê cố định trong 2 năm đầu, từ năm thứ ba tăng tối đa 8%."
+     },
+     {
+      "heading_path": [
+       "Điều 4. Tiền đặt cọc"
+      ],
+      "text": "Bên thuê đặt cọc số tiền tương đương 6 tháng tiền thuê và phí quản lý ngay khi ký hợp đồng. Tiền cọc được hoàn trả không tính lãi trong vòng 30 ngày sau khi hợp đồng chấm dứt và Bên thuê đã bàn giao lại mặt bằng nguyên trạng."
+     },
+     {
+      "heading_path": [
+       "Điều 8. Chấm dứt hợp đồng trước hạn"
+      ],
+      "text": "Bên thuê muốn chấm dứt hợp đồng trước hạn phải báo trước 6 tháng bằng văn bản và mất toàn bộ tiền đặt cọc. Bên cho thuê được đơn phương chấm dứt hợp đồng khi Bên thuê chậm thanh toán tiền thuê quá 45 ngày mà không có lý do chính đáng."
+     }
+    ]
+   },
+   {
+    "title": "Hợp đồng thuê văn phòng (bản ký chính thức)",
+    "doc_number": "HĐTVP-2025/09",
+    "doc_category": "contract",
+    "doc_date": "2025-09-25",
+    "subject": "Hợp đồng thuê văn phòng tầng 7 Thiên Phúc Tower giữa Thiên Phúc và Mây Xanh",
+    "sections": [
+     {
+      "heading_path": [
+       "Điều 1. Đối tượng thuê"
+      ],
+      "text": "Bên cho thuê đồng ý cho Bên thuê thuê diện tích 450 m² sàn văn phòng tại tầng 7, tòa nhà Thiên Phúc Tower, số 88 đường Nguyễn Văn Linh, Quận 7, TP. Hồ Chí Minh, kèm 4 chỗ đậu ô tô và 35 chỗ đậu xe máy dưới tầng hầm. Thời hạn thuê là 5 năm kể từ ngày 01/11/2025."
+     },
+     {
+      "heading_path": [
+       "Điều 3. Giá thuê và phương thức thanh toán"
+      ],
+      "text": "Giá thuê là 495.000 đồng/m²/tháng, chưa bao gồm VAT và phí quản lý. Phí quản lý là 90.000 đồng/m²/tháng. Tiền thuê thanh toán theo quý trong vòng 10 ngày đầu tiên của mỗi quý. Giá thuê cố định trong 3 năm đầu, từ năm thứ tư tăng tối đa 6% mỗi năm."
+     },
+     {
+      "heading_path": [
+       "Điều 4. Tiền đặt cọc"
+      ],
+      "text": "Bên thuê đặt cọc số tiền tương đương 3 tháng tiền thuê và phí quản lý, nộp làm hai lần: 50% khi ký hợp đồng và 50% trước ngày bàn giao mặt bằng. Tiền cọc được hoàn trả không tính lãi trong vòng 30 ngày sau khi hợp đồng chấm dứt."
+     },
+     {
+      "heading_path": [
+       "Điều 5. Thời gian thi công nội thất"
+      ],
+      "text": "Bên thuê được miễn tiền thuê 60 ngày đầu để thi công nội thất nhưng vẫn phải trả phí quản lý. Mọi bản vẽ thi công phải được Ban quản lý tòa nhà phê duyệt trước khi khởi công; các hạng mục gây tiếng ồn chỉ được thực hiện sau 18h00 vào các ngày trong tuần."
+     },
+     {
+      "heading_path": [
+       "Điều 8. Chấm dứt hợp đồng trước hạn"
+      ],
+      "text": "Bên thuê muốn chấm dứt trước hạn phải báo trước 3 tháng bằng văn bản; nếu chấm dứt trong 2 năm đầu thì mất tiền đặt cọc, sau 2 năm thì được hoàn 50% tiền cọc. Bên cho thuê được đơn phương chấm dứt khi Bên thuê chậm thanh toán quá 60 ngày."
+     }
+    ]
+   },
+   {
+    "title": "Biên bản đàm phán hợp đồng thuê văn phòng",
+    "doc_number": null,
+    "doc_category": "other",
+    "doc_date": "2025-09-15",
+    "subject": "Đàm phán điều khoản thuê giữa Thiên Phúc và Mây Xanh",
+    "sections": [
+     {
+      "heading_path": [
+       "Thành phần"
+      ],
+      "text": "Phía Công ty CP Đầu tư Bất động sản Thiên Phúc: bà Hồ Ngọc Diệp, Trưởng phòng kinh doanh cho thuê. Phía Công ty TNHH Truyền thông Mây Xanh: ông Lâm Tuấn Kiệt, Giám đốc hành chính, và luật sư Châu Bảo Ngân. Buổi đàm phán diễn ra tại phòng họp tầng 3 Thiên Phúc Tower, từ 14h00 đến 17h30."
+     },
+     {
+      "heading_path": [
+       "Các điểm đã thống nhất"
+      ],
+      "text": "Hai bên thống nhất tăng diện tích thuê lên 450 m² để Mây Xanh mở thêm phòng dựng phim, giảm giá thuê xuống 495.000 đồng/m²/tháng đổi lại thời hạn thuê 5 năm, giảm tiền đặt cọc từ 6 tháng xuống 3 tháng và bổ sung 60 ngày miễn tiền thuê để thi công."
+     },
+     {
+      "heading_path": [
+       "Các điểm còn bỏ ngỏ"
+      ],
+      "text": "Mây Xanh đề nghị được lắp biển hiệu ở mặt tiền tòa nhà; Thiên Phúc chưa đồng ý và sẽ trả lời sau khi hỏi ý kiến chủ đầu tư. Đơn giá sử dụng điều hòa ngoài giờ sau 20h00 cũng chưa được chốt, tạm thời tính theo đồng hồ điện riêng của tầng 7."
+     }
+    ]
+   },
+   {
+    "title": "Kế hoạch chuyển văn phòng Mây Xanh",
+    "doc_number": null,
+    "doc_category": "other",
+    "doc_date": "2025-10-01",
+    "subject": "Lịch trình và ngân sách chuyển trụ sở về Thiên Phúc Tower",
+    "sections": [
+     {
+      "heading_path": [
+       "Lịch trình"
+      ],
+      "text": "Bàn giao mặt bằng ngày 01/11/2025; thi công nội thất từ 03/11 đến 20/12/2025; lắp đặt mạng và tổng đài từ 15/12 đến 24/12; chuyển đồ đạc vào cuối tuần 27–28/12; toàn bộ nhân viên chính thức làm việc tại văn phòng mới từ ngày 05/01/2026."
+     },
+     {
+      "heading_path": [
+       "Ngân sách chuyển văn phòng"
+      ],
+      "text": "Ngân sách nội thất và thi công là 1,6 tỷ đồng, thiết bị mạng 240 triệu đồng, chi phí vận chuyển 45 triệu đồng. Tiền đặt cọc thuê văn phòng được hạch toán riêng, không nằm trong ngân sách này. Kế toán trưởng Đinh Mai Phương phê duyệt mọi khoản chi trên 50 triệu đồng."
+     },
+     {
+      "heading_path": [
+       "Phân công"
+      ],
+      "text": "Ông Lâm Tuấn Kiệt điều phối chung việc chuyển văn phòng. Phòng IT do anh Kiều Minh Quân phụ trách di dời máy chủ và thiết bị mạng. Mỗi phòng ban cử một đầu mối đóng gói tài liệu và dán nhãn thùng theo số phòng tại văn phòng mới trước ngày 26/12/2025."
+     }
+    ]
+   }
+  ],
+  "queries": [
+   {
+    "query": "Trong hợp đồng đã ký chính thức, giá thuê mỗi mét vuông là bao nhiêu?",
+    "gold_sections": [
+     [
+      1,
+      1
+     ]
+    ],
+    "type": "disambiguate"
+   },
+   {
+    "query": "Theo bản dự thảo đầu tiên, bên thuê phải đặt cọc mấy tháng?",
+    "gold_sections": [
+     [
+      0,
+      2
+     ]
+    ],
+    "type": "disambiguate"
+   },
+   {
+    "query": "Mây Xanh được miễn tiền thuê bao lâu để làm nội thất?",
+    "gold_sections": [
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    "type": "multi_section"
+   },
+   {
+    "query": "Diện tích văn phòng cuối cùng hai bên chốt thuê là bao nhiêu?",
+    "gold_sections": [
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    "type": "multi_section"
+   },
+   {
+    "query": "Bao giờ nhân viên Mây Xanh bắt đầu làm việc ở văn phòng mới?",
+    "gold_sections": [
+     [
+      3,
+      0
+     ]
+    ],
+    "type": "fact"
+   },
+   {
+    "query": "Đề nghị lắp biển hiệu ở mặt tiền tòa nhà đã được chấp thuận chưa?",
+    "gold_sections": [
+     [
+      2,
+      2
+     ]
+    ],
+    "type": "fact"
+   },
+   {
+    "query": "Phí gửi ô tô hàng tháng dưới tầng hầm là bao nhiêu?",
+    "gold_sections": [],
+    "type": "no_answer"
+   }
+  ]
+ },
+ {
+  "id": "tree-biz-004",
+  "documents": [
+   {
+    "title": "CV — Phạm Hoàng Long",
+    "doc_number": null,
+    "doc_category": "other",
+    "doc_date": "2025-07-01",
+    "subject": "Hồ sơ ứng tuyển vị trí Chuyên viên phân tích dữ liệu",
+    "sections": [
+     {
+      "heading_path": [
+       "Thông tin cá nhân"
+      ],
+      "text": "Họ tên: Phạm Hoàng Long; Năm sinh: 1995; Nơi ở: phường Hòa Cường, Đà Nẵng; Mục tiêu nghề nghiệp: trở thành chuyên viên phân tích dữ liệu trong lĩnh vực bán lẻ, xây dựng hệ thống báo cáo giúp ban điều hành ra quyết định nhanh hơn. Sẵn sàng chuyển vào TP. Hồ Chí Minh làm việc."
+     },
+     {
+      "heading_path": [
+       "Kinh nghiệm làm việc",
+       "Công ty CP Bán lẻ Sao Mai (2021–nay)"
+      ],
+      "text": "Vị trí: Chuyên viên báo cáo kinh doanh. Xây dựng bộ báo cáo doanh thu theo cửa hàng cho 64 siêu thị mini, tự động hóa việc tổng hợp số liệu hằng ngày giúp giảm 3 giờ làm thủ công mỗi ngày. Phân tích giỏ hàng để đề xuất bố trí kệ, giúp doanh thu nhóm đồ uống tăng 12% trong một quý."
+     },
+     {
+      "heading_path": [
+       "Kinh nghiệm làm việc",
+       "Công ty TNHH Logistics Đông Hải (2019–2021)"
+      ],
+      "text": "Vị trí: Nhân viên điều phối vận tải. Theo dõi lịch xe giao hàng cho khu vực miền Trung, lập báo cáo tỉ lệ giao đúng hẹn hằng tuần bằng Excel. Đề xuất gộp tuyến giao hàng Hội An và Tam Kỳ, giúp tiết kiệm khoảng 8% chi phí nhiên liệu mỗi tháng."
+     },
+     {
+      "heading_path": [
+       "Học vấn và chứng chỉ"
+      ],
+      "text": "Cử nhân Hệ thống thông tin quản lý, Trường Đại học Kinh tế Đà Nẵng, tốt nghiệp năm 2018, loại khá. Chứng chỉ Google Data Analytics năm 2022. Chứng chỉ tiếng Anh TOEIC 785 điểm năm 2023. Đang theo học khóa thống kê ứng dụng trực tuyến vào buổi tối."
+     },
+     {
+      "heading_path": [
+       "Kỹ năng"
+      ],
+      "text": "Thành thạo SQL, Excel nâng cao và Power BI, có thể xây dựng mô hình dữ liệu và viết DAX. Biết Python ở mức cơ bản với pandas để làm sạch dữ liệu. Kỹ năng mềm: trình bày số liệu trước ban giám đốc, làm việc nhóm với bộ phận vận hành cửa hàng."
+     }
+    ]
+   },
+   {
+    "title": "CV — Nguyễn Khánh Linh",
+    "doc_number": null,
+    "doc_category": "other",
+    "doc_date": "2025-07-03",
+    "subject": "Hồ sơ ứng tuyển vị trí Chuyên viên phân tích dữ liệu",
+    "sections": [
+     {
+      "heading_path": [
+       "Thông tin cá nhân"
+      ],
+      "text": "Họ tên: Nguyễn Khánh Linh; Năm sinh: 1997; Nơi ở: Quận Bình Thạnh, TP. Hồ Chí Minh; Mục tiêu nghề nghiệp: ứng dụng mô hình thống kê và học máy vào bài toán dự báo nhu cầu, phát triển lên vị trí trưởng nhóm phân tích trong vòng ba năm tới."
+     },
+     {
+      "heading_path": [
+       "Kinh nghiệm làm việc",
+       "Công ty Tài chính Hưng Thịnh Credit (2020–nay)"
+      ],
+      "text": "Vị trí: Chuyên viên phân tích rủi ro tín dụng. Xây dựng mô hình chấm điểm khách hàng vay tiêu dùng bằng hồi quy logistic, giảm tỉ lệ nợ xấu nhóm khách hàng mới từ 6,1% xuống 4,7%. Duy trì bảng điều khiển theo dõi danh mục cho vay cập nhật hằng ngày cho phòng quản trị rủi ro."
+     },
+     {
+      "heading_path": [
+       "Học vấn và chứng chỉ"
+      ],
+      "text": "Cử nhân Toán ứng dụng, Trường Đại học Khoa học Tự nhiên TP. Hồ Chí Minh, tốt nghiệp năm 2019, loại giỏi. Thạc sĩ Khoa học dữ liệu hệ vừa học vừa làm, dự kiến bảo vệ luận văn tháng 12/2025. Chứng chỉ IELTS 7.0 năm 2021."
+     },
+     {
+      "heading_path": [
+       "Kỹ năng"
+      ],
+      "text": "Thành thạo Python với pandas, scikit-learn; SQL trên PostgreSQL; trực quan hóa bằng Tableau và Power BI. Có kinh nghiệm triển khai mô hình lên môi trường sản xuất cùng đội kỹ sư. Kỹ năng mềm: viết tài liệu phân tích rõ ràng, hướng dẫn thực tập sinh."
+     },
+     {
+      "heading_path": [
+       "Dự án cá nhân"
+      ],
+      "text": "Dự án dự báo lượng khách cho một chuỗi quán cà phê nhỏ ở Thủ Đức, dùng dữ liệu bán hàng hai năm và thông tin thời tiết, sai số trung bình dưới 9%. Dự án phân tích phản hồi khách hàng tiếng Việt bằng mô hình phân loại cảm xúc, mã nguồn chia sẻ công khai."
+     }
+    ]
+   },
+   {
+    "title": "Mô tả công việc — Chuyên viên phân tích dữ liệu",
+    "doc_number": "JD-2025-017",
+    "doc_category": "other",
+    "doc_date": "2025-06-20",
+    "subject": "Tuyển dụng chuyên viên phân tích dữ liệu cho Công ty CP Thương mại Hải Đăng",
+    "sections": [
+     {
+      "heading_path": [
+       "Yêu cầu ứng viên"
+      ],
+      "text": "Tốt nghiệp đại học chuyên ngành kinh tế, thống kê, toán hoặc công nghệ thông tin. Tối thiểu 3 năm kinh nghiệm phân tích dữ liệu, ưu tiên lĩnh vực bán lẻ hoặc phân phối. Thành thạo SQL và ít nhất một công cụ trực quan hóa. Tiếng Anh đọc hiểu tài liệu chuyên môn."
+     },
+     {
+      "heading_path": [
+       "Quyền lợi"
+      ],
+      "text": "Mức lương từ 22 đến 30 triệu đồng mỗi tháng tùy năng lực, thưởng tháng 13 và thưởng hiệu quả theo quý. Bảo hiểm sức khỏe cao cấp cho nhân viên, 14 ngày phép năm, hỗ trợ chi phí học chứng chỉ chuyên môn tối đa 15 triệu đồng mỗi năm. Làm việc tại văn phòng Quận 3, được làm từ xa một ngày mỗi tuần."
+     },
+     {
+      "heading_path": [
+       "Quy trình tuyển dụng"
+      ],
+      "text": "Vòng 1: sàng lọc hồ sơ và bài kiểm tra SQL trực tuyến 60 phút. Vòng 2: phỏng vấn chuyên môn với trưởng phòng dữ liệu và một bài thuyết trình phân tích tình huống. Vòng 3: phỏng vấn với giám đốc vận hành. Kết quả được thông báo trong vòng 5 ngày làm việc sau mỗi vòng."
+     }
+    ]
+   },
+   {
+    "title": "Biên bản phỏng vấn vòng 2 — vị trí phân tích dữ liệu",
+    "doc_number": null,
+    "doc_category": "other",
+    "doc_date": "2025-07-18",
+    "subject": "Đánh giá hai ứng viên vào vòng 2",
+    "sections": [
+     {
+      "heading_path": [
+       "Đánh giá ứng viên",
+       "Phạm Hoàng Long"
+      ],
+      "text": "Ứng viên trình bày tình huống phân tích doanh thu cửa hàng rất sát thực tế, hiểu nghiệp vụ bán lẻ. Bài kiểm tra SQL đạt 82/100. Điểm yếu: kiến thức thống kê còn hạn chế, chưa giải thích được khoảng tin cậy. Mức lương mong muốn 26 triệu đồng. Điểm tổng hội đồng chấm: 7,8/10."
+     },
+     {
+      "heading_path": [
+       "Đánh giá ứng viên",
+       "Nguyễn Khánh Linh"
+      ],
+      "text": "Ứng viên có nền tảng thống kê vững, trả lời tốt câu hỏi về kiểm định A/B. Bài kiểm tra SQL đạt 91/100. Điểm yếu: chưa có kinh nghiệm trong ngành bán lẻ, phần đề xuất hành động kinh doanh còn chung chung. Mức lương mong muốn 29 triệu đồng. Điểm tổng hội đồng chấm: 8,1/10."
+     },
+     {
+      "heading_path": [
+       "Kết luận của hội đồng"
+      ],
+      "text": "Hội đồng gồm trưởng phòng dữ liệu Tôn Thất Minh và chuyên viên nhân sự Lý Mỹ Duyên thống nhất mời Nguyễn Khánh Linh vào vòng 3. Hồ sơ Phạm Hoàng Long được giữ lại làm phương án dự phòng và cân nhắc cho vị trí chuyên viên báo cáo kinh doanh sắp mở."
+     }
+    ]
+   }
+  ],
+  "queries": [
+   {
+    "query": "Hoàng Long học đại học ở trường nào?",
+    "gold_sections": [
+     [
+      0,
+      3
+     ]
+    ],
+    "type": "disambiguate"
+   },
+   {
+    "query": "Hiện tại Khánh Linh đang làm cho công ty nào?",
+    "gold_sections": [
+     [
+      1,
+      1
+     ]
+    ],
+    "type": "disambiguate"
+   },
+   {
+    "query": "Vị trí phân tích dữ liệu trả lương khoảng bao nhiêu?",
+    "gold_sections": [
+     [
+      2,
+      1
+     ]
+    ],
+    "type": "fact"
+   },
+   {
+    "query": "Những ứng viên nào biết dùng Power BI?",
+    "gold_sections": [
+     [
+      0,
+      4
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    "type": "multi_section"
+   },
+   {
+    "query": "Sau vòng 2, hội đồng quyết định cho ai đi tiếp?",
+    "gold_sections": [
+     [
+      3,
+      2
+     ]
+    ],
+    "type": "fact"
+   },
+   {
+    "query": "Điểm bài kiểm tra SQL của Hoàng Long là bao nhiêu?",
+    "gold_sections": [
+     [
+      3,
+      0
+     ]
+    ],
+    "type": "disambiguate"
+   },
+   {
+    "query": "Khánh Linh có bằng lái xe ô tô không?",
+    "gold_sections": [],
+    "type": "no_answer"
+   }
+  ]
+ },
+ {
+  "id": "tree-biz-005",
+  "documents": [
+   {
+    "title": "Hướng dẫn cài đặt KhoMinh POS phiên bản 3.2",
+    "doc_number": "HD-POS-3.2",
+    "doc_category": "guide",
+    "doc_date": "2024-03-15",
+    "subject": "Cài đặt phần mềm bán hàng KhoMinh POS 3.2 cho cửa hàng",
+    "sections": [
+     {
+      "heading_path": [
+       "1. Yêu cầu hệ thống"
+      ],
+      "text": "Máy tính chạy Windows 10 trở lên, bộ nhớ RAM tối thiểu 4 GB, ổ cứng trống 10 GB. Phần mềm sử dụng cơ sở dữ liệu SQL Server Express 2017, cần cài đặt riêng trước khi chạy bộ cài KhoMinh POS. Màn hình độ phân giải tối thiểu 1366x768."
+     },
+     {
+      "heading_path": [
+       "2. Các bước cài đặt"
+      ],
+      "text": "Bước 1: chạy file KhoMinhPOS_3.2_Setup.exe với quyền quản trị. Bước 2: chọn thư mục cài đặt, mặc định là ổ C. Bước 3: nhập tên máy chủ SQL Server và mật khẩu tài khoản sa đã tạo ở bước chuẩn bị. Bước 4: chờ bộ cài tạo cơ sở dữ liệu mẫu, khởi động lại máy tính."
+     },
+     {
+      "heading_path": [
+       "3. Kích hoạt bản quyền"
+      ],
+      "text": "Mở phần mềm, vào Trợ giúp, chọn Kích hoạt. Nhập mã bản quyền 16 ký tự in trên phiếu bảo hành. Nếu máy không có Internet, gọi tổng đài hỗ trợ để nhận mã kích hoạt ngoại tuyến theo mã máy hiển thị trên màn hình. Mỗi mã chỉ dùng cho một máy tính."
+     },
+     {
+      "heading_path": [
+       "4. Kết nối máy in hóa đơn"
+      ],
+      "text": "Cắm máy in nhiệt khổ 80 mm qua cổng USB và cài driver của hãng. Trong KhoMinh POS vào Thiết lập, chọn Máy in, chọn đúng tên máy in và khổ giấy 80 mm. Bấm In thử để kiểm tra logo và thông tin cửa hàng trên hóa đơn."
+     }
+    ]
+   },
+   {
+    "title": "Hướng dẫn cài đặt KhoMinh POS phiên bản 4.0",
+    "doc_number": "HD-POS-4.0",
+    "doc_category": "guide",
+    "doc_date": "2025-04-10",
+    "subject": "Cài đặt phần mềm bán hàng KhoMinh POS 4.0 cho cửa hàng",
+    "sections": [
+     {
+      "heading_path": [
+       "1. Yêu cầu hệ thống"
+      ],
+      "text": "Máy tính chạy Windows 10 hoặc Windows 11 bản 64-bit, RAM tối thiểu 8 GB, ổ SSD trống 20 GB. Cơ sở dữ liệu PostgreSQL 15 được đóng gói sẵn trong bộ cài, không cần cài đặt riêng. Cần kết nối Internet trong lần chạy đầu tiên để kích hoạt."
+     },
+     {
+      "heading_path": [
+       "2. Các bước cài đặt"
+      ],
+      "text": "Bước 1: tải bộ cài từ trang quản trị cửa hàng và chạy với quyền quản trị. Bước 2: chọn chế độ Máy chủ cho máy chính hoặc Máy trạm cho các quầy thu ngân phụ. Bước 3: với máy trạm, nhập địa chỉ IP của máy chủ trong mạng nội bộ. Bước 4: hoàn tất và đăng nhập."
+     },
+     {
+      "heading_path": [
+       "3. Kích hoạt bản quyền"
+      ],
+      "text": "Phiên bản 4.0 không còn dùng mã bản quyền 16 ký tự. Người dùng đăng nhập bằng tài khoản KhoMinh ID của chủ cửa hàng, hệ thống tự gắn bản quyền theo gói đã mua. Một tài khoản có thể kích hoạt tối đa số quầy thu ngân ghi trong gói, có thể gỡ quầy cũ trên trang quản trị."
+     },
+     {
+      "heading_path": [
+       "4. Chuyển dữ liệu từ phiên bản 3.x"
+      ],
+      "text": "Trên máy cài bản 3.x, dùng chức năng Sao lưu để xuất file .kmbak. Ở bản 4.0, vào Công cụ, chọn Nhập dữ liệu từ bản cũ và trỏ đến file .kmbak. Công cụ chuyển danh mục hàng hóa, khách hàng, tồn kho và lịch sử hóa đơn 24 tháng gần nhất. Nên thực hiện ngoài giờ bán hàng."
+     },
+     {
+      "heading_path": [
+       "5. Kết nối máy in hóa đơn"
+      ],
+      "text": "Bản 4.0 hỗ trợ máy in nhiệt khổ 58 mm và 80 mm qua USB hoặc mạng LAN. Vào Thiết lập, chọn Thiết bị, bấm Tìm máy in để phần mềm tự dò máy in trong mạng nội bộ. Có thể gán mỗi quầy một máy in riêng và chọn mẫu hóa đơn khác nhau cho từng quầy."
+     }
+    ]
+   },
+   {
+    "title": "Xử lý sự cố thường gặp — KhoMinh POS",
+    "doc_number": null,
+    "doc_category": "guide",
+    "doc_date": "2025-05-02",
+    "subject": "Hỏi đáp kỹ thuật cho cửa hàng dùng KhoMinh POS",
+    "sections": [
+     {
+      "heading_path": [
+       "Lỗi E102: không kết nối được cơ sở dữ liệu"
+      ],
+      "text": "Lỗi E102 xuất hiện khi dịch vụ cơ sở dữ liệu chưa chạy hoặc máy trạm không thấy máy chủ. Kiểm tra máy chủ đã bật, mở cổng 5432 trên tường lửa Windows, và đảm bảo các máy cùng một mạng nội bộ. Nếu dùng bản 3.x, kiểm tra dịch vụ SQL Server trong mục Services."
+     },
+     {
+      "heading_path": [
+       "Hóa đơn in bị lỗi font tiếng Việt"
+      ],
+      "text": "Khi hóa đơn in ra hiện ký tự lạ thay cho chữ có dấu, vào Thiết lập máy in và đổi bảng mã sang UTF-8, sau đó chọn font Arial hoặc Tahoma. Với một số máy in nhiệt đời cũ, cần bật tùy chọn In dạng ảnh để máy in không tự chuyển đổi bảng mã."
+     },
+     {
+      "heading_path": [
+       "Đơn hàng online không đồng bộ"
+      ],
+      "text": "Nếu đơn từ sàn thương mại điện tử không về phần mềm, kiểm tra kết nối sàn trong mục Kênh bán hàng còn hiệu lực hay đã hết hạn ủy quyền. Ủy quyền thường hết hạn sau 180 ngày và cần đăng nhập lại. Đơn bị lỗi sẽ nằm trong danh sách Chờ xử lý để đồng bộ lại thủ công."
+     }
+    ]
+   },
+   {
+    "title": "Ghi chú phát hành KhoMinh POS 4.0",
+    "doc_number": "RN-4.0",
+    "doc_category": "other",
+    "doc_date": "2025-04-01",
+    "subject": "Những thay đổi chính trong phiên bản 4.0",
+    "sections": [
+     {
+      "heading_path": [
+       "Tính năng mới"
+      ],
+      "text": "Phiên bản 4.0 bổ sung quản lý nhiều chi nhánh trên một tài khoản, báo cáo lãi lỗ theo ca thu ngân, chương trình khách hàng thân thiết tích điểm và kết nối với ba sàn thương mại điện tử phổ biến. Giao diện bán hàng được thiết kế lại cho màn hình cảm ứng."
+     },
+     {
+      "heading_path": [
+       "Thay đổi không tương thích"
+      ],
+      "text": "Cơ sở dữ liệu chuyển từ SQL Server sang PostgreSQL nên không thể mở trực tiếp dữ liệu của bản 3.x. Cửa hàng cần dùng công cụ nhập file sao lưu .kmbak để chuyển dữ liệu sang bản mới. Mã bản quyền cũ được quy đổi sang gói tương ứng khi liên kết với tài khoản KhoMinh ID."
+     },
+     {
+      "heading_path": [
+       "Lịch hỗ trợ phiên bản cũ"
+      ],
+      "text": "Phiên bản 3.x tiếp tục nhận bản vá bảo mật đến hết ngày 31/12/2025. Từ ngày 01/01/2026, tổng đài chỉ hỗ trợ hướng dẫn nâng cấp cho bản 3.x và không xử lý lỗi phát sinh mới. Khách hàng được nâng cấp miễn phí nếu gói bản quyền còn hiệu lực."
+     }
+    ]
+   }
+  ],
+  "queries": [
+   {
+    "query": "Bản 4.0 cần máy có tối thiểu bao nhiêu RAM?",
+    "gold_sections": [
+     [
+      1,
+      0
+     ]
+    ],
+    "type": "disambiguate"
+   },
+   {
+    "query": "Kích hoạt bản quyền ở phiên bản 3.2 làm thế nào?",
+    "gold_sections": [
+     [
+      0,
+      2
+     ]
+    ],
+    "type": "disambiguate"
+   },
+   {
+    "query": "Hóa đơn in ra bị mất dấu tiếng Việt thì sửa ra sao?",
+    "gold_sections": [
+     [
+      2,
+      1
+     ]
+    ],
+    "type": "fact"
+   },
+   {
+    "query": "Làm sao đưa dữ liệu bán hàng từ bản cũ sang bản 4.0?",
+    "gold_sections": [
+     [
+      1,
+      3
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "type": "multi_section"
+   },
+   {
+    "query": "Bản 3.x còn được vá lỗi bảo mật đến bao giờ?",
+    "gold_sections": [
+     [
+      3,
+      2
+     ]
+    ],
+    "type": "fact"
+   },
+   {
+    "query": "Gói bản quyền theo năm của KhoMinh POS 4.0 giá bao nhiêu?",
+    "gold_sections": [],
+    "type": "no_answer"
+   }
+  ]
+ },
+ {
+  "id": "tree-biz-006",
+  "documents": [
+   {
+    "title": "Báo cáo kinh doanh tháng 7/2025",
+    "doc_number": "BCKD-07/2025",
+    "doc_category": "report",
+    "doc_date": "2025-08-04",
+    "subject": "Kết quả kinh doanh tháng 7 của Công ty TNHH Phân phối Ngọc Lan",
+    "sections": [
+     {
+      "heading_path": [
+       "1. Doanh thu tổng hợp"
+      ],
+      "text": "Doanh thu thuần tháng 7/2025 đạt 14,2 tỷ đồng, bằng 94% kế hoạch tháng và tăng 3% so với tháng 6. Lợi nhuận gộp đạt 4,1 tỷ đồng, biên lợi nhuận gộp 28,9%. Nguyên nhân chưa đạt kế hoạch chủ yếu do hai chuỗi siêu thị lớn dời đơn hàng nhập sang đầu tháng 8."
+     },
+     {
+      "heading_path": [
+       "2. Doanh thu theo kênh phân phối"
+      ],
+      "text": "Kênh siêu thị đạt 6,3 tỷ đồng, chiếm 44% doanh thu. Kênh nhà thuốc đạt 4,0 tỷ đồng, chiếm 28%. Kênh bán hàng trực tuyến đạt 2,6 tỷ đồng, chiếm 18%. Kênh đại lý tỉnh đạt 1,3 tỷ đồng. Kênh trực tuyến tăng mạnh nhất nhờ chương trình giảm giá giữa năm trên sàn."
+     },
+     {
+      "heading_path": [
+       "3. Sản phẩm nổi bật"
+      ],
+      "text": "Kem chống nắng SunVeil SPF50 bán được 18.400 tuýp, dẫn đầu toàn danh mục. Sữa rửa mặt trà xanh LeafCare đạt 12.900 chai. Dòng son dưỡng mới RoseLip ra mắt ngày 15/7 bán được 3.200 thỏi trong nửa tháng, vượt kỳ vọng ban đầu là 2.500 thỏi."
+     },
+     {
+      "heading_path": [
+       "4. Tồn kho và công nợ"
+      ],
+      "text": "Giá trị tồn kho cuối tháng 7 là 9,8 tỷ đồng, tương đương 62 ngày bán hàng. Công nợ phải thu là 11,4 tỷ đồng, trong đó nợ quá hạn trên 30 ngày là 1,7 tỷ đồng, tập trung ở ba đại lý tỉnh khu vực Tây Nguyên."
+     }
+    ]
+   },
+   {
+    "title": "Báo cáo kinh doanh tháng 8/2025",
+    "doc_number": "BCKD-08/2025",
+    "doc_category": "report",
+    "doc_date": "2025-09-03",
+    "subject": "Kết quả kinh doanh tháng 8 của Công ty TNHH Phân phối Ngọc Lan",
+    "sections": [
+     {
+      "heading_path": [
+       "1. Doanh thu tổng hợp"
+      ],
+      "text": "Doanh thu thuần tháng 8/2025 đạt 16,8 tỷ đồng, bằng 108% kế hoạch tháng và tăng 18% so với tháng 7. Lợi nhuận gộp đạt 4,9 tỷ đồng, biên lợi nhuận gộp 29,2%. Doanh thu tăng chủ yếu nhờ các đơn hàng siêu thị dời từ tháng 7 và mùa tựu trường."
+     },
+     {
+      "heading_path": [
+       "2. Doanh thu theo kênh phân phối"
+      ],
+      "text": "Kênh siêu thị đạt 7,9 tỷ đồng, chiếm 47% doanh thu. Kênh nhà thuốc đạt 4,2 tỷ đồng, chiếm 25%. Kênh bán hàng trực tuyến đạt 3,1 tỷ đồng, chiếm 18,5%. Kênh đại lý tỉnh đạt 1,6 tỷ đồng. Kênh trực tuyến tiếp tục tăng nhờ hợp tác với hai nhà sáng tạo nội dung làm đẹp."
+     },
+     {
+      "heading_path": [
+       "3. Sản phẩm nổi bật"
+      ],
+      "text": "Kem chống nắng SunVeil SPF50 bán được 21.700 tuýp, tiếp tục dẫn đầu. Son dưỡng RoseLip đạt 7.800 thỏi trong tháng đầu tiên bán trọn vẹn. Sữa rửa mặt LeafCare giảm còn 10.100 chai do đối thủ khuyến mãi mạnh ở kênh nhà thuốc."
+     },
+     {
+      "heading_path": [
+       "4. Tồn kho và công nợ"
+      ],
+      "text": "Giá trị tồn kho cuối tháng 8 giảm còn 8,6 tỷ đồng, tương đương 47 ngày bán hàng. Công nợ phải thu là 12,9 tỷ đồng, nợ quá hạn trên 30 ngày giảm còn 0,9 tỷ đồng sau khi hai đại lý Tây Nguyên thanh toán; đại lý Buôn Ma Thuột vẫn còn nợ 0,6 tỷ đồng."
+     }
+    ]
+   },
+   {
+    "title": "Bảng KPI nhân viên kinh doanh quý 3/2025",
+    "doc_number": null,
+    "doc_category": "spreadsheet",
+    "doc_date": "2025-09-30",
+    "subject": "Theo dõi chỉ tiêu doanh số theo nhân viên",
+    "sections": [
+     {
+      "heading_path": [
+       "Sheet: Miền Bắc"
+      ],
+      "text": "Nhân viên: Đặng Thùy Dung; Chỉ tiêu quý: 6,0 tỷ; Thực hiện: 6,4 tỷ; Tỉ lệ: 107%. Nhân viên: Hoàng Văn Tú; Chỉ tiêu quý: 5,5 tỷ; Thực hiện: 4,9 tỷ; Tỉ lệ: 89%. Nhân viên: Bùi Khắc Hiếu; Chỉ tiêu quý: 4,0 tỷ; Thực hiện: 4,3 tỷ; Tỉ lệ: 108%."
+     },
+     {
+      "heading_path": [
+       "Sheet: Miền Nam"
+      ],
+      "text": "Nhân viên: Lưu Ngọc Hân; Chỉ tiêu quý: 7,0 tỷ; Thực hiện: 8,1 tỷ; Tỉ lệ: 116%. Nhân viên: Mai Quốc Thịnh; Chỉ tiêu quý: 6,5 tỷ; Thực hiện: 6,6 tỷ; Tỉ lệ: 102%. Nhân viên: Tạ Kim Ngân; Chỉ tiêu quý: 4,5 tỷ; Thực hiện: 3,8 tỷ; Tỉ lệ: 84%."
+     },
+     {
+      "heading_path": [
+       "Sheet: Quy định thưởng"
+      ],
+      "text": "Mức thưởng: đạt từ 100% đến 109% chỉ tiêu thưởng 1,0% doanh số vượt; đạt từ 110% trở lên thưởng 1,5% doanh số vượt và thêm một chuyến du lịch; dưới 90% chỉ tiêu trong hai quý liên tiếp sẽ phải lập kế hoạch cải thiện với trưởng vùng."
+     }
+    ]
+   },
+   {
+    "title": "Biên bản họp kinh doanh đầu tháng 9/2025",
+    "doc_number": null,
+    "doc_category": "other",
+    "doc_date": "2025-09-05",
+    "subject": "Họp ban kinh doanh Ngọc Lan đánh giá tháng 8 và triển khai tháng 9",
+    "sections": [
+     {
+      "heading_path": [
+       "Đánh giá kết quả tháng 8"
+      ],
+      "text": "Giám đốc kinh doanh Võ Thanh Sơn ghi nhận tháng 8 vượt kế hoạch nhưng nhắc rằng phần lớn tăng trưởng đến từ đơn hàng dời từ tháng 7. Kênh nhà thuốc cần chú ý vì sữa rửa mặt LeafCare đang mất thị phần trước chương trình giảm giá của đối thủ."
+     },
+     {
+      "heading_path": [
+       "Kế hoạch khuyến mãi tháng 9"
+      ],
+      "text": "Triển khai chương trình Mua 2 tặng 1 cho LeafCare tại kênh nhà thuốc từ 10/9 đến 30/9. Tặng kèm mẫu thử son RoseLip cho đơn trực tuyến trên 300.000 đồng. Ngân sách khuyến mãi tháng 9 được duyệt là 420 triệu đồng."
+     },
+     {
+      "heading_path": [
+       "Phân công thực hiện"
+      ],
+      "text": "Bà Lưu Ngọc Hân phụ trách làm việc với các chuỗi nhà thuốc miền Nam. Ông Bùi Khắc Hiếu phụ trách thu hồi công nợ đại lý Buôn Ma Thuột trước ngày 20/9. Phòng marketing chuẩn bị ấn phẩm tại điểm bán trước ngày 8/9."
+     }
+    ]
+   }
+  ],
+  "queries": [
+   {
+    "query": "Tháng 7 công ty đạt bao nhiêu phần trăm kế hoạch doanh thu?",
+    "gold_sections": [
+     [
+      0,
+      0
+     ]
+    ],
+    "type": "disambiguate"
+   },
+   {
+    "query": "Kênh bán online trong tháng 8 mang về bao nhiêu tiền?",
+    "gold_sections": [
+     [
+      1,
+      1
+     ]
+    ],
+    "type": "disambiguate"
+   },
+   {
+    "query": "Tháng 8 bán được bao nhiêu tuýp kem chống nắng SunVeil?",
+    "gold_sections": [
+     [
+      1,
+      2
+     ]
+    ],
+    "type": "disambiguate"
+   },
+   {
+    "query": "Ở miền Nam ai vượt chỉ tiêu quý 3 nhiều nhất?",
+    "gold_sections": [
+     [
+      2,
+      1
+     ]
+    ],
+    "type": "fact"
+   },
+   {
+    "query": "Tháng 9 có chương trình khuyến mãi gì cho sữa rửa mặt LeafCare?",
+    "gold_sections": [
+     [
+      3,
+      1
+     ]
+    ],
+    "type": "fact"
+   },
+   {
+    "query": "Khoản nợ của đại lý Buôn Ma Thuột còn bao nhiêu và ai được giao đi thu?",
+    "gold_sections": [
+     [
+      1,
+      3
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    "type": "multi_section"
+   },
+   {
+    "query": "Chi phí quảng cáo trên mạng xã hội tháng 8 là bao nhiêu?",
+    "gold_sections": [],
+    "type": "no_answer"
+   }
+  ]
+ },
+ {
+  "id": "tree-biz-007",
+  "documents": [
+   {
+    "title": "Biên bản họp giao ban công trường tuần 32",
+    "doc_number": "BBGB-PA-32",
+    "doc_category": "other",
+    "doc_date": "2025-08-08",
+    "subject": "Giao ban công trình nhà xưởng Phú An tuần 32",
+    "sections": [
+     {
+      "heading_path": [
+       "1. Tiến độ thi công"
+      ],
+      "text": "Phần móng và giằng móng nhà xưởng Phú An đã hoàn thành 100%. Lắp dựng khung thép đạt 30% khối lượng, chậm 4 ngày so với kế hoạch. Nền bê tông khu văn phòng đạt 60%. Hệ thống thoát nước ngoài nhà chưa triển khai, chờ hoàn thiện san lấp phía Bắc."
+     },
+     {
+      "heading_path": [
+       "2. An toàn lao động"
+      ],
+      "text": "Ngày 06/08 xảy ra một sự cố nhẹ: công nhân của tổ lắp dựng bị trượt chân trên sàn thao tác ẩm, trầy xước tay, đã sơ cứu tại chỗ và trở lại làm việc ngày hôm sau. Ban chỉ huy yêu cầu dừng làm việc trên cao khi trời mưa và bổ sung lưới chống trượt."
+     },
+     {
+      "heading_path": [
+       "3. Vật tư"
+      ],
+      "text": "Lô thép hình đợt 3 khoảng 68 tấn của nhà cung cấp Thép Kim Phát giao chậm do nhà máy bảo trì lò cán, dự kiến về công trường ngày 12/08. Bu lông neo và tôn lợp chưa đặt hàng. Xi măng và cát đá đáp ứng đủ cho hai tuần tiếp theo."
+     },
+     {
+      "heading_path": [
+       "4. Ý kiến của chủ đầu tư"
+      ],
+      "text": "Đại diện chủ đầu tư, ông Quách Bảo Toàn, đề nghị nhà thầu lập kế hoạch bù tiến độ khung thép, có thể tăng ca tối. Chủ đầu tư cũng nhắc việc nộp hồ sơ nghiệm thu móng trước ngày 15/08 để làm thủ tục thanh toán đợt 2."
+     }
+    ]
+   },
+   {
+    "title": "Biên bản họp giao ban công trường tuần 33",
+    "doc_number": "BBGB-PA-33",
+    "doc_category": "other",
+    "doc_date": "2025-08-15",
+    "subject": "Giao ban công trình nhà xưởng Phú An tuần 33",
+    "sections": [
+     {
+      "heading_path": [
+       "1. Tiến độ thi công"
+      ],
+      "text": "Lắp dựng khung thép đạt 55% khối lượng sau khi tăng ca tối bốn ngày, còn chậm 1 ngày so với kế hoạch. Nền bê tông khu văn phòng hoàn thành. Bắt đầu thi công hệ thống thoát nước ngoài nhà ở phía Bắc. Hồ sơ nghiệm thu móng đã nộp chủ đầu tư ngày 14/08."
+     },
+     {
+      "heading_path": [
+       "2. An toàn lao động"
+      ],
+      "text": "Trong tuần không xảy ra sự cố. Đoàn kiểm tra nội bộ phát hiện hai công nhân làm việc trên cao không móc dây an toàn và đã lập biên bản nhắc nhở. Lưới chống trượt đã được lắp trên toàn bộ sàn thao tác của tổ lắp dựng."
+     },
+     {
+      "heading_path": [
+       "3. Vật tư"
+      ],
+      "text": "Lô thép hình đợt 3 đã về đủ ngày 12/08. Tôn lợp màu xám ghi đã đặt hàng với thời gian giao dự kiến 20 ngày. Bu lông neo cho khu kho phụ đã nhận đủ. Đề xuất đặt trước sơn chống cháy cho kết cấu thép để tránh thiếu hàng cuối quý."
+     },
+     {
+      "heading_path": [
+       "4. Ý kiến của chủ đầu tư"
+      ],
+      "text": "Ông Quách Bảo Toàn yêu cầu đổi màu tôn lợp từ xám ghi sang trắng sữa để giảm hấp thụ nhiệt, chấp nhận phát sinh chi phí nếu có. Nhà thầu cần báo lại ảnh hưởng tới thời gian giao hàng tôn trong tuần tới."
+     }
+    ]
+   },
+   {
+    "title": "Kế hoạch thi công nhà xưởng Phú An",
+    "doc_number": "KHTC-PA-2025",
+    "doc_category": "other",
+    "doc_date": "2025-05-20",
+    "subject": "Kế hoạch tổng thể thi công nhà xưởng của Công ty CP Xây dựng Trường An",
+    "sections": [
+     {
+      "heading_path": [
+       "1. Quy mô công trình"
+      ],
+      "text": "Nhà xưởng Phú An có diện tích xây dựng 8.400 m², kết cấu khung thép tiền chế một tầng, chiều cao đỉnh mái 12 m, kèm khu văn phòng hai tầng 600 m² và kho phụ 450 m². Công trình nằm trong khu công nghiệp Phú An, tỉnh Bình Dương."
+     },
+     {
+      "heading_path": [
+       "2. Tiến độ tổng thể"
+      ],
+      "text": "Khởi công ngày 02/06/2025. Hoàn thành phần móng trước 31/07, lắp dựng khung thép từ 01/08 đến 05/09, lợp mái và bao che đến 10/10, hoàn thiện và lắp đặt hệ thống điện nước đến 15/11. Bàn giao cho chủ đầu tư dự kiến ngày 30/11/2025."
+     },
+     {
+      "heading_path": [
+       "3. Nhà thầu phụ"
+      ],
+      "text": "Phần kết cấu thép do Công ty TNHH Cơ khí Thành Đạt gia công và lắp dựng. Phần hệ thống điện và chiếu sáng do Công ty CP Điện Bình Minh thực hiện. Phần phòng cháy chữa cháy do Công ty TNHH An Phú Fire đảm nhận. Mọi nhà thầu phụ phải tuân thủ nội quy an toàn của Trường An."
+     }
+    ]
+   },
+   {
+    "title": "Sổ theo dõi rủi ro công trường Phú An",
+    "doc_number": null,
+    "doc_category": "spreadsheet",
+    "doc_date": "2025-08-15",
+    "subject": "Danh mục rủi ro và biện pháp ứng phó",
+    "sections": [
+     {
+      "heading_path": [
+       "Sheet: Rủi ro kỹ thuật"
+      ],
+      "text": "Mã: KT-01; Mô tả: sai lệch cao độ chân cột so với bản vẽ; Mức độ: trung bình; Biện pháp: trắc đạc lại trước khi lắp dựng mỗi trục; Trạng thái: đang theo dõi. Mã: KT-02; Mô tả: mối hàn không đạt khi kiểm tra siêu âm; Mức độ: cao; Biện pháp: kiểm tra 10% mối hàn mỗi lô; Trạng thái: chưa phát sinh."
+     },
+     {
+      "heading_path": [
+       "Sheet: Rủi ro tiến độ"
+      ],
+      "text": "Mã: TĐ-01; Mô tả: thép hình đợt 3 giao chậm do nhà máy bảo trì; Mức độ: cao; Biện pháp: tăng ca tối cho tổ lắp dựng, điều chuyển tổ hàn từ công trình khác; Trạng thái: đã xử lý ngày 12/08. Mã: TĐ-02; Mô tả: mưa kéo dài tháng 9; Mức độ: trung bình; Biện pháp: ưu tiên thi công trong nhà; Trạng thái: đang theo dõi."
+     },
+     {
+      "heading_path": [
+       "Sheet: Rủi ro an toàn"
+      ],
+      "text": "Mã: AT-01; Mô tả: ngã cao khi lắp dựng khung kèo; Mức độ: cao; Biện pháp: bắt buộc dây an toàn hai móc, lưới chống rơi; Trạng thái: đang theo dõi. Mã: AT-02; Mô tả: điện giật từ tủ điện tạm; Mức độ: trung bình; Biện pháp: lắp aptomat chống giật, kiểm tra hằng ngày; Trạng thái: đang theo dõi."
+     }
+    ]
+   }
+  ],
+  "queries": [
+   {
+    "query": "Đến tuần 33 phần khung thép đã làm được bao nhiêu phần trăm?",
+    "gold_sections": [
+     [
+      1,
+      0
+     ]
+    ],
+    "type": "disambiguate"
+   },
+   {
+    "query": "Sự cố an toàn ở tuần 32 diễn ra thế nào?",
+    "gold_sections": [
+     [
+      0,
+      1
+     ]
+    ],
+    "type": "disambiguate"
+   },
+   {
+    "query": "Chủ đầu tư muốn đổi gì đối với tôn lợp mái?",
+    "gold_sections": [
+     [
+      1,
+      3
+     ]
+    ],
+    "type": "fact"
+   },
+   {
+    "query": "Thép hình đợt 3 bị chậm vì sao và nhà thầu đã xử lý thế nào?",
+    "gold_sections": [
+     [
+      0,
+      2
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "type": "multi_section"
+   },
+   {
+    "query": "Nhà xưởng Phú An rộng bao nhiêu mét vuông?",
+    "gold_sections": [
+     [
+      2,
+      0
+     ]
+    ],
+    "type": "fact"
+   },
+   {
+    "query": "Đơn vị nào thi công hệ thống điện cho nhà xưởng?",
+    "gold_sections": [
+     [
+      2,
+      2
+     ]
+    ],
+    "type": "fact"
+   },
+   {
+    "query": "Giá trị hợp đồng tổng thầu của công trình Phú An là bao nhiêu?",
+    "gold_sections": [],
+    "type": "no_answer"
+   }
+  ]
+ },
+ {
+  "id": "tree-biz-008",
+  "documents": [
+   {
+    "title": "Hợp đồng lao động — Trần Minh Thư",
+    "doc_number": "HĐLĐ-SK/2023-112",
+    "doc_category": "contract",
+    "doc_date": "2023-03-01",
+    "subject": "Hợp đồng lao động xác định thời hạn 36 tháng với Công ty CP Công nghệ Giáo dục Sao Khuê",
+    "sections": [
+     {
+      "heading_path": [
+       "Điều 1. Công việc và địa điểm làm việc"
+      ],
+      "text": "Người lao động Trần Minh Thư đảm nhận chức danh Chuyên viên thiết kế học liệu, thuộc Phòng Nội dung số. Công việc gồm biên soạn kịch bản bài giảng trực tuyến, phối hợp với giáo viên quay dựng video và kiểm tra chất lượng học liệu. Địa điểm làm việc tại văn phòng Quận Cầu Giấy, Hà Nội."
+     },
+     {
+      "heading_path": [
+       "Điều 3. Tiền lương và phụ cấp"
+      ],
+      "text": "Mức lương cơ bản là 16.000.000 đồng mỗi tháng, trả vào ngày 05 hằng tháng qua tài khoản ngân hàng. Phụ cấp ăn trưa 730.000 đồng và phụ cấp điện thoại 300.000 đồng mỗi tháng. Lương được xem xét điều chỉnh mỗi năm một lần dựa trên kết quả đánh giá hiệu suất."
+     },
+     {
+      "heading_path": [
+       "Điều 5. Thời giờ làm việc"
+      ],
+      "text": "Người lao động làm việc 8 giờ mỗi ngày, từ thứ Hai đến thứ Sáu, buổi sáng từ 8h30 đến 12h00 và buổi chiều từ 13h00 đến 17h30. Làm thêm giờ phải có yêu cầu bằng văn bản của trưởng phòng và được thanh toán theo quy định của pháp luật lao động."
+     },
+     {
+      "heading_path": [
+       "Điều 7. Chấm dứt hợp đồng"
+      ],
+      "text": "Người lao động muốn đơn phương chấm dứt hợp đồng phải báo trước ít nhất 30 ngày làm việc bằng văn bản và bàn giao đầy đủ tài liệu, thiết bị. Công ty chấm dứt hợp đồng theo các trường hợp pháp luật cho phép và phải báo trước cho người lao động trong thời hạn tương ứng."
+     }
+    ]
+   },
+   {
+    "title": "Phụ lục hợp đồng lao động số 02",
+    "doc_number": "PL02-HĐLĐ-SK/2023-112",
+    "doc_category": "contract",
+    "doc_date": "2025-01-01",
+    "subject": "Điều chỉnh chức danh và tiền lương cho Trần Minh Thư",
+    "sections": [
+     {
+      "heading_path": [
+       "Điều 1. Điều chỉnh chức danh"
+      ],
+      "text": "Kể từ ngày 01/01/2025, bà Trần Minh Thư được bổ nhiệm làm Trưởng nhóm thiết kế học liệu, quản lý trực tiếp 5 chuyên viên, chịu trách nhiệm lập kế hoạch sản xuất học liệu hằng quý và duyệt nội dung trước khi phát hành trên nền tảng học trực tuyến của công ty."
+     },
+     {
+      "heading_path": [
+       "Điều 2. Điều chỉnh tiền lương"
+      ],
+      "text": "Mức lương cơ bản mới là 23.000.000 đồng mỗi tháng. Bổ sung phụ cấp trách nhiệm trưởng nhóm 2.000.000 đồng mỗi tháng. Các khoản phụ cấp ăn trưa và điện thoại giữ nguyên như hợp đồng gốc. Các điều khoản khác của hợp đồng lao động không thay đổi."
+     },
+     {
+      "heading_path": [
+       "Điều 3. Hiệu lực"
+      ],
+      "text": "Phụ lục này có hiệu lực từ ngày 01/01/2025 và là bộ phận không tách rời của hợp đồng lao động số HĐLĐ-SK/2023-112. Phụ lục được lập thành hai bản có giá trị như nhau, mỗi bên giữ một bản, do Tổng giám đốc Lạc Thiên Ân ký."
+     }
+    ]
+   },
+   {
+    "title": "Sổ tay nhân viên Sao Khuê",
+    "doc_number": "ST-NV-2024",
+    "doc_category": "guide",
+    "doc_date": "2024-06-01",
+    "subject": "Chính sách nhân sự áp dụng cho toàn bộ nhân viên",
+    "sections": [
+     {
+      "heading_path": [
+       "Chương 3. Nghỉ phép",
+       "3.1 Nghỉ phép năm"
+      ],
+      "text": "Nhân viên làm đủ 12 tháng được hưởng 12 ngày phép năm có lương, cứ đủ 5 năm làm việc được cộng thêm 1 ngày. Phép năm chưa dùng hết được chuyển sang quý 1 năm sau, quá thời hạn này sẽ bị hủy. Đơn xin nghỉ từ 3 ngày trở lên phải gửi trước 7 ngày trên hệ thống nhân sự."
+     },
+     {
+      "heading_path": [
+       "Chương 3. Nghỉ phép",
+       "3.2 Làm việc từ xa"
+      ],
+      "text": "Nhân viên đã qua thử việc được đăng ký làm việc từ xa tối đa 2 ngày mỗi tuần, với điều kiện trưởng bộ phận đồng ý và nhân viên tham gia đầy đủ các cuộc họp trực tuyến. Ngày làm từ xa không áp dụng trong tuần phát hành khóa học mới."
+     },
+     {
+      "heading_path": [
+       "Chương 4. Phúc lợi",
+       "4.2 Chế độ thai sản bổ sung"
+      ],
+      "text": "Ngoài chế độ bảo hiểm xã hội, nhân viên nữ sinh con được công ty hỗ trợ thêm 5.000.000 đồng và được làm việc 7 giờ mỗi ngày cho đến khi con đủ 12 tháng tuổi mà không bị trừ lương. Nhân viên nam có vợ sinh con được nghỉ thêm 2 ngày có lương."
+     },
+     {
+      "heading_path": [
+       "Chương 5. Đánh giá hiệu suất"
+      ],
+      "text": "Đánh giá hiệu suất diễn ra hai lần mỗi năm vào tháng 6 và tháng 12, theo thang điểm 5 mức. Kết quả đánh giá cuối năm là căn cứ để điều chỉnh lương và xét thưởng. Nhân viên đạt mức 4 trở lên hai kỳ liên tiếp được ưu tiên xem xét đề bạt."
+     }
+    ]
+   },
+   {
+    "title": "Bảng lương tháng 10/2025 — Trần Minh Thư",
+    "doc_number": null,
+    "doc_category": "spreadsheet",
+    "doc_date": "2025-11-05",
+    "subject": "Phiếu lương cá nhân tháng 10/2025",
+    "sections": [
+     {
+      "heading_path": [
+       "Sheet: Thu nhập"
+      ],
+      "text": "Lương cơ bản: 23.000.000; Phụ cấp trách nhiệm: 2.000.000; Phụ cấp ăn trưa: 730.000; Phụ cấp điện thoại: 300.000; Thưởng dự án khóa học Tin học văn phòng: 3.500.000; Làm thêm giờ: 1.150.000; Tổng thu nhập: 30.680.000 đồng."
+     },
+     {
+      "heading_path": [
+       "Sheet: Khấu trừ"
+      ],
+      "text": "Bảo hiểm xã hội 8%: 1.840.000; Bảo hiểm y tế 1,5%: 345.000; Bảo hiểm thất nghiệp 1%: 230.000; Kinh phí công đoàn: 50.000; Thuế thu nhập cá nhân tạm khấu trừ: 1.287.000; Tổng khấu trừ: 3.752.000 đồng; Thực lĩnh: 26.928.000 đồng."
+     },
+     {
+      "heading_path": [
+       "Sheet: Chấm công"
+      ],
+      "text": "Số ngày công chuẩn: 23; Số ngày đi làm thực tế: 21; Nghỉ phép năm: 2 ngày (ngày 16 và 17/10); Số ngày làm từ xa: 6; Số giờ làm thêm: 9 giờ, tập trung vào tuần phát hành khóa học; Đi muộn: 0 lần."
+     }
+    ]
+   }
+  ],
+  "queries": [
+   {
+    "query": "Lương cơ bản hiện nay của Minh Thư là bao nhiêu?",
+    "gold_sections": [
+     [
+      1,
+      1
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    "type": "disambiguate"
+   },
+   {
+    "query": "Theo hợp đồng gốc, muốn nghỉ việc thì phải báo trước bao lâu?",
+    "gold_sections": [
+     [
+      0,
+      3
+     ]
+    ],
+    "type": "fact"
+   },
+   {
+    "query": "Một năm nhân viên Sao Khuê được nghỉ phép có lương mấy ngày?",
+    "gold_sections": [
+     [
+      2,
+      0
+     ]
+    ],
+    "type": "fact"
+   },
+   {
+    "query": "Tháng 10 Minh Thư bị khấu trừ bao nhiêu tiền bảo hiểm xã hội?",
+    "gold_sections": [
+     [
+      3,
+      1
+     ]
+    ],
+    "type": "fact"
+   },
+   {
+    "query": "Nhân viên có được làm ở nhà và tối đa bao nhiêu ngày một tuần?",
+    "gold_sections": [
+     [
+      2,
+      1
+     ]
+    ],
+    "type": "fact"
+   },
+   {
+    "query": "Tháng 10 Minh Thư đã nghỉ phép những ngày nào?",
+    "gold_sections": [
+     [
+      3,
+      2
+     ]
+    ],
+    "type": "fact"
+   },
+   {
+    "query": "Công ty có hỗ trợ tiền gửi xe cho nhân viên không?",
+    "gold_sections": [],
+    "type": "no_answer"
+   }
+  ]
+ },
+ {
+  "id": "tree-biz-009",
+  "documents": [
+   {
+    "title": "Hướng dẫn nhanh Nhà Sáng Hub Mini",
+    "doc_number": "NS-HUB-MINI-QSG",
+    "doc_category": "guide",
+    "doc_date": "2025-02-10",
+    "subject": "Thiết lập bộ điều khiển trung tâm nhà thông minh Hub Mini",
+    "sections": [
+     {
+      "heading_path": [
+       "1. Thông số kỹ thuật"
+      ],
+      "text": "Hub Mini kết nối Wi-Fi băng tần 2,4 GHz, hỗ trợ giao thức Zigbee 3.0, quản lý tối đa 32 thiết bị con như cảm biến cửa, công tắc và ổ cắm thông minh. Nguồn cấp qua cổng USB-C 5V, không có pin dự phòng. Kích thước 70 x 70 x 22 mm."
+     },
+     {
+      "heading_path": [
+       "2. Cài đặt ban đầu"
+      ],
+      "text": "Cắm nguồn cho Hub Mini và chờ đèn nháy xanh dương. Mở ứng dụng Nhà Sáng, chọn Thêm thiết bị, chọn Hub Mini và quét mã QR dưới đáy hub. Nhập tên và mật khẩu mạng Wi-Fi 2,4 GHz. Khi đèn chuyển xanh lá đứng yên là cài đặt thành công."
+     },
+     {
+      "heading_path": [
+       "3. Khôi phục cài đặt gốc"
+      ],
+      "text": "Dùng que chọc SIM nhấn và giữ nút Reset ở mặt dưới Hub Mini trong 10 giây cho đến khi đèn nháy vàng nhanh. Toàn bộ thiết bị con đã ghép sẽ bị xóa và phải ghép lại từ đầu. Sau khi khôi phục, thực hiện lại các bước cài đặt ban đầu."
+     },
+     {
+      "heading_path": [
+       "4. Ý nghĩa đèn báo"
+      ],
+      "text": "Xanh dương nháy chậm: đang chờ cấu hình. Xanh lá đứng yên: hoạt động bình thường. Đỏ nháy chậm: mất kết nối Internet nhưng các kịch bản cục bộ vẫn chạy. Đỏ đứng yên: lỗi phần cứng, cần liên hệ bảo hành. Vàng nháy nhanh: đang khôi phục cài đặt gốc."
+     }
+    ]
+   },
+   {
+    "title": "Hướng dẫn sử dụng Nhà Sáng Hub Pro",
+    "doc_number": "NS-HUB-PRO-UM",
+    "doc_category": "guide",
+    "doc_date": "2025-03-05",
+    "subject": "Thiết lập và sử dụng bộ điều khiển trung tâm Hub Pro",
+    "sections": [
+     {
+      "heading_path": [
+       "1. Thông số kỹ thuật"
+      ],
+      "text": "Hub Pro kết nối Wi-Fi hai băng tần 2,4 GHz và 5 GHz hoặc cáp mạng LAN, hỗ trợ Zigbee 3.0 và Thread, quản lý tối đa 128 thiết bị con. Pin dự phòng tích hợp duy trì hoạt động khoảng 4 giờ khi mất điện. Có loa còi báo động 90 dB."
+     },
+     {
+      "heading_path": [
+       "2. Cài đặt ban đầu"
+      ],
+      "text": "Ưu tiên cắm cáp LAN để kết nối ổn định. Mở ứng dụng Nhà Sáng, chọn Thêm thiết bị, chọn Hub Pro, ứng dụng sẽ tự tìm hub trong cùng mạng. Nếu dùng Wi-Fi, chọn băng tần mong muốn và nhập mật khẩu. Đèn vòng chuyển xanh lá là cài đặt thành công."
+     },
+     {
+      "heading_path": [
+       "3. Khôi phục cài đặt gốc"
+      ],
+      "text": "Nhấn và giữ đồng thời nút Nguồn và nút Ghép nối trên mặt bên Hub Pro trong 15 giây cho đến khi đèn vòng chạy màu vàng. Hub Pro cho phép sao lưu cấu hình lên tài khoản trước khi khôi phục, nhờ đó có thể khôi phục lại các thiết bị con mà không cần ghép lại."
+     },
+     {
+      "heading_path": [
+       "4. Ý nghĩa đèn vòng"
+      ],
+      "text": "Đèn vòng xanh lá: hoạt động bình thường. Đèn vòng tím: đang chạy bằng pin dự phòng. Đèn vòng đỏ nháy: mất kết nối Internet. Đèn vòng trắng xoay: đang cập nhật phần mềm, không rút nguồn. Đèn vòng vàng chạy: đang khôi phục cài đặt gốc."
+     },
+     {
+      "heading_path": [
+       "5. Kịch bản tự động"
+      ],
+      "text": "Hub Pro hỗ trợ tối đa 200 kịch bản, có điều kiện theo thời gian, trạng thái cảm biến và vị trí điện thoại. Ví dụ: khi cảm biến cửa chính mở sau 23h và chế độ an ninh đang bật thì hú còi và gửi thông báo. Kịch bản cục bộ vẫn chạy khi mất Internet."
+     }
+    ]
+   },
+   {
+    "title": "Khắc phục sự cố thiết bị Nhà Sáng",
+    "doc_number": null,
+    "doc_category": "guide",
+    "doc_date": "2025-06-12",
+    "subject": "Câu hỏi thường gặp về hub và cảm biến Nhà Sáng",
+    "sections": [
+     {
+      "heading_path": [
+       "Hub mất kết nối Wi-Fi"
+      ],
+      "text": "Kiểm tra bộ phát Wi-Fi còn hoạt động và hub đặt cách bộ phát không quá 10 m, ít vật cản. Lưu ý Hub Mini chỉ nhận mạng 2,4 GHz, nếu bộ phát gộp hai băng tần chung một tên mạng hãy tách riêng tên mạng 2,4 GHz. Hub Pro có thể chuyển sang cáp LAN để ổn định hơn."
+     },
+     {
+      "heading_path": [
+       "Cảm biến không ghép được với hub"
+      ],
+      "text": "Đặt cảm biến gần hub trong phạm vi 1 m khi ghép nối. Tháo pin cảm biến, chờ 5 giây rồi lắp lại và nhấn giữ nút trên cảm biến 5 giây để vào chế độ ghép. Kiểm tra pin còn trên 20%. Nếu hub đã đạt số thiết bị tối đa, cần xóa bớt thiết bị không dùng."
+     },
+     {
+      "heading_path": [
+       "Không nhận được thông báo trên điện thoại"
+      ],
+      "text": "Vào cài đặt điện thoại, cho phép ứng dụng Nhà Sáng gửi thông báo và chạy nền. Trên một số dòng điện thoại Android cần tắt chế độ tối ưu pin cho ứng dụng. Trong ứng dụng, kiểm tra mục Thông báo đã bật cho từng kịch bản."
+     }
+    ]
+   },
+   {
+    "title": "Chính sách bảo hành thiết bị Nhà Sáng",
+    "doc_number": "CS-BH-2025",
+    "doc_category": "other",
+    "doc_date": "2025-01-01",
+    "subject": "Điều kiện và quy trình bảo hành sản phẩm",
+    "sections": [
+     {
+      "heading_path": [
+       "1. Thời hạn bảo hành"
+      ],
+      "text": "Hub Mini được bảo hành 12 tháng, Hub Pro được bảo hành 24 tháng, các loại cảm biến và công tắc được bảo hành 12 tháng kể từ ngày kích hoạt trên ứng dụng. Pin đi kèm cảm biến không thuộc phạm vi bảo hành vì là vật tư tiêu hao."
+     },
+     {
+      "heading_path": [
+       "2. Trường hợp từ chối bảo hành"
+      ],
+      "text": "Không bảo hành khi thiết bị bị vào nước, rơi vỡ, cháy nổ do nguồn điện không ổn định, tự ý tháo mở hoặc sửa chữa tại nơi không được ủy quyền. Tem bảo hành bị rách hoặc số sê-ri bị tẩy xóa cũng là căn cứ từ chối bảo hành."
+     },
+     {
+      "heading_path": [
+       "3. Quy trình gửi bảo hành"
+      ],
+      "text": "Khách hàng tạo yêu cầu bảo hành trong ứng dụng, mục Hỗ trợ, đính kèm ảnh thiết bị và mô tả lỗi. Nhân viên kỹ thuật sẽ liên hệ trong 24 giờ để hướng dẫn xử lý từ xa hoặc gửi mã vận đơn miễn phí. Thời gian xử lý tại trung tâm tối đa 7 ngày làm việc."
+     }
+    ]
+   }
+  ],
+  "queries": [
+   {
+    "query": "Muốn reset Hub Pro về mặc định thì bấm nút nào?",
+    "gold_sections": [
+     [
+      1,
+      2
+     ]
+    ],
+    "type": "disambiguate"
+   },
+   {
+    "query": "Hub Mini quản lý được tối đa bao nhiêu thiết bị?",
+    "gold_sections": [
+     [
+      0,
+      0
+     ]
+    ],
+    "type": "disambiguate"
+   },
+   {
+    "query": "Hub Mini nháy đèn đỏ chậm là bị gì?",
+    "gold_sections": [
+     [
+      0,
+      3
+     ]
+    ],
+    "type": "disambiguate"
+   },
+   {
+    "query": "Hub có dùng được Wi-Fi 5 GHz không?",
+    "gold_sections": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    "type": "multi_section"
+   },
+   {
+    "query": "Hub Pro được bảo hành bao lâu?",
+    "gold_sections": [
+     [
+      3,
+      0
+     ]
+    ],
+    "type": "fact"
+   },
+   {
+    "query": "Cảm biến cửa không kết nối được với hub thì phải làm sao?",
+    "gold_sections": [
+     [
+      2,
+      1
+     ]
+    ],
+    "type": "fact"
+   },
+   {
+    "query": "Hub Nhà Sáng có điều khiển được bằng trợ lý giọng nói không?",
+    "gold_sections": [],
+    "type": "no_answer"
+   }
+  ]
+ },
+ {
+  "id": "tree-biz-010",
+  "documents": [
+   {
+    "title": "Kế hoạch tổ chức Hội nghị khách hàng 2025",
+    "doc_number": "KH-HNKH-2025",
+    "doc_category": "other",
+    "doc_date": "2025-08-20",
+    "subject": "Hội nghị khách hàng thường niên của Công ty CP Bao bì Đại Dương Xanh",
+    "sections": [
+     {
+      "heading_path": [
+       "1. Mục đích và quy mô"
+      ],
+      "text": "Hội nghị nhằm tri ân khách hàng, giới thiệu dòng bao bì giấy phân hủy sinh học mới và ký kết đơn hàng năm 2026. Quy mô dự kiến 250 khách mời là đại diện các doanh nghiệp thực phẩm, đồ uống và mỹ phẩm, cùng 40 nhân sự của công ty."
+     },
+     {
+      "heading_path": [
+       "2. Thời gian và địa điểm"
+      ],
+      "text": "Hội nghị tổ chức trong hai ngày 14 và 15/11/2025 tại khách sạn Hải Âu, đường Trần Phú, Nha Trang. Khách đến nhận phòng chiều 14/11, phiên hội nghị chính diễn ra sáng 15/11 tại hội trường Đại Dương, tiệc tối diễn ra tại khu sân vườn ven biển."
+     },
+     {
+      "heading_path": [
+       "3. Chương trình"
+      ],
+      "text": "Sáng 15/11: phát biểu khai mạc của Tổng giám đốc Kha Minh Triết, giới thiệu sản phẩm mới, tọa đàm xu hướng bao bì xanh, lễ ký kết thỏa thuận hợp tác. Chiều tự do tham quan. Tối: tiệc tri ân, trao giải khách hàng tiêu biểu, biểu diễn văn nghệ và bốc thăm trúng thưởng."
+     },
+     {
+      "heading_path": [
+       "4. Phân công ban tổ chức"
+      ],
+      "text": "Trưởng ban tổ chức: bà Âu Thanh Vân, Giám đốc marketing. Tiểu ban khách mời và lưu trú: phòng kinh doanh. Tiểu ban nội dung và sân khấu: phòng marketing. Tiểu ban hậu cần và thanh toán: phòng hành chính kế toán. Họp ban tổ chức mỗi sáng thứ Hai từ tháng 9."
+     }
+    ]
+   },
+   {
+    "title": "Dự toán chi phí Hội nghị khách hàng 2025",
+    "doc_number": null,
+    "doc_category": "spreadsheet",
+    "doc_date": "2025-08-28",
+    "subject": "Dự toán ngân sách theo hạng mục",
+    "sections": [
+     {
+      "heading_path": [
+       "Sheet: Lưu trú và ăn uống"
+      ],
+      "text": "Hạng mục: Phòng khách sạn; Số lượng: 145 phòng x 1 đêm; Đơn giá: 1.600.000; Thành tiền: 232.000.000. Hạng mục: Tiệc tối; Số lượng: 290 suất; Đơn giá: 850.000; Thành tiền: 246.500.000. Hạng mục: Tiệc trà giữa giờ; Số lượng: 290 suất; Đơn giá: 120.000; Thành tiền: 34.800.000."
+     },
+     {
+      "heading_path": [
+       "Sheet: Âm thanh ánh sáng và sân khấu"
+      ],
+      "text": "Hạng mục: Âm thanh, ánh sáng, màn hình LED hội trường; Thành tiền dự trù: 120.000.000. Hạng mục: Sân khấu tiệc tối ngoài trời; Thành tiền dự trù: 65.000.000. Hạng mục: Dẫn chương trình và tiết mục văn nghệ; Thành tiền dự trù: 45.000.000. Cộng hạng mục: 230.000.000 đồng."
+     },
+     {
+      "heading_path": [
+       "Sheet: Quà tặng và in ấn"
+      ],
+      "text": "Hạng mục: Quà tặng khách mời; Số lượng: 250 bộ; Đơn giá: 450.000; Thành tiền: 112.500.000. Hạng mục: Giải thưởng bốc thăm; Thành tiền: 60.000.000. Hạng mục: Thư mời, phông nền, ấn phẩm; Thành tiền: 28.000.000. Cộng hạng mục: 200.500.000 đồng."
+     },
+     {
+      "heading_path": [
+       "Sheet: Tổng hợp"
+      ],
+      "text": "Lưu trú và ăn uống: 513.300.000; Âm thanh ánh sáng và sân khấu: 230.000.000; Quà tặng và in ấn: 200.500.000; Vận chuyển khách từ sân bay: 38.000.000; Dự phòng 5%: 49.090.000; Tổng dự toán: 1.030.890.000 đồng; Người lập: Trương Hải Yến; Người duyệt: Kha Minh Triết."
+     }
+    ]
+   },
+   {
+    "title": "Hợp đồng dịch vụ âm thanh ánh sáng và sân khấu",
+    "doc_number": "HĐDV-2025/118",
+    "doc_category": "contract",
+    "doc_date": "2025-09-18",
+    "subject": "Đại Dương Xanh thuê Công ty TNHH Sự kiện Ánh Dương dàn dựng sân khấu",
+    "sections": [
+     {
+      "heading_path": [
+       "Điều 1. Phạm vi dịch vụ"
+      ],
+      "text": "Bên B (Công ty TNHH Sự kiện Ánh Dương) cung cấp hệ thống âm thanh, ánh sáng, màn hình LED 24 m² cho hội trường Đại Dương và sân khấu ngoài trời cho tiệc tối, bao gồm vận chuyển, lắp đặt từ ngày 14/11, vận hành trong ngày 15/11 và tháo dỡ trước 12h00 ngày 16/11/2025."
+     },
+     {
+      "heading_path": [
+       "Điều 2. Giá trị hợp đồng và thanh toán"
+      ],
+      "text": "Tổng giá trị hợp đồng là 186.000.000 đồng, đã bao gồm VAT. Bên A tạm ứng 40% trong vòng 5 ngày sau khi ký, thanh toán 60% còn lại trong vòng 10 ngày sau khi nghiệm thu. Chi phí phát sinh ngoài phạm vi phải được Bên A đồng ý bằng văn bản."
+     },
+     {
+      "heading_path": [
+       "Điều 5. Phạt vi phạm"
+      ],
+      "text": "Nếu hệ thống âm thanh hoặc màn hình LED gặp sự cố làm gián đoạn chương trình quá 10 phút, Bên B chịu phạt 5% giá trị hợp đồng cho mỗi lần. Trường hợp Bên B không thực hiện dịch vụ, Bên B hoàn trả tạm ứng và chịu phạt 8% giá trị hợp đồng."
+     }
+    ]
+   },
+   {
+    "title": "Báo cáo tổng kết Hội nghị khách hàng 2025",
+    "doc_number": "BC-HNKH-2025",
+    "doc_category": "report",
+    "doc_date": "2025-11-25",
+    "subject": "Kết quả tổ chức hội nghị tại Nha Trang",
+    "sections": [
+     {
+      "heading_path": [
+       "1. Số lượng khách tham dự"
+      ],
+      "text": "Có 231 khách mời thực tế tham dự trên tổng số 250 khách đã xác nhận, đạt 92%. Mười chín khách vắng mặt chủ yếu do chuyến bay từ Hà Nội bị hủy vì thời tiết. Có 37 doanh nghiệp ký thỏa thuận hợp tác tại lễ ký kết, vượt mục tiêu 30 doanh nghiệp."
+     },
+     {
+      "heading_path": [
+       "2. Chi phí thực tế"
+      ],
+      "text": "Tổng chi phí thực tế là 968.400.000 đồng. Hạng mục lưu trú giảm do khách vắng mặt được khách sạn hoàn một phần tiền phòng. Hạng mục âm thanh ánh sáng phát sinh thêm 6 triệu đồng cho máy phát điện dự phòng. Không phải dùng đến khoản dự phòng."
+     },
+     {
+      "heading_path": [
+       "3. Phản hồi của khách hàng"
+      ],
+      "text": "Khảo sát sau sự kiện thu được 164 phiếu, mức hài lòng chung 4,5/5. Khách đánh giá cao phần tọa đàm bao bì xanh và chất lượng tiệc tối. Điểm chưa hài lòng là thời gian chờ nhận phòng kéo dài và âm thanh phần sân vườn hơi nhỏ ở cuối khu tiệc."
+     },
+     {
+      "heading_path": [
+       "4. Bài học kinh nghiệm"
+      ],
+      "text": "Năm sau cần mua bảo hiểm hủy chuyến cho khách bay, bố trí quầy nhận phòng riêng cho đoàn hội nghị, thử âm thanh khu ngoài trời vào đúng khung giờ buổi tối, và gửi bộ tài liệu sản phẩm điện tử trước sự kiện để giảm chi phí in ấn."
+     }
+    ]
+   }
+  ],
+  "queries": [
+   {
+    "query": "Hội nghị khách hàng năm nay diễn ra ở đâu và vào ngày nào?",
+    "gold_sections": [
+     [
+      0,
+      1
+     ]
+    ],
+    "type": "fact"
+   },
+   {
+    "query": "Trong bảng dự toán, mảng âm thanh ánh sáng sân khấu được dự trù bao nhiêu?",
+    "gold_sections": [
+     [
+      1,
+      1
+     ]
+    ],
+    "type": "disambiguate"
+   },
+   {
+    "query": "Hợp đồng với Ánh Dương có tổng giá trị bao nhiêu?",
+    "gold_sections": [
+     [
+      2,
+      1
+     ]
+    ],
+    "type": "disambiguate"
+   },
+   {
+    "query": "Thực tế có bao nhiêu khách đến dự hội nghị?",
+    "gold_sections": [
+     [
+      3,
+      0
+     ]
+    ],
+    "type": "disambiguate"
+   },
+   {
+    "query": "Chi phí thực tế so với tổng dự toán chênh lệch bao nhiêu?",
+    "gold_sections": [
+     [
+      1,
+      3
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "type": "multi_section"
+   },
+   {
+    "query": "Ban tổ chức rút ra những kinh nghiệm gì cho lần sau?",
+    "gold_sections": [
+     [
+      3,
+      3
+     ]
+    ],
+    "type": "fact"
+   },
+   {
+    "query": "Ca sĩ nào được mời biểu diễn trong tiệc tối?",
+    "gold_sections": [],
+    "type": "no_answer"
+   }
+  ]
+ },
+ {
+  "id": "tree-biz-011",
+  "documents": [
+   {
+    "title": "Báo cáo hỗ trợ kỹ thuật tháng 9/2025",
+    "doc_number": "BC-HD-09/2025",
+    "doc_category": "report",
+    "doc_date": "2025-10-03",
+    "subject": "Tổng hợp yêu cầu hỗ trợ CNTT nội bộ tháng 9 của Tập đoàn Phúc Hưng",
+    "sections": [
+     {
+      "heading_path": [
+       "1. Số liệu tổng quan"
+      ],
+      "text": "Tháng 9/2025 bộ phận hỗ trợ tiếp nhận 642 yêu cầu, đã đóng 618 yêu cầu. Thời gian phản hồi trung bình 22 phút, thời gian xử lý trung bình 5,4 giờ. Tỉ lệ đáp ứng cam kết dịch vụ đạt 93,8%, thấp hơn mục tiêu 95% do sự cố email giữa tháng."
+     },
+     {
+      "heading_path": [
+       "2. Sự cố nghiêm trọng"
+      ],
+      "text": "Ngày 16/09 hệ thống email nội bộ ngừng hoạt động 3 giờ 40 phút do chứng chỉ bảo mật của máy chủ thư hết hạn mà không được gia hạn tự động. Khoảng 1.200 người dùng bị ảnh hưởng. Sau sự cố, đội vận hành đã thiết lập cảnh báo hết hạn chứng chỉ trước 30 ngày."
+     },
+     {
+      "heading_path": [
+       "3. Phân loại yêu cầu"
+      ],
+      "text": "Yêu cầu về tài khoản và mật khẩu chiếm 31%, lỗi máy in 18%, cài đặt phần mềm 17%, sự cố mạng và Wi-Fi 14%, email 12%, còn lại là yêu cầu cấp thiết bị mới. Số yêu cầu đặt lại mật khẩu tăng mạnh sau khi áp dụng chính sách đổi mật khẩu 60 ngày."
+     },
+     {
+      "heading_path": [
+       "4. Đề xuất"
+      ],
+      "text": "Đề xuất triển khai cổng tự đặt lại mật khẩu cho nhân viên để giảm tải cho bộ phận hỗ trợ, dự kiến giảm 150 yêu cầu mỗi tháng. Đề xuất thay thế 12 máy in đời cũ tại khối văn phòng tầng 4 thường xuyên kẹt giấy."
+     }
+    ]
+   },
+   {
+    "title": "Báo cáo hỗ trợ kỹ thuật tháng 10/2025",
+    "doc_number": "BC-HD-10/2025",
+    "doc_category": "report",
+    "doc_date": "2025-11-04",
+    "subject": "Tổng hợp yêu cầu hỗ trợ CNTT nội bộ tháng 10 của Tập đoàn Phúc Hưng",
+    "sections": [
+     {
+      "heading_path": [
+       "1. Số liệu tổng quan"
+      ],
+      "text": "Tháng 10/2025 bộ phận hỗ trợ tiếp nhận 571 yêu cầu, đã đóng 566 yêu cầu. Thời gian phản hồi trung bình 15 phút, thời gian xử lý trung bình 4,1 giờ. Tỉ lệ đáp ứng cam kết dịch vụ đạt 97,2%, vượt mục tiêu 95% lần đầu tiên trong năm."
+     },
+     {
+      "heading_path": [
+       "2. Sự cố nghiêm trọng"
+      ],
+      "text": "Ngày 21/10 đường truyền Internet chính của trụ sở bị đứt cáp quang do thi công đường, hệ thống tự chuyển sang đường truyền dự phòng sau 4 phút. Tốc độ truy cập giảm một nửa trong 6 giờ cho đến khi nhà mạng nối lại cáp. Không có dữ liệu bị mất."
+     },
+     {
+      "heading_path": [
+       "3. Phân loại yêu cầu"
+      ],
+      "text": "Yêu cầu về tài khoản và mật khẩu giảm còn 19% nhờ cổng tự đặt lại mật khẩu đi vào hoạt động từ ngày 07/10. Lỗi máy in chiếm 21%, cài đặt phần mềm 20%, sự cố mạng 16%, email 9%, cấp thiết bị mới 15%."
+     },
+     {
+      "heading_path": [
+       "4. Đề xuất"
+      ],
+      "text": "Đề xuất ký hợp đồng thuê máy in trọn gói thay vì tiếp tục sửa chữa máy cũ, vì lỗi máy in đã trở thành nhóm yêu cầu lớn nhất. Đề xuất tổ chức buổi hướng dẫn nhận diện email lừa đảo cho khối kinh doanh sau hai trường hợp nhân viên bấm vào đường link giả mạo."
+     }
+    ]
+   },
+   {
+    "title": "Thỏa thuận mức dịch vụ hỗ trợ CNTT nội bộ",
+    "doc_number": "SLA-IT-2025",
+    "doc_category": "contract",
+    "doc_date": "2025-01-02",
+    "subject": "Cam kết dịch vụ giữa Ban CNTT và các khối nghiệp vụ",
+    "sections": [
+     {
+      "heading_path": [
+       "Điều 2. Phân loại mức ưu tiên"
+      ],
+      "text": "Mức P1: sự cố làm ngừng hệ thống dùng chung cho từ 50 người trở lên. Mức P2: sự cố ảnh hưởng một phòng ban hoặc một hệ thống nghiệp vụ. Mức P3: sự cố ảnh hưởng một cá nhân nhưng có cách làm tạm. Mức P4: yêu cầu dịch vụ như cấp tài khoản, cài phần mềm."
+     },
+     {
+      "heading_path": [
+       "Điều 3. Thời gian phản hồi và khắc phục"
+      ],
+      "text": "Mức P1 phản hồi trong 15 phút, khắc phục trong 4 giờ. Mức P2 phản hồi trong 30 phút, khắc phục trong 8 giờ làm việc. Mức P3 phản hồi trong 2 giờ, khắc phục trong 2 ngày làm việc. Mức P4 hoàn thành trong 3 ngày làm việc. Mục tiêu tỉ lệ đáp ứng chung là 95%."
+     },
+     {
+      "heading_path": [
+       "Điều 5. Kênh tiếp nhận"
+      ],
+      "text": "Yêu cầu được gửi qua cổng hỗ trợ nội bộ hoặc số máy lẻ 1900. Sự cố mức P1 phải gọi điện trực tiếp để được ưu tiên. Ngoài giờ hành chính chỉ tiếp nhận sự cố mức P1 và P2 qua đường dây trực của kỹ sư vận hành."
+     }
+    ]
+   },
+   {
+    "title": "Danh sách yêu cầu tồn đọng cuối tháng 10",
+    "doc_number": null,
+    "doc_category": "spreadsheet",
+    "doc_date": "2025-10-31",
+    "subject": "Các yêu cầu hỗ trợ chưa đóng",
+    "sections": [
+     {
+      "heading_path": [
+       "Sheet: Tồn đọng",
+       "Hàng 1–3"
+      ],
+      "text": "Mã: HD-10-0488; Người yêu cầu: Phòng Pháp chế; Nội dung: cài phần mềm ký số cho 3 máy; Mức: P4; Trạng thái: chờ cấp phép bản quyền. Mã: HD-10-0512; Người yêu cầu: Kho Long Biên; Nội dung: Wi-Fi chập chờn khu xuất hàng; Mức: P2; Trạng thái: đã đặt thêm bộ phát. Mã: HD-10-0530; Người yêu cầu: Kế toán; Nội dung: máy in tầng 4 kẹt giấy; Mức: P3; Trạng thái: chờ linh kiện."
+     },
+     {
+      "heading_path": [
+       "Sheet: Tồn đọng",
+       "Hàng 4–5"
+      ],
+      "text": "Mã: HD-10-0549; Người yêu cầu: Khối kinh doanh; Nội dung: khôi phục hộp thư bị xóa nhầm; Mức: P3; Trạng thái: đang khôi phục từ bản sao lưu. Mã: HD-10-0566; Người yêu cầu: Ban giám đốc; Nội dung: cấu hình phòng họp trực tuyến tầng 9; Mức: P4; Trạng thái: hẹn thực hiện ngày 03/11."
+     },
+     {
+      "heading_path": [
+       "Sheet: Thống kê tồn đọng"
+      ],
+      "text": "Tổng số yêu cầu tồn đọng: 5; Theo mức ưu tiên: P2: 1, P3: 2, P4: 2; Yêu cầu tồn lâu nhất: HD-10-0488, 12 ngày; Số yêu cầu đã quá hạn cam kết: 2; Người lập danh sách: Giang Thế Vinh, trưởng nhóm hỗ trợ; Ngày cập nhật: 31/10/2025."
+     }
+    ]
+   }
+  ],
+  "queries": [
+   {
+    "query": "Tỉ lệ đáp ứng cam kết dịch vụ của tháng 10 là bao nhiêu?",
+    "gold_sections": [
+     [
+      1,
+      0
+     ]
+    ],
+    "type": "disambiguate"
+   },
+   {
+    "query": "Sự cố email tháng 9 kéo dài bao lâu và do đâu?",
+    "gold_sections": [
+     [
+      0,
+      1
+     ]
+    ],
+    "type": "disambiguate"
+   },
+   {
+    "query": "Sự cố mức P1 phải được khắc phục trong bao lâu?",
+    "gold_sections": [
+     [
+      2,
+      1
+     ]
+    ],
+    "type": "fact"
+   },
+   {
+    "query": "Cổng tự đặt lại mật khẩu được đề xuất khi nào và đã mang lại hiệu quả gì?",
+    "gold_sections": [
+     [
+      0,
+      3
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    "type": "multi_section"
+   },
+   {
+    "query": "Yêu cầu về Wi-Fi ở kho Long Biên đang xử lý tới đâu?",
+    "gold_sections": [
+     [
+      3,
+      0
+     ]
+    ],
+    "type": "fact"
+   },
+   {
+    "query": "Vấn đề máy in tầng 4 được nhắc đến ở đâu và đang xử lý thế nào?",
+    "gold_sections": [
+     [
+      0,
+      3
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    "type": "multi_section"
+   },
+   {
+    "query": "Chi phí thuê máy in trọn gói mỗi tháng là bao nhiêu?",
+    "gold_sections": [],
+    "type": "no_answer"
+   }
+  ]
+ },
+ {
+  "id": "tree-biz-012",
+  "documents": [
+   {
+    "title": "Hợp đồng thiết kế nhận diện thương hiệu — Tiệm bánh Mộc Miên",
+    "doc_number": "HĐTK-2025/03",
+    "doc_category": "contract",
+    "doc_date": "2025-03-12",
+    "subject": "Hợp đồng dịch vụ thiết kế giữa nhà thiết kế tự do Lương Gia Bảo và Tiệm bánh Mộc Miên",
+    "sections": [
+     {
+      "heading_path": [
+       "Điều 1. Nội dung công việc"
+      ],
+      "text": "Bên B (nhà thiết kế Lương Gia Bảo) thiết kế bộ nhận diện thương hiệu cho Tiệm bánh Mộc Miên gồm logo, bảng màu, font chữ, mẫu hộp bánh hai kích thước, túi giấy, danh thiếp và thực đơn. Mỗi hạng mục được chỉnh sửa tối đa 3 lần miễn phí."
+     },
+     {
+      "heading_path": [
+       "Điều 2. Giá trị và thanh toán"
+      ],
+      "text": "Tổng phí dịch vụ là 28.000.000 đồng. Bên A đặt cọc 50% khi ký hợp đồng, thanh toán 30% khi duyệt logo và 20% còn lại khi bàn giao toàn bộ file gốc. Chỉnh sửa vượt quá 3 lần tính thêm 500.000 đồng mỗi lần."
+     },
+     {
+      "heading_path": [
+       "Điều 3. Thời hạn thực hiện"
+      ],
+      "text": "Bên B gửi 3 phương án logo trong 10 ngày kể từ ngày nhận cọc. Toàn bộ hạng mục còn lại hoàn thành trong 25 ngày sau khi logo được duyệt. Thời gian Bên A phản hồi góp ý không tính vào thời hạn của Bên B."
+     },
+     {
+      "heading_path": [
+       "Điều 4. Quyền sở hữu"
+      ],
+      "text": "Sau khi thanh toán đủ, Bên A sở hữu toàn bộ quyền sử dụng logo và bộ nhận diện. Bên B được đưa sản phẩm vào hồ sơ năng lực cá nhân nhưng không được bán lại thiết kế cho bên thứ ba."
+     }
+    ]
+   },
+   {
+    "title": "Hợp đồng thiết kế bao bì — Công ty Trà Đồi Sương",
+    "doc_number": "HĐTK-2025/07",
+    "doc_category": "contract",
+    "doc_date": "2025-07-08",
+    "subject": "Hợp đồng dịch vụ thiết kế giữa nhà thiết kế tự do Lương Gia Bảo và Công ty TNHH Trà Đồi Sương",
+    "sections": [
+     {
+      "heading_path": [
+       "Điều 1. Nội dung công việc"
+      ],
+      "text": "Bên B (nhà thiết kế Lương Gia Bảo) thiết kế bao bì cho dòng trà ô long gồm 4 hương vị, mỗi hương vị một mẫu hộp giấy 100 g và một mẫu túi zip 50 g, kèm bộ ảnh minh họa đồi chè dùng chung. Mỗi mẫu được chỉnh sửa tối đa 2 lần miễn phí."
+     },
+     {
+      "heading_path": [
+       "Điều 2. Giá trị và thanh toán"
+      ],
+      "text": "Tổng phí dịch vụ là 42.000.000 đồng. Bên A thanh toán 40% khi ký hợp đồng và 60% khi nghiệm thu file in. Chỉnh sửa vượt quá 2 lần tính thêm 800.000 đồng mỗi lần. Bên A chịu chi phí in thử mẫu tại nhà in do Bên A chỉ định."
+     },
+     {
+      "heading_path": [
+       "Điều 3. Thời hạn thực hiện"
+      ],
+      "text": "Bên B hoàn thành bản phác thảo ý tưởng trong 7 ngày và toàn bộ file in trong 30 ngày kể từ ngày ký hợp đồng. Nếu Bên B chậm quá 5 ngày mà không có lý do chính đáng, Bên A được giảm trừ 2% phí dịch vụ cho mỗi ngày chậm."
+     },
+     {
+      "heading_path": [
+       "Điều 4. Quyền sở hữu"
+      ],
+      "text": "Bên A sở hữu thiết kế bao bì sau khi thanh toán đủ. Riêng bộ ảnh minh họa đồi chè, Bên B giữ quyền tác giả và cấp cho Bên A quyền sử dụng không độc quyền, không giới hạn thời gian, cho mục đích quảng bá sản phẩm trà."
+     }
+    ]
+   },
+   {
+    "title": "Sổ theo dõi thu nhập tự do năm 2025",
+    "doc_number": null,
+    "doc_category": "spreadsheet",
+    "doc_date": "2025-10-31",
+    "subject": "Theo dõi các khoản thu theo khách hàng của Lương Gia Bảo",
+    "sections": [
+     {
+      "heading_path": [
+       "Sheet: Mộc Miên"
+      ],
+      "text": "Ngày: 12/03; Khoản: đặt cọc 50%; Số tiền: 14.000.000; Trạng thái: đã nhận. Ngày: 28/03; Khoản: đợt 2 sau duyệt logo; Số tiền: 8.400.000; Trạng thái: đã nhận. Ngày: 30/04; Khoản: đợt cuối; Số tiền: 5.600.000; Trạng thái: đã nhận. Ngày: 30/04; Khoản: phí chỉnh sửa thêm 2 lần; Số tiền: 1.000.000; Trạng thái: đã nhận."
+     },
+     {
+      "heading_path": [
+       "Sheet: Trà Đồi Sương"
+      ],
+      "text": "Ngày: 08/07; Khoản: thanh toán 40%; Số tiền: 16.800.000; Trạng thái: đã nhận. Ngày: 15/08; Khoản: nghiệm thu 60%; Số tiền: 25.200.000; Trạng thái: chưa nhận, khách hẹn thanh toán trước 15/11. Ghi chú: khách yêu cầu thêm một mẫu hộp quà Tết, đang báo giá riêng."
+     },
+     {
+      "heading_path": [
+       "Sheet: Tổng hợp thuế"
+      ],
+      "text": "Tổng thu đã nhận đến 31/10: 45.800.000 đồng. Thuế thu nhập cá nhân đối với cá nhân kinh doanh dịch vụ tạm tính 10% trên khoản thu đã nhận; các khách hàng doanh nghiệp đã khấu trừ tại nguồn phải lấy chứng từ khấu trừ để quyết toán cuối năm."
+     }
+    ]
+   },
+   {
+    "title": "Ghi chú họp với Trà Đồi Sương",
+    "doc_number": null,
+    "doc_category": "other",
+    "doc_date": "2025-09-26",
+    "subject": "Trao đổi về hộp quà Tết và khoản thanh toán còn lại",
+    "sections": [
+     {
+      "heading_path": [
+       "Nội dung trao đổi"
+      ],
+      "text": "Gặp anh Thái Đình Phong, giám đốc thương hiệu Trà Đồi Sương, tại quán cà phê gần văn phòng công ty ở Bảo Lộc. Anh Phong rất hài lòng với bao bì ô long và muốn làm thêm một mẫu hộp quà Tết cao cấp gồm 4 hộp nhỏ, ra mắt trước tháng 12."
+     },
+     {
+      "heading_path": [
+       "Thống nhất sau buổi họp"
+      ],
+      "text": "Bảo gửi báo giá hộp quà Tết trước ngày 03/10, dự kiến 15.000.000 đồng. Phía Trà Đồi Sương xin lùi khoản thanh toán 60% còn lại đến trước ngày 15/11 vì đang chờ dòng tiền mùa cao điểm. Hai bên đồng ý làm phụ lục hợp đồng cho hạng mục mới."
+     },
+     {
+      "heading_path": [
+       "Việc cần làm"
+      ],
+      "text": "Hoàn thiện ba phương án phác thảo hộp quà Tết sau khi khách chấp nhận báo giá. Hỏi lại khách về số lượng dự kiến để tư vấn chất liệu giấy phù hợp. Nhắc khách gửi chứng từ khấu trừ thuế cho khoản đã thanh toán 40% để quyết toán cuối năm."
+     }
+    ]
+   }
+  ],
+  "queries": [
+   {
+    "query": "Hợp đồng với tiệm bánh Mộc Miên có tổng phí bao nhiêu?",
+    "gold_sections": [
+     [
+      0,
+      1
+     ]
+    ],
+    "type": "disambiguate"
+   },
+   {
+    "query": "Với Trà Đồi Sương, mỗi mẫu được sửa miễn phí mấy lần?",
+    "gold_sections": [
+     [
+      1,
+      0
+     ]
+    ],
+    "type": "disambiguate"
+   },
+   {
+    "query": "Khoản 60% của Trà Đồi Sương đã nhận chưa, khi nào họ trả?",
+    "gold_sections": [
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "type": "multi_section"
+   },
+   {
+    "query": "Ai giữ quyền tác giả bộ ảnh minh họa đồi chè?",
+    "gold_sections": [
+     [
+      1,
+      3
+     ]
+    ],
+    "type": "fact"
+   },
+   {
+    "query": "Đến cuối tháng 10, tổng tiền đã thu được là bao nhiêu?",
+    "gold_sections": [
+     [
+      2,
+      2
+     ]
+    ],
+    "type": "fact"
+   },
+   {
+    "query": "Mộc Miên đã trả bao nhiêu tiền phí chỉnh sửa vượt mức?",
+    "gold_sections": [
+     [
+      2,
+      0
+     ]
+    ],
+    "type": "fact"
+   },
+   {
+    "query": "Nhà in nào sẽ in hộp quà Tết cho Trà Đồi Sương?",
+    "gold_sections": [],
+    "type": "no_answer"
+   }
+  ]
+ },
+ {
+  "id": "tree-biz-013",
+  "documents": [
+   {
+    "title": "Hướng dẫn sử dụng SổXanh cho kế toán viên",
+    "doc_number": "SX-UG-2025",
+    "doc_category": "guide",
+    "doc_date": "2025-05-15",
+    "subject": "Thao tác nghiệp vụ hằng ngày trên phần mềm kế toán đám mây SổXanh",
+    "sections": [
+     {
+      "heading_path": [
+       "Chương 2. Hóa đơn bán hàng",
+       "2.1 Lập hóa đơn"
+      ],
+      "text": "Vào Bán hàng, chọn Tạo hóa đơn, chọn khách hàng từ danh mục hoặc nhập mã số thuế để tự điền thông tin. Thêm dòng hàng hóa, phần mềm tự tính thuế giá trị gia tăng theo thuế suất đã khai báo. Bấm Lưu nháp để kiểm tra, sau đó bấm Phát hành để ký số và gửi hóa đơn cho khách."
+     },
+     {
+      "heading_path": [
+       "Chương 2. Hóa đơn bán hàng",
+       "2.3 Điều chỉnh và thay thế hóa đơn"
+      ],
+      "text": "Hóa đơn đã phát hành không được sửa trực tiếp. Nếu sai thông tin người mua mà không sai số tiền, chọn Lập hóa đơn điều chỉnh. Nếu sai số tiền hoặc thuế suất, chọn Lập hóa đơn thay thế; hệ thống tự liên kết với hóa đơn gốc và gửi thông báo sai sót cho cơ quan thuế."
+     },
+     {
+      "heading_path": [
+       "Chương 4. Ngân hàng",
+       "4.1 Đối chiếu sao kê"
+      ],
+      "text": "Sau khi kết nối tài khoản ngân hàng, giao dịch được tải về mỗi 2 giờ. Vào Ngân hàng, chọn Đối chiếu, hệ thống gợi ý ghép giao dịch với hóa đơn theo số tiền và nội dung chuyển khoản. Người dùng xác nhận hoặc ghép thủ công các giao dịch chưa khớp."
+     }
+    ]
+   },
+   {
+    "title": "Hướng dẫn quản trị SổXanh",
+    "doc_number": "SX-AG-2025",
+    "doc_category": "guide",
+    "doc_date": "2025-05-15",
+    "subject": "Thiết lập doanh nghiệp, người dùng và kết nối trên SổXanh",
+    "sections": [
+     {
+      "heading_path": [
+       "1. Phân quyền người dùng"
+      ],
+      "text": "Quản trị viên vào Cài đặt, chọn Người dùng, bấm Mời và nhập email. Có bốn vai trò sẵn có: Quản trị, Kế toán trưởng, Kế toán viên và Chỉ xem. Chỉ vai trò Quản trị và Kế toán trưởng được phát hành hóa đơn và khóa sổ kỳ kế toán."
+     },
+     {
+      "heading_path": [
+       "2. Kết nối tài khoản ngân hàng"
+      ],
+      "text": "Vào Cài đặt, chọn Kết nối ngân hàng, chọn ngân hàng trong danh sách và đăng nhập cổng ngân hàng doanh nghiệp để cấp quyền chỉ đọc. Mỗi kết nối có hiệu lực 90 ngày, sau đó quản trị viên phải xác thực lại. SổXanh không lưu mật khẩu ngân hàng."
+     },
+     {
+      "heading_path": [
+       "3. Khóa sổ kỳ kế toán"
+      ],
+      "text": "Cuối tháng, Kế toán trưởng vào Tổng hợp, chọn Khóa sổ và chọn kỳ cần khóa. Sau khi khóa, không ai được thêm hoặc sửa chứng từ có ngày thuộc kỳ đó. Muốn mở khóa phải có vai trò Quản trị và nhập lý do, thao tác được ghi lại trong nhật ký hệ thống."
+     }
+    ]
+   },
+   {
+    "title": "Ghi chú phát hành SổXanh tháng 9/2025",
+    "doc_number": "SX-RN-2509",
+    "doc_category": "other",
+    "doc_date": "2025-09-10",
+    "subject": "Thay đổi trong bản cập nhật tháng 9",
+    "sections": [
+     {
+      "heading_path": [
+       "Tính năng mới"
+      ],
+      "text": "Bổ sung đối chiếu sao kê tự động bằng quy tắc do người dùng định nghĩa, ví dụ giao dịch có nội dung chứa mã khách hàng sẽ tự ghép với hóa đơn mở của khách đó. Thời gian tải giao dịch ngân hàng rút ngắn từ 2 giờ xuống 30 phút với các ngân hàng hỗ trợ kết nối trực tiếp."
+     },
+     {
+      "heading_path": [
+       "Sửa lỗi"
+      ],
+      "text": "Sửa lỗi hóa đơn thay thế không hiển thị liên kết với hóa đơn gốc khi xuất ra PDF. Sửa lỗi báo cáo công nợ phải thu lệch số dư khi khách hàng có khoản trả trước. Sửa lỗi gửi email hóa đơn bị vào thư mục rác ở một số hộp thư doanh nghiệp."
+     },
+     {
+      "heading_path": [
+       "Lưu ý khi cập nhật"
+      ],
+      "text": "Bản cập nhật được triển khai tự động vào tối 12/09 từ 22h00 đến 23h30, trong thời gian này người dùng không đăng nhập được. Các quy tắc đối chiếu cũ vẫn giữ nguyên. Kế toán trưởng nên kiểm tra lại mẫu email gửi hóa đơn sau cập nhật vì một số thẻ thông tin đã đổi tên."
+     }
+    ]
+   },
+   {
+    "title": "Bảng giá dịch vụ SổXanh 2025",
+    "doc_number": null,
+    "doc_category": "other",
+    "doc_date": "2025-01-05",
+    "subject": "Các gói thuê bao phần mềm kế toán SổXanh",
+    "sections": [
+     {
+      "heading_path": [
+       "Gói Khởi nghiệp"
+      ],
+      "text": "Giá 2.400.000 đồng mỗi năm, tối đa 2 người dùng và 600 hóa đơn mỗi năm. Bao gồm hóa đơn điện tử, sổ sách cơ bản và báo cáo thuế. Không bao gồm kết nối ngân hàng tự động. Hỗ trợ qua email trong giờ hành chính."
+     },
+     {
+      "heading_path": [
+       "Gói Doanh nghiệp"
+      ],
+      "text": "Giá 7.800.000 đồng mỗi năm, tối đa 10 người dùng và không giới hạn số hóa đơn. Bao gồm kết nối ngân hàng tự động, quản lý kho, phân quyền chi tiết và hỗ trợ qua điện thoại. Mua thêm người dùng với giá 600.000 đồng mỗi người mỗi năm."
+     },
+     {
+      "heading_path": [
+       "Điều khoản chung"
+      ],
+      "text": "Giá chưa bao gồm thuế giá trị gia tăng. Khách hàng thanh toán trước theo năm và được giảm 10% khi gia hạn sớm trước 30 ngày. Dữ liệu được lưu trữ thêm 12 tháng sau khi ngừng gia hạn để khách hàng xuất ra. Có thể nâng cấp gói giữa kỳ, phí tính theo số ngày còn lại."
+     }
+    ]
+   }
+  ],
+  "queries": [
+   {
+    "query": "Hóa đơn phát hành rồi mà ghi sai thuế suất thì xử lý thế nào?",
+    "gold_sections": [
+     [
+      0,
+      1
+     ]
+    ],
+    "type": "fact"
+   },
+   {
+    "query": "Kết nối ngân hàng trên SổXanh có hiệu lực bao lâu thì phải xác thực lại?",
+    "gold_sections": [
+     [
+      1,
+      1
+     ]
+    ],
+    "type": "disambiguate"
+   },
+   {
+    "query": "Giao dịch ngân hàng được tải về SổXanh bao lâu một lần?",
+    "gold_sections": [
+     [
+      0,
+      2
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    "type": "multi_section"
+   },
+   {
+    "query": "Vai trò nào được phép phát hành hóa đơn?",
+    "gold_sections": [
+     [
+      1,
+      0
+     ]
+    ],
+    "type": "fact"
+   },
+   {
+    "query": "Gói Khởi nghiệp có dùng được kết nối ngân hàng tự động không?",
+    "gold_sections": [
+     [
+      3,
+      0
+     ]
+    ],
+    "type": "disambiguate"
+   },
+   {
+    "query": "Có cách nào mở lại kỳ kế toán đã khóa không?",
+    "gold_sections": [
+     [
+      1,
+      2
+     ]
+    ],
+    "type": "fact"
+   },
+   {
+    "query": "SổXanh có ứng dụng trên điện thoại di động không?",
+    "gold_sections": [],
+    "type": "no_answer"
+   }
+  ]
+ },
+ {
+  "id": "tree-biz-014",
+  "documents": [
+   {
+    "title": "Biên bản kiểm kê tài sản cố định 2025 — Chi nhánh Hà Nội",
+    "doc_number": "KKTS-HN-2025",
+    "doc_category": "spreadsheet",
+    "doc_date": "2025-12-20",
+    "subject": "Kết quả kiểm kê tài sản cuối năm tại chi nhánh Hà Nội",
+    "sections": [
+     {
+      "heading_path": [
+       "Sheet: Thiết bị CNTT"
+      ],
+      "text": "Tên tài sản: Máy tính xách tay; Sổ sách: 58; Thực tế: 56; Chênh lệch: thiếu 2; Ghi chú: 1 máy mất cắp đã báo công an, 1 máy đang sửa tại hãng. Tên tài sản: Máy chiếu; Sổ sách: 6; Thực tế: 6; Chênh lệch: 0. Tên tài sản: Máy chủ; Sổ sách: 2; Thực tế: 2; Chênh lệch: 0."
+     },
+     {
+      "heading_path": [
+       "Sheet: Nội thất văn phòng"
+      ],
+      "text": "Tên tài sản: Bàn làm việc; Sổ sách: 70; Thực tế: 72; Chênh lệch: thừa 2; Ghi chú: bàn mua bằng chi phí tiếp khách chưa ghi tăng. Tên tài sản: Ghế xoay; Sổ sách: 70; Thực tế: 68; Chênh lệch: thiếu 2; Ghi chú: 2 ghế gãy đã bỏ chưa làm thủ tục thanh lý."
+     },
+     {
+      "heading_path": [
+       "Sheet: Phương tiện vận tải"
+      ],
+      "text": "Tên tài sản: Ô tô 7 chỗ biển 30H-xxx; Nguyên giá: 1.150.000.000; Giá trị còn lại: 460.000.000; Tình trạng: hoạt động tốt. Tên tài sản: Xe tải nhỏ 1,5 tấn; Nguyên giá: 520.000.000; Giá trị còn lại: 52.000.000; Tình trạng: xuống cấp, đề xuất thanh lý."
+     },
+     {
+      "heading_path": [
+       "Sheet: Ký xác nhận"
+      ],
+      "text": "Tổ kiểm kê chi nhánh Hà Nội gồm: ông Kiều Văn Thắng, Phó giám đốc chi nhánh, làm tổ trưởng; bà Trịnh Ngọc Ánh, kế toán tài sản; ông Đoàn Hữu Phước, nhân viên hành chính. Thời gian kiểm kê: từ 15/12 đến 19/12/2025."
+     }
+    ]
+   },
+   {
+    "title": "Biên bản kiểm kê tài sản cố định 2025 — Chi nhánh Đà Nẵng",
+    "doc_number": "KKTS-DN-2025",
+    "doc_category": "spreadsheet",
+    "doc_date": "2025-12-22",
+    "subject": "Kết quả kiểm kê tài sản cuối năm tại chi nhánh Đà Nẵng",
+    "sections": [
+     {
+      "heading_path": [
+       "Sheet: Thiết bị CNTT"
+      ],
+      "text": "Tên tài sản: Máy tính xách tay; Sổ sách: 31; Thực tế: 31; Chênh lệch: 0. Tên tài sản: Máy chiếu; Sổ sách: 4; Thực tế: 3; Chênh lệch: thiếu 1; Ghi chú: cho chi nhánh Huế mượn từ tháng 10, chưa có biên bản điều chuyển. Tên tài sản: Máy chủ; Sổ sách: 1; Thực tế: 1; Chênh lệch: 0."
+     },
+     {
+      "heading_path": [
+       "Sheet: Nội thất văn phòng"
+      ],
+      "text": "Tên tài sản: Bàn làm việc; Sổ sách: 38; Thực tế: 38; Chênh lệch: 0. Tên tài sản: Ghế xoay; Sổ sách: 38; Thực tế: 40; Chênh lệch: thừa 2; Ghi chú: ghế được nhà cung cấp tặng kèm khi mua tủ hồ sơ. Tên tài sản: Tủ hồ sơ; Sổ sách: 12; Thực tế: 12."
+     },
+     {
+      "heading_path": [
+       "Sheet: Phương tiện vận tải"
+      ],
+      "text": "Tên tài sản: Ô tô 5 chỗ biển 43A-xxx; Nguyên giá: 780.000.000; Giá trị còn lại: 390.000.000; Tình trạng: hoạt động tốt, vừa thay lốp. Chi nhánh Đà Nẵng không có xe tải; hàng hóa giao nhận thuê ngoài theo hợp đồng vận chuyển."
+     },
+     {
+      "heading_path": [
+       "Sheet: Ký xác nhận"
+      ],
+      "text": "Tổ kiểm kê chi nhánh Đà Nẵng gồm: bà Hà Thị Kim Oanh, Giám đốc chi nhánh, làm tổ trưởng; ông Lê Bá Nhật, kế toán; bà Phùng Thanh Tâm, thủ kho. Thời gian kiểm kê: từ 17/12 đến 21/12/2025."
+     }
+    ]
+   },
+   {
+    "title": "Quy chế quản lý tài sản cố định",
+    "doc_number": "QC-TS-2024/02",
+    "doc_category": "other",
+    "doc_date": "2024-02-01",
+    "subject": "Quy định ghi nhận, điều chuyển và thanh lý tài sản",
+    "sections": [
+     {
+      "heading_path": [
+       "Điều 4. Ghi nhận tài sản"
+      ],
+      "text": "Tài sản có nguyên giá từ 30 triệu đồng trở lên và thời gian sử dụng trên một năm được ghi nhận là tài sản cố định. Tài sản giá trị nhỏ hơn được theo dõi là công cụ dụng cụ, phân bổ chi phí tối đa 24 tháng, nhưng vẫn phải gắn mã và kiểm kê hằng năm."
+     },
+     {
+      "heading_path": [
+       "Điều 7. Điều chuyển tài sản"
+      ],
+      "text": "Việc điều chuyển tài sản giữa các chi nhánh phải lập biên bản giao nhận có chữ ký của hai trưởng đơn vị và gửi phòng kế toán trong vòng 5 ngày làm việc. Cho mượn tài sản quá 30 ngày được coi là điều chuyển và phải làm thủ tục tương ứng."
+     },
+     {
+      "heading_path": [
+       "Điều 9. Thanh lý tài sản"
+      ],
+      "text": "Tài sản hư hỏng không sửa chữa được hoặc chi phí sửa chữa vượt 50% giá trị còn lại thì được đề nghị thanh lý. Hội đồng thanh lý gồm đại diện ban giám đốc, kế toán và đơn vị sử dụng, tổ chức bán đấu giá hoặc hủy theo quy định."
+     }
+    ]
+   },
+   {
+    "title": "Tờ trình đề nghị thanh lý tài sản — Chi nhánh Hà Nội",
+    "doc_number": "TT-TL-HN-2025/05",
+    "doc_category": "report",
+    "doc_date": "2025-12-24",
+    "subject": "Đề nghị thanh lý tài sản sau kiểm kê cuối năm",
+    "sections": [
+     {
+      "heading_path": [
+       "1. Tài sản đề nghị thanh lý"
+      ],
+      "text": "Chi nhánh Hà Nội đề nghị thanh lý xe tải nhỏ 1,5 tấn mua năm 2015, giá trị còn lại 52 triệu đồng, cùng 2 ghế xoay gãy đã phát hiện khi kiểm kê. Xe tải thường xuyên hỏng hộp số, chi phí sửa chữa ước tính 38 triệu đồng, vượt một nửa giá trị còn lại."
+     },
+     {
+      "heading_path": [
+       "2. Phương án thanh lý"
+      ],
+      "text": "Đề nghị bán đấu giá xe tải với giá khởi điểm 60 triệu đồng thông qua đơn vị đấu giá chuyên nghiệp. Hai ghế xoay hỏng được hủy và ghi giảm công cụ dụng cụ. Sau khi thanh lý, chi nhánh thuê ngoài dịch vụ vận chuyển theo mô hình đang áp dụng tại chi nhánh Đà Nẵng."
+     },
+     {
+      "heading_path": [
+       "3. Đề xuất hội đồng thanh lý"
+      ],
+      "text": "Đề xuất hội đồng thanh lý gồm ông Kiều Văn Thắng, Phó giám đốc chi nhánh, làm chủ tịch; bà Trịnh Ngọc Ánh, kế toán tài sản; và ông Đoàn Hữu Phước, đại diện đơn vị sử dụng. Kính đề nghị Tổng giám đốc phê duyệt trước ngày 31/12/2025."
+     }
+    ]
+   }
+  ],
+  "queries": [
+   {
+    "query": "Chi nhánh Đà Nẵng thiếu tài sản gì khi kiểm kê và vì sao?",
+    "gold_sections": [
+     [
+      1,
+      0
+     ]
+    ],
+    "type": "disambiguate"
+   },
+   {
+    "query": "Ở Hà Nội số ghế xoay thực tế so với sổ sách thế nào?",
+    "gold_sections": [
+     [
+      0,
+      1
+     ]
+    ],
+    "type": "disambiguate"
+   },
+   {
+    "query": "Xe tải nhỏ đề xuất thanh lý cần đáp ứng điều kiện gì và qua ai quyết định?",
+    "gold_sections": [
+     [
+      0,
+      2
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    "type": "multi_section"
+   },
+   {
+    "query": "Máy chiếu cho chi nhánh Huế mượn phải làm thủ tục gì theo quy chế?",
+    "gold_sections": [
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    "type": "multi_section"
+   },
+   {
+    "query": "Tài sản từ bao nhiêu tiền trở lên thì được ghi nhận là tài sản cố định?",
+    "gold_sections": [
+     [
+      2,
+      0
+     ]
+    ],
+    "type": "fact"
+   },
+   {
+    "query": "Xe tải của chi nhánh Hà Nội được đề nghị đấu giá với giá khởi điểm bao nhiêu?",
+    "gold_sections": [
+     [
+      3,
+      1
+     ]
+    ],
+    "type": "fact"
+   },
+   {
+    "query": "Chi nhánh Huế hiện có bao nhiêu máy tính xách tay?",
+    "gold_sections": [],
+    "type": "no_answer"
+   }
+  ]
+ },
+ {
+  "id": "tree-biz-015",
+  "documents": [
+   {
+    "title": "Kế hoạch chiến dịch ra mắt nước ép CamTươi (bản 1)",
+    "doc_number": "KH-MKT-CT-v1",
+    "doc_category": "other",
+    "doc_date": "2025-04-02",
+    "subject": "Kế hoạch truyền thông ra mắt sản phẩm của Công ty CP Nông sản Đất Đỏ",
+    "sections": [
+     {
+      "heading_path": [
+       "1. Mục tiêu"
+      ],
+      "text": "Ra mắt nước ép cam nguyên chất CamTươi chai 330 ml tại TP. Hồ Chí Minh. Mục tiêu trong 3 tháng đầu: phủ 800 điểm bán, bán 150.000 chai, đạt 2 triệu lượt tiếp cận trên mạng xã hội. Đối tượng chính là nhân viên văn phòng từ 22 đến 35 tuổi."
+     },
+     {
+      "heading_path": [
+       "2. Ngân sách"
+      ],
+      "text": "Tổng ngân sách chiến dịch là 1,8 tỷ đồng: quảng cáo mạng xã hội 700 triệu, dùng thử tại siêu thị 450 triệu, hợp tác người có ảnh hưởng 400 triệu, ấn phẩm tại điểm bán 250 triệu. Ngân sách giải ngân đều trong ba tháng."
+     },
+     {
+      "heading_path": [
+       "3. Lịch triển khai"
+      ],
+      "text": "Ra mắt ngày 01/06/2025. Tháng 6 tập trung dùng thử tại 40 siêu thị. Tháng 7 đẩy mạnh quảng cáo trực tuyến và video của người có ảnh hưởng. Tháng 8 chạy chương trình tích điểm đổi quà tại cửa hàng tiện lợi."
+     }
+    ]
+   },
+   {
+    "title": "Kế hoạch chiến dịch ra mắt nước ép CamTươi (bản 2 — điều chỉnh)",
+    "doc_number": "KH-MKT-CT-v2",
+    "doc_category": "other",
+    "doc_date": "2025-05-06",
+    "subject": "Kế hoạch điều chỉnh sau khi lùi ngày ra mắt",
+    "sections": [
+     {
+      "heading_path": [
+       "1. Mục tiêu"
+      ],
+      "text": "Ra mắt nước ép cam CamTươi chai 330 ml tại TP. Hồ Chí Minh và Bình Dương. Mục tiêu 3 tháng đầu điều chỉnh: phủ 1.000 điểm bán, bán 180.000 chai, đạt 2,5 triệu lượt tiếp cận. Bổ sung đối tượng sinh viên đại học."
+     },
+     {
+      "heading_path": [
+       "2. Ngân sách"
+      ],
+      "text": "Tổng ngân sách tăng lên 2,1 tỷ đồng: quảng cáo mạng xã hội 750 triệu, dùng thử tại siêu thị và trường đại học 600 triệu, hợp tác người có ảnh hưởng 400 triệu, ấn phẩm tại điểm bán 350 triệu. Khoản tăng thêm được Hội đồng quản trị duyệt ngày 05/05."
+     },
+     {
+      "heading_path": [
+       "3. Lịch triển khai"
+      ],
+      "text": "Ngày ra mắt lùi sang 15/06/2025 do dây chuyền chiết rót cần thêm thời gian kiểm định an toàn thực phẩm. Nửa cuối tháng 6 dùng thử tại 40 siêu thị và 6 trường đại học. Tháng 7 đẩy mạnh quảng cáo trực tuyến. Tháng 8 chạy chương trình tích điểm đổi quà."
+     },
+     {
+      "heading_path": [
+       "4. Lý do điều chỉnh"
+      ],
+      "text": "Khảo sát thị trường tháng 4 cho thấy sinh viên là nhóm mua nước ép đóng chai thường xuyên nhất ở khu vực Thủ Đức và Dĩ An. Đối tác phân phối Bình Dương cam kết đưa sản phẩm vào 200 cửa hàng, nên mở rộng địa bàn ngay từ đầu."
+     }
+    ]
+   },
+   {
+    "title": "Báo cáo kết quả chiến dịch CamTươi tháng 7/2025",
+    "doc_number": null,
+    "doc_category": "report",
+    "doc_date": "2025-08-05",
+    "subject": "Kết quả sau 6 tuần ra mắt",
+    "sections": [
+     {
+      "heading_path": [
+       "Kết quả bán hàng"
+      ],
+      "text": "Tính đến 31/07, CamTươi có mặt tại 870 điểm bán, bán được 96.500 chai, đạt 54% mục tiêu ba tháng. Bình Dương đóng góp 23% sản lượng, cao hơn dự kiến. Tỉ lệ khách mua lại sau dùng thử tại trường đại học đạt 31%."
+     },
+     {
+      "heading_path": [
+       "Kết quả truyền thông"
+      ],
+      "text": "Chiến dịch đạt 1,7 triệu lượt tiếp cận, video thử thách vắt cam của một người có ảnh hưởng đạt 640.000 lượt xem. Chi phí quảng cáo trên mỗi nghìn lượt hiển thị thấp hơn kế hoạch 18% nhờ nội dung do người dùng tự tạo."
+     },
+     {
+      "heading_path": [
+       "Vấn đề phát sinh"
+      ],
+      "text": "Một số cửa hàng tiện lợi phản ánh chai bị phồng nắp khi để ngoài tủ mát quá 6 giờ. Phòng chất lượng đã thu hồi 1.200 chai thuộc lô sản xuất ngày 02/07 để kiểm tra và yêu cầu nhà phân phối chỉ trưng bày trong tủ mát."
+     }
+    ]
+   },
+   {
+    "title": "Biên bản họp rà soát chiến dịch CamTươi",
+    "doc_number": null,
+    "doc_category": "other",
+    "doc_date": "2025-08-07",
+    "subject": "Họp ban marketing và phòng chất lượng",
+    "sections": [
+     {
+      "heading_path": [
+       "Kết luận"
+      ],
+      "text": "Giám đốc marketing Lã Thị Bích Thủy kết luận giữ nguyên mục tiêu 180.000 chai, chuyển 100 triệu đồng từ ngân sách ấn phẩm sang dùng thử tại trường đại học vì hiệu quả mua lại cao. Phòng chất lượng báo cáo kết quả kiểm tra lô 02/07 trước ngày 15/08."
+     },
+     {
+      "heading_path": [
+       "Việc cần làm"
+      ],
+      "text": "Phòng kinh doanh in nhãn cảnh báo bảo quản lạnh dán trên thùng hàng gửi cửa hàng tiện lợi. Nhóm nội dung tổ chức cuộc thi video vắt cam lần hai trong tháng 8. Nhóm phân phối làm việc thêm với 130 điểm bán để đạt mục tiêu 1.000 điểm."
+     },
+     {
+      "heading_path": [
+       "Thành phần tham dự"
+      ],
+      "text": "Cuộc họp diễn ra chiều 07/08/2025 tại văn phòng Đất Đỏ ở Quận 3, gồm Giám đốc marketing Lã Thị Bích Thủy, Trưởng phòng chất lượng Mạc Văn Hùng, Trưởng nhóm phân phối Yên Thị Thu và đại diện đơn vị truyền thông. Thư ký cuộc họp là chuyên viên Lò Minh Đức."
+     }
+    ]
+   }
+  ],
+  "queries": [
+   {
+    "query": "Theo kế hoạch điều chỉnh, ngân sách chiến dịch CamTươi là bao nhiêu?",
+    "gold_sections": [
+     [
+      1,
+      1
+     ]
+    ],
+    "type": "disambiguate"
+   },
+   {
+    "query": "Ban đầu CamTươi dự định ra mắt ngày nào?",
+    "gold_sections": [
+     [
+      0,
+      2
+     ]
+    ],
+    "type": "disambiguate"
+   },
+   {
+    "query": "Vì sao chiến dịch phải lùi ngày ra mắt?",
+    "gold_sections": [
+     [
+      1,
+      2
+     ]
+    ],
+    "type": "fact"
+   },
+   {
+    "query": "Lô hàng bị phồng nắp được xử lý thế nào?",
+    "gold_sections": [
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "type": "multi_section"
+   },
+   {
+    "query": "Hết tháng 7 bán được bao nhiêu chai CamTươi?",
+    "gold_sections": [
+     [
+      2,
+      0
+     ]
+    ],
+    "type": "fact"
+   },
+   {
+    "query": "Tại sao kế hoạch bản 2 thêm nhóm sinh viên?",
+    "gold_sections": [
+     [
+      1,
+      3
+     ]
+    ],
+    "type": "fact"
+   },
+   {
+    "query": "Giá bán lẻ một chai CamTươi là bao nhiêu?",
+    "gold_sections": [],
+    "type": "no_answer"
+   }
+  ]
+ },
+ {
+  "id": "tree-biz-016",
+  "documents": [
+   {
+    "title": "Biên bản sprint review — Sprint 14",
+    "doc_number": "SR-DCN-14",
+    "doc_category": "other",
+    "doc_date": "2025-07-11",
+    "subject": "Đánh giá sprint 14 của ứng dụng Đi Chợ Nhanh",
+    "sections": [
+     {
+      "heading_path": [
+       "Kết quả sprint",
+       "Hạng mục hoàn thành"
+      ],
+      "text": "Sprint 14 hoàn thành 34 trên 40 điểm câu chuyện. Đã phát hành tính năng lưu danh sách mua sắm định kỳ và bộ lọc sản phẩm hữu cơ. Màn hình thanh toán được thiết kế lại, giảm từ 4 bước xuống còn 3 bước. Tính năng chọn khung giờ giao hàng chưa hoàn thành vì phụ thuộc đội kho."
+     },
+     {
+      "heading_path": [
+       "Kết quả sprint",
+       "Chỉ số sau phát hành"
+      ],
+      "text": "Sau một tuần phát hành, tỉ lệ hoàn tất thanh toán tăng từ 61% lên 67%. Số đơn có sử dụng danh sách định kỳ đạt 2.300 đơn. Tỉ lệ ứng dụng bị treo trên Android tăng nhẹ lên 0,8% do lỗi tải ảnh sản phẩm trên máy cấu hình thấp."
+     },
+     {
+      "heading_path": [
+       "Góp ý của các bên"
+      ],
+      "text": "Đội vận hành kho đề nghị ưu tiên tính năng chọn khung giờ giao hàng vì khách hay gọi tổng đài hỏi giờ giao. Đội marketing muốn thêm mã giảm giá cho đơn đầu tiên qua danh sách định kỳ. Chủ sản phẩm Doãn Hải Nam ghi nhận cả hai đề xuất."
+     }
+    ]
+   },
+   {
+    "title": "Biên bản sprint review — Sprint 15",
+    "doc_number": "SR-DCN-15",
+    "doc_category": "other",
+    "doc_date": "2025-07-25",
+    "subject": "Đánh giá sprint 15 của ứng dụng Đi Chợ Nhanh",
+    "sections": [
+     {
+      "heading_path": [
+       "Kết quả sprint",
+       "Hạng mục hoàn thành"
+      ],
+      "text": "Sprint 15 hoàn thành 38 trên 39 điểm câu chuyện. Đã phát hành tính năng chọn khung giờ giao hàng theo khung 2 tiếng, hiển thị số suất còn trống từng khung. Sửa lỗi tải ảnh sản phẩm trên Android cấu hình thấp bằng cách nén ảnh theo độ phân giải màn hình."
+     },
+     {
+      "heading_path": [
+       "Kết quả sprint",
+       "Chỉ số sau phát hành"
+      ],
+      "text": "Tỉ lệ ứng dụng bị treo trên Android giảm xuống 0,3%. Cuộc gọi tổng đài hỏi giờ giao hàng giảm 42% so với tuần trước khi phát hành. Tỉ lệ hoàn tất thanh toán giữ ở mức 68%. Khung giờ 17h–19h kín suất sớm nhất trong ngày."
+     },
+     {
+      "heading_path": [
+       "Góp ý của các bên"
+      ],
+      "text": "Đội vận hành kho đề nghị tăng số suất cho khung 17h–19h bằng cách bổ sung tài xế ca chiều. Đội chăm sóc khách hàng đề nghị gửi thông báo khi tài xế còn cách 10 phút. Mã giảm giá cho đơn định kỳ được dời sang sprint 16."
+     }
+    ]
+   },
+   {
+    "title": "Lộ trình sản phẩm Đi Chợ Nhanh nửa cuối 2025",
+    "doc_number": "RM-DCN-H2-2025",
+    "doc_category": "other",
+    "doc_date": "2025-06-30",
+    "subject": "Ưu tiên phát triển quý 3 và quý 4",
+    "sections": [
+     {
+      "heading_path": [
+       "Quý 3/2025"
+      ],
+      "text": "Ưu tiên tăng tỉ lệ hoàn tất thanh toán lên 70% và giảm cuộc gọi tổng đài. Hạng mục chính: danh sách mua sắm định kỳ, thiết kế lại thanh toán, chọn khung giờ giao hàng, ví điện tử nội bộ cho hoàn tiền nhanh. Mục tiêu đạt 15.000 đơn mỗi ngày vào cuối tháng 9."
+     },
+     {
+      "heading_path": [
+       "Quý 4/2025"
+      ],
+      "text": "Ưu tiên giữ chân khách hàng cũ: chương trình hội viên tích điểm, gợi ý sản phẩm theo lịch sử mua, giao hàng trong 30 phút tại 3 quận trung tâm. Mở rộng sang thành phố Thủ Đức vào tháng 11 nếu chi phí giao hàng mỗi đơn dưới 18.000 đồng."
+     },
+     {
+      "heading_path": [
+       "Nguyên tắc ưu tiên"
+      ],
+      "text": "Mọi hạng mục được chấm điểm theo tác động tới số đơn hàng mỗi ngày, chi phí phát triển và mức độ rủi ro vận hành. Lỗi liên quan đến thanh toán và tiền của khách luôn được ưu tiên cao nhất, có thể chen ngang sprint đang chạy. Lộ trình được rà soát lại sau mỗi bốn sprint."
+     }
+    ]
+   },
+   {
+    "title": "Danh sách lỗi đang mở — Đi Chợ Nhanh",
+    "doc_number": null,
+    "doc_category": "spreadsheet",
+    "doc_date": "2025-07-25",
+    "subject": "Theo dõi lỗi sau sprint 15",
+    "sections": [
+     {
+      "heading_path": [
+       "Sheet: Lỗi nghiêm trọng"
+      ],
+      "text": "Mã: BUG-1182; Mô tả: trừ tiền hai lần khi mạng chập chờn lúc bấm thanh toán bằng ví điện tử; Nền tảng: iOS và Android; Người xử lý: Khúc Văn Định; Trạng thái: đang sửa, đã thêm khóa chống bấm lặp ở máy chủ. Mã: BUG-1190; Mô tả: khung giờ hiển thị còn suất nhưng đặt bị từ chối; Người xử lý: Ninh Thị Hoa; Trạng thái: đang điều tra."
+     },
+     {
+      "heading_path": [
+       "Sheet: Lỗi thông thường"
+      ],
+      "text": "Mã: BUG-1175; Mô tả: ảnh sản phẩm hữu cơ bị kéo giãn trên máy tính bảng; Trạng thái: chờ thiết kế. Mã: BUG-1188; Mô tả: tên phường mới sau sáp nhập chưa có trong danh sách địa chỉ; Trạng thái: chờ dữ liệu từ đội vận hành. Mã: BUG-1191; Mô tả: thông báo đẩy hiển thị sai múi giờ; Trạng thái: đã sửa, chờ phát hành."
+     },
+     {
+      "heading_path": [
+       "Sheet: Thống kê"
+      ],
+      "text": "Tổng lỗi đang mở: 5; Lỗi nghiêm trọng: 2; Lỗi thông thường: 3; Lỗi mở mới trong sprint 15: 4; Lỗi đóng trong sprint 15: 7; Thời gian sửa trung bình lỗi nghiêm trọng: 2,5 ngày; Người cập nhật bảng: Phí Thanh Tùng, kiểm thử viên chính."
+     }
+    ]
+   }
+  ],
+  "queries": [
+   {
+    "query": "Sprint 15 hoàn thành được bao nhiêu điểm câu chuyện?",
+    "gold_sections": [
+     [
+      1,
+      0
+     ]
+    ],
+    "type": "disambiguate"
+   },
+   {
+    "query": "Ở sprint 14 tỉ lệ treo ứng dụng trên Android là bao nhiêu?",
+    "gold_sections": [
+     [
+      0,
+      1
+     ]
+    ],
+    "type": "disambiguate"
+   },
+   {
+    "query": "Tính năng chọn khung giờ giao hàng bị chậm ra sao rồi phát hành khi nào?",
+    "gold_sections": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "type": "multi_section"
+   },
+   {
+    "query": "Lỗi bị trừ tiền hai lần đang do ai xử lý?",
+    "gold_sections": [
+     [
+      3,
+      0
+     ]
+    ],
+    "type": "fact"
+   },
+   {
+    "query": "Khi nào Đi Chợ Nhanh mở rộng sang Thủ Đức và với điều kiện gì?",
+    "gold_sections": [
+     [
+      2,
+      1
+     ]
+    ],
+    "type": "fact"
+   },
+   {
+    "query": "Mã giảm giá cho đơn định kỳ được đề xuất bởi ai và đã làm chưa?",
+    "gold_sections": [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    "type": "multi_section"
+   }
+  ]
+ },
+ {
+  "id": "tree-biz-017",
+  "documents": [
+   {
+    "title": "CV — Võ Thị Ngọc Hà (bản 2023)",
+    "doc_number": null,
+    "doc_category": "other",
+    "doc_date": "2023-04-10",
+    "subject": "Hồ sơ cá nhân dùng khi ứng tuyển vị trí kế toán tổng hợp",
+    "sections": [
+     {
+      "heading_path": [
+       "Thông tin liên hệ và mục tiêu"
+      ],
+      "text": "Họ tên: Võ Thị Ngọc Hà; Năm sinh: 1993; Nơi ở: TP. Cần Thơ. Mục tiêu: tìm vị trí kế toán tổng hợp tại doanh nghiệp sản xuất, phát triển lên kế toán trưởng trong 5 năm. Mong muốn làm việc tại Cần Thơ hoặc các tỉnh lân cận."
+     },
+     {
+      "heading_path": [
+       "Kinh nghiệm làm việc"
+      ],
+      "text": "Công ty TNHH Thủy sản Mê Kông Xanh (2017–2023): kế toán công nợ, sau đó kế toán tổng hợp từ 2020. Phụ trách lập báo cáo tài chính quý, quyết toán thuế thu nhập doanh nghiệp, theo dõi công nợ của hơn 120 nhà cung cấp cá nguyên liệu."
+     },
+     {
+      "heading_path": [
+       "Học vấn và kỹ năng"
+      ],
+      "text": "Cử nhân Kế toán, Trường Đại học Cần Thơ, tốt nghiệp năm 2015. Chứng chỉ kế toán trưởng năm 2021. Sử dụng thành thạo phần mềm kế toán MISA và Excel. Tiếng Anh giao tiếp cơ bản."
+     }
+    ]
+   },
+   {
+    "title": "CV — Võ Thị Ngọc Hà (bản cập nhật 2025)",
+    "doc_number": null,
+    "doc_category": "other",
+    "doc_date": "2025-08-18",
+    "subject": "Hồ sơ cá nhân dùng khi ứng tuyển vị trí kế toán trưởng",
+    "sections": [
+     {
+      "heading_path": [
+       "Thông tin liên hệ và mục tiêu"
+      ],
+      "text": "Họ tên: Võ Thị Ngọc Hà; Năm sinh: 1993; Nơi ở: TP. Hồ Chí Minh từ năm 2023. Mục tiêu: đảm nhận vị trí kế toán trưởng tại doanh nghiệp quy mô vừa, xây dựng quy trình kiểm soát nội bộ và chuẩn bị báo cáo theo chuẩn mực quốc tế."
+     },
+     {
+      "heading_path": [
+       "Kinh nghiệm làm việc",
+       "Công ty CP Nội thất Gỗ Việt Phương (2023–nay)"
+      ],
+      "text": "Vị trí: Phó phòng kế toán. Quản lý nhóm 6 kế toán viên, rút ngắn thời gian khóa sổ tháng từ 12 ngày xuống 6 ngày. Chủ trì chuyển đổi từ phần mềm kế toán cũ sang hệ thống ERP, làm việc trực tiếp với kiểm toán độc lập trong hai mùa kiểm toán."
+     },
+     {
+      "heading_path": [
+       "Kinh nghiệm làm việc",
+       "Công ty TNHH Thủy sản Mê Kông Xanh (2017–2023)"
+      ],
+      "text": "Kế toán công nợ, sau đó kế toán tổng hợp từ năm 2020. Lập báo cáo tài chính quý, quyết toán thuế thu nhập doanh nghiệp, theo dõi công nợ hơn 120 nhà cung cấp cá nguyên liệu. Phát hiện và thu hồi khoản thanh toán trùng 380 triệu đồng năm 2022."
+     },
+     {
+      "heading_path": [
+       "Học vấn và kỹ năng"
+      ],
+      "text": "Cử nhân Kế toán, Trường Đại học Cần Thơ, năm 2015. Chứng chỉ kế toán trưởng năm 2021. Đang học chứng chỉ ACCA, đã qua 7 trên 13 môn. Sử dụng ERP, MISA, Power Query. Tiếng Anh: IELTS 6.5 năm 2024."
+     }
+    ]
+   },
+   {
+    "title": "Thư xin việc gửi Công ty CP Dược phẩm Thảo Nguyên",
+    "doc_number": null,
+    "doc_category": "other",
+    "doc_date": "2025-08-20",
+    "subject": "Ứng tuyển vị trí Kế toán trưởng",
+    "sections": [
+     {
+      "heading_path": [
+       "Đoạn mở đầu"
+      ],
+      "text": "Tôi viết thư này để ứng tuyển vị trí Kế toán trưởng được đăng trên trang tuyển dụng của Công ty CP Dược phẩm Thảo Nguyên ngày 12/08/2025. Với hơn 8 năm kinh nghiệm kế toán, trong đó 2 năm quản lý nhóm, tôi tin mình phù hợp với yêu cầu của vị trí."
+     },
+     {
+      "heading_path": [
+       "Lý do phù hợp"
+      ],
+      "text": "Tôi đã trực tiếp dẫn dắt dự án chuyển đổi sang ERP và làm việc với kiểm toán độc lập, hai nội dung quý công ty nêu trong mô tả công việc. Tôi cũng đang hoàn thiện chứng chỉ ACCA, phù hợp định hướng lập báo cáo theo chuẩn mực quốc tế của quý công ty."
+     },
+     {
+      "heading_path": [
+       "Đoạn kết"
+      ],
+      "text": "Tôi có thể bắt đầu công việc sau 45 ngày kể từ khi nhận thư mời, để hoàn tất bàn giao tại công ty hiện tại. Mức lương mong muốn từ 40 triệu đồng mỗi tháng, có thể thương lượng. Rất mong có cơ hội trao đổi trực tiếp với quý công ty."
+     }
+    ]
+   },
+   {
+    "title": "Ghi chú chuẩn bị phỏng vấn Thảo Nguyên",
+    "doc_number": null,
+    "doc_category": "other",
+    "doc_date": "2025-09-02",
+    "subject": "Ghi chú cá nhân trước buổi phỏng vấn",
+    "sections": [
+     {
+      "heading_path": [
+       "Thông tin buổi phỏng vấn"
+      ],
+      "text": "Phỏng vấn vòng 1 lúc 9h30 thứ Sáu ngày 05/09/2025 tại trụ sở Thảo Nguyên, tầng 5, đường Cộng Hòa, quận Tân Bình. Người phỏng vấn: bà Diệp Quỳnh Như, Giám đốc tài chính, và một chuyên viên nhân sự. Mang theo bản sao bằng cấp và chứng chỉ."
+     },
+     {
+      "heading_path": [
+       "Câu hỏi dự kiến"
+      ],
+      "text": "Chuẩn bị kể lại dự án ERP theo cấu trúc tình huống, nhiệm vụ, hành động, kết quả. Chuẩn bị giải thích vì sao muốn chuyển từ ngành nội thất sang dược phẩm. Ôn quy định về hóa đơn điện tử và kê khai thuế giá trị gia tăng cho hàng dược."
+     },
+     {
+      "heading_path": [
+       "Câu hỏi muốn hỏi lại nhà tuyển dụng"
+      ],
+      "text": "Hỏi về quy mô phòng kế toán và số chi nhánh cần hợp nhất báo cáo. Hỏi công ty đang dùng phần mềm kế toán nào và có kế hoạch triển khai ERP hay không. Hỏi về chính sách hỗ trợ chi phí thi ACCA và thời gian thử việc của vị trí kế toán trưởng."
+     }
+    ]
+   }
+  ],
+  "queries": [
+   {
+    "query": "Trong CV mới nhất, Ngọc Hà đang làm ở đâu và giữ vị trí gì?",
+    "gold_sections": [
+     [
+      1,
+      1
+     ]
+    ],
+    "type": "disambiguate"
+   },
+   {
+    "query": "Theo CV năm 2023, Ngọc Hà muốn làm việc ở khu vực nào?",
+    "gold_sections": [
+     [
+      0,
+      0
+     ]
+    ],
+    "type": "disambiguate"
+   },
+   {
+    "query": "Ngọc Hà tốt nghiệp trường đại học nào?",
+    "gold_sections": [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    "type": "multi_section"
+   },
+   {
+    "query": "Ngọc Hà có thể nhận việc sau bao lâu và đòi lương bao nhiêu?",
+    "gold_sections": [
+     [
+      2,
+      2
+     ]
+    ],
+    "type": "fact"
+   },
+   {
+    "query": "Buổi phỏng vấn ở Thảo Nguyên diễn ra lúc nào, gặp ai?",
+    "gold_sections": [
+     [
+      3,
+      0
+     ]
+    ],
+    "type": "fact"
+   },
+   {
+    "query": "Ngọc Hà đã qua bao nhiêu môn ACCA?",
+    "gold_sections": [
+     [
+      1,
+      3
+     ]
+    ],
+    "type": "fact"
+   },
+   {
+    "query": "Kết quả phỏng vấn vòng 1 tại Thảo Nguyên thế nào?",
+    "gold_sections": [],
+    "type": "no_answer"
+   }
+  ]
+ },
+ {
+  "id": "tree-biz-018",
+  "documents": [
+   {
+    "title": "Hợp đồng phân phối đèn năng lượng mặt trời SolaLuxe — Miền Bắc",
+    "doc_number": "HĐPP-SL/2025-N01",
+    "doc_category": "contract",
+    "doc_date": "2025-02-15",
+    "subject": "Hợp đồng phân phối với Công ty TNHH Thương mại Hồng Lĩnh",
+    "sections": [
+     {
+      "heading_path": [
+       "Điều 2. Khu vực và tính độc quyền"
+      ],
+      "text": "Bên B (Công ty TNHH Thương mại Hồng Lĩnh) là nhà phân phối độc quyền sản phẩm SolaLuxe tại 15 tỉnh thành từ Thanh Hóa trở ra phía Bắc. Bên A không trực tiếp bán buôn hoặc chỉ định nhà phân phối khác trong khu vực này, trừ kênh bán lẻ trực tuyến do Bên A tự vận hành."
+     },
+     {
+      "heading_path": [
+       "Điều 3. Doanh số cam kết"
+      ],
+      "text": "Bên B cam kết doanh số mua hàng tối thiểu 9 tỷ đồng mỗi năm, chia đều theo quý. Nếu doanh số hai quý liên tiếp dưới 70% mức cam kết quý, Bên A có quyền chuyển hợp đồng sang hình thức phân phối không độc quyền sau 30 ngày thông báo."
+     },
+     {
+      "heading_path": [
+       "Điều 4. Chiết khấu và thanh toán"
+      ],
+      "text": "Bên B được hưởng chiết khấu 22% trên giá niêm yết, cộng thêm 3% nếu vượt 120% doanh số cam kết năm. Bên B thanh toán trong vòng 45 ngày kể từ ngày nhận hàng. Hạn mức công nợ tối đa 1,5 tỷ đồng."
+     },
+     {
+      "heading_path": [
+       "Điều 9. Thời hạn hợp đồng"
+      ],
+      "text": "Hợp đồng có hiệu lực 2 năm từ ngày 01/03/2025 đến hết ngày 28/02/2027. Hai bên trao đổi gia hạn ít nhất 60 ngày trước khi hết hạn. Nếu không bên nào có ý kiến, hợp đồng không tự động gia hạn."
+     }
+    ]
+   },
+   {
+    "title": "Hợp đồng phân phối đèn năng lượng mặt trời SolaLuxe — Miền Nam",
+    "doc_number": "HĐPP-SL/2025-S01",
+    "doc_category": "contract",
+    "doc_date": "2025-03-01",
+    "subject": "Hợp đồng phân phối với Công ty CP Phân phối Phương Đông Sáng",
+    "sections": [
+     {
+      "heading_path": [
+       "Điều 2. Khu vực và tính độc quyền"
+      ],
+      "text": "Bên B (Công ty CP Phân phối Phương Đông Sáng) là nhà phân phối độc quyền sản phẩm SolaLuxe tại 19 tỉnh thành từ Bình Thuận trở vào phía Nam, bao gồm khu vực Tây Nguyên. Kênh bán lẻ trực tuyến và các dự án chiếu sáng công cộng do Bên A tự thực hiện không thuộc phạm vi độc quyền."
+     },
+     {
+      "heading_path": [
+       "Điều 3. Doanh số cam kết"
+      ],
+      "text": "Bên B cam kết doanh số mua hàng tối thiểu 12 tỷ đồng mỗi năm, trong đó quý 2 và quý 3 tối thiểu 4 tỷ đồng mỗi quý do mùa khô. Nếu doanh số năm dưới 75% mức cam kết, Bên A có quyền đơn phương chấm dứt hợp đồng sau 60 ngày thông báo."
+     },
+     {
+      "heading_path": [
+       "Điều 4. Chiết khấu và thanh toán"
+      ],
+      "text": "Bên B được hưởng chiết khấu 24% trên giá niêm yết, cộng thêm 2% nếu vượt 110% doanh số cam kết năm. Bên B thanh toán trong vòng 30 ngày kể từ ngày nhận hàng. Hạn mức công nợ tối đa 2 tỷ đồng, vượt hạn mức Bên A tạm ngừng giao hàng."
+     },
+     {
+      "heading_path": [
+       "Điều 9. Thời hạn hợp đồng"
+      ],
+      "text": "Hợp đồng có hiệu lực 3 năm từ ngày 15/03/2025 đến hết ngày 14/03/2028 và tự động gia hạn thêm 1 năm nếu Bên B đạt doanh số cam kết năm cuối và không bên nào thông báo chấm dứt trước 90 ngày."
+     }
+    ]
+   },
+   {
+    "title": "Báo cáo doanh số nhà phân phối quý 2/2025",
+    "doc_number": null,
+    "doc_category": "spreadsheet",
+    "doc_date": "2025-07-08",
+    "subject": "Doanh số mua hàng của các nhà phân phối SolaLuxe",
+    "sections": [
+     {
+      "heading_path": [
+       "Sheet: Miền Bắc — Hồng Lĩnh"
+      ],
+      "text": "Quý: 2/2025; Cam kết quý: 2,25 tỷ; Thực hiện: 1,48 tỷ; Tỉ lệ: 66%; Công nợ cuối quý: 1,32 tỷ; Ghi chú: quý thứ hai liên tiếp dưới 70%, quý 1 đạt 68%; mưa kéo dài làm giảm nhu cầu đèn sân vườn."
+     },
+     {
+      "heading_path": [
+       "Sheet: Miền Nam — Phương Đông Sáng"
+      ],
+      "text": "Quý: 2/2025; Cam kết quý: 4,0 tỷ; Thực hiện: 4,6 tỷ; Tỉ lệ: 115%; Công nợ cuối quý: 1,7 tỷ; Ghi chú: đèn đường năng lượng mặt trời 100W bán chạy tại các khu dân cư mới ở Long An và Đồng Nai."
+     },
+     {
+      "heading_path": [
+       "Sheet: Tổng hợp toàn quốc"
+      ],
+      "text": "Tổng cam kết quý 2: 6,25 tỷ; Tổng thực hiện: 6,08 tỷ; Tỉ lệ chung: 97%; Doanh số kênh trực tuyến do SolaLuxe tự vận hành: 0,74 tỷ; Sản phẩm bán chạy nhất: đèn đường 100W; Người lập: Mẫn Thị Hảo, phòng kế hoạch kinh doanh."
+     }
+    ]
+   },
+   {
+    "title": "Biên bản làm việc với Hồng Lĩnh về doanh số",
+    "doc_number": null,
+    "doc_category": "other",
+    "doc_date": "2025-07-16",
+    "subject": "Trao đổi về việc doanh số dưới mức cam kết",
+    "sections": [
+     {
+      "heading_path": [
+       "Ý kiến của SolaLuxe"
+      ],
+      "text": "Giám đốc kênh phân phối SolaLuxe, ông Âu Dương Khải, thông báo Hồng Lĩnh đã hai quý liên tiếp dưới 70% cam kết và SolaLuxe có quyền chuyển sang hình thức không độc quyền theo hợp đồng. SolaLuxe đề xuất cho Hồng Lĩnh thời gian cải thiện đến hết quý 3."
+     },
+     {
+      "heading_path": [
+       "Ý kiến của Hồng Lĩnh và thống nhất"
+      ],
+      "text": "Hồng Lĩnh giải thích nguyên nhân thời tiết và cam kết mở thêm 40 đại lý tại Nghệ An, Hà Tĩnh. Hai bên thống nhất: nếu quý 3 đạt tối thiểu 85% cam kết thì giữ quyền độc quyền; ngược lại SolaLuxe sẽ gửi thông báo chuyển sang phân phối không độc quyền từ ngày 01/11/2025."
+     },
+     {
+      "heading_path": [
+       "Thành phần"
+      ],
+      "text": "Buổi làm việc diễn ra ngày 16/07/2025 tại văn phòng Hồng Lĩnh ở TP. Vinh. Phía SolaLuxe có ông Âu Dương Khải, Giám đốc kênh phân phối, và bà Mẫn Thị Hảo, phòng kế hoạch kinh doanh. Phía Hồng Lĩnh có ông Chu Đình Quý, Giám đốc, và kế toán trưởng Thân Thị Mến."
+     }
+    ]
+   }
+  ],
+  "queries": [
+   {
+    "query": "Nhà phân phối miền Nam được chiết khấu bao nhiêu phần trăm?",
+    "gold_sections": [
+     [
+      1,
+      2
+     ]
+    ],
+    "type": "disambiguate"
+   },
+   {
+    "query": "Hợp đồng với Hồng Lĩnh hết hạn khi nào, có tự gia hạn không?",
+    "gold_sections": [
+     [
+      0,
+      3
+     ]
+    ],
+    "type": "disambiguate"
+   },
+   {
+    "query": "Hồng Lĩnh có nguy cơ mất quyền độc quyền không, vì sao?",
+    "gold_sections": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    "type": "multi_section"
+   },
+   {
+    "query": "Quý 2 Phương Đông Sáng đạt bao nhiêu phần trăm cam kết?",
+    "gold_sections": [
+     [
+      2,
+      1
+     ]
+    ],
+    "type": "fact"
+   },
+   {
+    "query": "Hồng Lĩnh cần đạt bao nhiêu trong quý 3 để giữ độc quyền?",
+    "gold_sections": [
+     [
+      3,
+      1
+     ]
+    ],
+    "type": "fact"
+   },
+   {
+    "query": "Dự án chiếu sáng công cộng ở miền Nam có thuộc độc quyền của nhà phân phối không?",
+    "gold_sections": [
+     [
+      1,
+      0
+     ]
+    ],
+    "type": "fact"
+   },
+   {
+    "query": "Giá niêm yết đèn đường 100W của SolaLuxe là bao nhiêu?",
+    "gold_sections": [],
+    "type": "no_answer"
+   }
+  ]
+ },
+ {
+  "id": "tree-biz-019",
+  "documents": [
+   {
+    "title": "Kết quả khảo sát mức độ gắn kết nhân viên 2024",
+    "doc_number": "KS-GK-2024",
+    "doc_category": "spreadsheet",
+    "doc_date": "2024-11-20",
+    "subject": "Khảo sát gắn kết nhân viên Công ty CP Dịch vụ Logistics Hải Triều năm 2024",
+    "sections": [
+     {
+      "heading_path": [
+       "Sheet: Tổng quan"
+      ],
+      "text": "Số phiếu phát ra: 820; Số phiếu hợp lệ: 655; Tỉ lệ phản hồi: 80%; Chỉ số gắn kết chung: 3,42/5; Tỉ lệ nhân viên sẵn sàng giới thiệu công ty cho bạn bè: 48%; Khối có điểm thấp nhất: kho vận ca đêm; Thời gian khảo sát: 21/10–04/11/2024."
+     },
+     {
+      "heading_path": [
+       "Sheet: Điểm theo nhóm câu hỏi"
+      ],
+      "text": "Nhóm câu hỏi: Lương thưởng; Điểm: 2,91. Nhóm câu hỏi: Quản lý trực tiếp; Điểm: 3,55. Nhóm câu hỏi: Cơ hội phát triển; Điểm: 3,08. Nhóm câu hỏi: Môi trường làm việc; Điểm: 3,67. Nhóm câu hỏi: Cân bằng công việc và cuộc sống; Điểm: 3,12."
+     },
+     {
+      "heading_path": [
+       "Sheet: Ý kiến mở"
+      ],
+      "text": "Chủ đề được nhắc nhiều nhất: phụ cấp ca đêm thấp so với thị trường (142 ý kiến); thiếu lộ trình thăng tiến rõ ràng cho nhân viên kho (97 ý kiến); nhà ăn ca đêm đóng cửa sớm (64 ý kiến); xe đưa đón không đủ chỗ vào giờ đổi ca (51 ý kiến)."
+     }
+    ]
+   },
+   {
+    "title": "Kết quả khảo sát mức độ gắn kết nhân viên 2025",
+    "doc_number": "KS-GK-2025",
+    "doc_category": "spreadsheet",
+    "doc_date": "2025-11-18",
+    "subject": "Khảo sát gắn kết nhân viên Công ty CP Dịch vụ Logistics Hải Triều năm 2025",
+    "sections": [
+     {
+      "heading_path": [
+       "Sheet: Tổng quan"
+      ],
+      "text": "Số phiếu phát ra: 910; Số phiếu hợp lệ: 783; Tỉ lệ phản hồi: 86%; Chỉ số gắn kết chung: 3,71/5; Tỉ lệ nhân viên sẵn sàng giới thiệu công ty cho bạn bè: 59%; Khối có điểm thấp nhất: lái xe giao hàng chặng ngắn; Thời gian khảo sát: 20/10–03/11/2025."
+     },
+     {
+      "heading_path": [
+       "Sheet: Điểm theo nhóm câu hỏi"
+      ],
+      "text": "Nhóm câu hỏi: Lương thưởng; Điểm: 3,38. Nhóm câu hỏi: Quản lý trực tiếp; Điểm: 3,61. Nhóm câu hỏi: Cơ hội phát triển; Điểm: 3,44. Nhóm câu hỏi: Môi trường làm việc; Điểm: 3,70. Nhóm câu hỏi: Cân bằng công việc và cuộc sống; Điểm: 2,98."
+     },
+     {
+      "heading_path": [
+       "Sheet: Ý kiến mở"
+      ],
+      "text": "Chủ đề được nhắc nhiều nhất: lái xe chặng ngắn phải giao quá nhiều điểm mỗi ngày (118 ý kiến); ứng dụng giao hàng hay lỗi khi mất sóng (76 ý kiến); ghi nhận tích cực về tăng phụ cấp ca đêm (69 ý kiến); mong muốn có thêm khóa học kỹ năng quản lý (40 ý kiến)."
+     }
+    ]
+   },
+   {
+    "title": "Kế hoạch hành động sau khảo sát gắn kết 2024",
+    "doc_number": "KHHĐ-GK-2025",
+    "doc_category": "other",
+    "doc_date": "2024-12-15",
+    "subject": "Các biện pháp cải thiện gắn kết năm 2025",
+    "sections": [
+     {
+      "heading_path": [
+       "1. Lương thưởng"
+      ],
+      "text": "Tăng phụ cấp ca đêm từ 30% lên 45% lương giờ từ ngày 01/02/2025, áp dụng cho toàn bộ khối kho vận. Rà soát lại thang lương nhân viên kho với khảo sát thị trường của bên tư vấn độc lập, hoàn thành trước tháng 6/2025. Ngân sách tăng thêm khoảng 2,6 tỷ đồng mỗi năm."
+     },
+     {
+      "heading_path": [
+       "2. Phát triển nghề nghiệp"
+      ],
+      "text": "Xây dựng lộ trình thăng tiến ba bậc cho nhân viên kho: nhân viên, tổ trưởng, giám sát ca, với tiêu chí rõ ràng về thâm niên và kỹ năng. Mở lớp đào tạo tổ trưởng nội bộ hai khóa mỗi năm, mỗi khóa 25 học viên."
+     },
+     {
+      "heading_path": [
+       "3. Điều kiện làm việc"
+      ],
+      "text": "Kéo dài giờ mở cửa nhà ăn đến 2h sáng cho ca đêm. Thuê thêm hai xe đưa đón 45 chỗ vào khung giờ đổi ca 22h và 6h. Người chịu trách nhiệm chung: Giám đốc nhân sự Tăng Mỹ Linh, báo cáo tiến độ hằng quý với ban giám đốc."
+     }
+    ]
+   },
+   {
+    "title": "Báo cáo nhân sự quý 3/2025",
+    "doc_number": null,
+    "doc_category": "report",
+    "doc_date": "2025-10-10",
+    "subject": "Tình hình nhân sự quý 3 của Hải Triều",
+    "sections": [
+     {
+      "heading_path": [
+       "Biến động nhân sự"
+      ],
+      "text": "Tổng số nhân viên cuối quý 3 là 912 người. Tỉ lệ nghỉ việc quý 3 là 4,1%, giảm so với 6,3% cùng kỳ năm trước, chủ yếu nhờ khối kho vận ổn định hơn. Khối lái xe giao hàng chặng ngắn có tỉ lệ nghỉ việc cao nhất, 9,8%."
+     },
+     {
+      "heading_path": [
+       "Tiến độ kế hoạch gắn kết"
+      ],
+      "text": "Đã áp dụng phụ cấp ca đêm 45% từ tháng 2. Lộ trình thăng tiến ba bậc được ban hành tháng 5, khóa đào tạo tổ trưởng đầu tiên tốt nghiệp 24 học viên. Việc thuê thêm xe đưa đón mới thực hiện được một xe do nhà cung cấp thiếu xe."
+     },
+     {
+      "heading_path": [
+       "Tuyển dụng"
+      ],
+      "text": "Quý 3 tuyển mới 74 người, trong đó có 41 lái xe giao hàng chặng ngắn và 22 nhân viên kho. Thời gian tuyển trung bình cho vị trí lái xe là 18 ngày. Chi phí tuyển dụng quý 3 là 286 triệu đồng, chủ yếu cho quảng cáo tuyển dụng và thưởng giới thiệu ứng viên."
+     }
+    ]
+   }
+  ],
+  "queries": [
+   {
+    "query": "Chỉ số gắn kết chung năm 2025 đạt bao nhiêu điểm?",
+    "gold_sections": [
+     [
+      1,
+      0
+     ]
+    ],
+    "type": "disambiguate"
+   },
+   {
+    "query": "Năm 2024 điểm nhóm lương thưởng là bao nhiêu?",
+    "gold_sections": [
+     [
+      0,
+      1
+     ]
+    ],
+    "type": "disambiguate"
+   },
+   {
+    "query": "Phụ cấp ca đêm đã được điều chỉnh thế nào?",
+    "gold_sections": [
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "type": "multi_section"
+   },
+   {
+    "query": "Nhóm nhân viên nào đang có vấn đề nhất trong năm 2025?",
+    "gold_sections": [
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    "type": "multi_section"
+   },
+   {
+    "query": "Kế hoạch thuê thêm xe đưa đón đã thực hiện đến đâu?",
+    "gold_sections": [
+     [
+      3,
+      1
+     ]
+    ],
+    "type": "fact"
+   },
+   {
+    "query": "Ai chịu trách nhiệm chung cho kế hoạch cải thiện gắn kết?",
+    "gold_sections": [
+     [
+      2,
+      2
+     ]
+    ],
+    "type": "fact"
+   }
+  ]
+ },
+ {
+  "id": "tree-biz-020",
+  "documents": [
+   {
+    "title": "Hướng dẫn lắp đặt máy lọc nước AquaBền A7",
+    "doc_number": "AQB-A7-HD",
+    "doc_category": "guide",
+    "doc_date": "2024-09-01",
+    "subject": "Lắp đặt máy lọc nước RO để gầm A7",
+    "sections": [
+     {
+      "heading_path": [
+       "1. Chuẩn bị"
+      ],
+      "text": "Máy A7 có 7 cấp lọc, công suất 10 lít mỗi giờ, lắp dưới gầm chậu rửa. Áp lực nước đầu vào cần từ 1 đến 4 bar; nếu dưới 1 bar phải lắp thêm bơm tăng áp. Cần ổ cắm điện 220V cách vị trí đặt máy không quá 1,5 m."
+     },
+     {
+      "heading_path": [
+       "2. Các bước lắp đặt"
+      ],
+      "text": "Bước 1: khóa van nước tổng, lắp van chia nước vào đường ống lạnh. Bước 2: khoan lỗ 12 mm trên mặt chậu để lắp vòi lọc. Bước 3: nối ống nước cấp, ống nước thải vào đường thoát chậu rửa. Bước 4: lắp bình áp và mở van. Bước 5: xả bỏ nước 15 phút đầu tiên."
+     },
+     {
+      "heading_path": [
+       "3. Đèn báo và mã lỗi"
+      ],
+      "text": "Đèn xanh: máy đang lọc. Đèn cam nháy: đến hạn thay lõi lọc số 1 đến 3. Mã lỗi E1 trên màn hình nhỏ: thiếu nước đầu vào, kiểm tra van tổng. Mã lỗi E3: bơm chạy liên tục quá 4 giờ, có thể rò rỉ đường ống, ngắt điện và gọi kỹ thuật."
+     }
+    ]
+   },
+   {
+    "title": "Hướng dẫn lắp đặt máy lọc nước AquaBền A9 nóng lạnh",
+    "doc_number": "AQB-A9-HD",
+    "doc_category": "guide",
+    "doc_date": "2025-03-01",
+    "subject": "Lắp đặt máy lọc nước RO tủ đứng nóng lạnh A9",
+    "sections": [
+     {
+      "heading_path": [
+       "1. Chuẩn bị"
+      ],
+      "text": "Máy A9 có 9 cấp lọc, công suất 15 lít mỗi giờ, dạng tủ đứng có chức năng nóng 85 độ và lạnh 8 độ. Áp lực nước đầu vào từ 1,5 đến 5 bar. Cần ổ cắm điện 220V riêng chịu tải 10A vì bộ đun nóng có công suất 550W."
+     },
+     {
+      "heading_path": [
+       "2. Các bước lắp đặt"
+      ],
+      "text": "Bước 1: đặt máy cách tường ít nhất 15 cm để tản nhiệt. Bước 2: lắp van chia nước và nối ống cấp vào cổng IN phía sau máy. Bước 3: nối ống thải ra rãnh thoát nước. Bước 4: mở van, chờ bình chứa đầy rồi mới bật công tắc nóng lạnh. Bước 5: xả bỏ nước 20 phút đầu tiên."
+     },
+     {
+      "heading_path": [
+       "3. Đèn báo và mã lỗi"
+      ],
+      "text": "Đèn đỏ: đang đun nóng. Đèn xanh dương: đang làm lạnh. Mã lỗi E1: thiếu nước đầu vào. Mã lỗi E5: bình nóng quá nhiệt, máy tự ngắt bộ đun, chờ 30 phút rồi bật lại. Mã lỗi E7: cảm biến mực nước hỏng, cần thay cảm biến tại trung tâm bảo hành."
+     },
+     {
+      "heading_path": [
+       "4. Lưu ý an toàn"
+      ],
+      "text": "Không bật chức năng nóng khi bình chứa chưa có nước vì có thể cháy thanh đun. Vòi nước nóng có khóa trẻ em, cần nhấn giữ nút khóa 2 giây trước khi gạt vòi. Rút điện khi đi vắng nhiều ngày và xả bỏ nước trong bình khi dùng lại."
+     }
+    ]
+   },
+   {
+    "title": "Lịch thay lõi lọc AquaBền",
+    "doc_number": null,
+    "doc_category": "spreadsheet",
+    "doc_date": "2025-03-01",
+    "subject": "Chu kỳ thay lõi khuyến nghị cho dòng A7 và A9",
+    "sections": [
+     {
+      "heading_path": [
+       "Sheet: A7"
+      ],
+      "text": "Lõi số 1 PP 5 micron: 3 tháng; Lõi số 2 than hoạt tính: 6 tháng; Lõi số 3 PP 1 micron: 6 tháng; Màng RO: 24 tháng; Lõi số 5 đến số 7 khoáng chất: 12 tháng. Chu kỳ tính với hộ gia đình 4 người dùng nước máy thành phố."
+     },
+     {
+      "heading_path": [
+       "Sheet: A9"
+      ],
+      "text": "Lõi số 1 PP 5 micron: 3 tháng; Lõi số 2 và số 3 than hoạt tính: 6 tháng; Màng RO: 30 tháng; Lõi số 5 đến số 9 khoáng chất và hydrogen: 12 tháng. Nếu dùng nước giếng khoan, rút ngắn chu kỳ lõi số 1 xuống còn 1,5 tháng."
+     },
+     {
+      "heading_path": [
+       "Sheet: Giá lõi thay thế"
+      ],
+      "text": "Bộ 3 lõi thô số 1 đến 3: 290.000 đồng; Màng RO 75 GPD dùng cho A7: 650.000 đồng; Màng RO 100 GPD dùng cho A9: 890.000 đồng; Lõi khoáng chất lẻ: 160.000 đồng mỗi lõi. Giá đã bao gồm công thay tại nhà trong nội thành."
+     }
+    ]
+   },
+   {
+    "title": "Phiếu bảo hành điện tử AquaBền",
+    "doc_number": null,
+    "doc_category": "other",
+    "doc_date": "2025-03-01",
+    "subject": "Điều kiện bảo hành máy lọc nước",
+    "sections": [
+     {
+      "heading_path": [
+       "Thời hạn bảo hành"
+      ],
+      "text": "Thân máy, bơm và bo mạch được bảo hành 24 tháng; riêng bộ đun nóng và máy nén làm lạnh của dòng A9 được bảo hành 36 tháng. Lõi lọc là vật tư tiêu hao, không thuộc phạm vi bảo hành. Thời hạn tính từ ngày kích hoạt bằng mã QR trên thân máy."
+     },
+     {
+      "heading_path": [
+       "Điều kiện từ chối bảo hành"
+      ],
+      "text": "Không bảo hành khi máy được lắp với áp lực nước vượt mức khuyến nghị mà không có van giảm áp, khi dùng lõi lọc không chính hãng, hoặc khi hư hỏng do côn trùng, chuột cắn đứt dây điện và ống nước."
+     },
+     {
+      "heading_path": [
+       "Cách yêu cầu bảo hành"
+      ],
+      "text": "Quét mã QR trên thân máy hoặc gọi tổng đài để đặt lịch kỹ thuật viên đến nhà. Kỹ thuật viên có mặt trong 48 giờ tại nội thành và 72 giờ tại ngoại thành. Trường hợp phải mang máy về trung tâm, khách hàng được mượn một máy lọc nước tạm thời."
+     }
+    ]
+   }
+  ],
+  "queries": [
+   {
+    "query": "Máy A9 báo lỗi E5 nghĩa là gì?",
+    "gold_sections": [
+     [
+      1,
+      2
+     ]
+    ],
+    "type": "disambiguate"
+   },
+   {
+    "query": "Máy A7 cần áp lực nước đầu vào bao nhiêu?",
+    "gold_sections": [
+     [
+      0,
+      0
+     ]
+    ],
+    "type": "disambiguate"
+   },
+   {
+    "query": "Màn hình hiện E1 thì phải kiểm tra gì?",
+    "gold_sections": [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    "type": "multi_section"
+   },
+   {
+    "query": "Bao lâu thì phải thay màng RO của máy A9 và giá bao nhiêu?",
+    "gold_sections": [
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    "type": "multi_section"
+   },
+   {
+    "query": "Dùng lõi lọc mua ngoài không chính hãng thì có còn được bảo hành không?",
+    "gold_sections": [
+     [
+      3,
+      1
+     ]
+    ],
+    "type": "fact"
+   },
+   {
+    "query": "Có cần xả bỏ nước đầu tiên sau khi lắp máy A7 không, xả bao lâu?",
+    "gold_sections": [
+     [
+      0,
+      1
+     ]
+    ],
+    "type": "disambiguate"
+   },
+   {
+    "query": "Máy A9 tiêu thụ bao nhiêu điện mỗi tháng?",
+    "gold_sections": [],
+    "type": "no_answer"
+   }
+  ]
+ }
+]

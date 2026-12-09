@@ -17,6 +17,15 @@ from app.domain.models.supervisor.specialist import SpecialistReport, ToolCallRe
 
 REPORT_TOOL_NAME = "specialist.report"
 
+# A tool error starting with this marker means the user's account is not connected:
+# no retry and no other tool of that provider can succeed, so the specialist stops at
+# once instead of spending a model call on each further attempt.
+ACCOUNT_NOT_CONNECTED_ERROR = "ACCOUNT_NOT_CONNECTED:"
+ACCOUNT_NOT_CONNECTED_SUMMARY = (
+    "Chưa kết nối tài khoản Google hoặc phiên đăng nhập đã hết hạn, "
+    "nên không đọc được dữ liệu cho bước này."
+)
+
 REPORT_TOOL_DEFINITION = ToolDefinition(
     name=REPORT_TOOL_NAME,
     description=(

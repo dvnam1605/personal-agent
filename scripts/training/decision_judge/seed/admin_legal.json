@@ -1,0 +1,426 @@
+[
+  {
+    "id": "adm-001",
+    "query": "Hạn nộp hồ sơ khai thuế giá trị gia tăng theo quý là ngày nào?",
+    "documents": [
+      {"title": "Hướng dẫn kê khai thuế năm 2025 của Chi cục Thuế khu vực Bình An", "summary": "Tài liệu hướng dẫn doanh nghiệp và hộ kinh doanh về kỳ khai, thời hạn nộp hồ sơ khai thuế và xử lý vi phạm."},
+      {"title": "Thông báo lịch nộp thuế năm 2024 – Chi cục Thuế khu vực Bình An", "summary": "Lịch các mốc nộp hồ sơ khai thuế theo tháng trong năm 2024 gửi người nộp thuế trên địa bàn."},
+      {"title": "Hướng dẫn nộp lệ phí môn bài cho hộ kinh doanh", "summary": "Giải thích mức thu và thời hạn nộp lệ phí môn bài hằng năm."},
+      {"title": "Công văn số 245/CCT-NV về gia hạn nộp thuế do ảnh hưởng của lũ", "summary": "Công văn của Chi cục Thuế khu vực Bình An về việc gia hạn nộp thuế cho người nộp thuế bị thiệt hại do lũ."},
+      {"title": "Quy chế chi tiêu nội bộ Công ty TNHH Minh Phát", "summary": "Quy định nội bộ về định mức chi tiêu, thanh toán và quyết toán của công ty."}
+    ],
+    "relevant_documents": [0],
+    "passages": [
+      {"doc": 1, "text": "Theo lịch nộp thuế năm 2024, người nộp thuế khai thuế giá trị gia tăng theo tháng nộp hồ sơ khai thuế chậm nhất là ngày 20 của tháng tiếp theo. Ví dụ, hồ sơ khai thuế tháng 01/2024 phải nộp chậm nhất ngày 20/02/2024; trường hợp ngày cuối cùng trùng ngày nghỉ thì được tính là ngày làm việc tiếp theo."},
+      {"doc": 0, "text": "Điều 6. Thời hạn nộp hồ sơ khai thuế theo tháng. Người nộp thuế thuộc diện khai thuế giá trị gia tăng theo tháng phải nộp hồ sơ khai thuế chậm nhất là ngày thứ 20 của tháng tiếp theo tháng phát sinh nghĩa vụ thuế. Hồ sơ được nộp qua cổng thuế điện tử."},
+      {"doc": 0, "text": "Điều 7. Thời hạn nộp hồ sơ khai thuế theo quý. Đối với người nộp thuế đủ điều kiện khai thuế giá trị gia tăng theo quý, thời hạn nộp hồ sơ khai thuế chậm nhất là ngày cuối cùng của tháng đầu của quý tiếp theo quý phát sinh nghĩa vụ thuế. Chẳng hạn, hồ sơ quý III phải nộp chậm nhất ngày 31 tháng 10."},
+      {"doc": 3, "text": "Chi cục Thuế khu vực Bình An thông báo gia hạn thời hạn nộp thuế giá trị gia tăng thêm 03 tháng đối với doanh nghiệp, hộ kinh doanh có trụ sở tại các xã bị thiệt hại do lũ. Việc gia hạn chỉ áp dụng cho tiền thuế phải nộp, không áp dụng cho thời hạn nộp hồ sơ khai thuế."},
+      {"doc": 2, "text": "Hộ kinh doanh mới ra kinh doanh nộp lệ phí môn bài chậm nhất là ngày 30 tháng 01 năm sau năm thành lập. Mức thu lệ phí môn bài đối với hộ có doanh thu trên 500 triệu đồng/năm là 1.000.000 đồng/năm."},
+      {"doc": 0, "text": "Điều 8. Xử lý chậm nộp hồ sơ khai thuế quý. Người nộp thuế nộp hồ sơ khai thuế theo quý quá thời hạn quy định tại Điều 7 sẽ bị xử phạt vi phạm hành chính theo số ngày chậm nộp và phải nộp tiền chậm nộp tương ứng với số thuế phát sinh."}
+    ],
+    "relevant_passages": [2]
+  },
+  {
+    "id": "adm-002",
+    "query": "thu tuc dang ky khai sinh can giay to gi",
+    "documents": [
+      {"title": "Bộ thủ tục hành chính lĩnh vực hộ tịch – UBND xã Tân Hòa", "summary": "Danh mục và nội dung chi tiết các thủ tục hộ tịch thực hiện tại UBND xã Tân Hòa: khai sinh, khai tử, kết hôn."},
+      {"title": "Hướng dẫn đăng ký kết hôn tại UBND xã", "summary": "Hướng dẫn thành phần hồ sơ và trình tự đăng ký kết hôn giữa công dân Việt Nam cư trú trong nước."},
+      {"title": "Thông báo lịch tiếp công dân của UBND xã Tân Hòa năm 2026", "summary": "Lịch lãnh đạo xã tiếp công dân định kỳ và địa điểm tiếp."},
+      {"title": "Quy trình cấp bản sao trích lục hộ tịch", "summary": "Hướng dẫn xin cấp bản sao trích lục khai sinh, kết hôn từ cơ sở dữ liệu hộ tịch."},
+      {"title": "Hướng dẫn đăng ký thường trú cho trẻ em", "summary": "Hướng dẫn công an xã về thủ tục đăng ký thường trú cho trẻ em mới đăng ký khai sinh."}
+    ],
+    "relevant_documents": [0],
+    "passages": [
+      {"doc": 3, "text": "Người yêu cầu cấp bản sao trích lục khai sinh nộp tờ khai theo mẫu và xuất trình giấy tờ tùy thân. Trường hợp ủy quyền thì phải có văn bản ủy quyền được chứng thực. Bản sao trích lục được cấp ngay trong ngày nếu nhận yêu cầu trước 15 giờ."},
+      {"doc": 1, "text": "Hồ sơ đăng ký kết hôn gồm tờ khai đăng ký kết hôn theo mẫu, giấy xác nhận tình trạng hôn nhân trong trường hợp một bên cư trú ở xã khác, và giấy tờ tùy thân của hai bên nam, nữ. Hai bên phải có mặt khi đăng ký."},
+      {"doc": 0, "text": "Mục 1.2. Thời hạn và lệ phí đăng ký khai sinh. Thủ tục đăng ký khai sinh được giải quyết ngay trong ngày tiếp nhận hồ sơ; trường hợp nhận sau 15 giờ thì trả kết quả trong ngày làm việc tiếp theo. Đăng ký khai sinh đúng hạn được miễn lệ phí."},
+      {"doc": 0, "text": "Mục 1.1. Thành phần hồ sơ đăng ký khai sinh gồm: tờ khai đăng ký khai sinh theo mẫu; giấy chứng sinh do cơ sở y tế cấp, nếu không có thì nộp văn bản của người làm chứng xác nhận việc sinh; giấy tờ tùy thân của người đi đăng ký; văn bản ủy quyền nếu nhờ người khác đăng ký thay."},
+      {"doc": 4, "text": "Sau khi trẻ em được đăng ký khai sinh và có số định danh cá nhân, cha, mẹ thực hiện đăng ký thường trú cho trẻ tại công an xã nơi cư trú. Hồ sơ gồm tờ khai thay đổi thông tin cư trú và ý kiến đồng ý của chủ hộ."},
+      {"doc": 2, "text": "UBND xã Tân Hòa thông báo lịch tiếp công dân năm 2026: Chủ tịch UBND xã tiếp vào sáng thứ Năm tuần đầu tiên hằng tháng tại phòng tiếp dân; công chức tư pháp – hộ tịch trực hướng dẫn thủ tục hộ tịch vào các ngày làm việc trong tuần."}
+    ],
+    "relevant_passages": [3]
+  },
+  {
+    "id": "adm-003",
+    "query": "Mức hỗ trợ tiền ăn trưa và tiền xăng xe theo quy chế chi tiêu nội bộ năm 2025 của Sở Kế hoạch là bao nhiêu?",
+    "documents": [
+      {"title": "Quy chế chi tiêu nội bộ năm 2025 – Sở Kế hoạch tỉnh Hòa Lâm", "summary": "Quy chế quy định định mức chi hỗ trợ, công tác phí, khoán chi của Sở Kế hoạch áp dụng từ năm 2025."},
+      {"title": "Quy chế chi tiêu nội bộ năm 2023 – Sở Kế hoạch tỉnh Hòa Lâm", "summary": "Phiên bản quy chế chi tiêu nội bộ áp dụng năm 2023, đã được thay thế."},
+      {"title": "Quy chế chi tiêu nội bộ năm 2025 – Sở Tài chính tỉnh Hòa Lâm", "summary": "Quy chế chi tiêu nội bộ của Sở Tài chính, đơn vị khác cùng tỉnh."},
+      {"title": "Quyết định ban hành quy định chế độ công tác phí", "summary": "Quyết định của UBND tỉnh về mức phụ cấp lưu trú, thuê phòng nghỉ khi đi công tác."},
+      {"title": "Thông báo kết luận họp giao ban quý I/2025 – Sở Kế hoạch", "summary": "Kết luận của Giám đốc Sở tại cuộc họp giao ban quý I, có nội dung về tài chính nội bộ."}
+    ],
+    "relevant_documents": [0],
+    "passages": [
+      {"doc": 1, "text": "Điều 9 (Quy chế năm 2023). Hỗ trợ tiền ăn trưa cho công chức, người lao động làm việc tại cơ quan với mức 680.000 đồng/người/tháng, chi trả cùng kỳ lương hằng tháng. Người nghỉ ốm, nghỉ phép từ 15 ngày trở lên trong tháng không được hưởng."},
+      {"doc": 0, "text": "Điều 9. Hỗ trợ tiền ăn trưa. Công chức, viên chức và người lao động của Sở được hỗ trợ tiền ăn trưa 730.000 đồng/người/tháng. Khoản hỗ trợ được chi cùng kỳ lương; người nghỉ không lương hoặc đi học tập trung trên một tháng không được hưởng trong thời gian đó."},
+      {"doc": 2, "text": "Sở Tài chính hỗ trợ tiền ăn trưa cho công chức với mức 750.000 đồng/người/tháng và hỗ trợ tiền xăng xe 350.000 đồng/người/tháng cho người thường xuyên đi kiểm tra cơ sở, áp dụng từ ngày 01/01/2025."},
+      {"doc": 0, "text": "Điều 10. Hỗ trợ tiền xăng xe đi lại. Công chức không được bố trí xe công khi đi giải quyết công việc trong địa bàn tỉnh được khoán tiền xăng xe 300.000 đồng/người/tháng. Không thanh toán thêm chi phí đi lại đối với các chuyến đi trong phạm vi khoán."},
+      {"doc": 0, "text": "Điều 11. Hỗ trợ cước điện thoại. Giám đốc Sở được khoán 500.000 đồng/tháng, Phó Giám đốc 400.000 đồng/tháng, Trưởng phòng 200.000 đồng/tháng. Khoản khoán được chi trả cùng kỳ lương và không quyết toán theo hóa đơn."},
+      {"doc": 3, "text": "Phụ cấp lưu trú khi đi công tác ngoài tỉnh là 200.000 đồng/ngày; đi công tác trong tỉnh, cách trụ sở từ 15 km trở lên thì được hưởng 100.000 đồng/ngày. Tiền thuê phòng nghỉ thanh toán theo hóa đơn thực tế, tối đa 700.000 đồng/ngày/phòng."},
+      {"doc": 4, "text": "Giám đốc Sở giao Văn phòng rà soát các mức hỗ trợ tiền ăn trưa, xăng xe trong quy chế chi tiêu nội bộ, đề xuất điều chỉnh phù hợp với nguồn kinh phí tiết kiệm được và báo cáo trước ngày 30/6/2025."}
+    ],
+    "relevant_passages": [1, 3]
+  },
+  {
+    "id": "adm-004",
+    "query": "QĐ 112/QĐ-UBND năm 2025 của huyện Đông Sơn có hiệu lực từ ngày nào",
+    "documents": [
+      {"title": "Quyết định số 112/QĐ-UBND ngày 15/3/2025 của UBND huyện Đông Sơn", "summary": "Quyết định phê duyệt Kế hoạch cải cách hành chính năm 2025 của huyện Đông Sơn."},
+      {"title": "Quyết định số 121/QĐ-UBND ngày 20/3/2025 của UBND huyện Đông Sơn", "summary": "Quyết định thành lập Tổ công tác kiểm tra cải cách hành chính năm 2025."},
+      {"title": "Quyết định số 112/QĐ-UBND ngày 10/4/2023 của UBND huyện Đông Sơn", "summary": "Quyết định năm 2023 ban hành hệ số điều chỉnh giá đất trên địa bàn huyện."},
+      {"title": "Kế hoạch cải cách hành chính năm 2025 huyện Đông Sơn", "summary": "Kế hoạch ban hành kèm theo quyết định, nêu mục tiêu, nhiệm vụ và phân công thực hiện."},
+      {"title": "Công văn hướng dẫn triển khai Quyết định 112/QĐ-UBND", "summary": "Văn phòng UBND huyện hướng dẫn các xã triển khai kế hoạch cải cách hành chính."}
+    ],
+    "relevant_documents": [0],
+    "passages": [
+      {"doc": 2, "text": "Điều 3. Quyết định số 112/QĐ-UBND năm 2023 có hiệu lực thi hành kể từ ngày 01 tháng 5 năm 2023. Chánh Văn phòng UBND huyện, Trưởng phòng Tài nguyên và Môi trường, Chủ tịch UBND các xã chịu trách nhiệm thi hành Quyết định này."},
+      {"doc": 0, "text": "Điều 1. Phê duyệt Kế hoạch cải cách hành chính năm 2025 của huyện Đông Sơn với các nội dung chủ yếu: cải cách thể chế, cải cách thủ tục hành chính, cải cách tổ chức bộ máy và xây dựng chính quyền số, chi tiết tại Kế hoạch kèm theo."},
+      {"doc": 1, "text": "Điều 4. Quyết định số 121/QĐ-UBND có hiệu lực kể từ ngày ký. Tổ công tác tự giải thể sau khi hoàn thành nhiệm vụ kiểm tra cải cách hành chính năm 2025 và báo cáo kết quả cho Chủ tịch UBND huyện."},
+      {"doc": 4, "text": "Thực hiện Quyết định số 112/QĐ-UBND, Văn phòng UBND huyện đề nghị UBND các xã xây dựng kế hoạch chi tiết, gửi báo cáo kết quả triển khai sáu tháng đầu năm trước ngày 30/6/2025 qua hệ thống quản lý văn bản."},
+      {"doc": 0, "text": "Điều 3. Quyết định này có hiệu lực thi hành kể từ ngày 15 tháng 3 năm 2025 và thay thế Quyết định số 87/QĐ-UBND ngày 02/3/2024 của UBND huyện. Chánh Văn phòng UBND huyện, thủ trưởng các phòng, ban và Chủ tịch UBND các xã chịu trách nhiệm thi hành."},
+      {"doc": 3, "text": "Mục tiêu của Kế hoạch là 100% thủ tục hành chính đủ điều kiện được cung cấp dịch vụ công trực tuyến toàn trình, tỷ lệ hồ sơ giải quyết đúng hạn đạt trên 98% và mức độ hài lòng của người dân đạt từ 90% trở lên trong năm 2025."}
+    ],
+    "relevant_passages": [4]
+  },
+  {
+    "id": "adm-005",
+    "query": "Lệ phí cấp giấy phép xây dựng nhà ở riêng lẻ ở huyện Đông Sơn là bao nhiêu?",
+    "documents": [
+      {"title": "Thủ tục cấp giấy phép xây dựng nhà ở riêng lẻ – UBND huyện Đông Sơn", "summary": "Nội dung thủ tục cấp phép xây dựng nhà ở riêng lẻ: hồ sơ, thời hạn, cơ quan giải quyết, phí và lệ phí."},
+      {"title": "Nghị quyết về mức thu phí, lệ phí trên địa bàn tỉnh Hòa Lâm", "summary": "Nghị quyết của HĐND tỉnh quy định mức thu một số loại phí, lệ phí thuộc thẩm quyền địa phương."},
+      {"title": "Thủ tục cấp giấy phép sửa chữa, cải tạo công trình", "summary": "Hướng dẫn hồ sơ xin phép sửa chữa, cải tạo nhà ở."},
+      {"title": "Hướng dẫn cấp giấy chứng nhận quyền sử dụng đất lần đầu", "summary": "Thủ tục và lệ phí cấp giấy chứng nhận quyền sử dụng đất cho hộ gia đình, cá nhân."},
+      {"title": "Thông báo tạm dừng tiếp nhận hồ sơ dịp nghỉ lễ 30/4 – 1/5", "summary": "Bộ phận một cửa huyện Đông Sơn thông báo lịch tạm dừng tiếp nhận hồ sơ."}
+    ],
+    "relevant_documents": [0],
+    "passages": [
+      {"doc": 0, "text": "Thành phần hồ sơ đề nghị cấp giấy phép xây dựng nhà ở riêng lẻ gồm: đơn đề nghị theo mẫu; bản sao giấy tờ chứng minh quyền sử dụng đất; hai bộ bản vẽ thiết kế gồm mặt bằng, mặt cắt, mặt đứng và mặt bằng móng của công trình."},
+      {"doc": 0, "text": "Thời hạn giải quyết cấp giấy phép xây dựng nhà ở riêng lẻ là 15 ngày kể từ ngày nhận đủ hồ sơ hợp lệ. Trường hợp cần xem xét thêm, cơ quan cấp phép thông báo bằng văn bản cho chủ đầu tư nhưng không quá 10 ngày."},
+      {"doc": 1, "text": "Mức thu lệ phí đăng ký hộ kinh doanh là 100.000 đồng/lần; lệ phí cấp bản sao trích lục hộ tịch là 8.000 đồng/bản; lệ phí cấp giấy chứng nhận quyền sử dụng đất cho hộ gia đình, cá nhân tại các xã là 25.000 đồng/giấy."},
+      {"doc": 2, "text": "Hồ sơ đề nghị cấp giấy phép sửa chữa, cải tạo công trình gồm đơn đề nghị, bản sao giấy phép xây dựng đã cấp và ảnh chụp hiện trạng công trình. Thời hạn giải quyết là 15 ngày kể từ ngày nhận đủ hồ sơ."},
+      {"doc": 3, "text": "Lệ phí cấp giấy chứng nhận quyền sử dụng đất lần đầu cho hộ gia đình, cá nhân tại thị trấn là 100.000 đồng/giấy; trường hợp chỉ cấp quyền sử dụng đất, không có tài sản gắn liền thì mức thu là 25.000 đồng/giấy."},
+      {"doc": 4, "text": "Bộ phận một cửa huyện Đông Sơn tạm dừng tiếp nhận hồ sơ cấp giấy phép xây dựng và các thủ tục khác từ ngày 30/4 đến hết ngày 03/5. Hồ sơ nộp trực tuyến trong thời gian này được tiếp nhận vào ngày làm việc đầu tiên sau kỳ nghỉ."}
+    ],
+    "relevant_passages": []
+  },
+  {
+    "id": "adm-006",
+    "query": "công chức văn phòng UBND huyện được nghỉ phép năm bao nhiêu ngày",
+    "documents": [
+      {"title": "Quy chế làm việc của Văn phòng UBND huyện Đông Sơn", "summary": "Quy định chế độ làm việc, giờ giấc, trách nhiệm của công chức Văn phòng UBND huyện."},
+      {"title": "Nội quy lao động Công ty Cổ phần Thành Đạt", "summary": "Nội quy lao động của doanh nghiệp về thời giờ làm việc, nghỉ ngơi và kỷ luật."},
+      {"title": "Quy chế nghỉ phép, nghỉ việc riêng năm 2025 – Văn phòng UBND huyện Đông Sơn", "summary": "Quy định chế độ nghỉ hằng năm, nghỉ việc riêng và thủ tục xin nghỉ của công chức."},
+      {"title": "Thông báo lịch nghỉ Tết Nguyên đán Bính Ngọ 2026", "summary": "Thông báo thời gian nghỉ Tết của cơ quan và phân công trực."},
+      {"title": "Quy chế thi đua, khen thưởng của Văn phòng UBND huyện", "summary": "Tiêu chuẩn xét danh hiệu thi đua đối với công chức, người lao động."}
+    ],
+    "relevant_documents": [2],
+    "passages": [
+      {"doc": 1, "text": "Người lao động làm việc đủ 12 tháng cho Công ty được nghỉ hằng năm 12 ngày làm việc, hưởng nguyên lương; cứ đủ 05 năm làm việc thì được tăng thêm 01 ngày. Người lao động đăng ký lịch nghỉ hằng năm với trưởng bộ phận vào tháng 01."},
+      {"doc": 2, "text": "Điều 4. Nghỉ việc riêng. Công chức được nghỉ việc riêng hưởng nguyên lương trong các trường hợp: kết hôn nghỉ 03 ngày; con đẻ, con nuôi kết hôn nghỉ 01 ngày; cha đẻ, mẹ đẻ, vợ hoặc chồng, con chết nghỉ 03 ngày."},
+      {"doc": 3, "text": "Công chức, người lao động được nghỉ Tết Nguyên đán Bính Ngọ năm 2026 từ ngày 14/02/2026 đến hết ngày 22/02/2026, tổng cộng 09 ngày. Các phòng chuyên môn phân công cán bộ trực và báo cáo danh sách về Văn phòng trước ngày 10/02/2026."},
+      {"doc": 2, "text": "Điều 3. Nghỉ phép năm. Công chức làm việc đủ 12 tháng được nghỉ phép năm 12 ngày làm việc; cứ đủ 05 năm công tác được tăng thêm 01 ngày. Công chức đăng ký nghỉ phép trước ít nhất 03 ngày làm việc và chỉ nghỉ khi được Chánh Văn phòng đồng ý."},
+      {"doc": 0, "text": "Điều 12. Thời giờ làm việc. Buổi sáng từ 7 giờ 30 đến 11 giờ 30, buổi chiều từ 13 giờ 30 đến 17 giờ 00, từ thứ Hai đến thứ Sáu. Công chức đi muộn, về sớm phải báo cáo lãnh đạo phòng và ghi vào sổ theo dõi."},
+      {"doc": 4, "text": "Điều 6. Tiêu chuẩn danh hiệu Lao động tiên tiến. Công chức nghỉ quá số ngày phép năm theo quy định, hoặc nghỉ việc riêng không có lý do chính đáng từ 05 ngày trở lên trong năm, không được xét danh hiệu Lao động tiên tiến."}
+    ],
+    "relevant_passages": [3]
+  },
+  {
+    "id": "adm-007",
+    "query": "rút BHXH 1 lần thì bao lâu mới có tiền vậy",
+    "documents": [
+      {"title": "Thủ tục giải quyết hưởng BHXH một lần – BHXH huyện Đông Sơn", "summary": "Nội dung thủ tục hưởng trợ cấp BHXH một lần: điều kiện, hồ sơ, thời hạn giải quyết và chi trả."},
+      {"title": "Thủ tục giải quyết hưởng chế độ thai sản", "summary": "Hướng dẫn hồ sơ và thời hạn giải quyết trợ cấp thai sản cho người lao động."},
+      {"title": "Thủ tục cấp lại sổ BHXH do mất, hỏng", "summary": "Hướng dẫn xin cấp lại sổ bảo hiểm xã hội."},
+      {"title": "Công văn về chi trả lương hưu, trợ cấp BHXH qua tài khoản ngân hàng", "summary": "Công văn hướng dẫn người hưởng đăng ký nhận tiền qua tài khoản cá nhân."},
+      {"title": "Hướng dẫn tham gia BHXH tự nguyện", "summary": "Giới thiệu mức đóng, phương thức đóng và quyền lợi của BHXH tự nguyện."}
+    ],
+    "relevant_documents": [0],
+    "passages": [
+      {"doc": 0, "text": "Hồ sơ đề nghị hưởng BHXH một lần gồm: sổ bảo hiểm xã hội; đơn đề nghị hưởng BHXH một lần theo mẫu 14-HSB; bản sao giấy tờ chứng minh thuộc trường hợp được hưởng như ra nước ngoài định cư hoặc mắc bệnh hiểm nghèo, nếu có."},
+      {"doc": 1, "text": "Trong thời hạn 06 ngày làm việc kể từ ngày nhận đủ hồ sơ hưởng chế độ thai sản, cơ quan BHXH giải quyết và tổ chức chi trả cho người lao động; trường hợp không giải quyết thì trả lời bằng văn bản và nêu rõ lý do."},
+      {"doc": 2, "text": "Cơ quan BHXH cấp lại sổ bảo hiểm xã hội do mất, hỏng trong thời hạn 10 ngày làm việc kể từ ngày nhận đủ hồ sơ; trường hợp phải xác minh quá trình đóng thì thời hạn không quá 45 ngày."},
+      {"doc": 0, "text": "Thời hạn giải quyết hưởng BHXH một lần là tối đa 05 ngày làm việc kể từ ngày cơ quan BHXH nhận đủ hồ sơ theo quy định. Tiền trợ cấp được chi trả trực tiếp tại điểm chi trả hoặc chuyển vào tài khoản cá nhân ngay sau khi có quyết định hưởng."},
+      {"doc": 0, "text": "Điều kiện hưởng BHXH một lần: người lao động sau 12 tháng không thuộc đối tượng tham gia BHXH bắt buộc, không tham gia BHXH tự nguyện và có thời gian đóng dưới 20 năm; hoặc ra nước ngoài để định cư; hoặc mắc bệnh hiểm nghèo theo danh mục."},
+      {"doc": 4, "text": "Người tham gia BHXH tự nguyện đóng hằng tháng bằng 22% mức thu nhập tự lựa chọn và được Nhà nước hỗ trợ một phần. Phương thức đóng có thể là hằng tháng, 03 tháng, 06 tháng hoặc 12 tháng một lần."}
+    ],
+    "relevant_passages": [3]
+  },
+  {
+    "id": "adm-008",
+    "query": "So sánh mức phạt nộp chậm tờ khai thuế từ 1 đến 30 ngày với trên 90 ngày theo nghị định mới",
+    "documents": [
+      {"title": "Nghị định số 88/2024/NĐ-CP quy định xử phạt vi phạm hành chính về thuế, hóa đơn", "summary": "Nghị định hiện hành quy định hành vi vi phạm và mức phạt trong lĩnh vực thuế, hóa đơn."},
+      {"title": "Nghị định số 52/2019/NĐ-CP quy định xử phạt vi phạm hành chính về thuế (đã hết hiệu lực)", "summary": "Nghị định cũ về xử phạt thuế, đã được thay thế bởi nghị định năm 2024."},
+      {"title": "Thông tư hướng dẫn tính tiền chậm nộp thuế", "summary": "Hướng dẫn cách tính tiền chậm nộp đối với số thuế nộp sau thời hạn."},
+      {"title": "Công văn nhắc nộp tờ khai thuế quý III/2025", "summary": "Chi cục Thuế nhắc các doanh nghiệp chưa nộp tờ khai thuế quý III."},
+      {"title": "Quyết định xử phạt vi phạm hành chính đối với Công ty TNHH Minh Phát", "summary": "Quyết định xử phạt hành vi nộp hồ sơ khai thuế quá hạn của doanh nghiệp."}
+    ],
+    "relevant_documents": [0],
+    "passages": [
+      {"doc": 0, "text": "Điều 13 khoản 1. Phạt tiền từ 2.000.000 đồng đến 5.000.000 đồng đối với hành vi nộp hồ sơ khai thuế quá thời hạn từ 01 ngày đến 30 ngày, trừ trường hợp có tình tiết giảm nhẹ thì chỉ bị phạt cảnh cáo."},
+      {"doc": 1, "text": "Theo Nghị định số 52/2019/NĐ-CP, hành vi nộp hồ sơ khai thuế quá thời hạn từ 01 ngày đến 30 ngày bị phạt tiền từ 1.500.000 đồng đến 3.500.000 đồng; quá thời hạn trên 90 ngày bị phạt từ 10.000.000 đồng đến 20.000.000 đồng."},
+      {"doc": 2, "text": "Người nộp thuế chậm nộp tiền thuế so với thời hạn quy định phải nộp tiền chậm nộp theo mức 0,03%/ngày tính trên số tiền thuế chậm nộp. Thời gian tính tiền chậm nộp liên tục từ ngày tiếp theo ngày hết hạn đến ngày liền kề trước ngày nộp vào ngân sách."},
+      {"doc": 0, "text": "Điều 13 khoản 3. Phạt tiền từ 5.000.000 đồng đến 8.000.000 đồng đối với hành vi nộp hồ sơ khai thuế quá thời hạn từ 31 ngày đến 60 ngày. Khoản 4 quy định phạt từ 8.000.000 đồng đến 15.000.000 đồng khi quá hạn từ 61 ngày đến 90 ngày."},
+      {"doc": 0, "text": "Điều 13 khoản 5. Phạt tiền từ 15.000.000 đồng đến 25.000.000 đồng đối với hành vi nộp hồ sơ khai thuế quá thời hạn trên 90 ngày kể từ ngày hết thời hạn nộp hồ sơ, có phát sinh số thuế phải nộp và người nộp thuế đã nộp đủ tiền thuế, tiền chậm nộp vào ngân sách."},
+      {"doc": 4, "text": "Công ty TNHH Minh Phát nộp hồ sơ khai thuế giá trị gia tăng quý II/2025 quá thời hạn 45 ngày. Căn cứ Điều 13 khoản 3 Nghị định số 88/2024/NĐ-CP, Chi cục Thuế quyết định phạt tiền 6.500.000 đồng."},
+      {"doc": 3, "text": "Chi cục Thuế đề nghị các doanh nghiệp có tên trong danh sách kèm theo khẩn trương nộp tờ khai thuế quý III/2025; quá thời hạn mà không nộp sẽ bị xử lý theo quy định về xử phạt vi phạm hành chính trong lĩnh vực thuế."}
+    ],
+    "relevant_passages": [0, 4]
+  },
+  {
+    "id": "adm-009",
+    "query": "quy chế văn thư Sở Nội vụ: lề trái văn bản hành chính căn bao nhiêu mm?",
+    "documents": [
+      {"title": "Quy chế công tác văn thư của Sở Nội vụ tỉnh Hòa Lâm", "summary": "Quy định thể thức, kỹ thuật trình bày văn bản hành chính và quản lý văn bản của Sở Nội vụ."},
+      {"title": "Hướng dẫn thể thức văn bản nội bộ Công ty Cổ phần Thành Đạt", "summary": "Hướng dẫn trình bày văn bản nội bộ của doanh nghiệp: tờ trình, thông báo, biên bản."},
+      {"title": "Quy chế quản lý và sử dụng con dấu", "summary": "Quy định quản lý con dấu, cách đóng dấu trên văn bản của Sở Nội vụ."},
+      {"title": "Hướng dẫn lập và lưu trữ hồ sơ điện tử", "summary": "Hướng dẫn định dạng tệp, siêu dữ liệu và thời hạn lưu trữ hồ sơ điện tử."},
+      {"title": "Thông báo về việc sử dụng phông chữ tiếng Việt trong văn bản", "summary": "Thông báo yêu cầu thống nhất bộ mã và phông chữ khi soạn thảo văn bản."}
+    ],
+    "relevant_documents": [0],
+    "passages": [
+      {"doc": 0, "text": "Điều 8. Phông chữ trình bày văn bản. Văn bản hành chính được trình bày bằng phông chữ Times New Roman, bộ mã ký tự Unicode; cỡ chữ phần nội dung từ 13 đến 14; khoảng cách giữa các đoạn văn tối thiểu 6pt, dãn dòng từ đơn đến 1,5 lines."},
+      {"doc": 0, "text": "Điều 9. Khổ giấy và định lề trang văn bản. Văn bản hành chính được trình bày trên khổ giấy A4 theo chiều dài. Lề trên cách mép trên từ 20 đến 25 mm; lề dưới từ 20 đến 25 mm; lề trái cách mép trái từ 30 đến 35 mm; lề phải từ 15 đến 20 mm."},
+      {"doc": 1, "text": "Văn bản nội bộ của Công ty trình bày trên giấy A4, lề trái 25 mm, lề phải 15 mm, lề trên và lề dưới 20 mm; tiêu đề công ty đặt ở góc trái phía trên, logo công ty đặt bên cạnh tên công ty."},
+      {"doc": 2, "text": "Dấu đóng phải rõ ràng, ngay ngắn, đúng chiều và dùng đúng mực màu đỏ. Khi đóng dấu lên chữ ký thì dấu đóng phải trùm lên khoảng 1/3 chữ ký về phía bên trái; dấu giáp lai đóng ở lề phải văn bản, trùm lên các tờ giấy."},
+      {"doc": 3, "text": "Hồ sơ điện tử được lưu trữ ở định dạng PDF/A với độ phân giải tối thiểu 200 dpi; mỗi tài liệu phải có đủ siêu dữ liệu gồm số, ký hiệu, ngày tháng văn bản, cơ quan ban hành và trích yếu nội dung."},
+      {"doc": 4, "text": "Các phòng chuyên môn khi soạn thảo văn bản phải sử dụng phông chữ tiếng Việt bộ mã Unicode theo tiêu chuẩn TCVN 6909:2001, không sử dụng các bộ mã cũ, nhằm bảo đảm hiển thị thống nhất trên hệ thống quản lý văn bản."}
+    ],
+    "relevant_passages": [1]
+  },
+  {
+    "id": "adm-010",
+    "query": "Hồ sơ đề nghị cấp giấy phép bán lẻ rượu gồm những gì?",
+    "documents": [
+      {"title": "Thủ tục cấp giấy phép bán lẻ rượu – Phòng Kinh tế huyện Đông Sơn", "summary": "Điều kiện, thành phần hồ sơ, thời hạn và phí thẩm định cấp giấy phép bán lẻ rượu."},
+      {"title": "Thủ tục cấp giấy phép bán lẻ sản phẩm thuốc lá", "summary": "Hướng dẫn hồ sơ và điều kiện cấp giấy phép bán lẻ thuốc lá."},
+      {"title": "Thủ tục cấp lại giấy phép bán lẻ rượu do bị mất, hỏng", "summary": "Hướng dẫn cấp lại giấy phép bán lẻ rượu đã cấp."},
+      {"title": "Thủ tục đăng ký hộ kinh doanh", "summary": "Hồ sơ và trình tự đăng ký thành lập hộ kinh doanh tại cấp huyện."},
+      {"title": "Thông báo kiểm tra hoạt động kinh doanh rượu dịp Tết", "summary": "Kế hoạch kiểm tra các cơ sở kinh doanh rượu trên địa bàn huyện."}
+    ],
+    "relevant_documents": [0],
+    "passages": [
+      {"doc": 2, "text": "Hồ sơ đề nghị cấp lại giấy phép bán lẻ rượu do bị mất, hỏng gồm đơn đề nghị cấp lại theo mẫu và bản sao giấy phép đã cấp hoặc bản gốc giấy phép bị hỏng, nếu có. Thời hạn giải quyết là 07 ngày làm việc."},
+      {"doc": 1, "text": "Hồ sơ đề nghị cấp giấy phép bán lẻ sản phẩm thuốc lá gồm đơn đề nghị, bản sao giấy chứng nhận đăng ký kinh doanh, bản sao văn bản giới thiệu của thương nhân bán buôn thuốc lá và bản kê địa điểm kinh doanh."},
+      {"doc": 0, "text": "Điều kiện cấp giấy phép bán lẻ rượu: thương nhân được thành lập theo quy định của pháp luật; có địa điểm kinh doanh cố định, địa chỉ rõ ràng; có văn bản giới thiệu hoặc hợp đồng mua bán của doanh nghiệp sản xuất, phân phối hoặc bán buôn rượu."},
+      {"doc": 0, "text": "Phí thẩm định cấp giấy phép bán lẻ rượu tại khu vực thị trấn là 400.000 đồng/điểm kinh doanh, tại các xã là 200.000 đồng/điểm kinh doanh. Phí được nộp khi nộp hồ sơ tại Bộ phận một cửa huyện."},
+      {"doc": 3, "text": "Hồ sơ đăng ký hộ kinh doanh gồm giấy đề nghị đăng ký hộ kinh doanh, bản sao giấy tờ pháp lý của chủ hộ và biên bản họp thành viên hộ gia đình về việc thành lập hộ kinh doanh, nếu các thành viên cùng góp vốn."},
+      {"doc": 0, "text": "Thành phần hồ sơ đề nghị cấp giấy phép bán lẻ rượu gồm: đơn đề nghị theo mẫu; bản sao giấy chứng nhận đăng ký doanh nghiệp hoặc hộ kinh doanh; bản sao văn bản giới thiệu hoặc hợp đồng với nhà cung cấp rượu; giấy tờ chứng minh quyền sử dụng địa điểm kinh doanh."},
+      {"doc": 4, "text": "Từ ngày 05/01 đến 15/02, đoàn kiểm tra liên ngành sẽ kiểm tra giấy phép bán lẻ rượu, nguồn gốc hàng hóa và việc niêm yết giá tại các cơ sở kinh doanh rượu trên địa bàn huyện Đông Sơn."}
+    ],
+    "relevant_passages": [5]
+  },
+  {
+    "id": "adm-011",
+    "query": "thông báo nghỉ lễ 2/9 năm 2026 sở tư pháp nghỉ mấy ngày",
+    "documents": [
+      {"title": "Thông báo nghỉ lễ Quốc khánh 2/9/2026 – Văn phòng Sở Tư pháp tỉnh Hòa Lâm", "summary": "Thông báo thời gian nghỉ lễ Quốc khánh năm 2026 và yêu cầu đối với các phòng."},
+      {"title": "Thông báo nghỉ lễ Quốc khánh 2/9/2025 – Văn phòng Sở Tư pháp", "summary": "Thông báo thời gian nghỉ lễ Quốc khánh năm 2025."},
+      {"title": "Thông báo nghỉ lễ 30/4 và 1/5 năm 2026", "summary": "Thông báo lịch nghỉ lễ Giải phóng miền Nam và Quốc tế lao động năm 2026."},
+      {"title": "Thông báo phân công trực lễ Quốc khánh 2/9/2026", "summary": "Danh sách cán bộ trực cơ quan trong các ngày nghỉ lễ Quốc khánh."},
+      {"title": "Quy chế làm việc của Sở Tư pháp", "summary": "Quy định thời giờ làm việc và chế độ hội họp của Sở."}
+    ],
+    "relevant_documents": [0],
+    "passages": [
+      {"doc": 1, "text": "Công chức, viên chức và người lao động Sở Tư pháp nghỉ lễ Quốc khánh năm 2025 từ thứ Bảy ngày 30/8/2025 đến hết thứ Ba ngày 02/9/2025, tổng cộng 04 ngày. Các phòng bố trí trực theo lịch của Văn phòng Sở."},
+      {"doc": 3, "text": "Phân công trực cơ quan dịp nghỉ lễ Quốc khánh năm 2026: ngày 29/8 và 30/8 đồng chí Lê Văn Khải, Phó Chánh Văn phòng; ngày 31/8 và 01/9 đồng chí Trần Thị Hạnh, chuyên viên; ngày 02/9 đồng chí Nguyễn Quốc Bảo, chuyên viên."},
+      {"doc": 2, "text": "Công chức, viên chức nghỉ lễ 30/4 và 1/5 năm 2026 từ thứ Năm ngày 30/4/2026 đến hết Chủ nhật ngày 03/5/2026, tổng cộng 04 ngày, đi làm lại vào thứ Hai ngày 04/5/2026."},
+      {"doc": 0, "text": "Mục 1. Thời gian nghỉ lễ Quốc khánh năm 2026: công chức, viên chức và người lao động của Sở nghỉ 05 ngày, từ thứ Bảy ngày 29/8/2026 đến hết thứ Tư ngày 02/9/2026; đi làm lại vào thứ Năm ngày 03/9/2026."},
+      {"doc": 0, "text": "Mục 2. Trước khi nghỉ lễ, các phòng kiểm tra, tắt các thiết bị điện, khóa cửa phòng làm việc, bảo quản hồ sơ, tài liệu; không để hồ sơ của tổ chức, công dân quá hạn giải quyết do thời gian nghỉ lễ."},
+      {"doc": 4, "text": "Điều 10. Thời giờ làm việc của Sở thực hiện từ thứ Hai đến thứ Sáu hằng tuần; trường hợp nghỉ lễ, Tết theo quy định thì Văn phòng Sở ban hành thông báo và phân công trực cơ quan."}
+    ],
+    "relevant_passages": [3]
+  },
+  {
+    "id": "adm-012",
+    "query": "Mức trợ cấp thất nghiệp hằng tháng tối đa không quá bao nhiêu lần lương tối thiểu vùng?",
+    "documents": [
+      {"title": "Hướng dẫn thủ tục hưởng trợ cấp thất nghiệp – Trung tâm Dịch vụ việc làm tỉnh Hòa Lâm", "summary": "Hướng dẫn hồ sơ, thời hạn nộp, thời gian hưởng và nghĩa vụ của người hưởng trợ cấp thất nghiệp."},
+      {"title": "Thông báo về mức lương cơ sở mới áp dụng từ 01/7", "summary": "Thông báo mức lương cơ sở mới cho cán bộ, công chức, viên chức."},
+      {"title": "Hướng dẫn hỗ trợ học nghề cho người lao động thất nghiệp", "summary": "Mức và thời gian hỗ trợ học nghề cho người đang hưởng trợ cấp thất nghiệp."},
+      {"title": "Thủ tục giải quyết hưởng BHXH một lần", "summary": "Điều kiện, hồ sơ và thời hạn hưởng BHXH một lần."},
+      {"title": "Thông báo mức lương tối thiểu vùng áp dụng cho doanh nghiệp", "summary": "Mức lương tối thiểu tháng và giờ theo bốn vùng."}
+    ],
+    "relevant_documents": [0],
+    "passages": [
+      {"doc": 0, "text": "Hồ sơ đề nghị hưởng trợ cấp thất nghiệp gồm đơn đề nghị theo mẫu, bản sao quyết định chấm dứt hợp đồng lao động hoặc HĐLĐ đã hết hạn và sổ BHXH. Người lao động nộp hồ sơ trong thời hạn 03 tháng kể từ ngày chấm dứt HĐLĐ."},
+      {"doc": 0, "text": "Thời gian hưởng trợ cấp thất nghiệp được tính theo số tháng đóng bảo hiểm thất nghiệp: đóng đủ 12 tháng đến 36 tháng thì được hưởng 03 tháng; sau đó, cứ đóng đủ thêm 12 tháng thì được hưởng thêm 01 tháng, tối đa không quá 12 tháng."},
+      {"doc": 1, "text": "Từ ngày 01/7, mức lương cơ sở áp dụng đối với cán bộ, công chức, viên chức và lực lượng vũ trang là 2.340.000 đồng/tháng, làm căn cứ tính mức lương, phụ cấp và các chế độ khác theo quy định."},
+      {"doc": 2, "text": "Người đang hưởng trợ cấp thất nghiệp có nhu cầu học nghề được hỗ trợ chi phí đào tạo tối đa 06 tháng, mức hỗ trợ không quá 4.500.000 đồng/người/khóa đối với khóa học trên 03 tháng."},
+      {"doc": 4, "text": "Mức lương tối thiểu tháng áp dụng đối với người lao động làm việc cho doanh nghiệp: vùng I là 4.960.000 đồng, vùng II là 4.410.000 đồng, vùng III là 3.860.000 đồng và vùng IV là 3.450.000 đồng."},
+      {"doc": 0, "text": "Trong thời gian hưởng trợ cấp thất nghiệp, hằng tháng người lao động phải trực tiếp thông báo về việc tìm kiếm việc làm với trung tâm dịch vụ việc làm; nếu không thông báo đúng hạn sẽ bị tạm dừng hưởng trợ cấp tháng đó."}
+    ],
+    "relevant_passages": []
+  },
+  {
+    "id": "adm-013",
+    "query": "dang ky tam tru online duoc khong",
+    "documents": [
+      {"title": "Hướng dẫn đăng ký tạm trú – Công an xã Tân Hòa", "summary": "Thành phần hồ sơ, cách thức nộp và thời hạn giải quyết đăng ký tạm trú."},
+      {"title": "Hướng dẫn đăng ký thường trú – Công an xã Tân Hòa", "summary": "Hồ sơ và trình tự đăng ký thường trú tại chỗ ở hợp pháp."},
+      {"title": "Hướng dẫn khai báo lưu trú cho cơ sở nhà nghỉ, khách sạn", "summary": "Nghĩa vụ thông báo lưu trú của cơ sở kinh doanh lưu trú."},
+      {"title": "Thông báo danh mục thủ tục tiếp nhận trực tuyến qua Cổng dịch vụ công tỉnh", "summary": "Danh sách thủ tục hành chính của tỉnh Hòa Lâm được tiếp nhận hồ sơ trực tuyến."},
+      {"title": "Hướng dẫn gia hạn tạm trú", "summary": "Thời hạn và hồ sơ gia hạn tạm trú khi hết thời hạn."}
+    ],
+    "relevant_documents": [0],
+    "passages": [
+      {"doc": 1, "text": "Hồ sơ đăng ký thường trú gồm tờ khai thay đổi thông tin cư trú, giấy tờ chứng minh chỗ ở hợp pháp và văn bản đồng ý của chủ hộ. Thời hạn giải quyết là 07 ngày làm việc kể từ ngày nhận đủ hồ sơ hợp lệ."},
+      {"doc": 0, "text": "Hồ sơ đăng ký tạm trú gồm tờ khai thay đổi thông tin cư trú theo mẫu CT01, giấy tờ chứng minh chỗ ở hợp pháp như hợp đồng thuê nhà; trường hợp người chưa thành niên phải có ý kiến đồng ý của cha, mẹ hoặc người giám hộ."},
+      {"doc": 2, "text": "Cơ sở kinh doanh lưu trú có trách nhiệm thông báo lưu trú cho công an xã trước 23 giờ cùng ngày khi có khách đến; khách đến sau 23 giờ thì thông báo trước 08 giờ sáng hôm sau, qua ứng dụng hoặc phần mềm quản lý lưu trú."},
+      {"doc": 4, "text": "Trong thời hạn 15 ngày trước ngày kết thúc thời hạn tạm trú đã đăng ký, công dân phải làm thủ tục gia hạn tạm trú. Thời hạn tạm trú tối đa mỗi lần đăng ký là 02 năm và có thể tiếp tục gia hạn nhiều lần."},
+      {"doc": 0, "text": "Cách thức thực hiện: công dân có thể nộp hồ sơ đăng ký tạm trú trực tiếp tại công an xã nơi dự kiến tạm trú hoặc nộp trực tuyến qua Cổng dịch vụ công quốc gia, Cổng dịch vụ công Bộ Công an hoặc ứng dụng định danh điện tử. Kết quả được thông báo qua tài khoản của người nộp."},
+      {"doc": 3, "text": "Các thủ tục được tiếp nhận hồ sơ trực tuyến qua Cổng dịch vụ công tỉnh Hòa Lâm gồm: đăng ký khai sinh, cấp phiếu lý lịch tư pháp, cấp đổi giấy phép lái xe, đăng ký hộ kinh doanh và cấp giấy phép bán lẻ rượu."}
+    ],
+    "relevant_passages": [4]
+  },
+  {
+    "id": "adm-014",
+    "query": "Quy trình xử lý công văn đến ở Văn phòng UBND huyện: ai phân phối và trình lãnh đạo trong bao lâu?",
+    "documents": [
+      {"title": "Quy chế công tác văn thư – Văn phòng UBND huyện Đông Sơn", "summary": "Quy định tiếp nhận, đăng ký, trình, phân phối văn bản đến và quản lý văn bản đi."},
+      {"title": "Quy chế công tác văn thư – Sở Nội vụ tỉnh Hòa Lâm", "summary": "Quy chế văn thư của Sở Nội vụ, đơn vị khác."},
+      {"title": "Hướng dẫn số hóa văn bản đến", "summary": "Hướng dẫn quét, đặt tên tệp và cập nhật văn bản đến lên hệ thống quản lý văn bản."},
+      {"title": "Quy định về soạn thảo và phát hành văn bản đi", "summary": "Trình tự kiểm tra, ký, ghi số và phát hành văn bản đi."},
+      {"title": "Quy chế bảo vệ bí mật nhà nước của UBND huyện", "summary": "Quy định quản lý, tiếp nhận văn bản mật."}
+    ],
+    "relevant_documents": [0],
+    "passages": [
+      {"doc": 0, "text": "Điều 14. Quản lý văn bản đi. Văn thư kiểm tra thể thức, kỹ thuật trình bày, ghi số, ngày tháng, đóng dấu và phát hành văn bản đi ngay trong ngày văn bản được ký, chậm nhất là ngày làm việc tiếp theo."},
+      {"doc": 0, "text": "Điều 12. Tiếp nhận, đăng ký văn bản đến. Văn bản đến phải được văn thư tiếp nhận, đăng ký vào hệ thống quản lý văn bản và trình Chánh Văn phòng ngay trong ngày làm việc; văn bản đến sau 16 giờ thì trình chậm nhất trong buổi sáng ngày làm việc tiếp theo."},
+      {"doc": 1, "text": "Văn thư Sở Nội vụ tiếp nhận văn bản đến, đăng ký và trình Giám đốc Sở cho ý kiến phân phối chậm nhất trong 01 ngày làm việc; văn bản khẩn được trình ngay sau khi nhận."},
+      {"doc": 0, "text": "Điều 13. Phân phối, giải quyết văn bản đến. Chánh Văn phòng cho ý kiến phân phối văn bản đến, chuyển phòng chuyên môn hoặc trình Chủ tịch UBND huyện đối với văn bản quan trọng. Văn bản có độ khẩn phải được trình và chuyển ngay sau khi nhận."},
+      {"doc": 2, "text": "Văn bản đến dạng giấy được quét ở độ phân giải tối thiểu 200 dpi, định dạng PDF, đặt tên tệp theo số đến và ngày đến, sau đó đính kèm vào bản ghi văn bản đến trên hệ thống quản lý văn bản."},
+      {"doc": 4, "text": "Văn bản mật đến chỉ do văn thư được giao nhiệm vụ tiếp nhận, vào sổ riêng; bì có dấu \"Chỉ người có tên mới được bóc bì\" phải chuyển nguyên bì đến người nhận, không được bóc bì."}
+    ],
+    "relevant_passages": [1, 3]
+  },
+  {
+    "id": "adm-015",
+    "query": "lệ phí đổi GPLX",
+    "documents": [
+      {"title": "Thủ tục đổi giấy phép lái xe do ngành giao thông cấp – Sở Giao thông vận tải tỉnh Hòa Lâm", "summary": "Hồ sơ, thời hạn và lệ phí đổi giấy phép lái xe hết hạn hoặc hư hỏng."},
+      {"title": "Thủ tục cấp lại giấy phép lái xe bị mất", "summary": "Hướng dẫn cấp lại giấy phép lái xe khi bị mất."},
+      {"title": "Thông báo kế hoạch sát hạch lái xe quý IV", "summary": "Lịch sát hạch và mức phí sát hạch tại trung tâm sát hạch."},
+      {"title": "Biểu phí, lệ phí đăng ký xe", "summary": "Mức lệ phí cấp giấy đăng ký và biển số xe ô tô, mô tô."},
+      {"title": "Thủ tục đổi giấy phép lái xe quân sự sang giấy phép lái xe dân sự", "summary": "Hướng dẫn đổi giấy phép lái xe do Bộ Quốc phòng cấp."}
+    ],
+    "relevant_documents": [0],
+    "passages": [
+      {"doc": 0, "text": "Hồ sơ đề nghị đổi giấy phép lái xe gồm đơn đề nghị theo mẫu, giấy khám sức khỏe của người lái xe do cơ sở y tế có thẩm quyền cấp và bản sao giấy phép lái xe cần đổi. Người nộp xuất trình bản chính để đối chiếu."},
+      {"doc": 2, "text": "Phí sát hạch lái xe mô tô hạng A1: phần lý thuyết 60.000 đồng/lần, phần thực hành 70.000 đồng/lần. Phí sát hạch lý thuyết ô tô là 90.000 đồng/lần; thí sinh nộp phí tại trung tâm sát hạch trước ngày thi."},
+      {"doc": 3, "text": "Lệ phí cấp giấy đăng ký kèm biển số xe ô tô tại khu vực II là 500.000 đồng/lần; đổi giấy đăng ký kèm biển số là 150.000 đồng/lần; đổi giấy đăng ký không kèm biển số là 50.000 đồng/lần."},
+      {"doc": 1, "text": "Người có giấy phép lái xe bị mất, còn thời hạn sử dụng hoặc quá hạn dưới 03 tháng, được xét cấp lại. Thời hạn giải quyết là 10 ngày làm việc kể từ ngày nhận đủ hồ sơ và chụp ảnh."},
+      {"doc": 0, "text": "Lệ phí đổi giấy phép lái xe là 135.000 đồng/lần cấp. Trường hợp nộp hồ sơ trực tuyến qua Cổng dịch vụ công thì mức lệ phí là 115.000 đồng/lần cấp. Lệ phí nộp trực tiếp tại Bộ phận một cửa hoặc thanh toán trực tuyến."},
+      {"doc": 4, "text": "Thời hạn giải quyết đổi giấy phép lái xe quân sự sang giấy phép lái xe dân sự là 05 ngày làm việc kể từ ngày nhận đủ hồ sơ; hồ sơ gồm quyết định ra quân và bản sao giấy phép lái xe quân sự."}
+    ],
+    "relevant_passages": [4]
+  },
+  {
+    "id": "adm-016",
+    "query": "Công ty đổi địa chỉ trụ sở thì trong bao lâu phải đăng ký thay đổi với Phòng ĐKKD?",
+    "documents": [
+      {"title": "Hướng dẫn đăng ký thay đổi nội dung đăng ký doanh nghiệp – Phòng Đăng ký kinh doanh tỉnh Hòa Lâm", "summary": "Hướng dẫn thời hạn, hồ sơ đăng ký thay đổi trụ sở, người đại diện, vốn điều lệ."},
+      {"title": "Hướng dẫn đăng ký thành lập doanh nghiệp", "summary": "Hồ sơ và thời hạn giải quyết đăng ký thành lập doanh nghiệp mới."},
+      {"title": "Hướng dẫn thông báo tạm ngừng kinh doanh", "summary": "Thời hạn và hồ sơ thông báo tạm ngừng, tiếp tục kinh doanh."},
+      {"title": "Công văn về cập nhật thông tin thuế khi doanh nghiệp chuyển địa chỉ", "summary": "Chi cục Thuế hướng dẫn thủ tục thuế khi doanh nghiệp chuyển trụ sở sang địa bàn khác."},
+      {"title": "Biểu lệ phí đăng ký doanh nghiệp", "summary": "Mức lệ phí đăng ký doanh nghiệp và phí công bố thông tin."}
+    ],
+    "relevant_documents": [0],
+    "passages": [
+      {"doc": 2, "text": "Doanh nghiệp tạm ngừng kinh doanh phải thông báo bằng văn bản cho Phòng Đăng ký kinh doanh chậm nhất 03 ngày làm việc trước ngày tạm ngừng. Thời hạn tạm ngừng mỗi lần thông báo không quá 01 năm."},
+      {"doc": 4, "text": "Lệ phí đăng ký thay đổi nội dung đăng ký doanh nghiệp là 50.000 đồng/lần; phí công bố nội dung đăng ký doanh nghiệp là 100.000 đồng/lần. Hồ sơ nộp qua mạng thông tin điện tử được miễn lệ phí đăng ký."},
+      {"doc": 0, "text": "Mục 2.1. Thay đổi địa chỉ trụ sở chính. Trong thời hạn 10 ngày kể từ ngày có thay đổi, doanh nghiệp phải đăng ký thay đổi địa chỉ trụ sở chính với Phòng Đăng ký kinh doanh nơi doanh nghiệp dự định đặt trụ sở mới. Hồ sơ gồm thông báo thay đổi và nghị quyết của chủ sở hữu hoặc hội đồng thành viên."},
+      {"doc": 1, "text": "Phòng Đăng ký kinh doanh xem xét tính hợp lệ của hồ sơ đăng ký thành lập doanh nghiệp và cấp giấy chứng nhận đăng ký doanh nghiệp trong thời hạn 03 ngày làm việc kể từ ngày nhận đủ hồ sơ."},
+      {"doc": 0, "text": "Mục 2.3. Thay đổi người đại diện theo pháp luật. Hồ sơ gồm thông báo thay đổi, bản sao giấy tờ pháp lý của người đại diện mới và nghị quyết, quyết định về việc thay đổi; Phòng Đăng ký kinh doanh giải quyết trong 03 ngày làm việc."},
+      {"doc": 3, "text": "Doanh nghiệp chuyển địa chỉ trụ sở sang tỉnh khác phải hoàn thành nghĩa vụ thuế với cơ quan thuế nơi chuyển đi trước khi đăng ký thay đổi trụ sở; cơ quan thuế nơi đi ban hành thông báo người nộp thuế chuyển địa điểm."}
+    ],
+    "relevant_passages": [2]
+  },
+  {
+    "id": "adm-017",
+    "query": "ket hon voi nguoi nuoc ngoai lam o huyen bao lau thi xong",
+    "documents": [
+      {"title": "Thủ tục đăng ký kết hôn có yếu tố nước ngoài – UBND huyện Đông Sơn", "summary": "Hồ sơ, thời hạn và lệ phí đăng ký kết hôn giữa công dân Việt Nam với người nước ngoài."},
+      {"title": "Thủ tục đăng ký kết hôn trong nước – UBND xã", "summary": "Thủ tục đăng ký kết hôn giữa công dân Việt Nam cư trú trong nước."},
+      {"title": "Thủ tục ghi chú kết hôn đã đăng ký ở nước ngoài", "summary": "Ghi vào sổ hộ tịch việc kết hôn đã đăng ký tại cơ quan có thẩm quyền nước ngoài."},
+      {"title": "Thủ tục cấp giấy xác nhận tình trạng hôn nhân", "summary": "Hồ sơ và thời hạn cấp giấy xác nhận tình trạng hôn nhân."},
+      {"title": "Thủ tục đăng ký khai sinh có yếu tố nước ngoài", "summary": "Thủ tục khai sinh cho trẻ có cha hoặc mẹ là người nước ngoài."}
+    ],
+    "relevant_documents": [0],
+    "passages": [
+      {"doc": 1, "text": "Đăng ký kết hôn giữa công dân Việt Nam cư trú trong nước được giải quyết ngay sau khi nhận đủ hồ sơ hợp lệ; trường hợp cần xác minh điều kiện kết hôn thì thời hạn không quá 05 ngày làm việc."},
+      {"doc": 3, "text": "UBND xã cấp giấy xác nhận tình trạng hôn nhân trong thời hạn 03 ngày làm việc kể từ ngày nhận đủ hồ sơ; giấy xác nhận có giá trị 06 tháng kể từ ngày cấp và chỉ sử dụng cho mục đích ghi trong giấy."},
+      {"doc": 0, "text": "Hồ sơ đăng ký kết hôn có yếu tố nước ngoài gồm tờ khai đăng ký kết hôn, giấy tờ chứng minh tình trạng hôn nhân của người nước ngoài do cơ quan có thẩm quyền nước ngoài cấp, giấy xác nhận của tổ chức y tế về việc không mắc bệnh tâm thần và bản sao hộ chiếu."},
+      {"doc": 2, "text": "Thời hạn giải quyết ghi chú kết hôn đã đăng ký ở nước ngoài là 05 ngày làm việc kể từ ngày nhận đủ hồ sơ; trường hợp phải xác minh thì thời hạn được kéo dài thêm không quá 10 ngày làm việc."},
+      {"doc": 0, "text": "Lệ phí đăng ký kết hôn có yếu tố nước ngoài tại UBND huyện Đông Sơn là 1.000.000 đồng/trường hợp. Người yêu cầu có thể nộp hồ sơ trực tiếp tại Bộ phận một cửa huyện hoặc nộp trực tuyến và nộp lệ phí qua thanh toán điện tử."},
+      {"doc": 0, "text": "Thời hạn giải quyết đăng ký kết hôn có yếu tố nước ngoài là 15 ngày làm việc kể từ ngày nhận đủ hồ sơ hợp lệ. Trong thời gian này, Phòng Tư pháp nghiên cứu, thẩm tra hồ sơ và xác minh nếu cần, sau đó báo cáo Chủ tịch UBND huyện ký giấy chứng nhận kết hôn."}
+    ],
+    "relevant_passages": [5]
+  },
+  {
+    "id": "adm-018",
+    "query": "Chỉ tiêu tuyển dụng công chức Sở Tư pháp Hòa Lâm năm 2026 là bao nhiêu người?",
+    "documents": [
+      {"title": "Thông báo tuyển dụng công chức Sở Tư pháp tỉnh Hòa Lâm năm 2026", "summary": "Thông báo về chỉ tiêu, điều kiện, hồ sơ và thời hạn nhận phiếu đăng ký dự tuyển năm 2026."},
+      {"title": "Thông báo tuyển dụng công chức Sở Tư pháp tỉnh Hòa Lâm năm 2025", "summary": "Thông báo tuyển dụng của năm trước, cùng đơn vị."},
+      {"title": "Kế hoạch tuyển dụng viên chức Sở Y tế tỉnh Hòa Lâm năm 2026", "summary": "Kế hoạch tuyển dụng viên chức cho các đơn vị sự nghiệp ngành y tế."},
+      {"title": "Thông báo kết quả tuyển dụng công chức Sở Tư pháp năm 2025", "summary": "Danh sách người trúng tuyển kỳ tuyển dụng năm 2025."},
+      {"title": "Quy chế tổ chức thi tuyển công chức tỉnh Hòa Lâm", "summary": "Quy định hình thức, nội dung các vòng thi tuyển công chức."}
+    ],
+    "relevant_documents": [0],
+    "passages": [
+      {"doc": 1, "text": "Năm 2025, Sở Tư pháp tỉnh Hòa Lâm tuyển dụng 08 chỉ tiêu công chức, gồm 05 chỉ tiêu ngạch chuyên viên làm công tác hộ tịch, quốc tịch, chứng thực và 03 chỉ tiêu chuyên viên làm công tác xây dựng, kiểm tra văn bản."},
+      {"doc": 0, "text": "Hồ sơ dự tuyển năm 2026 gồm phiếu đăng ký dự tuyển theo mẫu ban hành kèm theo Nghị định về tuyển dụng công chức. Người dự tuyển chỉ được đăng ký vào một vị trí việc làm; nếu đăng ký từ hai vị trí trở lên sẽ bị loại."},
+      {"doc": 0, "text": "Thời hạn nhận phiếu đăng ký dự tuyển là 30 ngày kể từ ngày 05/01/2026. Phiếu được nộp trực tiếp tại Văn phòng Sở Tư pháp trong giờ hành chính hoặc gửi qua đường bưu chính, tính theo dấu bưu điện."},
+      {"doc": 2, "text": "Năm 2026, Sở Y tế tỉnh Hòa Lâm tuyển dụng 45 chỉ tiêu viên chức cho các bệnh viện và trung tâm y tế tuyến huyện, trong đó có 28 chỉ tiêu bác sĩ, 12 chỉ tiêu điều dưỡng và 05 chỉ tiêu dược sĩ."},
+      {"doc": 3, "text": "Hội đồng tuyển dụng công chức Sở Tư pháp năm 2025 thông báo có 08 thí sinh trúng tuyển. Người trúng tuyển hoàn thiện hồ sơ trong thời hạn 30 ngày kể từ ngày nhận thông báo kết quả."},
+      {"doc": 4, "text": "Thi tuyển công chức được thực hiện theo hai vòng. Vòng 1 thi trắc nghiệm trên máy tính về kiến thức chung và ngoại ngữ; vòng 2 thi môn nghiệp vụ chuyên ngành bằng hình thức viết hoặc phỏng vấn tùy theo vị trí việc làm."}
+    ],
+    "relevant_passages": []
+  },
+  {
+    "id": "adm-019",
+    "query": "Công văn 245/CCT-NV về gia hạn nộp thuế áp dụng cho những đối tượng nào?",
+    "documents": [
+      {"title": "Công văn số 245/CCT-NV năm 2025 về gia hạn nộp thuế do ảnh hưởng của lũ", "summary": "Chi cục Thuế khu vực Bình An hướng dẫn đối tượng, thời gian và thủ tục gia hạn nộp thuế cho người nộp thuế bị thiệt hại do lũ."},
+      {"title": "Công văn số 254/CCT-NV về hoàn thuế giá trị gia tăng", "summary": "Hướng dẫn hồ sơ hoàn thuế giá trị gia tăng đối với hàng hóa xuất khẩu."},
+      {"title": "Nghị định về gia hạn thời hạn nộp thuế năm 2025", "summary": "Nghị định của Chính phủ gia hạn nộp thuế giá trị gia tăng, thuế thu nhập doanh nghiệp cho một số ngành nghề."},
+      {"title": "Công văn số 245/CCT-NV năm 2023 về hóa đơn điện tử", "summary": "Công văn cùng số ký hiệu năm 2023 hướng dẫn chuyển đổi sang hóa đơn điện tử."},
+      {"title": "Mẫu giấy đề nghị gia hạn nộp thuế", "summary": "Biểu mẫu và hướng dẫn điền giấy đề nghị gia hạn nộp thuế."}
+    ],
+    "relevant_documents": [0],
+    "passages": [
+      {"doc": 0, "text": "Mục 2. Thời gian gia hạn. Số thuế giá trị gia tăng phát sinh phải nộp của quý III/2025 được gia hạn 03 tháng kể từ ngày hết thời hạn nộp thuế. Trong thời gian gia hạn, người nộp thuế không phải nộp tiền chậm nộp đối với số thuế được gia hạn."},
+      {"doc": 3, "text": "Công văn số 245/CCT-NV năm 2023 yêu cầu các doanh nghiệp, tổ chức kinh tế và hộ kinh doanh nộp thuế theo phương pháp kê khai hoàn thành chuyển đổi sang sử dụng hóa đơn điện tử có mã của cơ quan thuế trước ngày 01/7/2023."},
+      {"doc": 1, "text": "Đối tượng được hoàn thuế giá trị gia tăng theo Công văn số 254/CCT-NV là doanh nghiệp có hàng hóa, dịch vụ xuất khẩu, nếu số thuế đầu vào chưa được khấu trừ từ 300 triệu đồng trở lên thì được xét hoàn theo tháng hoặc quý."},
+      {"doc": 2, "text": "Đối tượng được gia hạn theo Nghị định là doanh nghiệp, tổ chức, hộ kinh doanh hoạt động trong các ngành nông nghiệp, lâm nghiệp, thủy sản, sản xuất thực phẩm, xây dựng và một số ngành chế biến, chế tạo trên phạm vi cả nước."},
+      {"doc": 0, "text": "Mục 1. Đối tượng áp dụng. Doanh nghiệp, hợp tác xã và hộ kinh doanh có trụ sở hoặc địa điểm kinh doanh tại các xã Tân Hòa, Phú Lâm, Đông Xuyên bị thiệt hại về tài sản do trận lũ tháng 9/2025, với mức thiệt hại từ 30% tổng giá trị tài sản trở lên, được xác nhận của UBND xã."},
+      {"doc": 4, "text": "Người nộp thuế lập giấy đề nghị gia hạn nộp thuế theo mẫu, ghi rõ số thuế đề nghị gia hạn, lý do và gửi kèm tài liệu chứng minh thiệt hại. Giấy đề nghị chỉ cần nộp một lần cho toàn bộ thời gian gia hạn."}
+    ],
+    "relevant_passages": [4]
+  },
+  {
+    "id": "adm-020",
+    "query": "Nghỉ chăm con ốm dưới 3 tuổi thì BHXH trả tối đa mấy ngày một năm và hưởng bao nhiêu phần trăm lương?",
+    "documents": [
+      {"title": "Hướng dẫn chế độ ốm đau – BHXH tỉnh Hòa Lâm", "summary": "Hướng dẫn điều kiện, thời gian hưởng, mức hưởng và hồ sơ chế độ ốm đau, bao gồm chăm con ốm."},
+      {"title": "Hướng dẫn chế độ thai sản – BHXH tỉnh Hòa Lâm", "summary": "Hướng dẫn quyền lợi thai sản: khám thai, sinh con, nghỉ dưỡng."},
+      {"title": "Hướng dẫn chế độ dưỡng sức, phục hồi sức khỏe", "summary": "Điều kiện và mức hưởng dưỡng sức, phục hồi sức khỏe sau ốm đau, thai sản."},
+      {"title": "Nội quy lao động Công ty Cổ phần Thành Đạt", "summary": "Nội quy doanh nghiệp, có quy định về thủ tục xin nghỉ chăm con ốm."},
+      {"title": "Thủ tục giải quyết hưởng BHXH một lần", "summary": "Điều kiện và hồ sơ hưởng BHXH một lần."}
+    ],
+    "relevant_documents": [0],
+    "passages": [
+      {"doc": 0, "text": "Mục 1. Thời gian hưởng chế độ ốm đau của bản thân người lao động trong một năm là 30 ngày nếu đã đóng BHXH dưới 15 năm; 40 ngày nếu đóng từ đủ 15 năm đến dưới 30 năm; 60 ngày nếu đóng từ đủ 30 năm trở lên."},
+      {"doc": 0, "text": "Mục 3. Thời gian hưởng chế độ khi con ốm đau. Thời gian tối đa hưởng chế độ khi con ốm đau trong một năm cho mỗi con là 20 ngày làm việc nếu con dưới 03 tuổi; 15 ngày làm việc nếu con từ đủ 03 tuổi đến dưới 07 tuổi."},
+      {"doc": 1, "text": "Trong thời gian mang thai, lao động nữ được nghỉ việc để đi khám thai 05 lần, mỗi lần 01 ngày; trường hợp ở xa cơ sở y tế hoặc thai không bình thường thì được nghỉ 02 ngày cho mỗi lần khám thai."},
+      {"doc": 0, "text": "Mục 4. Mức hưởng chế độ ốm đau, kể cả trường hợp nghỉ chăm con ốm, bằng 75% tiền lương đóng BHXH của tháng liền kề trước khi nghỉ việc. Mức hưởng một ngày được tính bằng mức hưởng theo tháng chia cho 24 ngày."},
+      {"doc": 2, "text": "Người lao động đã nghỉ hưởng chế độ ốm đau từ đủ 30 ngày trở lên trong năm, trong 30 ngày đầu trở lại làm việc mà sức khỏe chưa phục hồi, được nghỉ dưỡng sức với mức hưởng một ngày bằng 30% mức lương cơ sở."},
+      {"doc": 3, "text": "Người lao động xin nghỉ chăm con ốm phải báo trưởng bộ phận trước ca làm việc và nộp giấy ra viện hoặc giấy chứng nhận nghỉ việc hưởng BHXH cho phòng Hành chính – Nhân sự trong vòng 05 ngày làm việc sau khi đi làm lại."},
+      {"doc": 0, "text": "Mục 5. Hồ sơ hưởng chế độ ốm đau gồm bản chính hoặc bản sao giấy ra viện đối với điều trị nội trú, giấy chứng nhận nghỉ việc hưởng BHXH đối với điều trị ngoại trú; người sử dụng lao động lập danh sách đề nghị gửi cơ quan BHXH."}
+    ],
+    "relevant_passages": [1, 3]
+  }
+]

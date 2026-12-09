@@ -74,20 +74,6 @@ class CapabilityGate:
 
         return ToolRegistryView(exposed, is_read_only=read_only)
 
-    def build_view(
-        self,
-        agent_name: str,
-        *,
-        read_only: bool = False,
-        requested_capabilities: Iterable[str] | None = None,
-    ) -> ToolRegistryView:
-        """Alias for callers that describe the result as a runtime view."""
-        return self.for_agent(
-            agent_name,
-            read_only=read_only,
-            requested_capabilities=requested_capabilities,
-        )
-
     def read_only_view(
         self,
         agent_name: str,
@@ -98,18 +84,6 @@ class CapabilityGate:
         return self.for_agent(
             agent_name,
             read_only=True,
-            requested_capabilities=requested_capabilities,
-        )
-
-    def build_read_only_view(
-        self,
-        agent_name: str,
-        *,
-        requested_capabilities: Iterable[str] | None = None,
-    ) -> ToolRegistryView:
-        """Explicit alias for read-only research execution callers."""
-        return self.read_only_view(
-            agent_name,
             requested_capabilities=requested_capabilities,
         )
 

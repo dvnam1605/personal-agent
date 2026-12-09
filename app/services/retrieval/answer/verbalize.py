@@ -5,6 +5,11 @@ LLM call rewrites the draft as a direct answer; the rewrite is accepted only if 
 keeps exactly the draft's citation labels, adds no figure absent from the draft
 and stays within a sane length. Otherwise (or when the gateway is down) the draft
 is returned, so this step can change the wording but never the facts.
+
+Only short relation drafts are rewritten. The answer is not shown until the call
+returns, and a draft listing several documents is already the list the rewrite
+would produce: measured with gpt-4o-mini, rewriting a nine-document list held the
+first token back 10.8 s and changed only the bullet style.
 """
 
 from __future__ import annotations
@@ -17,7 +22,8 @@ from app.services.documents.writing.quality import _number_values, _significant
 
 logger = logging.getLogger(__name__)
 
-PHRASE_TIMEOUT_SECONDS = 25.0
+PHRASE_TIMEOUT_SECONDS = 8.0
+PHRASE_MAX_DOCUMENTS = 3
 
 PHRASE_SYSTEM_PROMPT = (
     "Bạn là trợ lý tra cứu văn bản nội bộ. Bạn nhận một câu hỏi và BẢN NHÁP câu trả lời "
@@ -58,7 +64,7 @@ def accept_phrasing(draft: str, text: str) -> bool:
 
 async def phrase_structured_answer(question: str, draft: str) -> str:
     """Natural wording for a SQL-backed answer; the draft itself when unsure."""
-    if not draft.strip():
+    if not draft.strip() or len(set(_LABEL.findall(draft))) > PHRASE_MAX_DOCUMENTS:
         return draft
     user = f"Câu hỏi: {question}\n\nBẢN NHÁP:\n{draft}"
     text = await llm_text(PHRASE_SYSTEM_PROMPT, user, timeout=PHRASE_TIMEOUT_SECONDS)

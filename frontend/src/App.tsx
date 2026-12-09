@@ -45,7 +45,7 @@ const AppContent: React.FC = () => {
     cancelPendingLoad,
   } = useConversations(showToast)
 
-  const { isLoading, isStreaming, streamQuery, stop: stopStream } = useQueryStream({
+  const { isLoading, isStreaming, progress, streamQuery, stop: stopStream } = useQueryStream({
     setTurns,
     setConversations,
     showToast,
@@ -311,6 +311,7 @@ const AppContent: React.FC = () => {
             <AssistantWorkspace
               turns={turns}
               isLoading={isLoading}
+              progress={progress}
               isStreaming={isStreaming}
               onStopStreaming={stopStream}
               onSendMessage={handleSendMessage}

@@ -127,3 +127,13 @@ async def test_triage_runs_off_the_event_loop() -> None:
 
     await asyncio.gather(orchestrator._triage_in_context("abc xyz", None), heartbeat())
     assert max(gaps) < 0.2
+
+
+async def test_rewritten_followup_skips_the_llm_query_rewrite(session: AsyncSession) -> None:
+    from app.services.routing.query.knowledge import KnowledgeMixin
+
+    await FollowupMixin._set_followup_scope(session, None, OWNER, None)
+    assert KnowledgeMixin._live_retrieval_query("câu hỏi", OWNER).llm_rewrite is True
+
+    await FollowupMixin._set_followup_scope(session, None, OWNER, "anchor")
+    assert KnowledgeMixin._live_retrieval_query("câu hỏi", OWNER).llm_rewrite is False

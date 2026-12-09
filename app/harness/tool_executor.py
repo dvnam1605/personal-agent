@@ -21,6 +21,7 @@ from typing import Any
 
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
+from app.agents.specialist.report import ACCOUNT_NOT_CONNECTED_ERROR
 from app.domain.errors import AppError
 from app.domain.models.platform.tool import (
     ToolContext,
@@ -91,6 +92,8 @@ class LiveToolExecutor:
             except AppError as exc:
                 await session.rollback()
                 logger.warning("harness_tool_failed tool=%s code=%s", name, exc.code)
+                if exc.code == "UNAUTHENTICATED":
+                    return _failure(name, f"{ACCOUNT_NOT_CONNECTED_ERROR} {exc.message}")
                 return _failure(name, exc.message)
         return result
 
@@ -114,12 +117,15 @@ def default_tool_factories(oauth_service: Any | None = None) -> dict[str, ToolFa
 
     async def retrieval(session: AsyncSession, user_id: str, tool_name: str) -> ToolExecuteFn:
         del session, user_id, tool_name
-        from app.services.retrieval.factory import build_retrieval_pipeline
+        from app.services.retrieval.factory import build_knowledge_pipeline
+        from app.services.routing.query import QueryOrchestrator
         from app.tools.knowledge import RetrievalTools
 
         if "pipeline" not in pipeline_holder:
-            pipeline_holder["pipeline"] = build_retrieval_pipeline(use_viranker=False)
-        return RetrievalTools(pipeline_holder["pipeline"]).execute
+            pipeline = build_knowledge_pipeline()
+            pipeline_holder["pipeline"] = pipeline
+            pipeline_holder["router"] = QueryOrchestrator(pipeline=pipeline)
+        return RetrievalTools(pipeline_holder["pipeline"], pipeline_holder["router"]).execute
 
     async def web(session: AsyncSession, user_id: str, tool_name: str) -> ToolExecuteFn:
         del session, user_id, tool_name

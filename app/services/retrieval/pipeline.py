@@ -18,6 +18,7 @@ from collections.abc import AsyncGenerator
 from dataclasses import dataclass
 from typing import Any, Protocol, runtime_checkable
 
+from app.core.request_metrics import stage
 from app.domain.models.retrieval import (
     EvidenceBundle,
     RetrievalMode,
@@ -207,6 +208,7 @@ class RetrievalPipeline:
         *,
         internal_only: bool = True,
         conversation_history: list[dict[str, str]] | None = None,
+        system_prompt: str | None = None,
     ) -> AsyncGenerator[dict[str, Any], None]:
         """Full path with real-time token streaming: retrieval → sufficiency → streaming synthesis.
 
@@ -232,6 +234,7 @@ class RetrievalPipeline:
             missing_documents=gate.missing_documents,
             verdict_status=verdict.status,
             conversation_history=conversation_history,
+            **({"system_prompt": system_prompt} if system_prompt else {}),
         ):
             yield item
 
@@ -246,14 +249,16 @@ class RetrievalPipeline:
             ),
         )
 
-        reranked = await self._reranker.rerank(
-            query.search_query,
-            diverse,
-            top_k=min(len(diverse), self._rerank_top_k_max),
-        )
+        with stage("rerank"):
+            reranked = await self._reranker.rerank(
+                query.search_query,
+                diverse,
+                top_k=min(len(diverse), self._rerank_top_k_max),
+            )
 
         policy = resolve_expansion_policy(query)
-        units = await self._expansion.build_units(reranked, policy, query, trace_id=trace_id)
+        with stage("expansion"):
+            units = await self._expansion.build_units(reranked, policy, query, trace_id=trace_id)
 
         bundle = build_bundle(units, token_budget=query.context_token_budget, trace_id=trace_id)
         logger.info(

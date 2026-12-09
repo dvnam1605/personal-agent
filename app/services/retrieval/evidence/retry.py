@@ -39,6 +39,9 @@ class RetryPolicy(BaseModel):
     strategies: list[RetryStrategy] = Field(
         default_factory=lambda: [RetryStrategy.INCREASE_K, RetryStrategy.CHANGE_EXPANSION],
     )
+    # A pipeline that keeps a fixed number of top candidates gains nothing from a
+    # deeper pool when the verdict is PARTIAL (a scoped document without evidence).
+    retry_on_partial: bool = True
 
 
 def apply_retry_strategy(
@@ -52,12 +55,16 @@ def apply_retry_strategy(
 
     Returns ``None`` when:
     - The verdict is SUFFICIENT (no retry needed);
+    - The verdict is PARTIAL and the policy does not retry partial coverage;
     - ``attempt`` has reached the maximum;
     - No applicable strategy can improve the situation.
     """
     effective_policy = policy or RetryPolicy()
 
     if verdict.status is SufficiencyStatus.SUFFICIENT:
+        return None
+
+    if verdict.status is SufficiencyStatus.PARTIAL and not effective_policy.retry_on_partial:
         return None
 
     if attempt >= effective_policy.max_attempts:

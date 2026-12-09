@@ -7,6 +7,7 @@ and circuit breaker fallbacks.
 
 import time
 
+from app.agents.declarations import CALENDAR_AGENT_NAME, COMMUNICATION_AGENT_NAME
 from app.domain.enums import Complexity, Domain, RouteType
 from app.domain.models.routing.route import RouteDecision
 from app.services.routing.triage import FastTriage
@@ -444,3 +445,36 @@ def test_followup_after_meeting_matcher_is_linear_on_long_input() -> None:
     started = time.perf_counter()
     assert not is_followup_after_meeting("gui thu " * 8000)
     assert time.perf_counter() - started < 0.1
+
+
+def test_two_domain_requests_reach_the_supervisor_with_both_domains() -> None:
+    """A fact question beside a calendar or mail request must not be dropped."""
+    triage = FastTriage()
+    cases = {
+        "Mức quà tặng nữ viên chức ngày 8/3 năm 2026 là bao nhiêu, và tuần này tôi có lịch họp nào?": {
+            Domain.CALENDAR,
+            Domain.KNOWLEDGE_RESEARCH,
+        },
+        "Tóm tắt email mới nhất và cho biết ngày mai tôi có lịch gì": {
+            Domain.CALENDAR,
+            Domain.COMMUNICATION,
+        },
+    }
+    for query, domains in cases.items():
+        decision = triage.triage(query)
+        assert decision.route_type == RouteType.SUPERVISOR_DAG, query
+        assert set(decision.domains) == domains, query
+
+
+def test_one_domain_requests_with_question_words_stay_direct() -> None:
+    triage = FastTriage()
+    cases = {
+        "Tuần này tôi có lịch gì và họp bao nhiêu cuộc": CALENDAR_AGENT_NAME,
+        "Ngày mai tôi có lịch gì và họp với ai": CALENDAR_AGENT_NAME,
+        "Tóm tắt 3 email mới nhất của tôi": COMMUNICATION_AGENT_NAME,
+        "Soạn thư mời họp gửi An ngày mai": COMMUNICATION_AGENT_NAME,
+    }
+    for query, agent in cases.items():
+        decision = triage.triage(query)
+        assert decision.route_type == RouteType.DIRECT_SPECIALIST, query
+        assert decision.target_agent == agent, query

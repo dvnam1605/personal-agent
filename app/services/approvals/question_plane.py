@@ -17,7 +17,7 @@ from app.domain.models import (
     UserQuestionAnswer,
     UserQuestionItem,
 )
-from app.infrastructure.db.models import AssistantRun, UserQuestion
+from app.infrastructure.db.models import UserQuestion
 from app.services.platform.time import as_utc
 
 
@@ -64,23 +64,6 @@ class QuestionPlaneService:
     ) -> UserQuestion | None:
         """Retrieve question row by unique identifier."""
         return await session.scalar(select(UserQuestion).where(UserQuestion.id == question_id))
-
-    @staticmethod
-    async def get_pending_questions(
-        session: AsyncSession,
-        run_id: str | None = None,
-        user_id: str | None = None,
-    ) -> list[UserQuestion]:
-        """List pending user questions, optionally filtered by run_id and user_id."""
-        stmt = select(UserQuestion).where(UserQuestion.status == "pending")
-        if run_id:
-            stmt = stmt.where(UserQuestion.run_id == run_id)
-        if user_id:
-            stmt = stmt.join(AssistantRun, UserQuestion.run_id == AssistantRun.id).where(
-                AssistantRun.user_id == user_id
-            )
-        stmt = stmt.order_by(UserQuestion.created_at).limit(100)
-        return list((await session.execute(stmt)).scalars())
 
     @staticmethod
     async def record_answers(

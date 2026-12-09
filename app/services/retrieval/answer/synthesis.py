@@ -61,8 +61,10 @@ from app.services.retrieval.answer.synthesis_llm import (
     unconfigured_generate,
     unconfigured_stream_generate,
 )
+from app.services.retrieval.evidence.packing import in_reading_order
 
 __all__ = [
+    "LLM_DOWN_NOTE",
     "AnswerSynthesizer",
     "GenerateCallback",
     "PromptAnswerSynthesizer",
@@ -119,6 +121,7 @@ class AnswerSynthesizer(Protocol):
         missing_documents: list[str] | None = None,
         verdict_status: SufficiencyStatus = SufficiencyStatus.SUFFICIENT,
         conversation_history: list[dict[str, str]] | None = None,
+        system_prompt: str | None = None,
     ) -> AsyncGenerator[dict[str, Any], None]: ...
 
 
@@ -179,6 +182,7 @@ class PromptAnswerSynthesizer:
                 citations=[],
             )
 
+        ranked, bundle = bundle, in_reading_order(bundle)
         # Callers with their own task (e.g. document writing) supply the prompt.
         system_msg = system_prompt or (
             SYNTHESIS_SYSTEM_PROMPT if internal_only else SYNTHESIS_EXTERNAL_SYSTEM_PROMPT
@@ -200,9 +204,9 @@ class PromptAnswerSynthesizer:
         except Exception as gen_err:  # noqa: BLE001 - fallback to raw evidence on LLM failure
             # Error details stay in the log; the user gets a stable message.
             logger.error("synthesis_generate_failed error=%s", gen_err)
-            citations = _fallback_citations(bundle)
+            citations = _fallback_citations(ranked)
             return SynthesisResult(
-                answer=_LLM_DOWN_NOTE,
+                answer=LLM_DOWN_NOTE,
                 citations=citations,
                 status=SufficiencyStatus.PARTIAL if citations else SufficiencyStatus.INSUFFICIENT,
                 retrieval_trace_id=bundle.retrieval_trace_id,
@@ -245,6 +249,7 @@ class PromptAnswerSynthesizer:
         missing_documents: list[str] | None = None,
         verdict_status: SufficiencyStatus = SufficiencyStatus.SUFFICIENT,
         conversation_history: list[dict[str, str]] | None = None,
+        system_prompt: str | None = None,
     ) -> AsyncGenerator[dict[str, Any], None]:
         """Stream token-by-token synthesis from LLM, then emit citations.
 
@@ -266,7 +271,10 @@ class PromptAnswerSynthesizer:
             }
             return
 
-        system_msg = SYNTHESIS_SYSTEM_PROMPT if internal_only else SYNTHESIS_EXTERNAL_SYSTEM_PROMPT
+        ranked, bundle = bundle, in_reading_order(bundle)
+        system_msg = system_prompt or (
+            SYNTHESIS_SYSTEM_PROMPT if internal_only else SYNTHESIS_EXTERNAL_SYSTEM_PROMPT
+        )
         user_msg = build_synthesis_user_message(
             question,
             bundle,
@@ -303,6 +311,8 @@ class PromptAnswerSynthesizer:
                             out += f"\n{line}\n"
                     elif numberer.looks_like_citation(tag):
                         out += numberer.render_bracket(tag)
+                    elif (described := numberer.render_described(tag)) is not None:
+                        out += described
                     elif not numberer.mentions_evidence(tag):
                         out += tag
                     # else: a malformed tag carrying evidence ids -> dropped
@@ -358,11 +368,11 @@ class PromptAnswerSynthesizer:
             status = SufficiencyStatus.PARTIAL
             yield {
                 "type": "token",
-                "delta": _INTERRUPTED_NOTE if emitted_any else _LLM_DOWN_NOTE + "\n",
+                "delta": _INTERRUPTED_NOTE if emitted_any else LLM_DOWN_NOTE + "\n",
             }
 
         citations = (
-            _fallback_citations(bundle)
+            _fallback_citations(ranked)
             if failure is not None and not emitted_any
             else build_citations_from_bundle(numberer.cited_ids, bundle)
         )
@@ -440,7 +450,7 @@ def _grounded_status(status: SufficiencyStatus, grounding: GroundingReport) -> S
     return status
 
 
-_LLM_DOWN_NOTE = (
+LLM_DOWN_NOTE = (
     "⚠️ Không thể kết nối đến mô hình AI để tạo tóm tắt chi tiết. "
     "Dưới đây là các tài liệu liên quan được trích xuất từ kho tri thức:"
 )

@@ -78,6 +78,8 @@ flowchart LR
 
 Retrieved text reaches the model only inside an injection boundary. Images reach it only as descriptions; the real figure is placed under the step that cites it.
 
+Document questions use the dense order as is. A fine-tuned LLM judge can reorder the candidates when `DECISION_JUDGE__ENABLED=true` (off by default): see [docs/decision_judge.md](docs/decision_judge.md).
+
 ### Ingestion pipeline
 
 ```mermaid

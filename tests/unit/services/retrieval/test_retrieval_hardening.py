@@ -195,6 +195,14 @@ class TestDenseHnswSettings:
         _, settings, _ = provider.calls[0]
         assert settings["enable_indexscan"] == "off"
 
+    async def test_score_is_similarity_so_later_stages_keep_the_nearest_chunks(self) -> None:
+        provider = _SettingsProvider()
+        service = DenseRetrievalService(_Embedding(), provider)  # type: ignore[arg-type]
+        await service.retrieve(RetrievalQuery(original_query="quy chế", search_query="quy chế"))
+        sql, _, _ = provider.calls[0]
+        assert "1 - (c.embedding <=>" in sql  # higher is better, as expansion sorts
+        assert "ORDER BY c.embedding <=>" in sql  # nearest first, index still usable
+
 
 class TestBoundaryEscape:
     @pytest.mark.parametrize(
@@ -341,3 +349,43 @@ class TestCitationLabels:
         numberer = CitationNumberer(bundle)
         assert numberer.rewrite(f"Ý [{eid}].") == "Ý [1]."
         assert numberer.cited_ids == [eid]
+
+
+async def test_search_branches_skip_the_llm_rewrite_when_the_query_forbids_it(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from app.domain.models.retrieval import RetrievalQuery
+    from app.services.retrieval.search import dense as dense_module
+    from app.services.retrieval.search import sparse as sparse_module
+
+    seen: list[bool] = []
+
+    async def fake_reformulate(query: str, catalog=None, use_llm_fallback: bool = True):
+        seen.append(use_llm_fallback)
+        return query, query
+
+    class _Catalog:
+        async def ensure_loaded(self) -> None:
+            return None
+
+    class _Provider:
+        async def fetch(self, sql: str) -> list[dict]:
+            return []
+
+    class _Embedding:
+        async def embed_query(self, text: str) -> list[float]:
+            return [0.0]
+
+    for module in (dense_module, sparse_module):
+        monkeypatch.setattr(module, "areformulate_query", fake_reformulate)
+        monkeypatch.setattr(module, "get_entity_catalog", lambda _owner: _Catalog())
+
+    query = RetrievalQuery(
+        original_query="thời hạn nộp báo cáo",
+        search_query="thời hạn nộp báo cáo",
+        llm_rewrite=False,
+    )
+    dense = dense_module.DenseRetrievalService(_Embedding(), _Provider())  # type: ignore[arg-type]
+    assert await dense.retrieve(query) == []
+    assert await sparse_module.SparseRetrievalService(_Provider()).retrieve(query) == []  # type: ignore[arg-type]
+    assert seen == [False, False]

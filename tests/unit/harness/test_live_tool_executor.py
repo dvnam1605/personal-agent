@@ -89,3 +89,17 @@ async def test_provider_errors_become_failed_results_and_roll_back() -> None:
     )
     assert not result.success and result.error == "Google chưa kết nối."
     assert log == ["open", "rollback", "close"]
+
+
+async def test_a_missing_account_connection_is_marked_as_not_worth_retrying() -> None:
+    from app.agents.specialist.report import ACCOUNT_NOT_CONNECTED_ERROR
+    from app.domain.errors import AuthenticationError
+
+    async def gmail(session: Any, user_id: str, tool_name: str) -> Any:
+        raise AuthenticationError("Google chưa kết nối.")
+
+    result = await _executor({"gmail": gmail}, []).execute(
+        ToolInput(tool_name="gmail.search_messages"), CONTEXT
+    )
+    assert not result.success
+    assert result.error == f"{ACCOUNT_NOT_CONNECTED_ERROR} Google chưa kết nối."

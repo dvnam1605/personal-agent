@@ -118,6 +118,60 @@ def build_reranker(
     return ViRankerReranker.from_settings(resolved.reranker)
 
 
+def build_decision_reranker(settings_obj: Settings | None = None) -> Reranker:
+    """The decision-judge reranker over the served judge (``DECISION_JUDGE__*`` settings)."""
+    from app.services.retrieval.search.decision.local import LocalDecisionJudge
+    from app.services.retrieval.search.decision.rerank import DecisionReranker
+
+    cfg = (settings_obj or global_settings).decision_judge
+    judge = LocalDecisionJudge(
+        cfg.base_url,
+        cfg.model,
+        api_key=cfg.api_key,
+        temperature=cfg.temperature,
+        max_concurrency=cfg.max_concurrency,
+        timeout_seconds=cfg.timeout_seconds,
+    )
+    return DecisionReranker(
+        judge,
+        group_size=cfg.group_size,
+        depth=cfg.rerank_depth,
+        deadline_seconds=cfg.deadline_seconds or 2 * cfg.timeout_seconds,
+        breaker_failures=cfg.breaker_failures,
+        breaker_cooldown_seconds=cfg.breaker_cooldown_seconds,
+        min_score=cfg.min_score,
+    )
+
+
+KNOWLEDGE_MAX_CANDIDATES = 16
+
+
+def build_knowledge_pipeline(
+    settings_obj: Settings | None = None, *, max_candidates: int = KNOWLEDGE_MAX_CANDIDATES
+) -> RetrievalPipeline:
+    """The pipeline every knowledge answer uses: chat route and agentic retrieval tool alike.
+
+    Dense first stage, no per-document cap; ``DECISION_JUDGE__ENABLED`` adds the judge
+    rerank. Measured on the 201-query evaluation set (169 answerable): dense beat hybrid
+    RRF (Hit@1 0.734 vs 0.657) and dropping the cap of 4 chunks per document raised
+    R@10 from 0.828 to 0.921, because answers sit in several neighbouring chunks of one
+    long document. Compare requests still get their balanced cap from
+    ``apply_diversity``. Partial coverage is not retried: the same ``max_candidates``
+    best chunks would be kept from a deeper pool, so a second round (and a second judge
+    pass) could not bring a missing document in.
+    """
+    judge = (settings_obj or global_settings).decision_judge
+    return build_retrieval_pipeline(
+        settings_obj,
+        use_viranker=False,
+        reranker=build_decision_reranker(settings_obj) if judge.enabled else None,
+        first_stage=judge.first_stage if judge.enabled else "dense",
+        per_document_cap=None,
+        rerank_top_k_max=max_candidates,
+        retry_policy=RetryPolicy(retry_on_partial=False),
+    )
+
+
 def build_retrieval_pipeline(
     settings_obj: Settings | None = None,
     provider: RowProvider | None = None,
@@ -134,6 +188,7 @@ def build_retrieval_pipeline(
     synthesizer: AnswerSynthesizer | None = None,
     generate: GenerateCallback | None = None,
     rrf_k: int = DEFAULT_RRF_K,
+    first_stage: str = "hybrid",
 ) -> RetrievalPipeline:
     """Assemble the full hybrid + cross-encoder pipeline from settings.
 
@@ -142,6 +197,8 @@ def build_retrieval_pipeline(
     sufficiency gate is calibrated to ``RERANKER__THRESHOLD`` (sigmoid-scale
     cross-encoder scores). With ``IdentityReranker`` the zero-threshold RRF
     baseline is kept. Dense, sparse and expansion share one ``RowProvider``.
+    ``first_stage="dense"`` drops the sparse branch: the candidate generator is
+    then dense retrieval alone (the DecisionRAG paper's "dense + reranker" setup).
     """
     resolved = settings_obj or global_settings
     if provider is None and engine is not None:
@@ -152,12 +209,15 @@ def build_retrieval_pipeline(
         hybrid = hybrid_service
     else:
         embedding = embedding_service or get_shared_embedding_service(resolved)
-        hybrid = HybridRetrievalService(
-            dense_service=DenseRetrievalService(
-                embedding_service=embedding, provider=shared_provider
-            ),
-            sparse_service=SparseRetrievalService(provider=shared_provider),
-            k=rrf_k,
+        dense = DenseRetrievalService(embedding_service=embedding, provider=shared_provider)
+        hybrid = (
+            dense
+            if first_stage == "dense"
+            else HybridRetrievalService(
+                dense_service=dense,
+                sparse_service=SparseRetrievalService(provider=shared_provider),
+                k=rrf_k,
+            )
         )
 
     effective_reranker = (

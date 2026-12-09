@@ -26,6 +26,23 @@ ROW_COLUMNS = (
 )
 
 
+def _number_condition(raw: str) -> ColumnElement[bool]:
+    """Match one document number; bare digits match any suffix but not longer digits."""
+    norm = normalize_doc_number(raw) or ""
+    if not norm.isdigit():
+        return DocumentProfile.doc_number_norm == norm
+    # "1119" matches 1119QDTNVN (any separators) but not 11190QD…:
+    # the character right after the digits must not be a digit.
+    next_char = func.substr(DocumentProfile.doc_number_norm, len(norm) + 1, 1)
+    return or_(
+        DocumentProfile.doc_number_norm == norm,
+        and_(
+            DocumentProfile.doc_number_norm.like(f"{norm}%"),
+            next_char.not_in(list("0123456789")),
+        ),
+    )
+
+
 def _like_escape(value: str) -> str:
     return value.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
 
@@ -45,22 +62,8 @@ def _conditions(spec: MetadataFilterSpec, requester_id: str | None) -> list[Colu
     if spec.date_to:
         conds.append(DocumentProfile.doc_date <= spec.date_to)
     if spec.doc_number:
-        norm = normalize_doc_number(spec.doc_number) or ""
-        if norm.isdigit():
-            # "1119" matches 1119QDTNVN (any separators) but not 11190QD…:
-            # the character right after the digits must not be a digit.
-            next_char = func.substr(DocumentProfile.doc_number_norm, len(norm) + 1, 1)
-            conds.append(
-                or_(
-                    DocumentProfile.doc_number_norm == norm,
-                    and_(
-                        DocumentProfile.doc_number_norm.like(f"{norm}%"),
-                        next_char.not_in(list("0123456789")),
-                    ),
-                )
-            )
-        else:
-            conds.append(DocumentProfile.doc_number_norm == norm)
+        numbers = (spec.doc_number, *spec.more_doc_numbers)
+        conds.append(or_(*(_number_condition(number) for number in numbers)))
     if spec.issuer:
         pattern = f"%{_like_escape(unaccent_vietnamese(spec.issuer))}%"
         conds.append(DocumentProfile.issuer_norm.like(pattern, escape="\\"))

@@ -15,21 +15,35 @@ from typing import Any
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.request_metrics import stage
 from app.services.retrieval.answer.numbering import renumber
 
-from .followup import _FOLLOWUP_SCOPE, _RAG_MAX_SCOPED_DOCUMENTS, FollowupMixin
+from .followup import (
+    _FOLLOWUP_REWRITTEN,
+    _FOLLOWUP_SCOPE,
+    _RAG_MAX_SCOPED_DOCUMENTS,
+    FollowupMixin,
+)
 from .models import QueryResult, QueryRouteInfo
 from .parsing import retrieval_requester_id
 
 # Records keep the orchestrator's logger name.
 logger = logging.getLogger("app.services.routing.query.orchestrator")
 
-# With the reranker disabled RRF order is final, so keep only the strongest chunks.
+# Without the judge the first-stage order is final, so keep only the strongest chunks.
 _RAG_TOP_K_DENSE = 50
 _RAG_TOP_K_SPARSE = 60
 _RAG_MAX_CANDIDATES = 16
-_RAG_PER_DOCUMENT_CAP = 4
 _RAG_CONTEXT_TOKEN_BUDGET = 8192
+
+
+def _missing_targets_note(answer: str, targets: list[str]) -> str:
+    """A closing sentence naming the asked targets the answer left out ("" when none)."""
+    missing = [t for t in targets if not _mentions(answer, t)]
+    if not missing:
+        return ""
+    logger.info("relation_answer_missing_targets count=%d", len(missing))
+    return "\n\nNgoài ra, theo các văn bản trên còn có: " + "; ".join(missing) + "."
 
 
 def _mentions(text: str, target: str) -> bool:
@@ -117,21 +131,21 @@ class KnowledgeMixin(FollowupMixin):
             logger.warning("run_evidence_record_failed", extra={"run_id": run_id}, exc_info=True)
 
     def _live_pipeline(self) -> Any:
+        """The shared knowledge pipeline (see ``build_knowledge_pipeline``), built once."""
         if self._pipeline is None:
-            from app.services.retrieval.factory import build_retrieval_pipeline
+            from app.services.retrieval.factory import build_knowledge_pipeline
 
-            self._pipeline = build_retrieval_pipeline(
-                use_viranker=False,
-                per_document_cap=_RAG_PER_DOCUMENT_CAP,
-                rerank_top_k_max=_RAG_MAX_CANDIDATES,
-            )
+            self._pipeline = build_knowledge_pipeline(max_candidates=_RAG_MAX_CANDIDATES)
         return self._pipeline
 
     @staticmethod
     def _live_retrieval_query(query: str, user_id: str) -> Any:
+        """The route's base query; a follow-up already rewritten by an LLM is not rewritten again."""
+        from app.core.config import settings
         from app.domain.models.retrieval import RetrievalQuery
 
         return RetrievalQuery(
+            llm_rewrite=settings.retrieval.llm_query_rewrite and not _FOLLOWUP_REWRITTEN.get(),
             original_query=query,
             search_query=query,
             requester_id=retrieval_requester_id(user_id),
@@ -207,8 +221,8 @@ class KnowledgeMixin(FollowupMixin):
             )
             if plan.intent is KnowledgeIntent.METADATA:
                 result = await service.run(plan.spec, requester)
+                # Shown as rendered: a rewrite only re-emitted the same list, seconds later.
                 answer, citations = render_metadata_answer(plan.spec, result)
-                answer = await self._phrase(query, answer)
                 status = (
                     SufficiencyStatus.SUFFICIENT if result.total else SufficiencyStatus.INSUFFICIENT
                 )
@@ -265,13 +279,45 @@ class KnowledgeMixin(FollowupMixin):
     ) -> Any:
         """Relation facts from SQL + the text of those documents → one LLM answer.
 
+        Omitted targets are appended, and failures fall back to the fact list.
+        """
+        from app.domain.models.retrieval.sufficiency import SufficiencyStatus
+        from app.services.retrieval.answer.synthesis import SynthesisResult
+
+        relation = route.relation
+        scoped, system_prompt, targets = self._relation_request(query, route)
+        try:
+            result = await self._live_pipeline().run_with_synthesis(
+                scoped,
+                internal_only=True,
+                conversation_history=conversation_history,
+                system_prompt=system_prompt,
+            )
+        except Exception:  # noqa: BLE001 - fall back to the fact list
+            logger.exception("relation_content_answer_failed")
+            result = None
+        if result is None or not result.citations:
+            return SynthesisResult(
+                answer=await self._phrase(query, relation.answer),
+                citations=relation.citations,
+                status=SufficiencyStatus.SUFFICIENT,
+            )
+        tail = _missing_targets_note(result.answer, targets)
+        if tail:
+            result = result.model_copy(update={"answer": result.answer.rstrip() + tail})
+        if result.status is not SufficiencyStatus.SUFFICIENT:
+            # The facts themselves are exact; missing detail is not missing answer.
+            result = result.model_copy(update={"status": SufficiencyStatus.SUFFICIENT})
+        return result
+
+    def _relation_request(self, query: str, route: _KnowledgeRoute) -> tuple[Any, str, list[str]]:
+        """The scoped retrieval query, system prompt and asked targets of a relation answer.
+
         Facts go in the system prompt so grounding checks still judge the user's own
-        question; omitted targets are appended, and failures fall back to the fact list.
+        question; retrieval is limited to the documents the facts came from.
         """
         from app.domain.models.retrieval import RetrievalMode
-        from app.domain.models.retrieval.sufficiency import SufficiencyStatus
         from app.services.retrieval.answer.prompts import SYNTHESIS_SYSTEM_PROMPT
-        from app.services.retrieval.answer.synthesis import SynthesisResult
 
         relation = route.relation
         # With signers plus another relation, the signers are what was asked.
@@ -309,37 +355,55 @@ class KnowledgeMixin(FollowupMixin):
             "- Không nêu điều bằng chứng không có, không viết câu kiểu 'chưa có thông tin…'; "
             "không nhắc tới 'dữ kiện' hay 'cơ sở dữ liệu'."
         )
+        return scoped, system_prompt, targets
+
+    async def _stream_relation(
+        self,
+        query: str,
+        route: _KnowledgeRoute,
+        conversation_history: list[dict[str, str]] | None,
+    ) -> AsyncGenerator[dict[str, Any], None]:
+        """Stream a relation answer, then complete or replace it once it is whole.
+
+        Tokens go out as the model writes; omitted targets follow as one more token.
+        With no cited answer (failure, refusal) the citations event carries the phrased
+        fact list as the answer the client keeps instead.
+        """
+        from app.domain.models.retrieval.sufficiency import SufficiencyStatus
+
+        relation = route.relation
+        scoped, system_prompt, targets = self._relation_request(query, route)
+        streamed: list[str] = []
+        final: dict[str, Any] | None = None
         try:
-            result = await self._live_pipeline().run_with_synthesis(
+            async for event in self._live_pipeline().run_with_streaming_synthesis(
                 scoped,
                 internal_only=True,
                 conversation_history=conversation_history,
                 system_prompt=system_prompt,
-            )
+            ):
+                if event.get("type") == "token":
+                    streamed.append(str(event.get("delta", "")))
+                    yield event
+                elif event.get("type") == "citations":
+                    final = event
         except Exception:  # noqa: BLE001 - fall back to the fact list
             logger.exception("relation_content_answer_failed")
-            result = None
-        if result is None or not result.citations:
-            return SynthesisResult(
-                answer=await self._phrase(query, relation.answer),
-                citations=relation.citations,
-                status=SufficiencyStatus.SUFFICIENT,
-            )
-        missing = [t for t in targets if not _mentions(result.answer, t)]
-        if missing:
-            logger.info("relation_answer_missing_targets count=%d", len(missing))
-            result = result.model_copy(
-                update={
-                    "answer": result.answer.rstrip()
-                    + "\n\nNgoài ra, theo các văn bản trên còn có: "
-                    + "; ".join(missing)
-                    + "."
-                }
-            )
-        if result.status is not SufficiencyStatus.SUFFICIENT:
-            # The facts themselves are exact; missing detail is not missing answer.
-            result = result.model_copy(update={"status": SufficiencyStatus.SUFFICIENT})
-        return result
+            final = None
+        if final is None or not final.get("citations"):
+            yield {
+                "type": "citations",
+                "citations": [c.model_dump(mode="json") for c in relation.citations],
+                "status": SufficiencyStatus.SUFFICIENT.value,
+                "answer": await self._phrase(query, relation.answer),
+            }
+            return
+        tail = _missing_targets_note("".join(streamed), targets)
+        if tail:
+            yield {"type": "token", "delta": tail}
+            if final.get("answer"):
+                final = {**final, "answer": str(final["answer"]).rstrip() + tail}
+        yield {**final, "status": SufficiencyStatus.SUFFICIENT.value}
 
     async def _run_retrieval(
         self,
@@ -351,7 +415,8 @@ class KnowledgeMixin(FollowupMixin):
             return await self._retrieve(query, user_id)
         from app.services.retrieval.answer.synthesis import SynthesisResult
 
-        route = await self._route_knowledge(query, user_id)
+        with stage("knowledge_route"):
+            route = await self._route_knowledge(query, user_id)
         if route.relation is not None:
             return await self._answer_relation(query, route, conversation_history)
         if route.answer is not None:
@@ -367,22 +432,74 @@ class KnowledgeMixin(FollowupMixin):
             result = result.model_copy(update={"answer": route.prefix + result.answer})
         return result
 
+    async def answer_knowledge(self, query: str, user_id: str) -> Any:
+        """Answer one document question exactly as the chat knowledge route does.
+
+        For callers outside a chat turn (the agentic retrieval tool): the same SQL
+        routes over relations and profiles decide first, then scoped or corpus RAG.
+        A listing of a few documents is followed by what those documents say, since
+        an agent naming a document ("Quyết định 80/QĐ-TNVN") wants its content and
+        cannot ask a follow-up the way a person reading the list would.
+        """
+        result = await self._run_retrieval(query, user_id)
+        scoped = self._listing_scope(query, user_id, list(result.citations))
+        if scoped is None:
+            return result
+        try:
+            detail = await self._live_pipeline().run_with_synthesis(scoped, internal_only=True)
+        except Exception:  # noqa: BLE001 - the listing alone is still a correct answer
+            logger.exception("knowledge_listing_detail_failed")
+            return result
+        if not detail.citations:
+            return result
+        return detail.model_copy(update={"answer": f"{result.answer}\n\n{detail.answer}"})
+
+    async def plan_knowledge_search(self, query: str, user_id: str) -> Any:
+        """The retrieval query the knowledge route would run for ``query``.
+
+        Scoped to the documents SQL resolved from a number, date or person in the
+        question when there are any; the corpus-wide query otherwise.
+        """
+        with stage("knowledge_route"):
+            route = await self._route_knowledge(query, user_id)
+        cited = route.relation.citations if route.relation is not None else route.citations
+        scoped = self._listing_scope(query, user_id, list(cited))
+        return scoped or route.rag_query or self._live_retrieval_query(query, user_id)
+
+    def _listing_scope(self, query: str, user_id: str, citations: list[Any]) -> Any | None:
+        """A search inside the few documents a SQL answer listed; None when it listed none.
+
+        Chunk citations mean the content was already read, and a long list is too
+        much to read at once (the same cap the chat route applies).
+        """
+        from app.domain.models.retrieval import RetrievalMode
+
+        listed = list(dict.fromkeys(c.document_id for c in citations))
+        if (
+            not listed
+            or len(listed) > _RAG_MAX_SCOPED_DOCUMENTS
+            or any(c.citation_type != "document" for c in citations)
+        ):
+            return None
+        return self._live_retrieval_query(query, user_id).model_copy(
+            update={
+                "mode": RetrievalMode.DOCUMENT_SEARCH,
+                "document_ids": listed,
+                "require_source_diversity": len(listed) > 1,
+            }
+        )
+
     async def _run_retrieval_stream(
         self,
         query: str,
         user_id: str,
         conversation_history: list[dict[str, str]] | None = None,
     ) -> AsyncGenerator[dict[str, Any], None]:
-        route = await self._route_knowledge(query, user_id)
+        with stage("knowledge_route"):
+            route = await self._route_knowledge(query, user_id)
         if route.relation is not None:
-            # Not streamed: the answer is checked for missing facts before it is shown.
-            result = await self._answer_relation(query, route, conversation_history)
-            yield {"type": "token", "delta": result.answer}
-            yield {
-                "type": "citations",
-                "citations": [c.model_dump(mode="json") for c in result.citations],
-                "status": result.status.value,
-            }
+            async for event in self._stream_relation(query, route, conversation_history):
+                yield event
             return
         if route.answer is not None:
             yield {"type": "token", "delta": route.answer}

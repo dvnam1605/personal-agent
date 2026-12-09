@@ -81,6 +81,8 @@ Thực thi đồng thời luồng tìm kiếm ngữ nghĩa và luồng tìm ki�
 
 ### 2.3. Bước 3: Fusion, Diversity Cap & Cross-Encoder Reranking
 
+> **Route knowledge (chat) hiện tại:** chỉ dùng **dense** (top 50), **không** giới hạn chunk/tài liệu, giữ 16 chunk; khi bật `DECISION_JUDGE__ENABLED` thì judge xếp lại các candidate này. Trên bộ eval 201 câu, dense không cap đạt Hit@1 0.734 / R@10 0.921, so với hybrid + cap 4 là 0.657 / 0.798. Hybrid RRF và cap vẫn dùng ở các route khác (ví dụ tìm kiếm tài liệu, cap 6).
+
 1. **Reciprocal Rank Fusion (RRF)**:
    Kết hợp kết quả từ Dense và Sparse Leg theo công thức thứ hạng:
    $$\text{fusion\_score}(c) = \sum_{s \in \{\text{dense}, \text{sparse}\}} \frac{1}{k + \text{rank}_s(c)}, \quad k = 60$$

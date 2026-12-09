@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import logging
 
+from app.core.request_metrics import stage
 from app.domain.models.retrieval import RetrievalMode, RetrievalQuery, RetrievedChunk
 from app.services.ingestion.embedding import LocalEmbeddingService
 from app.services.retrieval.provider import RowProvider, SqlAlchemyRowProvider
@@ -39,7 +40,7 @@ SELECT c.id AS chunk_id,
        c.document_id AS document_id,
        c.content_raw AS content_raw,
 {ANCHOR_SELECT_COLUMNS},
-       (c.embedding <=> '{{vector}}'::vector) AS score
+       1 - (c.embedding <=> '{{vector}}'::vector) AS score
 {{filters}}
 ORDER BY c.embedding <=> '{{vector}}'::vector
 LIMIT {{limit}}
@@ -58,11 +59,20 @@ class DenseRetrievalService:
         self._provider: RowProvider = provider or SqlAlchemyRowProvider()
 
     async def retrieve(self, query: RetrievalQuery) -> list[RetrievedChunk]:
-        """Nearest CHILD chunks to the reformulated query, ranked by cosine distance."""
+        """Nearest CHILD chunks to the reformulated query, best first.
+
+        ``score`` is cosine similarity (higher is better), like every other retrieval
+        score: later stages order and drop evidence by it, so a distance here would
+        put the nearest chunks last and lose them first when the context is full.
+        """
         catalog = get_entity_catalog(query.requester_id)
         await catalog.ensure_loaded()
-        cleaned_query, _ = await areformulate_query(query.search_query, catalog=catalog)
-        vector = await self._embedding.embed_query(cleaned_query)
+        with stage("query_rewrite"):
+            cleaned_query, _ = await areformulate_query(
+                query.search_query, catalog=catalog, use_llm_fallback=query.llm_rewrite
+            )
+        with stage("embedding"):
+            vector = await self._embedding.embed_query(cleaned_query)
         filters = CANDIDATE_FILTERS_TEMPLATE.format(
             level=SEARCHABLE_LEVEL,
             owner_scope=owner_scope_sql(query.requester_id),
@@ -75,7 +85,8 @@ class DenseRetrievalService:
             filters=filters,
             limit=query.top_k_dense,
         )
-        rows = await self._fetch(sql, query)
+        with stage("dense_sql"):
+            rows = await self._fetch(sql, query)
         results = [
             RetrievedChunk(
                 chunk_id=str(row["chunk_id"]),

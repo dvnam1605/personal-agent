@@ -1,0 +1,408 @@
+[
+  {
+    "id": "tec-001",
+    "query": "Giới hạn số request mỗi phút của API thanh toán PayNova v2 là bao nhiêu?",
+    "documents": [
+      {"title": "PayNova Payment API v1 – Tài liệu tham chiếu", "summary": "Mô tả các endpoint, mã lỗi và giới hạn của API thanh toán PayNova phiên bản 1 (đã ngừng phát triển)."},
+      {"title": "PayNova Payment API v2 – Tài liệu tham chiếu", "summary": "Tài liệu đầy đủ cho API v2: xác thực, endpoint giao dịch, phân trang, timeout và rate limit."},
+      {"title": "Hướng dẫn tích hợp PayNova SDK cho Android", "summary": "Cách cài đặt SDK, khởi tạo client và xử lý lỗi mạng trong ứng dụng Android."},
+      {"title": "FAQ dành cho đối tác PayNova", "summary": "Các câu hỏi thường gặp của merchant về hạn mức giao dịch, đối soát và hỗ trợ kỹ thuật."},
+      {"title": "Chính sách bảo mật dữ liệu thẻ PayNova", "summary": "Quy định lưu trữ, mã hóa dữ liệu thẻ và tuân thủ PCI DSS."}
+    ],
+    "relevant_documents": [1],
+    "passages": [
+      {"doc": 0, "text": "Ở phiên bản v1, mỗi merchant key được phép gửi tối đa 60 request mỗi phút tới toàn bộ endpoint. Khi vượt giới hạn, hệ thống trả về HTTP 503 kèm thông báo “rate exceeded” và merchant cần chờ hết cửa sổ một phút trước khi thử lại."},
+      {"doc": 1, "text": "Mặc định client nên đặt timeout 30 giây cho các lệnh tạo giao dịch trên API v2. Nếu không nhận được phản hồi, hãy gọi endpoint truy vấn trạng thái bằng idempotency key thay vì gửi lại lệnh tạo giao dịch, để tránh trừ tiền hai lần."},
+      {"doc": 1, "text": "Rate limit của API v2 được tính theo từng merchant key: tối đa 300 request mỗi phút cho tất cả endpoint cộng lại, riêng endpoint hoàn tiền giới hạn 30 request mỗi phút. Request vượt ngưỡng nhận HTTP 429 và header Retry-After cho biết số giây cần chờ."},
+      {"doc": 3, "text": "Hỏi: Làm sao để tăng hạn mức giao dịch trong ngày? Đáp: Hạn mức mặc định là 500 triệu đồng mỗi ngày cho mỗi merchant. Để nâng hạn mức, merchant gửi yêu cầu kèm báo cáo doanh thu ba tháng gần nhất qua cổng đối tác, thời gian xét duyệt khoảng năm ngày làm việc."},
+      {"doc": 2, "text": "SDK Android tự động thử lại khi nhận mã 429 theo cơ chế exponential backoff, bắt đầu từ 1 giây và tối đa 3 lần. Bạn có thể tắt hành vi này bằng cách đặt retryOnRateLimit = false trong PayNovaConfig nếu muốn tự xử lý."},
+      {"doc": 1, "text": "Các endpoint trả về danh sách trong API v2 hỗ trợ phân trang theo cursor. Tham số limit mặc định là 20 và tối đa 100 bản ghi mỗi trang; giá trị lớn hơn sẽ bị hệ thống tự động cắt về 100 mà không báo lỗi."}
+    ],
+    "relevant_passages": [2]
+  },
+  {
+    "id": "tec-002",
+    "query": "loi E-417 may in nhiet TP-80 khong nhan giay",
+    "documents": [
+      {"title": "Hướng dẫn sử dụng máy in nhiệt ThermoPrint TP-80", "summary": "Hướng dẫn lắp đặt, nạp giấy và cài driver cho máy in hóa đơn TP-80 khổ 80 mm."},
+      {"title": "Hướng dẫn sử dụng máy in nhiệt ThermoPrint TP-58", "summary": "Hướng dẫn vận hành dòng máy in khổ 58 mm TP-58, bao gồm bảng mã lỗi riêng của dòng này."},
+      {"title": "Bảng mã lỗi ThermoPrint TP-80", "summary": "Danh sách mã lỗi hiển thị trên đèn báo và màn hình của TP-80 cùng cách khắc phục."},
+      {"title": "Sổ tay bảo trì máy in nhiệt ThermoPrint", "summary": "Lịch vệ sinh đầu in, thay con lăn và kiểm tra định kỳ cho các dòng máy in nhiệt."}
+    ],
+    "relevant_documents": [2],
+    "passages": [
+      {"doc": 1, "text": "Trên TP-58, mã lỗi E-417 cho biết đầu in đã quá nhiệt do in liên tục trong thời gian dài. Máy sẽ tự tạm dừng khoảng hai phút để hạ nhiệt rồi tiếp tục lệnh in; người dùng không cần thao tác gì thêm."},
+      {"doc": 2, "text": "E-415: Nắp máy chưa đóng chặt. Kiểm tra lẫy khóa hai bên nắp, ấn mạnh cho đến khi nghe tiếng tách. Nếu lỗi vẫn còn, công tắc nắp có thể đã hỏng và cần mang đến trung tâm bảo hành."},
+      {"doc": 0, "text": "Để nạp giấy cho TP-80, mở nắp bằng nút gạt phía trước, đặt cuộn giấy với mặt nhiệt hướng lên trên, kéo đầu giấy ra khoảng 5 cm rồi đóng nắp. Máy sẽ tự cắt phần giấy thừa sau khi đóng nắp."},
+      {"doc": 2, "text": "E-417 (TP-80): Cảm biến giấy không phát hiện được giấy dù cuộn giấy đã được lắp. Nguyên nhân thường gặp là cuộn giấy có đường kính lõi lớn hơn 12 mm hoặc cảm biến bị bám bụi. Hãy dùng đúng loại giấy, lau cảm biến bằng tăm bông khô rồi khởi động lại máy."},
+      {"doc": 3, "text": "Đầu in nhiệt nên được vệ sinh sau mỗi khoảng 50 km giấy in hoặc ít nhất mỗi tháng một lần. Dùng bút vệ sinh chuyên dụng hoặc bông tẩm cồn isopropyl, lau nhẹ theo một chiều và để khô hoàn toàn trước khi đóng nắp."},
+      {"doc": 2, "text": "E-420: Hết giấy. Đèn PAPER chuyển sang màu đỏ và máy phát ba tiếng bíp ngắn. Lắp cuộn giấy mới theo hướng dẫn nạp giấy, sau đó nhấn nút FEED một lần để xóa trạng thái lỗi."}
+    ],
+    "relevant_passages": [3]
+  },
+  {
+    "id": "tec-003",
+    "query": "Quy chuẩn yêu cầu ổ cắm trong nhà ở phải cách bồn rửa tối thiểu bao xa, và có bắt buộc RCD không?",
+    "documents": [
+      {"title": "QCKT-ĐN 12:2024 – Hệ thống điện trong nhà ở", "summary": "Quy chuẩn kỹ thuật về thiết kế, lắp đặt hệ thống điện hạ áp cho nhà ở và căn hộ."},
+      {"title": "QCKT-ĐN 15:2023 – Hệ thống điện công trình công nghiệp", "summary": "Quy chuẩn về lắp đặt điện trong nhà xưởng, kho bãi và công trình công nghiệp."},
+      {"title": "Sổ tay thi công điện dân dụng Hải Phong", "summary": "Kinh nghiệm thi công và khuyến nghị thực tế của nhà thầu Hải Phong cho công trình nhà ở."},
+      {"title": "Giáo trình An toàn điện", "summary": "Giáo trình đại cương về nguyên lý bảo vệ chống điện giật và các thiết bị bảo vệ."}
+    ],
+    "relevant_documents": [0],
+    "passages": [
+      {"doc": 1, "text": "Trong công trình công nghiệp, ổ cắm lắp gần khu vực rửa, bồn nước hoặc vòi phun phải cách mép nguồn nước tối thiểu 1,0 m và có cấp bảo vệ không thấp hơn IP44. Trường hợp không đảm bảo khoảng cách phải dùng ổ cắm có nắp che IP55."},
+      {"doc": 0, "text": "Điều 4.3.2. Trong nhà ở, ổ cắm đặt tại bếp, phòng giặt và các khu vực ẩm ướt phải cách mép bồn rửa hoặc chậu rửa theo phương ngang tối thiểu 0,6 m. Không được lắp ổ cắm phía trên bồn rửa trong phạm vi này."},
+      {"doc": 0, "text": "Điều 4.3.1. Chiều cao lắp đặt ổ cắm thông thường trong phòng ở là từ 0,3 m đến 1,5 m tính từ mặt sàn hoàn thiện. Ổ cắm trong bếp phía trên mặt bàn bếp nên đặt cao hơn mặt bàn ít nhất 0,15 m."},
+      {"doc": 2, "text": "Kinh nghiệm thi công của chúng tôi là bố trí ổ cắm cách bồn rửa khoảng 0,8 m để tránh nước bắn và thuận tiện cho thẩm mỹ tủ bếp. Chủ nhà thường yêu cầu thêm ổ cắm âm mặt bàn, cần chọn loại có nắp bật kín."},
+      {"doc": 0, "text": "Điều 5.2.4. Mọi mạch cấp điện cho ổ cắm ở khu vực ẩm ướt, bao gồm bếp, phòng tắm và phòng giặt, bắt buộc được bảo vệ bằng thiết bị chống dòng rò (RCD hoặc RCBO) có dòng tác động định mức không lớn hơn 30 mA."},
+      {"doc": 3, "text": "RCD hoạt động dựa trên nguyên lý so sánh dòng điện đi và về trong mạch. Khi chênh lệch vượt ngưỡng, ví dụ do dòng rò qua cơ thể người xuống đất, cuộn dây cảm ứng sẽ kích hoạt cơ cấu ngắt trong vòng vài chục mili giây."}
+    ],
+    "relevant_passages": [1, 4]
+  },
+  {
+    "id": "tec-004",
+    "query": "cách config SSO với Azure AD cho Lotus Cloud HRM",
+    "documents": [
+      {"title": "Lotus Cloud HRM – Hướng dẫn quản trị", "summary": "Hướng dẫn cho quản trị viên: người dùng, phân quyền, bảo mật đăng nhập và tích hợp danh tính."},
+      {"title": "Lotus Cloud HRM – Ghi chú phát hành 5.2", "summary": "Danh sách tính năng mới và lỗi đã sửa trong bản phát hành 5.2."},
+      {"title": "Lotus HRM On-Premise – Hướng dẫn cài đặt", "summary": "Cài đặt và cấu hình phiên bản Lotus HRM chạy trên máy chủ nội bộ, bao gồm kết nối LDAP."},
+      {"title": "FAQ Lotus Cloud HRM", "summary": "Giải đáp nhanh về gói dịch vụ, chi phí và các tính năng bảo mật."},
+      {"title": "Tích hợp Lotus Cloud với Google Workspace", "summary": "Hướng dẫn đồng bộ người dùng và đăng nhập bằng tài khoản Google Workspace."}
+    ],
+    "relevant_documents": [0],
+    "passages": [
+      {"doc": 2, "text": "Với bản On-Premise, xác thực tập trung được thực hiện qua LDAP. Mở file config/auth.yaml, khai báo ldap_url, bind_dn và base_dn của Active Directory nội bộ, sau đó khởi động lại dịch vụ lotus-auth để áp dụng cấu hình."},
+      {"doc": 4, "text": "Để bật đăng nhập một lần bằng Google Workspace, quản trị viên vào Admin Console của Google, tạo ứng dụng SAML tùy chỉnh, sao chép SSO URL và chứng chỉ, rồi dán vào mục Nhà cung cấp danh tính > Google trong Lotus Cloud."},
+      {"doc": 1, "text": "Bản 5.2 bổ sung hỗ trợ SAML cho Okta, cho phép tự động tạo tài khoản khi người dùng đăng nhập lần đầu (JIT provisioning). Ngoài ra, lỗi hiển thị sai múi giờ trên bảng chấm công đã được khắc phục."},
+      {"doc": 3, "text": "Hỏi: SSO có mất phí không? Đáp: Tính năng đăng nhập một lần chỉ có trong gói Enterprise. Khách hàng gói Business muốn sử dụng SSO cần nâng cấp gói hoặc mua thêm add-on Bảo mật nâng cao."},
+      {"doc": 0, "text": "Cấu hình SSO với Azure AD (Microsoft Entra ID): vào Cài đặt > Bảo mật > Đăng nhập một lần, chọn giao thức SAML 2.0 và nhà cung cấp Azure AD. Sao chép Entity ID và Reply URL sang Enterprise Application trên Azure, sau đó tải file Federation Metadata XML từ Azure lên Lotus Cloud và bấm Kiểm tra kết nối."},
+      {"doc": 0, "text": "Chính sách mật khẩu mặc định yêu cầu tối thiểu 10 ký tự, có chữ hoa, chữ số và ký tự đặc biệt. Quản trị viên có thể đặt thời hạn đổi mật khẩu từ 30 đến 180 ngày trong mục Cài đặt > Bảo mật."}
+    ],
+    "relevant_passages": [4]
+  },
+  {
+    "id": "tec-005",
+    "query": "ConnectionError: KVX_TIMEOUT_EXCEEDED khi gọi kvstore client, nguyên nhân là gì?",
+    "documents": [
+      {"title": "KVStore Python Client SDK", "summary": "Tài liệu sử dụng thư viện Python để kết nối và thao tác với cụm KVStore."},
+      {"title": "Sổ tay vận hành KVStore Server", "summary": "Hướng dẫn vận hành cụm KVStore: cấu hình node, compaction, sao lưu và giám sát."},
+      {"title": "KVStore – Hướng dẫn xử lý sự cố", "summary": "Tra cứu mã lỗi phía client và server, nguyên nhân phổ biến và cách khắc phục."},
+      {"title": "KVStore Go Client", "summary": "Tài liệu thư viện Go cho KVStore, bao gồm ánh xạ lỗi và cơ chế retry."}
+    ],
+    "relevant_documents": [2],
+    "passages": [
+      {"doc": 2, "text": "KVX_TIMEOUT_EXCEEDED: client không nhận được phản hồi trong thời gian request_timeout. Nguyên nhân thường gặp là node đích đang chạy compaction nặng làm tăng độ trễ, mạng giữa client và cụm bị nghẽn, hoặc truy vấn quét dải khóa quá rộng. Kiểm tra metric p99 latency của node, thu hẹp truy vấn hoặc tăng request_timeout."},
+      {"doc": 0, "text": "Tham số request_timeout trong KVClient mặc định là 5 giây và có thể đặt riêng cho từng lệnh. Ví dụ: client.get(key, timeout=10). Tham số connect_timeout mặc định là 2 giây và chỉ áp dụng khi mở kết nối mới."},
+      {"doc": 3, "text": "Trong Go client, mọi lỗi hết thời gian chờ đều được ánh xạ thành ErrDeadline và có thể kiểm tra bằng errors.Is. Client sẽ tự retry tối đa hai lần cho các thao tác đọc, nhưng không retry thao tác ghi để tránh ghi trùng."},
+      {"doc": 1, "text": "Compaction được lên lịch mặc định lúc 02:00 hằng ngày trên từng node theo vòng. Có thể điều chỉnh compaction_window trong server.toml; trong lúc compaction, node vẫn phục vụ request nhưng độ trễ ghi có thể tăng gấp ba."},
+      {"doc": 2, "text": "KVX_AUTH_FAILED: token truy cập hết hạn hoặc không có quyền trên namespace được yêu cầu. Tạo lại token bằng lệnh kvctl token create và kiểm tra rằng role của tài khoản dịch vụ có quyền đọc hoặc ghi tương ứng."}
+    ],
+    "relevant_passages": [0]
+  },
+  {
+    "id": "tec-006",
+    "query": "Pin máy đo đường huyết GlucoSense G3 dùng được bao lâu sau mỗi lần sạc đầy?",
+    "documents": [
+      {"title": "Hướng dẫn sử dụng GlucoSense G3", "summary": "Hướng dẫn đo đường huyết, sạc pin, cài đặt và bảo quản máy GlucoSense G3."},
+      {"title": "Hướng dẫn sử dụng GlucoSense G2", "summary": "Hướng dẫn vận hành dòng máy GlucoSense G2 thế hệ trước."},
+      {"title": "FAQ GlucoSense", "summary": "Câu hỏi thường gặp về đèn báo, lỗi đo và bảo hành của các dòng máy GlucoSense."},
+      {"title": "Thông số kỹ thuật que thử GlucoStrip", "summary": "Thông số, hạn dùng và điều kiện bảo quản que thử dùng chung cho máy G2 và G3."},
+      {"title": "Hướng dẫn ứng dụng GlucoSense Connect", "summary": "Kết nối máy đo với điện thoại qua Bluetooth và xem lịch sử kết quả."}
+    ],
+    "relevant_documents": [],
+    "passages": [
+      {"doc": 1, "text": "GlucoSense G2 sử dụng pin sạc tích hợp, sau mỗi lần sạc đầy máy có thể hoạt động khoảng 30 ngày với tần suất ba lần đo mỗi ngày. Khi pin dưới 10%, biểu tượng pin trên màn hình sẽ nhấp nháy."},
+      {"doc": 0, "text": "Để sạc GlucoSense G3, cắm cáp USB-C vào cổng phía dưới máy và dùng củ sạc 5V/1A. Thời gian sạc đầy khoảng 2 giờ; đèn báo chuyển từ màu cam sang xanh lá khi pin đã đầy. Không thực hiện phép đo khi máy đang sạc."},
+      {"doc": 0, "text": "Thông số chung của G3: màn hình LCD có đèn nền, bộ nhớ 1.000 kết quả, pin Li-ion dung lượng 500 mAh, kết nối Bluetooth Low Energy, kích thước 85 x 50 x 15 mm, khối lượng 48 g kèm pin."},
+      {"doc": 2, "text": "Hỏi: Đèn báo trên máy nhấp nháy đỏ nghĩa là gì? Đáp: Đây là cảnh báo pin sắp hết. Bạn vẫn có thể thực hiện thêm vài phép đo nhưng nên sạc máy sớm để tránh mất dữ liệu cài đặt ngày giờ."},
+      {"doc": 4, "text": "Trên màn hình chính của ứng dụng GlucoSense Connect, mức pin còn lại của máy đo được hiển thị dưới dạng phần trăm sau mỗi lần đồng bộ. Ứng dụng sẽ gửi thông báo nhắc sạc khi mức pin xuống dưới 15%."},
+      {"doc": 3, "text": "Que thử GlucoStrip cần bảo quản ở nhiệt độ từ 4°C đến 30°C, tránh ánh nắng trực tiếp. Sau khi mở hộp, que thử dùng được trong 90 ngày; luôn đóng chặt nắp hộp ngay sau khi lấy que."}
+    ],
+    "relevant_passages": []
+  },
+  {
+    "id": "tec-007",
+    "query": "Độ phức tạp trung bình của thao tác chèn vào bảng băm dùng open addressing là bao nhiêu?",
+    "documents": [
+      {"title": "Giáo trình Cấu trúc dữ liệu – Chương 6: Bảng băm", "summary": "Trình bày hàm băm, hệ số tải, các phương pháp xử lý va chạm và phân tích độ phức tạp."},
+      {"title": "Bài giảng tuần 7 – Cây AVL", "summary": "Bài giảng về cây tìm kiếm nhị phân cân bằng AVL, phép xoay và độ phức tạp các thao tác."},
+      {"title": "Slide ôn thi giữa kỳ Cấu trúc dữ liệu", "summary": "Tóm tắt nội dung ôn tập các chương từ mảng động đến bảng băm."},
+      {"title": "Giáo trình Thuật toán nâng cao", "summary": "Các chủ đề phân tích khấu hao, cấu trúc dữ liệu ngẫu nhiên và băm hoàn hảo."}
+    ],
+    "relevant_documents": [0],
+    "passages": [
+      {"doc": 0, "text": "Với phương pháp nối kết (chaining), thao tác chèn luôn tốn O(1) trong trường hợp xấu nhất vì phần tử mới chỉ được thêm vào đầu danh sách liên kết tại ô tương ứng. Tuy nhiên tìm kiếm có thể tốn O(1 + α) trung bình."},
+      {"doc": 0, "text": "Trong địa chỉ mở (open addressing), trường hợp xấu nhất của thao tác chèn là O(n), xảy ra khi gần như mọi ô đều đã bị chiếm và dãy dò phải duyệt qua phần lớn bảng trước khi tìm được ô trống."},
+      {"doc": 0, "text": "Với giả thiết băm đều, số lần dò kỳ vọng khi chèn vào bảng địa chỉ mở có hệ số tải α < 1 không vượt quá 1/(1 − α). Do đó nếu giữ α bị chặn bởi một hằng số, chẳng hạn α ≤ 0,5, thao tác chèn có độ phức tạp trung bình O(1)."},
+      {"doc": 2, "text": "Ôn tập bảng băm: nắm định nghĩa hàm băm, hệ số tải α = n/m, phân biệt chaining với open addressing và ba kiểu dò: dò tuyến tính, dò bậc hai, băm kép. Chú ý hiện tượng phân cụm sơ cấp của dò tuyến tính."},
+      {"doc": 1, "text": "Thao tác chèn vào cây AVL gồm hai bước: chèn như cây nhị phân tìm kiếm rồi cân bằng lại bằng tối đa hai phép xoay. Vì chiều cao cây luôn là O(log n), độ phức tạp chèn trong mọi trường hợp là O(log n)."},
+      {"doc": 3, "text": "Băm hoàn hảo hai tầng cho phép tra cứu trong thời gian O(1) trường hợp xấu nhất với tập khóa tĩnh. Chi phí xây dựng kỳ vọng là O(n), nhưng cấu trúc này không hỗ trợ chèn động một cách hiệu quả."}
+    ],
+    "relevant_passages": [2]
+  },
+  {
+    "id": "tec-008",
+    "query": "máy lọc nước AquaPure RO-9 được bảo hành bao lâu?",
+    "documents": [
+      {"title": "Hướng dẫn sử dụng máy lọc nước AquaPure RO-9", "summary": "Lắp đặt, vận hành và vệ sinh máy lọc nước RO-9."},
+      {"title": "Hướng dẫn sử dụng máy lọc nước AquaPure RO-7", "summary": "Hướng dẫn cho dòng RO-7, bao gồm điều kiện bảo hành của dòng này."},
+      {"title": "Chính sách bảo hành AquaPure 2025", "summary": "Thời hạn và điều kiện bảo hành áp dụng cho từng dòng sản phẩm AquaPure từ năm 2025."},
+      {"title": "FAQ AquaPure", "summary": "Giải đáp về đăng ký bảo hành, lõi lọc và chất lượng nước."},
+      {"title": "Lịch thay lõi lọc AquaPure", "summary": "Chu kỳ thay từng cấp lõi lọc theo chất lượng nước đầu vào."}
+    ],
+    "relevant_documents": [2],
+    "passages": [
+      {"doc": 1, "text": "Máy lọc nước AquaPure RO-7 được bảo hành 24 tháng kể từ ngày lắp đặt đối với thân máy, bơm và bộ nguồn. Bảo hành không áp dụng cho các hư hỏng do nguồn nước đầu vào có độ cứng vượt khuyến cáo."},
+      {"doc": 4, "text": "Lõi số 1 (PP 5 micron) nên thay sau 3 đến 6 tháng, lõi số 2 và 3 sau 6 đến 9 tháng, màng RO sau 24 đến 36 tháng tùy chất lượng nước. Thay lõi đúng hạn giúp kéo dài tuổi thọ máy và giữ hiệu quả lọc."},
+      {"doc": 3, "text": "Hỏi: Đăng ký bảo hành điện tử như thế nào? Đáp: Soạn tin AQ [mã serial] gửi 8086 hoặc quét mã QR trên thân máy. Thông tin bảo hành sẽ được kích hoạt trong vòng 24 giờ và tra cứu được trên website."},
+      {"doc": 0, "text": "RO-9 có công suất lọc 12 lít mỗi giờ, sử dụng hệ thống 9 cấp lọc với màng RO 75 GPD. Máy cần áp lực nước đầu vào từ 0,1 đến 0,4 MPa; nếu áp lực thấp hơn, máy sẽ tự kích hoạt bơm tăng áp."},
+      {"doc": 0, "text": "Khi máy gặp sự cố, vui lòng liên hệ tổng đài 1900 6868 hoặc trung tâm bảo hành gần nhất được liệt kê ở cuối tài liệu. Không tự ý tháo vỏ máy vì có thể làm mất hiệu lực bảo hành."},
+      {"doc": 2, "text": "Dòng RO-9 và RO-9 Plus được bảo hành 36 tháng đối với thân máy, bơm và bo mạch điều khiển, tính từ ngày kích hoạt bảo hành điện tử. Lõi lọc là vật tư tiêu hao nên không thuộc phạm vi bảo hành, trừ lỗi sản xuất phát hiện trong 7 ngày đầu."}
+    ],
+    "relevant_passages": [5]
+  },
+  {
+    "id": "tec-009",
+    "query": "endpoint tạo đơn hàng của Order Service nội bộ cần những header bắt buộc nào?",
+    "documents": [
+      {"title": "Order Service API v3", "summary": "Tài liệu API hiện hành của Order Service: tạo, cập nhật, hủy đơn hàng."},
+      {"title": "Inventory Service API", "summary": "API giữ chỗ, xuất và nhập tồn kho của Inventory Service."},
+      {"title": "Hướng dẫn xác thực qua Auth Gateway", "summary": "Quy định xác thực và header chung cho mọi service nội bộ đứng sau Auth Gateway."},
+      {"title": "Order Service API v2 (deprecated)", "summary": "Tài liệu API cũ của Order Service, sẽ ngừng hỗ trợ cuối năm."},
+      {"title": "Quy ước lập trình backend", "summary": "Quy ước đặt tên, logging và thiết kế API cho các đội backend."}
+    ],
+    "relevant_documents": [0, 2],
+    "passages": [
+      {"doc": 3, "text": "POST /v2/orders yêu cầu header X-Api-Key chứa khóa tĩnh được cấp cho từng hệ thống gọi. Phiên bản này không hỗ trợ token người dùng và sẽ ngừng hoạt động vào ngày 31/12; các client cần chuyển sang v3."},
+      {"doc": 0, "text": "POST /v3/orders tạo đơn hàng mới. Header bắt buộc: Authorization: Bearer <access_token> và X-Request-Id (UUID duy nhất cho mỗi lần gọi, dùng làm idempotency key). Thiếu một trong hai header, service trả về 401 hoặc 422 tương ứng."},
+      {"doc": 0, "text": "Body của POST /v3/orders gồm customer_id, danh sách items (sku, quantity, unit_price), shipping_address và payment_method. Trường note là tùy chọn, tối đa 500 ký tự. Tổng giá trị đơn được service tự tính lại từ items."},
+      {"doc": 1, "text": "POST /inventory/reservations giữ chỗ hàng cho một đơn. Ngoài Authorization, endpoint này yêu cầu header X-Warehouse-Id để xác định kho xuất hàng; nếu bỏ trống, hệ thống trả về 400 Missing warehouse."},
+      {"doc": 2, "text": "Tất cả service đứng sau Auth Gateway, gồm Order, Inventory và Billing, đều bắt buộc header X-Tenant-Id để xác định công ty con. Gateway từ chối request thiếu header này với mã 400 trước khi chuyển tới service đích."},
+      {"doc": 4, "text": "Header tùy chỉnh phải đặt tên theo dạng X-Ten-Header viết hoa chữ cái đầu mỗi từ. Không đưa dữ liệu cá nhân vào header vì header được ghi vào access log ở nhiều tầng hạ tầng khác nhau."}
+    ],
+    "relevant_passages": [1, 4]
+  },
+  {
+    "id": "tec-010",
+    "query": "nhiệt độ vận hành tối đa inverter SolaMax 5kW",
+    "documents": [
+      {"title": "Datasheet inverter SolaMax 5kW", "summary": "Thông số điện, môi trường và cơ khí của bộ hòa lưới SolaMax 5kW."},
+      {"title": "Datasheet inverter SolaMax 8kW", "summary": "Thông số kỹ thuật của bộ hòa lưới SolaMax 8kW ba pha."},
+      {"title": "Hướng dẫn lắp đặt inverter SolaMax", "summary": "Yêu cầu vị trí lắp, đấu nối DC/AC và chạy thử cho các dòng SolaMax."},
+      {"title": "Sổ tay bảo trì hệ thống điện mặt trời", "summary": "Quy trình kiểm tra định kỳ tấm pin, inverter và tủ điện."}
+    ],
+    "relevant_documents": [0],
+    "passages": [
+      {"doc": 1, "text": "SolaMax 8kW: dải nhiệt độ vận hành từ −25°C đến +60°C, độ ẩm tương đối 0–100% không ngưng tụ, độ cao lắp đặt tối đa 4.000 m. Tản nhiệt bằng quạt thông minh, độ ồn dưới 45 dB."},
+      {"doc": 2, "text": "Lắp inverter ở nơi thông thoáng, tránh ánh nắng chiếu trực tiếp và mưa hắt. Nhiệt độ môi trường khuyến nghị dưới 40°C để inverter đạt hiệu suất tốt nhất; khoảng trống tối thiểu phía trên và dưới máy là 30 cm."},
+      {"doc": 0, "text": "SolaMax 5kW một pha có công suất AC định mức 5.000 W, hiệu suất tối đa 97,8%, hai bộ MPPT với dải điện áp 90–550 V. Dòng vào tối đa mỗi MPPT là 16 A, phù hợp với tấm pin công suất cao."},
+      {"doc": 0, "text": "Điều kiện môi trường: dải nhiệt độ vận hành từ −20°C đến +55°C. Khi nhiệt độ môi trường vượt 45°C, inverter tự động giảm công suất đầu ra (derating) để bảo vệ linh kiện. Nhiệt độ lưu kho từ −30°C đến +70°C."},
+      {"doc": 3, "text": "Mỗi quý cần kiểm tra quạt tản nhiệt và khe gió của inverter, loại bỏ bụi và tổ côn trùng. Nếu inverter thường xuyên báo quá nhiệt vào buổi trưa, hãy xem xét lắp thêm mái che hoặc di dời đến vị trí mát hơn."},
+      {"doc": 0, "text": "Cấp bảo vệ vỏ IP65, phù hợp lắp đặt ngoài trời. Kích thước 375 x 350 x 160 mm, khối lượng 12 kg. Cổng giao tiếp gồm RS485 và Wi-Fi, hỗ trợ giám sát qua ứng dụng SolaMax Cloud."}
+    ],
+    "relevant_passages": [3]
+  },
+  {
+    "id": "tec-011",
+    "query": "Quên mật khẩu admin của router NetLink AX3000 thì reset thế nào?",
+    "documents": [
+      {"title": "Hướng dẫn sử dụng router NetLink AX3000", "summary": "Cài đặt ban đầu, quản trị, bảo mật và khôi phục cài đặt gốc cho router AX3000."},
+      {"title": "Hướng dẫn sử dụng router NetLink AX1800", "summary": "Hướng dẫn cho dòng router AX1800 đời trước."},
+      {"title": "FAQ NetLink", "summary": "Câu hỏi thường gặp về đăng nhập, mật khẩu và kết nối của các router NetLink."},
+      {"title": "Hướng dẫn ứng dụng NetLink Home", "summary": "Quản lý mạng Wi-Fi gia đình qua ứng dụng di động NetLink Home."}
+    ],
+    "relevant_documents": [0],
+    "passages": [
+      {"doc": 1, "text": "Để khôi phục cài đặt gốc trên AX1800, dùng que nhọn nhấn giữ lỗ RESET cạnh cổng nguồn khoảng 5 giây cho đến khi tất cả đèn tắt rồi sáng lại. Mọi cấu hình, kể cả mật khẩu quản trị, sẽ trở về mặc định."},
+      {"doc": 3, "text": "Trong ứng dụng NetLink Home, chọn Mạng Wi-Fi > Chỉnh sửa để đổi tên mạng và mật khẩu Wi-Fi. Thay đổi được áp dụng ngay, các thiết bị đang kết nối sẽ phải nhập lại mật khẩu mới."},
+      {"doc": 0, "text": "Để đổi mật khẩu quản trị của AX3000, đăng nhập trang quản lý, vào Hệ thống > Tài khoản quản trị, nhập mật khẩu hiện tại và mật khẩu mới hai lần. Mật khẩu mới cần ít nhất 8 ký tự gồm chữ và số."},
+      {"doc": 2, "text": "Hỏi: Mật khẩu quản trị mặc định là gì? Đáp: Mỗi router có mật khẩu mặc định riêng in trên tem dán ở mặt đáy, bên cạnh số serial. Bạn sẽ được yêu cầu đổi mật khẩu này ở lần đăng nhập đầu tiên."},
+      {"doc": 0, "text": "Nếu quên mật khẩu quản trị, cần khôi phục cài đặt gốc: khi router đang bật, nhấn giữ nút RESET ở mặt sau khoảng 10 giây đến khi đèn trạng thái nháy màu cam. Sau khi khởi động lại, đăng nhập bằng mật khẩu mặc định trên tem và cấu hình lại mạng."},
+      {"doc": 2, "text": "Hỏi: Không truy cập được trang quản lý 192.168.10.1? Đáp: Kiểm tra máy tính đã kết nối vào mạng của router, tắt VPN và thử địa chỉ netlink.home. Nếu vẫn không được, hãy khởi động lại router."}
+    ],
+    "relevant_passages": [4]
+  },
+  {
+    "id": "tec-012",
+    "query": "WER cua VinaASR tren giong mien Trung la bao nhieu",
+    "documents": [
+      {"title": "Báo cáo kỹ thuật VinaASR 2.0", "summary": "Kiến trúc, dữ liệu huấn luyện và kết quả đánh giá mô hình nhận dạng tiếng nói VinaASR 2.0."},
+      {"title": "Báo cáo kỹ thuật VinaASR 1.0", "summary": "Kết quả đánh giá phiên bản đầu tiên của VinaASR."},
+      {"title": "Mô tả bộ dữ liệu VSpeech-Regional", "summary": "Bộ dữ liệu tiếng nói tiếng Việt theo vùng miền dùng để đánh giá mô hình ASR."},
+      {"title": "So sánh các mô hình ASR tiếng Việt 2026", "summary": "Bài báo đối chiếu hiệu năng nhiều mô hình nhận dạng tiếng nói trên cùng bộ dữ liệu."}
+    ],
+    "relevant_documents": [0],
+    "passages": [
+      {"doc": 0, "text": "Trên tập kiểm thử tổng hợp gồm 40 giờ âm thanh, VinaASR 2.0 đạt tỷ lệ lỗi từ (WER) 6,8%, giảm 41% tương đối so với phiên bản trước. Mô hình cũng xử lý tốt hơn âm thanh có tiếng ồn nền ở mức SNR 10 dB."},
+      {"doc": 1, "text": "Kết quả đánh giá VinaASR 1.0 theo vùng cho thấy chênh lệch lớn: giọng miền Bắc đạt WER 9,7%, giọng miền Nam 12,1%, trong khi giọng miền Trung lên tới 18,2% do dữ liệu huấn luyện còn rất ít."},
+      {"doc": 2, "text": "VSpeech-Regional gồm 120 giờ ghi âm từ 900 người nói, phân bố 40% miền Bắc, 25% miền Trung và 35% miền Nam. Mỗi đoạn được gán nhãn thủ công hai lần và đối chiếu để đảm bảo chất lượng phiên âm."},
+      {"doc": 3, "text": "Trên VSpeech-Regional, VinaASR 2.0 vượt mô hình EchoViet ở giọng miền Nam và miền Bắc, nhưng hai mô hình gần tương đương ở các tỉnh Bắc Trung Bộ. Bài báo không công bố số liệu chi tiết theo từng tỉnh."},
+      {"doc": 0, "text": "Hạn chế: giọng miền Trung, đặc biệt các phương ngữ Nghệ Tĩnh và Quảng Nam, vẫn là thách thức lớn do hệ thanh điệu khác biệt. Nhóm dự kiến bổ sung 200 giờ dữ liệu vùng này cho phiên bản tiếp theo."},
+      {"doc": 0, "text": "Bảng 4 trình bày WER của VinaASR 2.0 trên VSpeech-Regional theo vùng miền: miền Bắc 5,1%, miền Trung 11,4% và miền Nam 6,3%. Khoảng cách giữa miền Trung và hai vùng còn lại đã thu hẹp đáng kể so với phiên bản 1.0."}
+    ],
+    "relevant_passages": [5]
+  },
+  {
+    "id": "tec-013",
+    "query": "API gửi SMS OTP của SmsHub có hỗ trợ gửi tới số điện thoại quốc tế không?",
+    "documents": [
+      {"title": "SmsHub API – Tài liệu tích hợp", "summary": "Endpoint gửi SMS, OTP và brandname, tham số và mã lỗi."},
+      {"title": "Bảng giá dịch vụ SmsHub 2026", "summary": "Đơn giá tin nhắn theo loại tin và nhà mạng."},
+      {"title": "FAQ SmsHub", "summary": "Câu hỏi thường gặp về OTP, thời gian gửi và trạng thái tin nhắn."},
+      {"title": "MailHub API – Tài liệu tích hợp", "summary": "API gửi email giao dịch của cùng nhà cung cấp với SmsHub."}
+    ],
+    "relevant_documents": [],
+    "passages": [
+      {"doc": 0, "text": "Tham số phone của endpoint POST /otp/send nhận chuỗi số điện thoại người nhận. Hệ thống tự chuẩn hóa: loại bỏ khoảng trắng, dấu chấm và số 0 đầu tiên trước khi định tuyến tới nhà mạng. Mỗi request chỉ gửi tới một số."},
+      {"doc": 1, "text": "Đơn giá tin OTP nội địa năm 2026: Viettel 650 đồng, Vinaphone 680 đồng, Mobifone 680 đồng mỗi tin. Tin dài hơn 160 ký tự không dấu được tính thành nhiều tin. Giá đã bao gồm phí brandname."},
+      {"doc": 2, "text": "Hỏi: OTP có hiệu lực trong bao lâu? Đáp: Mặc định mã OTP hết hạn sau 5 phút, có thể chỉnh từ 1 đến 15 phút bằng tham số ttl. Mỗi số điện thoại được yêu cầu tối đa 5 OTP mỗi giờ."},
+      {"doc": 3, "text": "MailHub hỗ trợ gửi email tới mọi tên miền trong nước và quốc tế. Để tăng tỷ lệ vào hộp thư chính, hãy cấu hình SPF, DKIM và DMARC cho tên miền gửi trước khi chuyển sang môi trường production."},
+      {"doc": 0, "text": "Tin OTP được gửi dưới tên brandname của khách hàng. Brandname cần được đăng ký với các nhà mạng trước khi sử dụng, thời gian duyệt từ 3 đến 7 ngày làm việc. Trong thời gian chờ, tin được gửi bằng brandname chung SMSHUB."},
+      {"doc": 2, "text": "Hỏi: Số đã chuyển mạng giữ số có nhận được OTP không? Đáp: Có. SmsHub tra cứu cơ sở dữ liệu chuyển mạng trước mỗi lần gửi để định tuyến đúng nhà mạng hiện tại của thuê bao."}
+    ],
+    "relevant_passages": []
+  },
+  {
+    "id": "tec-014",
+    "query": "quy trình rollback deployment trên nền tảng Orion khi bản release bị lỗi",
+    "documents": [
+      {"title": "Runbook triển khai ứng dụng trên Orion", "summary": "Sổ tay vận hành các bước deploy, kiểm tra và rollback ứng dụng trên cụm Kubernetes Orion."},
+      {"title": "Runbook sự cố cơ sở dữ liệu", "summary": "Hướng dẫn xử lý sự cố, failover và rollback migration cho các cụm PostgreSQL."},
+      {"title": "Hướng dẫn CI/CD pipeline", "summary": "Cấu hình pipeline build, test và phát hành canary cho các service."},
+      {"title": "Chính sách quản lý thay đổi (Change Management)", "summary": "Quy định phê duyệt, khung giờ triển khai và trách nhiệm khi thay đổi hệ thống production."},
+      {"title": "Postmortem sự cố thanh toán tháng 3/2025", "summary": "Phân tích nguyên nhân và bài học từ sự cố gián đoạn dịch vụ thanh toán."}
+    ],
+    "relevant_documents": [0],
+    "passages": [
+      {"doc": 0, "text": "Rollback khi release lỗi: xác định revision ổn định gần nhất bằng orionctl history <service>, sau đó chạy orionctl rollback <service> --to-revision <số>. Lệnh này tương đương kubectl rollout undo nhưng đồng thời khôi phục ConfigMap đi kèm. Theo dõi health check trên dashboard tối thiểu 15 phút và báo kênh #release."},
+      {"doc": 1, "text": "Rollback migration cơ sở dữ liệu chỉ thực hiện khi migration có script down đã được kiểm thử. Trước khi chạy, tạo snapshot thủ công và tạm dừng các job ghi dữ liệu; với migration xóa cột, ưu tiên khôi phục từ snapshot."},
+      {"doc": 2, "text": "Pipeline phát hành theo kiểu canary: bản mới nhận 10% lưu lượng trong 20 phút. Nếu tỷ lệ lỗi 5xx vượt 2%, pipeline tự động dừng promote và giữ nguyên bản cũ cho 90% lưu lượng còn lại."},
+      {"doc": 3, "text": "Mọi release lên production phải được CAB phê duyệt trước 24 giờ, trừ bản vá khẩn cấp. Người triển khai chịu trách nhiệm chuẩn bị kế hoạch quay lui và ghi rõ trong phiếu thay đổi."},
+      {"doc": 4, "text": "Thời gian khắc phục kéo dài 40 phút vì đội trực không xác định được revision ổn định và việc rollback ban đầu bỏ sót ConfigMap. Hành động khắc phục: bổ sung hướng dẫn rollback vào runbook và tập huấn lại đội trực."},
+      {"doc": 0, "text": "Quy trình deploy thông thường: merge vào nhánh release, chờ pipeline tạo image, sau đó chạy orionctl deploy <service> --image <tag>. Kiểm tra readiness của toàn bộ pod trước khi đóng phiếu thay đổi."}
+    ],
+    "relevant_passages": [0]
+  },
+  {
+    "id": "tec-015",
+    "query": "máy chiếu LumaView X5 bóng đèn tuổi thọ bao nhiêu giờ, thay bóng thế nào",
+    "documents": [
+      {"title": "Hướng dẫn sử dụng máy chiếu LumaView X5", "summary": "Lắp đặt, vận hành, bảo trì và thay bóng đèn cho máy chiếu X5."},
+      {"title": "Hướng dẫn sử dụng máy chiếu LumaView X3", "summary": "Hướng dẫn cho dòng máy chiếu X3 đời trước."},
+      {"title": "FAQ LumaView", "summary": "Câu hỏi thường gặp về đèn báo, hình ảnh và kết nối của máy chiếu LumaView."},
+      {"title": "Catalogue phụ kiện LumaView 2026", "summary": "Danh mục bóng đèn, điều khiển và giá treo cho các dòng máy chiếu LumaView."}
+    ],
+    "relevant_documents": [0],
+    "passages": [
+      {"doc": 1, "text": "Bóng đèn của LumaView X3 có tuổi thọ khoảng 4.000 giờ ở chế độ Normal và 6.000 giờ ở chế độ Eco. Khi đạt mốc này, máy hiển thị thông báo yêu cầu thay bóng mỗi lần khởi động."},
+      {"doc": 0, "text": "Tuổi thọ bóng đèn của X5 đạt khoảng 6.000 giờ ở chế độ Normal và tới 10.000 giờ ở chế độ Eco. Thời gian sử dụng bóng có thể xem trong Menu > Thông tin > Giờ đèn."},
+      {"doc": 3, "text": "Bóng đèn thay thế LV-L3 dùng cho X3 và X3 Pro, công suất 210 W, đóng gói kèm khung và vít. Sản phẩm chính hãng có tem chống giả và được bảo hành 3 tháng hoặc 500 giờ, tùy điều kiện nào đến trước."},
+      {"doc": 0, "text": "Bộ lọc bụi nằm ở cạnh trái máy, nên vệ sinh sau mỗi 100 giờ sử dụng. Tháo nắp lọc, dùng máy hút bụi nhỏ làm sạch rồi lắp lại. Bộ lọc bẩn khiến máy nóng và giảm tuổi thọ linh kiện."},
+      {"doc": 2, "text": "Hỏi: Đèn LAMP trên thân máy nhấp nháy đỏ là gì? Đáp: Bóng đèn đã gần hết tuổi thọ hoặc nhiệt độ bóng quá cao. Hãy kiểm tra số giờ đèn và đảm bảo khe tản nhiệt không bị che."},
+      {"doc": 0, "text": "Thay bóng đèn: tắt máy, rút điện và chờ ít nhất 30 phút cho bóng nguội. Lật úp máy, tháo hai vít nắp đáy, nới vít khung bóng rồi kéo tay cầm để lấy bóng ra. Lắp bóng mới theo chiều ngược lại và đặt lại bộ đếm giờ đèn trong menu."}
+    ],
+    "relevant_passages": [1, 5]
+  },
+  {
+    "id": "tec-016",
+    "query": "Theo giáo trình Mạng máy tính, TCP dùng cơ chế gì để kiểm soát tắc nghẽn?",
+    "documents": [
+      {"title": "Giáo trình Mạng máy tính – Chương 3: Tầng giao vận", "summary": "Trình bày UDP, TCP, thiết lập kết nối, kiểm soát luồng và kiểm soát tắc nghẽn."},
+      {"title": "Bài giảng chuyên đề UDP và QUIC", "summary": "Bài giảng về các giao thức giao vận không hướng kết nối và QUIC."},
+      {"title": "Giáo trình Mạng máy tính – Chương 4: Tầng mạng", "summary": "Định tuyến, chuyển tiếp gói tin và quản lý hàng đợi tại router."},
+      {"title": "Đề cương ôn tập Mạng máy tính", "summary": "Danh sách câu hỏi ôn tập cuối kỳ theo từng chương."}
+    ],
+    "relevant_documents": [0],
+    "passages": [
+      {"doc": 0, "text": "Kiểm soát luồng trong TCP nhằm tránh làm tràn bộ đệm của bên nhận. Bên nhận quảng bá kích thước cửa sổ nhận rwnd trong mỗi segment, và bên gửi đảm bảo lượng dữ liệu chưa được xác nhận không vượt quá rwnd."},
+      {"doc": 1, "text": "UDP không có cơ chế kiểm soát tắc nghẽn hay kiểm soát luồng, vì vậy ứng dụng phải tự điều tiết tốc độ gửi. QUIC chạy trên UDP nhưng tự hiện thực kiểm soát tắc nghẽn ở tầng ứng dụng."},
+      {"doc": 2, "text": "Router có thể dùng cơ chế RED (Random Early Detection) để chủ động loại bỏ gói khi hàng đợi bắt đầu đầy, giúp các nguồn gửi giảm tốc độ sớm hơn thay vì chờ hàng đợi tràn hoàn toàn."},
+      {"doc": 3, "text": "Câu 14: Phân biệt kiểm soát luồng và kiểm soát tắc nghẽn trong TCP. Câu 15: Trình bày quá trình bắt tay ba bước và giải thích vì sao cần số thứ tự ban đầu ngẫu nhiên."},
+      {"doc": 0, "text": "TCP thiết lập kết nối bằng quá trình bắt tay ba bước: SYN, SYN-ACK và ACK. Hai bên trao đổi số thứ tự ban đầu và các tùy chọn như MSS, window scale trước khi truyền dữ liệu."},
+      {"doc": 0, "text": "TCP kiểm soát tắc nghẽn bằng cửa sổ tắc nghẽn cwnd do bên gửi duy trì. Giai đoạn slow start tăng cwnd theo hàm mũ đến ngưỡng ssthresh, sau đó chuyển sang tránh tắc nghẽn với cơ chế tăng cộng, giảm nhân (AIMD). Khi nhận ba ACK trùng lặp, TCP thực hiện truyền lại nhanh và khôi phục nhanh."}
+    ],
+    "relevant_passages": [5]
+  },
+  {
+    "id": "tec-017",
+    "query": "\"License key invalid (code 0x8A21)\" khi kích hoạt MetaKe 2026",
+    "documents": [
+      {"title": "Hướng dẫn sử dụng phần mềm kế toán MetaKe 2026", "summary": "Cài đặt, kích hoạt bản quyền và các nghiệp vụ kế toán trên MetaKe 2026."},
+      {"title": "Hướng dẫn sử dụng phần mềm kế toán MetaKe 2025", "summary": "Tài liệu cho phiên bản MetaKe 2025, bao gồm bảng mã lỗi kích hoạt."},
+      {"title": "FAQ kích hoạt bản quyền MetaKe", "summary": "Giải đáp các lỗi thường gặp khi kích hoạt và chuyển bản quyền."},
+      {"title": "Ghi chú phát hành MetaKe 2026", "summary": "Tính năng mới và thay đổi của phiên bản 2026."},
+      {"title": "Hướng dẫn cài đặt MetaKe trong mạng LAN", "summary": "Cấu hình máy chủ bản quyền và máy trạm dùng chung qua mạng nội bộ."}
+    ],
+    "relevant_documents": [2],
+    "passages": [
+      {"doc": 1, "text": "Trên MetaKe 2025, mã lỗi 0x8A21 nghĩa là gói bảo trì của khóa bản quyền đã hết hạn. Phần mềm vẫn mở được dữ liệu ở chế độ chỉ đọc; liên hệ bộ phận kinh doanh để gia hạn gói bảo trì."},
+      {"doc": 2, "text": "Lỗi 0x8A21 trên MetaKe 2026 xảy ra khi nhập khóa bản quyền của phiên bản cũ. Khóa 2025 trở về trước không kích hoạt được bản 2026; khách hàng còn hạn bảo trì đăng nhập cổng khách hàng để nhận khóa mới miễn phí, sau đó nhập lại tại Trợ giúp > Kích hoạt."},
+      {"doc": 0, "text": "Kích hoạt trực tuyến: mở MetaKe 2026, chọn Trợ giúp > Kích hoạt bản quyền, nhập khóa và mã số thuế doanh nghiệp rồi bấm Kích hoạt. Máy tính cần kết nối Internet và cho phép phần mềm truy cập cổng 443."},
+      {"doc": 2, "text": "Lỗi 0x8A30: khóa bản quyền đã kích hoạt vượt số máy cho phép. Gỡ kích hoạt trên máy cũ bằng chức năng Trợ giúp > Chuyển bản quyền hoặc yêu cầu hỗ trợ reset số lần kích hoạt qua tổng đài."},
+      {"doc": 3, "text": "MetaKe 2026 bổ sung kích hoạt ngoại tuyến bằng file .lic cho doanh nghiệp không có Internet, hỗ trợ hóa đơn điện tử theo mẫu mới và cải thiện tốc độ khóa sổ cuối kỳ lên khoảng 40%."},
+      {"doc": 4, "text": "Trong mô hình mạng LAN, máy chủ bản quyền lắng nghe cổng 8765. Nếu máy trạm báo lỗi bản quyền, kiểm tra tường lửa trên máy chủ đã mở cổng này và dịch vụ MetaKe License Server đang chạy."}
+    ],
+    "relevant_passages": [1]
+  },
+  {
+    "id": "tec-018",
+    "query": "QCKT-PCCC 09 quy định chiều rộng tối thiểu của lối thoát nạn trong nhà xưởng là bao nhiêu?",
+    "documents": [
+      {"title": "QCKT-PCCC 09:2024 – An toàn cháy cho nhà xưởng", "summary": "Quy chuẩn về bố trí lối thoát nạn, ngăn cháy và hệ thống chữa cháy trong nhà xưởng sản xuất."},
+      {"title": "QCKT-PCCC 06:2022 – An toàn cháy cho nhà cao tầng", "summary": "Quy chuẩn an toàn cháy áp dụng cho nhà ở và văn phòng cao tầng."},
+      {"title": "Sổ tay PCCC cho doanh nghiệp", "summary": "Hướng dẫn thực hành phòng cháy, chữa cháy hằng ngày tại doanh nghiệp."},
+      {"title": "Hướng dẫn tổ chức diễn tập PCCC", "summary": "Quy trình lập kịch bản và tổ chức diễn tập thoát nạn định kỳ."}
+    ],
+    "relevant_documents": [],
+    "passages": [
+      {"doc": 0, "text": "Điều 3.2.1. Khoảng cách lớn nhất từ vị trí làm việc xa nhất trong nhà xưởng đến lối thoát nạn gần nhất không vượt quá 50 m đối với hạng nguy hiểm cháy C và 30 m đối với hạng A, B."},
+      {"doc": 1, "text": "Điều 4.1.3. Trong nhà cao tầng, chiều rộng thông thủy của hành lang và lối thoát nạn không nhỏ hơn 1,2 m; cầu thang thoát nạn có chiều rộng bản thang không nhỏ hơn 1,05 m."},
+      {"doc": 0, "text": "Điều 3.1.4. Mỗi tầng hoặc mỗi khoang cháy của nhà xưởng phải có ít nhất hai lối thoát nạn bố trí phân tán. Cho phép một lối thoát nạn nếu diện tích khoang không vượt quá 300 m² và số người làm việc dưới 15."},
+      {"doc": 2, "text": "Lối thoát nạn phải luôn thông thoáng, không xếp hàng hóa, pallet hay xe nâng chắn lối đi. Biển chỉ dẫn thoát nạn phải được chiếu sáng và kiểm tra hằng tuần, thay ngay khi đèn hỏng."},
+      {"doc": 3, "text": "Doanh nghiệp tổ chức diễn tập thoát nạn ít nhất sáu tháng một lần. Thời gian thoát nạn thực tế được ghi nhận và so sánh với thời gian cho phép trong phương án chữa cháy đã được phê duyệt."},
+      {"doc": 0, "text": "Điều 3.3.2. Cửa trên lối thoát nạn của nhà xưởng phải mở theo chiều thoát nạn, không dùng cửa trượt hoặc cửa cuốn, chiều cao thông thủy không nhỏ hơn 2,0 m và không được khóa trong giờ làm việc."}
+    ],
+    "relevant_passages": []
+  },
+  {
+    "id": "tec-019",
+    "query": "Quasar BI: làm sao lên lịch gửi dashboard qua email hàng tuần?",
+    "documents": [
+      {"title": "Quasar BI – Hướng dẫn người dùng", "summary": "Tạo dashboard, chia sẻ, xuất báo cáo và đăng ký nhận báo cáo định kỳ."},
+      {"title": "Quasar BI – Hướng dẫn quản trị", "summary": "Cấu hình hệ thống, máy chủ email, phân quyền và nguồn dữ liệu."},
+      {"title": "FAQ Quasar BI", "summary": "Câu hỏi thường gặp về hiển thị, email và hiệu năng dashboard."},
+      {"title": "Quasar BI REST API", "summary": "Tài liệu API để truy vấn, xuất dữ liệu và quản lý dashboard bằng lập trình."}
+    ],
+    "relevant_documents": [0],
+    "passages": [
+      {"doc": 1, "text": "Để hệ thống gửi được email, quản trị viên cần cấu hình máy chủ SMTP tại Quản trị > Email: nhập host, cổng, tài khoản gửi và bật TLS. Bấm Gửi thử để kiểm tra trước khi người dùng tạo lịch gửi báo cáo."},
+      {"doc": 0, "text": "Đăng ký nhận báo cáo định kỳ: mở dashboard, chọn Chia sẻ > Đăng ký nhận, chọn tần suất Hàng tuần cùng ngày và giờ gửi, nhập danh sách người nhận và định dạng đính kèm (PDF hoặc PNG). Lịch gửi có thể tạm dừng hoặc chỉnh sửa trong mục Đăng ký của tôi."},
+      {"doc": 0, "text": "Để xuất dashboard thủ công, chọn biểu tượng Tải xuống ở góc phải, sau đó chọn PDF, PNG hoặc Excel. File PDF giữ nguyên bố cục, còn file Excel chỉ chứa dữ liệu của các bảng và biểu đồ."},
+      {"doc": 3, "text": "POST /api/dashboards/{id}/export tạo một bản xuất bất đồng bộ và trả về job_id. Gọi GET /api/exports/{job_id} để lấy trạng thái và đường dẫn tải file khi job hoàn tất; file được lưu trong 24 giờ."},
+      {"doc": 2, "text": "Hỏi: Email báo cáo định kỳ bị vào thư mục spam? Đáp: Nhờ quản trị viên cấu hình SPF và DKIM cho tên miền gửi, hoặc thêm địa chỉ gửi của Quasar BI vào danh sách người gửi an toàn."},
+      {"doc": 0, "text": "Cảnh báo theo ngưỡng cho phép nhận email khi một chỉ số vượt giá trị đặt trước, ví dụ doanh thu ngày giảm dưới 80% trung bình tuần. Cảnh báo được kiểm tra mỗi giờ và chỉ áp dụng cho biểu đồ dạng số."}
+    ],
+    "relevant_passages": [1]
+  },
+  {
+    "id": "tec-020",
+    "query": "CleanBot S7 dung tích hộp bụi và thời gian chạy tối đa",
+    "documents": [
+      {"title": "Hướng dẫn sử dụng robot hút bụi CleanBot S7", "summary": "Thiết lập, vận hành, chế độ làm sạch và bảo dưỡng robot S7."},
+      {"title": "Hướng dẫn sử dụng robot hút bụi CleanBot S5", "summary": "Hướng dẫn cho dòng S5 thế hệ trước kèm thông số kỹ thuật."},
+      {"title": "Thông số kỹ thuật CleanBot S7", "summary": "Bảng thông số chi tiết của robot S7 trên trang sản phẩm."},
+      {"title": "FAQ CleanBot", "summary": "Câu hỏi thường gặp về sạc, pin và chế độ hút của robot CleanBot."}
+    ],
+    "relevant_documents": [0, 2],
+    "passages": [
+      {"doc": 2, "text": "Thông số CleanBot S7: lực hút tối đa 5.000 Pa, hộp bụi dung tích 450 ml, bình nước 250 ml cho chức năng lau, độ cao vượt chướng ngại 2 cm, cảm biến LiDAR thế hệ 3 và độ ồn 58 dB ở chế độ tiêu chuẩn."},
+      {"doc": 1, "text": "CleanBot S5 có hộp bụi 600 ml và pin 3.200 mAh, cho thời gian hoạt động tối đa khoảng 120 phút ở chế độ tiêu chuẩn. Máy tự quay về đế sạc khi pin còn dưới 15%."},
+      {"doc": 0, "text": "Vệ sinh hộp bụi sau mỗi lần sử dụng: nhấn nút nhả trên nắp robot, kéo hộp bụi ra, đổ rác và gõ nhẹ bộ lọc HEPA. Có thể rửa hộp bụi bằng nước nhưng không rửa bộ lọc; để hộp khô hoàn toàn trước khi lắp lại."},
+      {"doc": 3, "text": "Hỏi: Sạc đầy robot mất bao lâu? Đáp: Khoảng 4 giờ khi sạc từ mức pin cạn. Robot có thể tự quay về đế sạc giữa chừng rồi tiếp tục dọn dẹp tại vị trí cũ sau khi pin đủ 80%."},
+      {"doc": 0, "text": "S7 được trang bị pin Li-ion 5.200 mAh, cho thời gian hoạt động tối đa 180 phút ở chế độ Yên tĩnh trên sàn cứng. Ở chế độ Tiêu chuẩn, thời gian chạy khoảng 150 phút, đủ cho diện tích khoảng 200 m²."},
+      {"doc": 3, "text": "Hỏi: Chế độ Max có ảnh hưởng tới pin không? Đáp: Có. Ở chế độ Max, động cơ hút chạy hết công suất nên thời gian hoạt động giảm đáng kể; nên dùng chế độ này cho thảm hoặc khu vực nhiều bụi."}
+    ],
+    "relevant_passages": [0, 4]
+  }
+]

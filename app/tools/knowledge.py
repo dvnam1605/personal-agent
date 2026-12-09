@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import logging
 import time
+import uuid
 from typing import Any, Protocol, runtime_checkable
 
 from app.domain.errors import AppError
@@ -23,7 +24,10 @@ from app.domain.models import (
     WebSearchPage,
 )
 from app.domain.models.retrieval import Evidence, RetrievalQuery
-from app.services.retrieval.answer.injection_boundary import sanitize_evidence_for_prompt
+from app.services.retrieval.answer.injection_boundary import (
+    clip_retrieved_block,
+    sanitize_evidence_for_prompt,
+)
 from app.services.retrieval.pipeline import RetrievalPipeline
 from app.tools.registry import ToolRegistry
 
@@ -31,6 +35,13 @@ logger = logging.getLogger(__name__)
 
 RETRIEVAL_TOP_K_DEFAULT = 5
 RETRIEVAL_TOP_K_MAX = 20
+# First-stage depth, the same as the chat knowledge route searches.
+RETRIEVAL_POOL_DENSE = 50
+RETRIEVAL_POOL_SPARSE = 60
+# Text of one retrieval result as the calling model reads it, and the least one
+# evidence item keeps when the budget is shared.
+RETRIEVAL_OBSERVATION_CHARS = 12_000
+RETRIEVAL_OBSERVATION_ITEM_MIN = 1_200
 WEB_MAX_RESULTS_DEFAULT = 5
 WEB_MAX_RESULTS_MAX = 10
 
@@ -186,6 +197,22 @@ def _clamp_top_k(value: Any, default: int, maximum: int, field: str) -> int:
     return value
 
 
+def _retrieval_query(query: str, top_k: int, user_id: str) -> RetrievalQuery:
+    """A corpus search for ``user_id``; an id that is not a UUID sees shared documents only."""
+    try:
+        requester: str | None = str(uuid.UUID(user_id))
+    except ValueError:
+        requester = None
+    return RetrievalQuery(
+        original_query=query,
+        search_query=query,
+        limit=top_k,
+        requester_id=requester,
+        top_k_dense=RETRIEVAL_POOL_DENSE,
+        top_k_sparse=RETRIEVAL_POOL_SPARSE,
+    )
+
+
 def _evidence_to_payload(item: Evidence, *, index: int) -> dict[str, Any]:
     return {
         "evidence_id": item.evidence_id,
@@ -199,24 +226,69 @@ def _evidence_to_payload(item: Evidence, *, index: int) -> dict[str, Any]:
     }
 
 
-class RetrievalTools:
-    """Tool wrapper exposing the retrieval pipeline as deterministic tool results."""
+def _evidence_observation(header: str, items: list[Evidence]) -> str:
+    """The evidence as text for the calling model: best items first, each a whole block.
 
-    def __init__(self, pipeline: RetrievalPipeline) -> None:
+    The budget is shared so several documents stay visible; an item is clipped inside
+    its boundary markers and the items that no longer fit are counted, not cut.
+    """
+    budget = RETRIEVAL_OBSERVATION_CHARS - len(header)
+    count = max(1, len(items))
+    share = max(RETRIEVAL_OBSERVATION_ITEM_MIN, (budget - 2 * count) // count)
+    blocks: list[str] = []
+    for index, item in enumerate(items):
+        block = clip_retrieved_block(
+            sanitize_evidence_for_prompt(item, index=index), share, label=item.evidence_id
+        )
+        if len(block) > budget:
+            break
+        blocks.append(block)
+        budget -= len(block) + 2
+    omitted = len(items) - len(blocks)
+    note = f"\n\n({omitted} more evidence items omitted.)" if omitted else ""
+    return header + "\n\n".join(blocks) + note
+
+
+@runtime_checkable
+class KnowledgeRouter(Protocol):
+    """The chat knowledge route, as far as the retrieval tools need it."""
+
+    async def answer_knowledge(self, query: str, user_id: str) -> Any:
+        """A cited answer (``answer``, ``status``, ``citations``) for one question."""
+        ...
+
+    async def plan_knowledge_search(self, query: str, user_id: str) -> RetrievalQuery:
+        """The retrieval query to run: scoped to resolved documents, else corpus-wide."""
+        ...
+
+
+class RetrievalTools:
+    """Tool wrapper exposing the retrieval pipeline as deterministic tool results.
+
+    With a ``router`` both tools go through the chat knowledge route first. A plain
+    vector search cannot find a document by its number ("Quyết định 87/QĐ-TNVN"): the
+    route resolves numbers, dates and people with SQL and searches inside those
+    documents, so an agent gets the answer a direct question would get.
+    """
+
+    def __init__(self, pipeline: RetrievalPipeline, router: KnowledgeRouter | None = None) -> None:
         self.pipeline = pipeline
+        self._router = router
 
     async def execute(self, tool_input: ToolInput, context: ToolContext) -> ToolResult:
-        """Execute one retrieval tool without introducing an LLM decision point."""
-        del context
+        """Execute one retrieval tool without introducing an LLM decision point.
+
+        The search is scoped to the calling user: their own documents plus shared ones.
+        """
         definition = _DEFINITIONS_BY_NAME.get(tool_input.tool_name)
         if definition is None or not tool_input.tool_name.startswith("retrieval."):
             return self._failure(tool_input.tool_name, "Retrieval tool is not registered.")
         started = time.perf_counter()
         try:
             if tool_input.tool_name == "retrieval.retrieve":
-                output = await self._retrieve(tool_input.arguments)
+                output = await self._retrieve(tool_input.arguments, context.user_id)
             elif tool_input.tool_name == "retrieval.synthesize":
-                output = await self._synthesize(tool_input.arguments)
+                output = await self._synthesize(tool_input.arguments, context.user_id)
             else:  # pragma: no cover - unreachable: registry gates unknown names above
                 return self._failure(tool_input.tool_name, "Retrieval tool is not registered.")
             return ToolResult(
@@ -239,14 +311,19 @@ class RetrievalTools:
         """Alias used by generic tool runtimes."""
         return await self.execute(tool_input, context)
 
-    async def _retrieve(self, args: dict[str, Any]) -> dict[str, Any]:
+    async def _retrieve(self, args: dict[str, Any], user_id: str) -> dict[str, Any]:
         query = _require_query(args)
         top_k = _clamp_top_k(
             args.get("top_k"), RETRIEVAL_TOP_K_DEFAULT, RETRIEVAL_TOP_K_MAX, "top_k"
         )
-        bundle, verdict, _ = await self.pipeline.run_with_sufficiency(
-            RetrievalQuery(original_query=query, search_query=query, limit=top_k)
+        planned = (
+            (await self._router.plan_knowledge_search(query, user_id)).model_copy(
+                update={"limit": top_k}
+            )
+            if self._router is not None
+            else _retrieval_query(query, top_k, user_id)
         )
+        bundle, verdict, _ = await self.pipeline.run_with_sufficiency(planned)
         return {
             "query": query,
             "sufficiency": verdict.status.value,
@@ -254,9 +331,14 @@ class RetrievalTools:
             "evidence": [
                 _evidence_to_payload(item, index=index) for index, item in enumerate(bundle.items)
             ],
+            "observation": _evidence_observation(
+                f"query: {query}\nsufficiency: {verdict.status.value}\n"
+                f"evidence items: {len(bundle.items)}\n\n",
+                list(bundle.items),
+            ),
         }
 
-    async def _synthesize(self, args: dict[str, Any]) -> dict[str, Any]:
+    async def _synthesize(self, args: dict[str, Any], user_id: str) -> dict[str, Any]:
         query = _require_query(args)
         top_k = _clamp_top_k(
             args.get("top_k"), RETRIEVAL_TOP_K_DEFAULT, RETRIEVAL_TOP_K_MAX, "top_k"
@@ -267,10 +349,13 @@ class RetrievalTools:
                 "Knowledge tool field 'internal_only' must be a boolean.",
                 details={"field": "internal_only"},
             )
-        result = await self.pipeline.run_with_synthesis(
-            RetrievalQuery(original_query=query, search_query=query, limit=top_k),
-            internal_only=internal_only,
-        )
+        if self._router is not None and internal_only:
+            result = await self._router.answer_knowledge(query, user_id)
+        else:
+            result = await self.pipeline.run_with_synthesis(
+                _retrieval_query(query, top_k, user_id),
+                internal_only=internal_only,
+            )
         return {
             "query": query,
             "answer": result.answer,

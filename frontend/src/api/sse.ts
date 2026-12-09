@@ -93,6 +93,8 @@ export interface QueryStreamDone {
 export interface QueryStreamCallbacks {
   onMetadata?: (data: QueryStreamMetadata) => void | Promise<void>
   onToken?: (delta: string) => void | Promise<void>
+  /** What the assistant is doing right now, sent while a long request is still working. */
+  onStatus?: (message: string) => void | Promise<void>
   onCitations?: (data: QueryStreamCitations) => void | Promise<void>
   onError?: (err: Error) => void | Promise<void>
   onDone?: (data: QueryStreamDone) => void | Promise<void>
@@ -142,6 +144,8 @@ export async function streamQuery(
         await callbacks.onMetadata?.(data)
       } else if (event === 'token') {
         if (data.delta) await callbacks.onToken?.(data.delta)
+      } else if (event === 'status') {
+        if (data.message) await callbacks.onStatus?.(data.message)
       } else if (event === 'citations') {
         await callbacks.onCitations?.(data)
       } else if (event === 'document') {
