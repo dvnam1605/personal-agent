@@ -21,10 +21,7 @@ FIXTURE_DIR = fixtures_root() / "ingestion" / "administrative"
 
 
 def _document(relative: str) -> Path:
-    """Prefer the local corpus when present; otherwise use committed fixtures."""
-    corpus = CORPUS_DIR / relative
-    if corpus.is_file():
-        return corpus
+    """The committed fixture for a corpus path; names in the fixtures are invented."""
     fixture = FIXTURE_DIR / Path(relative).name
     assert fixture.is_file(), f"Missing administrative fixture for {relative}"
     return fixture
@@ -43,7 +40,7 @@ class TestAdministrativeMetadataExtractor:
         assert meta.document_type == "Quyết định"
         assert meta.issuing_authority == "Đài Tiếng nói Việt Nam"
         assert meta.promulgation_date == "2026-02-25"
-        assert meta.signer_name == "Vũ Hải Quang"
+        assert meta.signer_name == "Lê Quốc Khánh"
         assert meta.signer_role == "Phó Tổng Giám đốc"
         assert "phê duyệt dự toán" in (meta.subject or "").lower()
         assert meta.confidence >= 0.8
@@ -56,7 +53,7 @@ class TestAdministrativeMetadataExtractor:
         assert meta.document_number == "80-QĐ/TNVN"
         assert meta.document_type == "Quyết định"
         assert meta.promulgation_date == "2026-04-28"
-        assert meta.signer_name == "Vũ Hải Quang"
+        assert meta.signer_name == "Lê Quốc Khánh"
         assert meta.signer_role == "Phó Tổng Giám đốc"
         assert "chấm dứt hợp đồng" in (meta.subject or "").lower()
 
@@ -68,7 +65,7 @@ class TestAdministrativeMetadataExtractor:
         assert meta.document_number == "1838/CT-TNVN"
         assert meta.document_type == "Chỉ thị"
         assert meta.promulgation_date == "2020-07-23"
-        assert meta.signer_name == "Ngô Minh Hiển"
+        assert meta.signer_name == "Phan Văn Hoà"
         assert meta.signer_role == "Phó Tổng Giám đốc"
         assert "evfta" in (meta.subject or "").lower()
 
@@ -80,7 +77,7 @@ class TestAdministrativeMetadataExtractor:
         assert meta.document_number == "1119/QĐ-TNVN"
         assert meta.document_type == "Quyết định"
         assert meta.promulgation_date == "2026-04-13"
-        assert meta.signer_name == "Đỗ Tiến Sỹ"
+        assert meta.signer_name == "Trần Văn Sỹ"
         assert meta.signer_role == "Tổng Giám đốc"
         assert "bằng khen" in (meta.subject or "").lower()
 
@@ -91,7 +88,7 @@ class TestAdministrativeMetadataExtractor:
         meta = AdministrativeMetadataExtractor.extract(content, filename=file_path.name)
         assert meta.document_number == "50/QĐ-TNVN"
         assert meta.promulgation_date == "2026-04-23"
-        assert meta.signer_name == "Phạm Mạnh Hùng"
+        assert meta.signer_name == "Bùi Quang Huy"
         assert meta.signer_role == "Phó Tổng Giám đốc"
 
     def test_filename_fallback_when_header_missing(self) -> None:
@@ -102,7 +99,7 @@ Về việc khen thưởng tập thể xuất sắc
 Căn cứ Nghị định số 46/2025/NĐ-CP;
 KT. TỔNG GIÁM ĐỐC
 PHÓ TỔNG GIÁM ĐỐC
-Vũ Hải Quang
+Lê Quốc Khánh
 """
         meta = AdministrativeMetadataExtractor.extract(
             sample_text,
@@ -110,7 +107,7 @@ Vũ Hải Quang
         )
         assert meta.document_number == "999/QĐ-TNVN"
         assert meta.promulgation_date == "2026-01-15"
-        assert meta.signer_name == "Vũ Hải Quang"
+        assert meta.signer_name == "Lê Quốc Khánh"
 
     @pytest.mark.asyncio
     async def test_markdown_parser_and_chunk_propagation(self) -> None:
@@ -131,7 +128,7 @@ Vũ Hải Quang
         admin_meta = parsed_doc.metadata.administrative_metadata
         assert isinstance(admin_meta, dict)
         assert admin_meta["document_number"] == "427/QĐ-TNVN"
-        assert admin_meta["signer_name"] == "Vũ Hải Quang"
+        assert admin_meta["signer_name"] == "Lê Quốc Khánh"
         assert admin_meta["promulgation_date"] == "2026-02-25"
 
         # Check ChunkDraftSet propagation
@@ -152,12 +149,12 @@ Vũ Hải Quang
         # Verify parent chunks carry metadata
         for parent in draft_set.parents:
             assert parent.administrative_metadata["document_number"] == "427/QĐ-TNVN"
-            assert parent.administrative_metadata["signer_name"] == "Vũ Hải Quang"
+            assert parent.administrative_metadata["signer_name"] == "Lê Quốc Khánh"
 
         # Verify child chunks carry metadata
         for child in draft_set.children:
             assert child.administrative_metadata["document_number"] == "427/QĐ-TNVN"
-            assert child.administrative_metadata["signer_name"] == "Vũ Hải Quang"
+            assert child.administrative_metadata["signer_name"] == "Lê Quốc Khánh"
 
     def test_corpus_wide_extraction_rate(self) -> None:
         """Verifies that across all 37 real documents in data/QuyetDinh, extraction rate >= 90%."""

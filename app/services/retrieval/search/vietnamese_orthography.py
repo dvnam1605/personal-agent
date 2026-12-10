@@ -87,7 +87,7 @@ def generate_single_word_variants(word: str) -> list[str]:
 def generate_orthographic_variants(phrase: str, max_variants: int = 6) -> list[str]:
     """Dynamically generate all orthographic spelling variants for a phrase or name.
 
-    Works without hardcoding: given 'Đỗ Tiến Sỹ', generates ['đỗ tiến sỹ', 'đỗ tiến sĩ'].
+    Works without hardcoding: given 'Trần Văn Sỹ', generates ['trần văn sỹ', 'đỗ tiến sĩ'].
     Given 'Nguyễn Kỹ Thuật', generates ['nguyễn kỹ thuật', 'nguyễn kĩ thuật'].
 
     Args:

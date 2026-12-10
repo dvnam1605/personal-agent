@@ -210,7 +210,7 @@ def test_parse_date_any(text: str, expected: date | None) -> None:
 
 def test_clean_person_strips_titles_and_student_ids() -> None:
     assert clean_person("PGS. TS. Nguyễn Thị Kim") == ("Nguyễn Thị Kim", None)
-    assert clean_person("Nguyễn Tuấn An - 20220033") == ("Nguyễn Tuấn An", "20220033")
+    assert clean_person("Nguyễn Tuấn An - 20220001") == ("Nguyễn Tuấn An", "20220001")
     assert clean_person("Khoa học máy tính")[0] is None
 
 
@@ -240,7 +240,7 @@ def test_headings_are_not_people_but_real_names_survive() -> None:
     assert clean_person("BÁO CÁO TỔNG HỢP")[0] is None
     assert clean_person("KẾ HOẠCH CÔNG TÁC")[0] is None
     # Syllables that also occur in document words must not reject real names.
-    for name in ("Nguyễn Văn Bảo", "Cao Thị Hương", "Trần Quốc Toàn", "Đinh Công Nam"):
+    for name in ("Nguyễn Văn Bảo", "Cao Thị Hạnh", "Trần Quốc Toàn", "Đinh Công Nam"):
         assert clean_person(name)[0] == name
 
 
@@ -337,8 +337,8 @@ def test_article_one_clause_is_cut_at_lists_positions_and_parentheses() -> None:
         "Điều 1. Giao nhiệm vụ nghiên cứu khoa học năm 2026 với nội dung sau:": (
             "Về việc giao nhiệm vụ nghiên cứu khoa học năm 2026"
         ),
-        "Điều 1. Điều động ông Lưu Phú, chuyên viên Ban Thư ký, đến công tác tại Văn phòng.": (
-            "Về việc điều động ông Lưu Phú"
+        "Điều 1. Điều động ông Tô Lộc, chuyên viên Ban Thư ký, đến công tác tại Văn phòng.": (
+            "Về việc điều động ông Tô Lộc"
         ),
         "Điều 1. Phê duyệt dự toán kinh phí năm 2026 (Loại 100": (
             "Về việc phê duyệt dự toán kinh phí năm 2026"

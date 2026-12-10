@@ -54,12 +54,12 @@ BENCHMARK_QUERIES = [
     # 2. Personnel: contract termination
     (
         "q03_nhansu_cham_dut_hd",
-        "Chấm dứt hợp đồng làm việc của bà Nguyễn Thị Kim Lan",
+        "Chấm dứt hợp đồng làm việc của bà Hồ Thị Thu Vân",
         "80-QĐ/TNVN",
     ),
     (
         "q04_nhansu_ly_do_thoi_viec",
-        "Thời điểm thôi hưởng lương của viên chức Nguyễn Thị Kim Lan",
+        "Thời điểm thôi hưởng lương của viên chức Hồ Thị Thu Vân",
         "80-QĐ/TNVN",
     ),
     # 3. Awards
@@ -104,19 +104,19 @@ BENCHMARK_QUERIES = [
     # 7. Multi-document and signer queries
     (
         "q12_multi_doc_signer_vhq",
-        "Phó Tổng Giám đốc Vũ Hải Quang ký những văn bản nào?",
-        "Vũ Hải Quang",
+        "Phó Tổng Giám đốc Lê Quốc Khánh ký những văn bản nào?",
+        "Lê Quốc Khánh",
     ),
-    ("q13_multi_doc_signer_dts", "Tổng Giám đốc Đỗ Tiến Sỹ ký những văn bản nào?", "Đỗ Tiến Sỹ"),
+    ("q13_multi_doc_signer_dts", "Tổng Giám đốc Trần Văn Sỹ ký những văn bản nào?", "Trần Văn Sỹ"),
     (
         "q14_multi_doc_signer_nmh",
-        "Phó Tổng Giám đốc Ngô Minh Hiển ký những văn bản nào?",
-        "Ngô Minh Hiển",
+        "Phó Tổng Giám đốc Phan Văn Hoà ký những văn bản nào?",
+        "Phan Văn Hoà",
     ),
     (
         "q15_multi_doc_signer_pmh",
-        "Phó Tổng Giám đốc Phạm Mạnh Hùng ký những văn bản nào?",
-        "Phạm Mạnh Hùng",
+        "Phó Tổng Giám đốc Bùi Quang Huy ký những văn bản nào?",
+        "Bùi Quang Huy",
     ),
     (
         "q16_multi_doc_topic_ai",

@@ -139,8 +139,8 @@ async def sessions() -> AsyncIterator[async_sessionmaker[AsyncSession]]:
                 rel(4, RelationType.BASED_ON, nd152),  # archived version
                 rel(5, RelationType.BASED_ON, nd152),  # other user's document
                 rel(3, RelationType.REPLACES, "Quyết định số 341/QĐ-TNVN ngày 23/02/2021"),
-                rel(1, RelationType.SIGNED_BY, "Đỗ Tiến Sỹ", "person"),
-                rel(2, RelationType.SIGNED_BY, "Dõ Tiến Sỹ", "person"),  # OCR variant
+                rel(1, RelationType.SIGNED_BY, "Trần Văn Sỹ", "person"),
+                rel(2, RelationType.SIGNED_BY, "Trân Văn Sỹ", "person"),  # OCR variant
                 rel(2, RelationType.AWARDS, "Ban Thư ký biên tập", "organization"),
                 rel(2, RelationType.AWARDS, "Văn phòng", "organization"),
                 rel(1, RelationType.AWARDS, "Đoàn Thanh niên", "organization"),
@@ -179,7 +179,7 @@ async def test_signer_lookup_folds_ocr_variants(
     sessions: async_sessionmaker[AsyncSession],
 ) -> None:
     svc = RelationLookupService(sessions)
-    result = await svc.answer("Ông Đỗ Tiến Sỹ đã ký những văn bản nào?", None, today=TODAY)
+    result = await svc.answer("Ông Trần Văn Sỹ đã ký những văn bản nào?", None, today=TODAY)
     assert result is not None
     assert {c.document_id for c in result.citations} == {"doc-1", "doc-2"}
 
@@ -204,7 +204,7 @@ async def test_who_signed_award_decisions_in_a_year(
     result = await svc.answer("Ai ký các quyết định tặng Bằng khen năm 2026?", None, today=TODAY)
     assert result is not None
     assert {c.document_id for c in result.citations} == {"doc-1", "doc-2"}
-    assert "do Đỗ Tiến Sỹ ký" in result.answer
+    assert "do Trần Văn Sỹ ký" in result.answer
     assert {f["relation_type"] for f in result.facts} >= {"signed_by"}
 
 

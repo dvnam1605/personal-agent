@@ -203,7 +203,7 @@ class DocumentRelation(Base):
 
     Like profiles, owner scope and ``is_active`` live only on ``documents``;
     every query joins it. ``target_norm`` is the unaccented target text, so
-    OCR variants of the same name ("Đỗ Tiến Sỹ" / "Dõ Tiến Sỹ") collide.
+    OCR variants of the same name ("Trần Văn Sỹ" / "Trân Văn Sỹ") collide.
     """
 
     __tablename__ = "document_relations"

@@ -16,11 +16,11 @@ from app.services.routing.query.orchestrator import QueryOrchestrator
 DRAFT = (
     "Trong kho có 1 văn bản:\n"
     "1. Quyết định số 627/QĐ-TNVN ngày 18/03/2026 về việc bổ nhiệm lại cán bộ [1]: "
-    "bổ nhiệm Đinh Thị Thu Trang giữ chức Trưởng phòng Phòng Y tế."
+    "bổ nhiệm Mạc Thị Thu Hiền giữ chức Trưởng phòng Phòng Y tế."
 )
 
 
-def _relation(total: int = 1, targets: tuple[str, ...] = ("Đinh Thị Thu Trang",)) -> RelationAnswer:
+def _relation(total: int = 1, targets: tuple[str, ...] = ("Mạc Thị Thu Hiền",)) -> RelationAnswer:
     return RelationAnswer(
         answer=DRAFT,
         citations=[
@@ -69,7 +69,7 @@ def _chunk_citation() -> Citation:
 async def test_relation_documents_are_read_and_facts_go_to_the_prompt() -> None:
     answer = (
         "Có một quyết định bổ nhiệm: Quyết định số 627/QĐ-TNVN ngày 18/03/2026 bổ nhiệm lại "
-        "bà Đinh Thị Thu Trang giữ chức Trưởng phòng Phòng Y tế, Ban VOV2, thời hạn 5 năm [1]."
+        "bà Mạc Thị Thu Hiền giữ chức Trưởng phòng Phòng Y tế, Ban VOV2, thời hạn 5 năm [1]."
     )
     pipeline = FakePipeline(SynthesisResult(answer=answer, citations=[_chunk_citation()]))
     result = await _orchestrator(_relation(), pipeline)._run_retrieval(
@@ -109,7 +109,7 @@ async def test_too_many_documents_skip_reading() -> None:
 def test_phrasing_must_keep_facts_and_citations() -> None:
     good = (
         "Trong kho có một quyết định bổ nhiệm: Quyết định số 627/QĐ-TNVN ngày 18/03/2026 "
-        "bổ nhiệm lại bà Đinh Thị Thu Trang làm Trưởng phòng Phòng Y tế [1]."
+        "bổ nhiệm lại bà Mạc Thị Thu Hiền làm Trưởng phòng Phòng Y tế [1]."
     )
     assert accept_phrasing(DRAFT, good)
     assert not accept_phrasing(DRAFT, good.replace(" [1]", ""))  # citation dropped
@@ -126,17 +126,17 @@ async def test_selector_relations_are_not_required_in_a_who_signed_answer() -> N
         total=1,
         trace={},
         facts=[
-            {"document_id": "d0", "relation_type": "signed_by", "target_text": "Đỗ Tiến Sỹ"},
+            {"document_id": "d0", "relation_type": "signed_by", "target_text": "Trần Văn Sỹ"},
             {"document_id": "d0", "relation_type": "awards", "target_text": "Văn phòng"},
         ],
     )
     pipeline = FakePipeline(
         SynthesisResult(
-            answer="Quyết định 1119 do Đỗ Tiến Sỹ ký [1].", citations=[_chunk_citation()]
+            answer="Quyết định 1119 do Trần Văn Sỹ ký [1].", citations=[_chunk_citation()]
         )
     )
     result = await _orchestrator(relation, pipeline)._run_retrieval("Ai ký QĐ khen thưởng?", "u1")
-    assert result.answer == "Quyết định 1119 do Đỗ Tiến Sỹ ký [1]."  # "Văn phòng" not appended
+    assert result.answer == "Quyết định 1119 do Trần Văn Sỹ ký [1]."  # "Văn phòng" not appended
 
 
 class FakeStreamingPipeline:

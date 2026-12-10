@@ -30,7 +30,7 @@ RAG dùng được cho **mọi loại tài liệu**: hành chính, báo cáo/t�
 | Sửa thêm | LLM fail nhanh khi 9router không chạy (connect 10s, không POST lại); số hiệu khớp bất kể dấu phân cách (`80/QĐ` = `80-QĐ`) | ✅ `8332aaf`, `82a3eea` |
 | P5 | Tạo tài liệu: migration `0013`, template theo loại, dàn ý (rule/LLM) → chat "duyệt" → viết từng mục bằng RAG có trích dẫn → Markdown + .docx; API `/documents/*`; nút tải .docx ở frontend | ✅ `1545b28`, `359dd22`, `a8b66d5` |
 | Sửa từ dữ liệu thật | Tiêu đề chức danh không phải người; loại con hành chính đủ (25 QĐ năm 2026); chọn nguồn theo chủ đề | ✅ `3f4571f` |
-| P3 | Gold set 19 câu (`tests/evaluation/gold/rag_gold_v1.json`), runner live `scripts/benchmarks/eval_rag.py`, smoke test CI; sửa triage `chuc`→chit-chat | ✅ `77bcc1e` |
+| P3 | Gold set 19 câu (`data/eval/rag_gold_v1.json`), runner live `scripts/benchmarks/eval_rag.py`, smoke test CI; sửa triage `chuc`→chit-chat | ✅ `77bcc1e` |
 | P4 | Excel → bảng SQL + text-to-SQL an toàn | ⏭ **làm tiếp từ đây** (đã thiết kế trong plan) |
 
 **Test:** toàn bộ unit test chạy ổn (khoảng 1150 test). Hai test đỏ đã có từ trước và không liên quan:
@@ -57,7 +57,7 @@ RAG dùng được cho **mọi loại tài liệu**: hành chính, báo cáo/t�
 | 37 quyết định/chỉ thị | 3 profile cần review: 2 thiếu số hiệu hoặc độ tin cậy thấp; file `4351QD` in số `4357` (nghi lỗi OCR) |
 | `BaoCao/Bao_Cao_Tuan…docx` | Đã ingest; loại `report` |
 | `DoAn/DoAn-DauVanNam…pdf` | Đã ingest (111 parent, 312 child); loại `academic`. Chưa có tiêu đề (`missing:title`), chờ LLM khi 9router chạy lại. |
-| `DoAn/Nguyễn Tuấn Linh…pdf` (slide) | Lần đầu lỗi do bảng rỗng (đã sửa ở `a1bec0f`); **cần chạy lại** |
+| `DoAn/Đinh Quang Vũ…pdf` (slide) | Lần đầu lỗi do bảng rỗng (đã sửa ở `a1bec0f`); **cần chạy lại** |
 | `TaiLieuKyThuat/dibia…pdf` (sách 399 trang) | Đang embed trên CPU tại thời điểm cập nhật (parse mất khoảng 20 phút) |
 
 Lệnh ingest lại file slide:
@@ -87,7 +87,7 @@ uv run python scripts/benchmarks/eval_rag.py --split all --compare eval_results/
 1. **Bật lại 9router**, rồi chạy lại gold set để có số liệu thật cho các chỉ số cần LLM. Sau đó chạy `scripts/backfill/backfill_profiles.py` (không có `--no-llm`) để LLM điền tiêu đề đồ án và 3 profile đang cần review.
 2. **Câu 664 cho thấy recall theo đoạn còn yếu khi không có rerank.** Hai hướng: bật ViRanker với khoảng 20–30 ứng viên, hoặc tăng số chunk lấy trong một tài liệu ở chế độ `DOCUMENT_SEARCH`. Đo lại bằng gold set.
 3. **P4 Excel** (thiết kế trong plan): xlsx → bảng `sheets.*` + text-to-SQL an toàn, dùng `StructuredResult` và route metadata đã có.
-4. **Ingest lại file slide** `DoAn/Nguyễn Tuấn Linh…pdf` (lỗi bảng rỗng đã sửa). Kiểm tra sách 399 trang đã embed xong chưa (đang chạy nền lúc cập nhật).
+4. **Ingest lại file slide** `DoAn/Đinh Quang Vũ…pdf` (lỗi bảng rỗng đã sửa). Kiểm tra sách 399 trang đã embed xong chưa (đang chạy nền lúc cập nhật).
 5. **Mở rộng gold set** khi có thêm tài liệu thật cho các loại hợp đồng, biên bản, Excel; thêm nhóm câu hỏi follow-up.
 6. **Frontend P5:** hiện mới có nút tải .docx; chỉnh dàn ý trực tiếp vẫn phải qua API `POST /documents/{id}/approve`, chưa có trên giao diện.
 

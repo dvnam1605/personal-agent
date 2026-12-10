@@ -127,7 +127,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onSuccess
                 type="email"
                 required
                 className="auth-input"
-                placeholder="tenban@vov.vn"
+                placeholder="tenban@congty.vn"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 disabled={isLoading}

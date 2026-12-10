@@ -44,7 +44,7 @@ OFFICIAL_P10D_QUERIES = [
     {
         "id": "q01_exact_kw",
         "category": "exact_keyword",
-        "query": "Quyết định 80-QĐ/TNVN chấm dứt hợp đồng bà Cao Thị Hoa Hương",
+        "query": "Quyết định 80-QĐ/TNVN chấm dứt hợp đồng bà Đặng Thị Mai Anh",
         "expected_docs": ["80-QĐ/TNVN"],
     },
     {
@@ -62,7 +62,7 @@ OFFICIAL_P10D_QUERIES = [
     {
         "id": "q04_heading_specific",
         "category": "heading_specific",
-        "query": "Tuyển dụng bà Hoàng Phương Ly về làm việc tại Ban Đối ngoại VOV5",
+        "query": "Tuyển dụng bà Tạ Ngọc Diệp về làm việc tại Ban Đối ngoại VOV5",
         "expected_docs": ["109-QĐ/TNVN"],
     },
     {
@@ -110,23 +110,23 @@ OFFICIAL_P10D_QUERIES = [
     {
         "id": "q12_multi_doc_signer_vhq",
         "category": "cross_doc_compare",
-        "query": "Phó Tổng Giám đốc Vũ Hải Quang đã ký những quyết định nào về dự toán kỹ thuật phát sóng và thâm niên?",
+        "query": "Phó Tổng Giám đốc Lê Quốc Khánh đã ký những quyết định nào về dự toán kỹ thuật phát sóng và thâm niên?",
         "expected_docs": ["427/QĐ-TNVN", "80-QĐ/TNVN", "2244/QĐ-TNVN", "72/QĐ-TNVN", "862/QĐ-TNVN"],
-        "expected_signer": "Vũ Hải Quang",
+        "expected_signer": "Lê Quốc Khánh",
     },
     {
         "id": "q13_multi_doc_signer_dts",
         "category": "cross_doc_compare",
-        "query": "Tổng Giám đốc Đỗ Tiến Sỹ đã ký những quyết định nào về tuyển dụng nhân sự và thi đua khen thưởng?",
+        "query": "Tổng Giám đốc Trần Văn Sỹ đã ký những quyết định nào về tuyển dụng nhân sự và thi đua khen thưởng?",
         "expected_docs": ["109-QĐ/TNVN", "1119/QĐ-TNVN"],
-        "expected_signer": "Đỗ Tiến Sỹ",
+        "expected_signer": "Trần Văn Sỹ",
     },
     {
         "id": "q14_multi_doc_signer_nmh",
         "category": "cross_doc_compare",
-        "query": "Phó Tổng Giám đốc Ngô Minh Hiển đã ký các văn bản nào về tập huấn AI và chỉ thị?",
+        "query": "Phó Tổng Giám đốc Phan Văn Hoà đã ký các văn bản nào về tập huấn AI và chỉ thị?",
         "expected_docs": ["87/QĐ-TNVN", "1838/CT-TNVN"],
-        "expected_signer": "Ngô Minh Hiển",
+        "expected_signer": "Phan Văn Hoà",
     },
     {
         "id": "q15_multi_doc_topic_ai",
@@ -143,9 +143,9 @@ OFFICIAL_P10D_QUERIES = [
     {
         "id": "q17_multi_doc_signer_pmh",
         "category": "cross_doc_compare",
-        "query": "Phó Tổng Giám đốc Phạm Mạnh Hùng đã ký quyết định nào về cử viên chức tham gia các lớp bồi dưỡng chức danh nghề nghiệp?",
+        "query": "Phó Tổng Giám đốc Bùi Quang Huy đã ký quyết định nào về cử viên chức tham gia các lớp bồi dưỡng chức danh nghề nghiệp?",
         "expected_docs": ["50/QĐ-TNVN"],
-        "expected_signer": "Phạm Mạnh Hùng",
+        "expected_signer": "Bùi Quang Huy",
     },
     {
         "id": "q18_multi_doc_thamnien_2026",

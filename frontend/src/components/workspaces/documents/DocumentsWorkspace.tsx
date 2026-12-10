@@ -31,7 +31,7 @@ import './DocumentsWorkspace.css'
 const EXAMPLES = [
   'Viết báo cáo tổng hợp về các quyết định khen thưởng năm 2026',
   'Soạn tờ trình xin kinh phí tổ chức tập huấn ứng dụng AI',
-  'Viết tóm tắt Quy chế làm việc của Đài ban hành năm 2026',
+  'Viết tóm tắt Quy chế làm việc ban hành năm 2026',
   'Lập kế hoạch triển khai chế độ báo cáo định kỳ theo Quy chế làm việc',
   'Lập bảng tổng hợp (Excel) các quyết định khen thưởng năm 2026',
 ]

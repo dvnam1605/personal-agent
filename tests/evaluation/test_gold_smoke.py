@@ -3,6 +3,9 @@
 The live run (scripts/benchmarks/eval_rag.py) needs the backend; here we only check
 that the gold file is well-formed, that the deterministic planner routes
 each question the way the gold set expects, and that scoring is sound.
+
+The gold set of a real corpus is private and stays in ``data/eval`` (never committed);
+without it the checks run on the invented sample next to this file.
 """
 
 from __future__ import annotations
@@ -25,7 +28,9 @@ from app.services.evaluation.rag_eval import (
 )
 from app.services.retrieval.metadata import KnowledgeQueryPlanner
 
-GOLD = Path(__file__).parent / "gold" / "rag_gold_v1.json"
+PRIVATE_GOLD = Path(__file__).parents[2] / "data" / "eval" / "rag_gold_v1.json"
+SAMPLE_GOLD = Path(__file__).parent / "gold" / "rag_gold_sample.json"
+GOLD = PRIVATE_GOLD if PRIVATE_GOLD.exists() else SAMPLE_GOLD
 ITEMS = load_gold(GOLD, "all")
 TODAY = date(2026, 10, 20)
 
@@ -71,12 +76,12 @@ def test_scoring_metadata_count_and_route() -> None:
 def test_scoring_content_uses_shown_evidence_and_skips_llm_metrics_when_down() -> None:
     item = {
         "expected_doc_numbers": ["80-QĐ/TNVN"],
-        "gold_quotes": ["Cao Thị Hoa Hương"],
-        "must_include": ["Hoa Hương"],
+        "gold_quotes": ["Đặng Thị Mai Anh"],
+        "must_include": ["Mai Anh"],
     }
     evidence = [
         {
-            "prompt_text": '<retrieved_document id="E1" number="80/QĐ-TNVN">bà Cao Thị Hoa Hương</retrieved_document>',
+            "prompt_text": '<retrieved_document id="E1" number="80/QĐ-TNVN">bà Đặng Thị Mai Anh</retrieved_document>',
             "cited": True,
         },
         {
@@ -84,7 +89,7 @@ def test_scoring_content_uses_shown_evidence_and_skips_llm_metrics_when_down() -
             "cited": True,
         },
     ]
-    up = score_content(item, {"message": "Bà Cao Thị Hoa Hương [1]"}, evidence)
+    up = score_content(item, {"message": "Bà Đặng Thị Mai Anh [1]"}, evidence)
     assert up["retrieval_doc_hit"] == 1.0 and up["retrieval_quote_hit"] == 1.0
     assert up["citation_precision"] == 0.5 and up["answer_must_include"] == 1.0
     down = score_content(item, {"message": f"⚠️ {LLM_DOWN_MARKER}..."}, evidence)

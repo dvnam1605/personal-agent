@@ -34,7 +34,7 @@ class AdministrativeMetadata(BaseModel):
     )
     signer_name: str | None = Field(
         default=None,
-        description="Họ tên người ký văn bản (e.g., 'Vũ Hải Quang', 'Đỗ Tiến Sỹ', 'Ngô Minh Hiển')",
+        description="Họ tên người ký văn bản (e.g., 'Lê Quốc Khánh', 'Trần Văn Sỹ', 'Phan Văn Hoà')",
     )
     signer_role: str | None = Field(
         default=None,

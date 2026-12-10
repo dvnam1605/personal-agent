@@ -23,7 +23,7 @@ MAIL_TURN = [
 ]
 DOCUMENT_TURN = [
     {"role": "user", "content": "Quyết định 80/QĐ-TNVN chấm dứt hợp đồng với ai?"},
-    {"role": "assistant", "content": "Chấm dứt hợp đồng với bà Cao Thị Hoa Hương [1]."},
+    {"role": "assistant", "content": "Chấm dứt hợp đồng với bà Đặng Thị Mai Anh [1]."},
 ]
 
 
@@ -90,7 +90,7 @@ async def test_writing_mail_keeps_its_approval_flow(monkeypatch: pytest.MonkeyPa
 async def test_a_follow_up_about_documents_is_scoped_to_them(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    standalone = "Nói rõ hơn về bà Cao Thị Hoa Hương trong Quyết định 80/QĐ-TNVN"
+    standalone = "Nói rõ hơn về bà Đặng Thị Mai Anh trong Quyết định 80/QĐ-TNVN"
     _read_as(monkeypatch, TurnReading("knowledge_research", True, standalone))
     query, decision, anchor = await QueryOrchestrator()._triage_in_context(
         "nói rõ hơn về bà ấy", DOCUMENT_TURN

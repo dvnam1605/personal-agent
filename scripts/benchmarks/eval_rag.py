@@ -29,7 +29,9 @@ from app.services.evaluation.rag_eval import (  # noqa: E402
     summarize,
 )
 
-DEFAULT_GOLD = REPO_ROOT / "tests" / "evaluation" / "gold" / "rag_gold_v1.json"
+PRIVATE_GOLD = REPO_ROOT / "data" / "eval" / "rag_gold_v1.json"
+SAMPLE_GOLD = REPO_ROOT / "tests" / "evaluation" / "gold" / "rag_gold_sample.json"
+DEFAULT_GOLD = PRIVATE_GOLD if PRIVATE_GOLD.exists() else SAMPLE_GOLD
 RESULTS_DIR = REPO_ROOT / "eval_results"
 
 

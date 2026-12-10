@@ -59,16 +59,16 @@ BENCHMARK_CASES = [
     {
         "id": "Q03",
         "category": "Nhân sự / Thôi việc",
-        "query": "Chấm dứt hợp đồng làm việc của bà Nguyễn Thị Kim Lan",
+        "query": "Chấm dứt hợp đồng làm việc của bà Hồ Thị Thu Vân",
         "expected_doc_number": "80-QĐ/TNVN",
-        "keywords": ["Nguyễn Thị Kim Lan", "chấm dứt", "80"],
+        "keywords": ["Hồ Thị Thu Vân", "chấm dứt", "80"],
     },
     {
         "id": "Q04",
         "category": "Nhân sự / Thôi việc",
-        "query": "Thời điểm thôi hưởng lương của viên chức Nguyễn Thị Kim Lan",
+        "query": "Thời điểm thôi hưởng lương của viên chức Hồ Thị Thu Vân",
         "expected_doc_number": "80-QĐ/TNVN",
-        "keywords": ["Nguyễn Thị Kim Lan", "thôi hưởng lương", "80"],
+        "keywords": ["Hồ Thị Thu Vân", "thôi hưởng lương", "80"],
     },
     {
         "id": "Q05",
@@ -122,30 +122,30 @@ BENCHMARK_CASES = [
     {
         "id": "Q12",
         "category": "Người ký",
-        "query": "Phó Tổng Giám đốc Vũ Hải Quang ký những văn bản nào?",
-        "expected_signer": "Vũ Hải Quang",
-        "keywords": ["Vũ Hải Quang"],
+        "query": "Phó Tổng Giám đốc Lê Quốc Khánh ký những văn bản nào?",
+        "expected_signer": "Lê Quốc Khánh",
+        "keywords": ["Lê Quốc Khánh"],
     },
     {
         "id": "Q13",
         "category": "Người ký",
-        "query": "Tổng Giám đốc Đỗ Tiến Sỹ ký những văn bản nào?",
-        "expected_signer": "Đỗ Tiến Sỹ",
-        "keywords": ["Đỗ Tiến Sỹ"],
+        "query": "Tổng Giám đốc Trần Văn Sỹ ký những văn bản nào?",
+        "expected_signer": "Trần Văn Sỹ",
+        "keywords": ["Trần Văn Sỹ"],
     },
     {
         "id": "Q14",
         "category": "Người ký",
-        "query": "Phó Tổng Giám đốc Ngô Minh Hiển ký những văn bản nào?",
-        "expected_signer": "Ngô Minh Hiển",
-        "keywords": ["Ngô Minh Hiển"],
+        "query": "Phó Tổng Giám đốc Phan Văn Hoà ký những văn bản nào?",
+        "expected_signer": "Phan Văn Hoà",
+        "keywords": ["Phan Văn Hoà"],
     },
     {
         "id": "Q15",
         "category": "Người ký",
-        "query": "Phó Tổng Giám đốc Phạm Mạnh Hùng ký những văn bản nào?",
-        "expected_signer": "Phạm Mạnh Hùng",
-        "keywords": ["Phạm Mạnh Hùng"],
+        "query": "Phó Tổng Giám đốc Bùi Quang Huy ký những văn bản nào?",
+        "expected_signer": "Bùi Quang Huy",
+        "keywords": ["Bùi Quang Huy"],
     },
     {
         "id": "Q16",
@@ -198,7 +198,7 @@ def rerank_candidates(
                 boost += 0.5
 
         # Signer name boost
-        for s in ["vũ hải quang", "đỗ tiến sỹ", "ngô minh hiển", "phạm mạnh hùng"]:
+        for s in ["lê quốc khánh", "trần văn sỹ", "phan văn hoà", "bùi quang huy"]:
             if s in q_lower and s in signer:
                 boost += 0.4
 

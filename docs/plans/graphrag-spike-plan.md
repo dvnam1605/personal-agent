@@ -61,7 +61,7 @@ Có thể làm toàn bộ trên máy B nếu đã chép cả `data/`, `models/` 
 |---|---|---|
 | Code (repo, nhánh `feat/generic-rag-profiles`) | `git clone` hoặc scp | ✔ |
 | Corpus `.md` đã parse | `scripts/ingestion/export_corpus_md.py` (mục 3.1) | ✔ |
-| Bộ câu hỏi | `tests/evaluation/gold/rag_gold_v1.json` + mục 6 | ✔ |
+| Bộ câu hỏi | `data/eval/rag_gold_v1.json` + mục 6 | ✔ |
 | Model embedding tiếng Việt | `models/models--AITeamVN--Vietnamese_Embedding/` hoặc tải lại từ HF `AITeamVN/Vietnamese_Embedding` | ✔ |
 | Dump DB (nếu muốn chạy cả hệ hiện tại trên B) | `pg_dump` (mục 2.3) | tuỳ chọn |
 | `data/` gốc (PDF/DOCX/MD) | scp | tuỳ chọn |
@@ -198,7 +198,7 @@ Nếu GLiNER tiếng Việt quá kém (bỏ sót trên 50% thực thể trong 10
 |---|---|
 | `Document` | QĐ 1119/QĐ-TNVN (số hiệu, ngày, loại) |
 | `LegalBasis` (văn bản được viện dẫn) | Nghị định 152/2025/NĐ-CP, Luật Thi đua khen thưởng 2022 |
-| `Person` | Đỗ Tiến Sỹ, Trương Thị Hà |
+| `Person` | Trần Văn Sỹ, Chu Thị Nga |
 | `OrgUnit` | Ban Thư ký biên tập, Cơ quan thường trú khu vực Tây Nguyên |
 | `Award` | Bằng khen của Tổng Giám đốc, Chiến sĩ thi đua cơ sở |
 | `Event` | Liên hoan Phát thanh toàn quốc lần thứ XVII |
@@ -253,7 +253,7 @@ Lấy ngẫu nhiên **30 quan hệ**, ưu tiên `AWARDS`, `SIGNED_BY`, `BASED_ON
 Thêm **độ phủ** trên 5 văn bản biết rõ là 1119, 90, 91, 93 và 445: tỷ lệ quan hệ thực tế (đếm tay) được trích ra.
 Kết quả đi vào bảng mục 7.
 
-Cũng chấm tình trạng gộp thực thể: "Đỗ Tiến Sỹ" xuất hiện ở các văn bản khác nhau có được gộp làm một không; "Ban Tổ chức cán bộ và Hợp tác quốc tế" và "Ban TCCB&HTQT" có bị tách thành hai không.
+Cũng chấm tình trạng gộp thực thể: "Trần Văn Sỹ" xuất hiện ở các văn bản khác nhau có được gộp làm một không; "Ban Tổ chức cán bộ và Hợp tác quốc tế" và "Ban TCCB&HTQT" có bị tách thành hai không.
 
 ---
 
@@ -265,17 +265,17 @@ Cũng chấm tình trạng gộp thực thể: "Đỗ Tiến Sỹ" xuất hiện
 |---|---|---|---|
 | R1 | Quyết định 1119/QĐ-TNVN tặng Bằng khen cho những tập thể nào? | Đủ 9 đơn vị: Sở VHTTDL Quảng Ninh; Báo và PT-TH Quảng Ninh; TT Quảng cáo và Dịch vụ Truyền thông; Ban Thư ký biên tập; Ban TCCB&HTQT; TT Sản xuất và Lưu trữ chương trình; Văn phòng; CQTT khu vực Đông Bắc; Ban VH-NT-ÂN (VOV3) | liệt kê theo quan hệ |
 | R2 | Những quyết định nào căn cứ Nghị định 152/2025/NĐ-CP? | Ít nhất 90, 91, 93, 445, 1119/QĐ-TNVN *(xác minh đủ danh sách)* | ngược quan hệ |
-| R3 | Ai ký các quyết định khen thưởng năm 2026? | Đỗ Tiến Sỹ (90, 93, 1119); Ngô Minh Hiển (445); 91 *(xác minh)* | 2 bước |
+| R3 | Ai ký các quyết định khen thưởng năm 2026? | Trần Văn Sỹ (90, 93, 1119); Phan Văn Hoà (445); 91 *(xác minh)* | 2 bước |
 | R4 | Kinh phí khen thưởng của QĐ 91 và QĐ 93 thực hiện theo văn bản nào? | QĐ 626/QĐ-TNVN ngày 18/3/2025 về chi thưởng | quan hệ FUNDED_BY |
 | R5 | Quyết định 1119 được ban hành theo đề nghị tại tờ trình nào? | Tờ trình 293/TTr-TCCBHTQT ngày 13/04/2026 | PROPOSED_BY |
 | R6 | Quyết định 91 được ban hành theo tờ trình nào và của ai? | Tờ trình 29/TTr-TCCBHTQT ngày 15/01/2026 của Trưởng ban Ban TCCB&HTQT | 2 bước |
-| R7 | Những cá nhân nào được tặng Bằng khen trong QĐ 90/QĐ-TNVN? | Nguyễn Trần Anh Thu; Nguyễn Thuỷ Linh; Phí Hùng Lĩnh (và tập thể Đoàn TN) | liệt kê |
-| R8 | Bà Trương Thị Hà được công nhận danh hiệu gì, theo quyết định nào, ai ký? | Chiến sĩ thi đua cơ sở (năm 2025); QĐ 445/QĐ-TNVN ngày 27/02/2026; Ngô Minh Hiển | 3 bước |
+| R7 | Những cá nhân nào được tặng Bằng khen trong QĐ 90/QĐ-TNVN? | Vương Lê Bảo Trâm; Triệu Thuỳ Dung; Quách Đình Phong (và tập thể Đoàn TN) | liệt kê |
+| R8 | Bà Chu Thị Nga được công nhận danh hiệu gì, theo quyết định nào, ai ký? | Chiến sĩ thi đua cơ sở (năm 2025); QĐ 445/QĐ-TNVN ngày 27/02/2026; Phan Văn Hoà | 3 bước |
 | R9 | Quy chế Thi đua, khen thưởng của Đài được ban hành bởi quyết định nào và văn bản nào trong kho viện dẫn nó? | QĐ 1275/QĐ-TNVN ngày 29/5/2023; được 1119 viện dẫn *(xác minh thêm văn bản khác)* | ngược quan hệ |
 | R10 | Cơ quan thường trú khu vực Tây Nguyên được khen vì thành tích gì? | Tuyên truyền về bão số 13 Kalmaegi và khắc phục hậu quả mưa lũ năm 2025 (QĐ 93) | quan hệ + thuộc tính |
-| R11 | Quyết định nào chấm dứt hợp đồng làm việc của bà Cao Thị Hoa Hương, hiệu lực từ ngày nào? | 80-QĐ/TNVN ngày 28/4/2026; từ 01/5/2026 | thực thể → văn bản |
-| R12 | Ông Lưu Phú được điều động theo quyết định nào? | QĐ 808/QĐ-TNVN *(xác minh nơi đến, ngày)* | thực thể → văn bản |
-| R13 | Ông Nguyễn Hoàng Mạnh thôi giữ chức vụ gì, theo quyết định nào? | Phó Trưởng phòng Phòng Quản lý kỹ thuật, Trung tâm Kỹ thuật; QĐ 906/QĐ-TNVN | thực thể → văn bản |
+| R11 | Quyết định nào chấm dứt hợp đồng làm việc của bà Đặng Thị Mai Anh, hiệu lực từ ngày nào? | 80-QĐ/TNVN ngày 28/4/2026; từ 01/5/2026 | thực thể → văn bản |
+| R12 | Ông Tô Lộc được điều động theo quyết định nào? | QĐ 808/QĐ-TNVN *(xác minh nơi đến, ngày)* | thực thể → văn bản |
+| R13 | Ông Thái Việt Cường thôi giữ chức vụ gì, theo quyết định nào? | Phó Trưởng phòng Phòng Quản lý kỹ thuật, Trung tâm Kỹ thuật; QĐ 906/QĐ-TNVN | thực thể → văn bản |
 | R14 | Đơn vị nào được khen nhiều lần nhất trong năm 2026? | *(tính từ các quan hệ AWARDS năm 2026; xác minh bằng bảng Excel đã tạo)* | tổng hợp trên graph |
 | R15 (âm) | Quyết định nào thay thế Quy chế Thi đua khen thưởng 1275/QĐ-TNVN? | Không có trong kho, phải **từ chối hoặc nói không tìm thấy** | từ chối |
 

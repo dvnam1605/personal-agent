@@ -1,0 +1,56 @@
+{
+  "version": "rag_gold_sample",
+  "created": "2026-12-10",
+  "corpus_note": "Invented sample items that show the gold-set format and keep the offline checks running. The gold set for a real corpus lives outside the repository, in data/eval/rag_gold_v1.json.",
+  "items": [
+    {
+      "id": "meta-count-2025",
+      "split": "dev",
+      "type": "metadata",
+      "category": "administrative",
+      "query": "Có bao nhiêu quyết định năm 2025?",
+      "expected_intent": "metadata",
+      "expected_count": 4
+    },
+    {
+      "id": "content-44",
+      "split": "dev",
+      "type": "content",
+      "category": "administrative",
+      "query": "Quyết định 44 tặng Bằng khen cho những tập thể nào?",
+      "expected_intent": "metadata_then_content",
+      "expected_doc_numbers": ["44/QĐ-SM"],
+      "gold_quotes": ["Tặng Bằng khen của Tổng Giám đốc cho các tập thể"],
+      "must_include": ["Phòng Kinh doanh"]
+    },
+    {
+      "id": "content-travel",
+      "split": "holdout",
+      "type": "content",
+      "category": "administrative",
+      "query": "Mức phụ cấp lưu trú khi đi công tác trong nước là bao nhiêu?",
+      "expected_intent": "content",
+      "expected_doc_numbers": ["12/QĐ-SM"],
+      "gold_quotes": ["300.000 đồng/ngày"],
+      "must_include": ["300.000"]
+    },
+    {
+      "id": "neg-number",
+      "split": "holdout",
+      "type": "negative",
+      "category": "administrative",
+      "query": "Quyết định 9999/QĐ-SM quy định gì?",
+      "should_abstain": true
+    },
+    {
+      "id": "gen-outline",
+      "split": "dev",
+      "type": "generation",
+      "category": "report",
+      "query": "Viết báo cáo tổng hợp về các quyết định khen thưởng năm 2026",
+      "expected_template": "summary_report",
+      "expected_source_title_keywords": ["khen thưởng", "Bằng khen"],
+      "min_relevant_sources": 2
+    }
+  ]
+}

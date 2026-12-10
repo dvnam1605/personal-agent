@@ -181,7 +181,7 @@ _NON_NAME_PHRASES = re.compile(
 
 
 def clean_person(raw: str) -> tuple[str | None, str | None]:
-    """``("Nguyễn Tuấn Linh", "20220033")`` from "Nguyễn Tuấn Linh - 20220033"."""
+    """``("Đinh Quang Vũ", "20220001")`` from "Đinh Quang Vũ - 20220033"."""
     value = raw.strip()
     student_id = None
     m = re.search(r"[-–(]\s*(\d{6,10})\s*\)?\s*$", value)

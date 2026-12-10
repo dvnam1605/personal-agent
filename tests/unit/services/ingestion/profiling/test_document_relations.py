@@ -41,7 +41,7 @@ TỔNG GIÁM ĐỐC
 
 <div><img src="imgs/seal.jpg" alt="Image" /></div>
 
-★Đỗ Tiên Sỹ
+★Trần Vân Sỹ
 """
 
 
@@ -90,17 +90,17 @@ def test_self_reference_is_not_a_basis() -> None:
 def test_signer_fallback_reads_name_under_title() -> None:
     signer = signer_from_signature_block(DECISION)
     assert signer is not None
-    assert signer.target_text == "Đỗ Tiên Sỹ"
+    assert signer.target_text == "Trần Vân Sỹ"
     # OCR variants of one name fold to the same key.
-    assert signer.target_norm == "do tien sy"
+    assert signer.target_norm == "tran van sy"
 
 
 async def test_extractor_prefers_profile_signer_and_skips_non_administrative() -> None:
     extractor = DocumentRelationExtractor(use_llm=False)
-    profile_signer = [{"name": "Đỗ Tiến Sỹ", "kind": "signer", "role": "Tổng Giám đốc"}]
+    profile_signer = [{"name": "Trần Văn Sỹ", "kind": "signer", "role": "Tổng Giám đốc"}]
     drafts = await extractor.aextract(DECISION, category="administrative", entities=profile_signer)
     signers = [d for d in drafts if d.relation_type is RelationType.SIGNED_BY]
-    assert [(s.target_text, s.source) for s in signers] == [("Đỗ Tiến Sỹ", "profile")]
+    assert [(s.target_text, s.source) for s in signers] == [("Trần Văn Sỹ", "profile")]
 
     thesis = await extractor.aextract(DECISION, category="academic", entities=[])
     assert thesis == []

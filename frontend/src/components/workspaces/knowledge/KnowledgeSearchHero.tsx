@@ -3,11 +3,11 @@ import { Search, Sparkles } from 'lucide-react'
 import { Hint } from '../../ui/Hint'
 
 const SAMPLE_QUERIES = [
-  'Quy chế làm việc của Đài TNVN',
+  'Quy chế làm việc của Công ty',
   'Chương trình tiết kiệm, chống lãng phí 2026',
   'Quy chế văn thư, lưu trữ và ký số',
-  'Tuyển dụng viên chức',
-  'Danh hiệu Chiến sĩ thi đua cơ sở',
+  'Quy chế tuyển dụng nhân sự',
+  'Danh hiệu thi đua, khen thưởng',
 ]
 
 interface KnowledgeSearchHeroProps {

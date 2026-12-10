@@ -109,7 +109,7 @@ def clean_conversational_phrasing(query: str) -> str:
 
 
 def extract_potential_honorific_names(query: str) -> list[str]:
-    """Extract person names preceded by honorifics or titles (e.g. 'ông Đỗ Tiến Sỹ' -> 'Đỗ Tiến Sỹ')."""
+    """Extract person names preceded by honorifics or titles (e.g. 'ông Trần Văn Sỹ' -> 'Trần Văn Sỹ')."""
     normalized = normalize_unicode(query)
     names: list[str] = []
     for match in HONORIFIC_NAME_REGEX.finditer(normalized):

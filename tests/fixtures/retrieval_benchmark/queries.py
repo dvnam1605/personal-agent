@@ -57,7 +57,7 @@ BENCHMARK_QUERIES: list[BenchmarkQuery] = [
     BenchmarkQuery(
         query_id="q01_exact_kw",
         category=BenchmarkQueryCategory.EXACT_KEYWORD,
-        query_text="Quyết định 80-QĐ/TNVN chấm dứt hợp đồng bà Cao Thị Hoa Hương",
+        query_text="Quyết định 80-QĐ/TNVN chấm dứt hợp đồng bà Đặng Thị Mai Anh",
         description="Truy vấn từ khóa chính xác về quyết định chấm dứt hợp đồng viên chức",
         expected_doc_ids=[DOC_NHANSU_ID],
         expected_parent_ids=[P_NHANSU_1_ID],
@@ -87,7 +87,7 @@ BENCHMARK_QUERIES: list[BenchmarkQuery] = [
     BenchmarkQuery(
         query_id="q04_heading_specific",
         category=BenchmarkQueryCategory.HEADING_SPECIFIC,
-        query_text="Tuyển dụng bà Hoàng Phương Ly về làm việc tại Ban Đối ngoại VOV5",
+        query_text="Tuyển dụng bà Tạ Ngọc Diệp về làm việc tại Ban Đối ngoại VOV5",
         description="Truy vấn theo tiêu đề và nội dung tuyển dụng nhân sự VOV5",
         expected_doc_ids=[DOC_NHANSU_109_ID],
         expected_parent_ids=[P_NHANSU_109_ID],
@@ -169,12 +169,12 @@ BENCHMARK_QUERIES: list[BenchmarkQuery] = [
         expected_parent_ids=[P_DUTOAN_1_ID],
         expected_child_ids=[C_DUTOAN_1_1_ID],
     ),
-    # 12. MULTI-DOC: Phó TGĐ Vũ Hải Quang ký những văn bản nào?
+    # 12. MULTI-DOC: Phó TGĐ Lê Quốc Khánh ký những văn bản nào?
     BenchmarkQuery(
         query_id="q12_multi_doc_signer_vhq",
         category=BenchmarkQueryCategory.CROSS_DOC_COMPARE,
-        query_text="Phó Tổng Giám đốc Vũ Hải Quang đã ký những quyết định nào về dự toán kỹ thuật phát sóng và thâm niên?",
-        description="Truy vấn đa tài liệu: tìm các văn bản do Phó Tổng Giám đốc Vũ Hải Quang ký",
+        query_text="Phó Tổng Giám đốc Lê Quốc Khánh đã ký những quyết định nào về dự toán kỹ thuật phát sóng và thâm niên?",
+        description="Truy vấn đa tài liệu: tìm các văn bản do Phó Tổng Giám đốc Lê Quốc Khánh ký",
         expected_doc_ids=[
             DOC_DUTOAN_ID,
             DOC_NHANSU_ID,
@@ -197,22 +197,22 @@ BENCHMARK_QUERIES: list[BenchmarkQuery] = [
             C_NHANSU_862_1_ID,
         ],
     ),
-    # 13. MULTI-DOC: Tổng Giám đốc Đỗ Tiến Sỹ ký những văn bản nào?
+    # 13. MULTI-DOC: Tổng Giám đốc Trần Văn Sỹ ký những văn bản nào?
     BenchmarkQuery(
         query_id="q13_multi_doc_signer_dts",
         category=BenchmarkQueryCategory.CROSS_DOC_COMPARE,
-        query_text="Tổng Giám đốc Đỗ Tiến Sỹ đã ký những quyết định nào về tuyển dụng nhân sự và thi đua khen thưởng?",
-        description="Truy vấn đa tài liệu: tìm các văn bản do Tổng Giám đốc Đỗ Tiến Sỹ ký",
+        query_text="Tổng Giám đốc Trần Văn Sỹ đã ký những quyết định nào về tuyển dụng nhân sự và thi đua khen thưởng?",
+        description="Truy vấn đa tài liệu: tìm các văn bản do Tổng Giám đốc Trần Văn Sỹ ký",
         expected_doc_ids=[DOC_NHANSU_109_ID, DOC_THIDUA_1119_ID],
         expected_parent_ids=[P_NHANSU_109_ID, P_THIDUA_1119_ID],
         expected_child_ids=[C_NHANSU_109_1_ID, C_THIDUA_1119_1_ID],
     ),
-    # 14. MULTI-DOC: Phó TGĐ Ngô Minh Hiển ký những văn bản nào?
+    # 14. MULTI-DOC: Phó TGĐ Phan Văn Hoà ký những văn bản nào?
     BenchmarkQuery(
         query_id="q14_multi_doc_signer_nmh",
         category=BenchmarkQueryCategory.CROSS_DOC_COMPARE,
-        query_text="Phó Tổng Giám đốc Ngô Minh Hiển đã ký các văn bản nào về tập huấn AI và chỉ thị?",
-        description="Truy vấn đa tài liệu: tìm các văn bản do Ngô Minh Hiển ký",
+        query_text="Phó Tổng Giám đốc Phan Văn Hoà đã ký các văn bản nào về tập huấn AI và chỉ thị?",
+        description="Truy vấn đa tài liệu: tìm các văn bản do Phan Văn Hoà ký",
         expected_doc_ids=[DOC_DAOTAO_87_ID, DOC_CHITHI_1838_ID],
         expected_parent_ids=[P_DAOTAO_87_ID, P_CHITHI_1838_ID],
         expected_child_ids=[C_DAOTAO_87_1_ID, C_CHITHI_1838_1_ID],
@@ -232,17 +232,17 @@ BENCHMARK_QUERIES: list[BenchmarkQuery] = [
         query_id="q16_multi_doc_phatsong_quangninh",
         category=BenchmarkQueryCategory.CROSS_DOC_COMPARE,
         query_text="Các quyết định nào điều chỉnh phương án phát sóng FM tại trạm phát sóng Cột 5 phường Hạ Long Quảng Ninh do ai ký?",
-        description="Truy vấn đa tài liệu về trạm phát sóng Cột 5 Quảng Ninh (QĐ 2244 và QĐ 72 do Vũ Hải Quang ký)",
+        description="Truy vấn đa tài liệu về trạm phát sóng Cột 5 Quảng Ninh (QĐ 2244 và QĐ 72 do Lê Quốc Khánh ký)",
         expected_doc_ids=[DOC_PHATSONG_2244_ID, DOC_PHATSONG_72_ID],
         expected_parent_ids=[P_PHATSONG_2244_ID, P_PHATSONG_72_ID],
         expected_child_ids=[C_PHATSONG_2244_1_ID, C_PHATSONG_72_1_ID],
     ),
-    # 17. MULTI-DOC: Phó TGĐ Phạm Mạnh Hùng ký văn bản nào?
+    # 17. MULTI-DOC: Phó TGĐ Bùi Quang Huy ký văn bản nào?
     BenchmarkQuery(
         query_id="q17_multi_doc_signer_pmh",
         category=BenchmarkQueryCategory.CROSS_DOC_COMPARE,
-        query_text="Phó Tổng Giám đốc Phạm Mạnh Hùng đã ký quyết định nào về cử viên chức tham gia các lớp bồi dưỡng chức danh nghề nghiệp?",
-        description="Truy vấn văn bản do Phó Tổng Giám đốc Phạm Mạnh Hùng ký (QĐ 50)",
+        query_text="Phó Tổng Giám đốc Bùi Quang Huy đã ký quyết định nào về cử viên chức tham gia các lớp bồi dưỡng chức danh nghề nghiệp?",
+        description="Truy vấn văn bản do Phó Tổng Giám đốc Bùi Quang Huy ký (QĐ 50)",
         expected_doc_ids=[DOC_DAOTAO_50_ID],
         expected_parent_ids=[P_DAOTAO_50_ID],
         expected_child_ids=[C_DAOTAO_50_1_ID],
@@ -252,7 +252,7 @@ BENCHMARK_QUERIES: list[BenchmarkQuery] = [
         query_id="q18_multi_doc_thamnien_2026",
         category=BenchmarkQueryCategory.CROSS_DOC_COMPARE,
         query_text="Văn bản nào quy định về việc thực hiện chế độ thâm niên vượt khung năm 2026 cho cán bộ viên chức và do ai ký?",
-        description="Truy vấn văn bản về thâm niên vượt khung (QĐ 862 do Vũ Hải Quang ký)",
+        description="Truy vấn văn bản về thâm niên vượt khung (QĐ 862 do Lê Quốc Khánh ký)",
         expected_doc_ids=[DOC_NHANSU_862_ID],
         expected_parent_ids=[P_NHANSU_862_ID],
         expected_child_ids=[C_NHANSU_862_1_ID],

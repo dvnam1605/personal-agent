@@ -22,9 +22,9 @@ export const KnowledgeCatalog: React.FC<KnowledgeCatalogProps> = ({
       {/* Catalog Header & Category Tabs */}
       <div className="catalog-header-bar">
         <div className="catalog-title-wrap">
-          <h3 className="catalog-heading">Danh mục Quyết định & Văn bản Đài TNVN</h3>
+          <h3 className="catalog-heading">Danh mục Quyết định & Văn bản nội bộ</h3>
           <p className="catalog-subheading">
-            37 quyết định, chỉ thị đã được số hóa và ingest vào kho RAG — mọi thẻ đều tra cứu được.
+            {INTERNAL_DOCUMENTS.length} quyết định, chỉ thị mẫu — thay bằng danh mục văn bản bạn đã nạp vào kho.
           </p>
         </div>
 
@@ -58,7 +58,7 @@ export const KnowledgeCatalog: React.FC<KnowledgeCatalogProps> = ({
             className={`category-pill ${selectedCategory === 'tech' ? 'category-pill--active' : ''}`}
             onClick={() => onSelectCategory('tech')}
           >
-            Khoa học & Phát sóng
+            Công nghệ & Hạ tầng
           </button>
         </div>
       </div>
