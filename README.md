@@ -4,7 +4,11 @@ A Vietnamese-speaking personal assistant for Google Workspace and your internal 
 
 You ask in plain sentences. It reads your calendar, mail and Drive, answers from your documents with citations, prepares meetings and writes reports. Reading happens right away; anything that sends, schedules or deletes waits for your approval.
 
-![Executive assistant — dark theme](docs/screenshots/assistant.png)
+![Noat — home screen](docs/screenshots/assistant-light.png)
+
+An answer from the document library, with numbered citations (invented sample data):
+
+![A cited answer](docs/screenshots/answer-light.png)
 
 ## What it does
 
@@ -22,11 +26,12 @@ You ask in plain sentences. It reads your calendar, mail and Drive, answers from
 
 ### Request flow
 
-Every message goes through `POST /query` (or `/query/stream` for SSE). A fast triage picks one of four paths.
+Every message goes through `POST /query` (or `/query/stream` for SSE). The turn is read first, then a triage picks one of four paths.
 
 ```mermaid
 flowchart LR
-    Q[User message] --> T{Triage}
+    Q[User message] --> TR[Read the turn<br/>source · follow-up · full question]
+    TR --> T{Triage}
     T -->|one source, one task| D[Direct handler<br/>calendar · mail · tasks · commands]
     T -->|document question| K[Knowledge pipeline]
     T -->|known workflow| W[Fixed workflow<br/>meeting prep · follow-up]
@@ -38,6 +43,8 @@ flowchart LR
 ```
 
 Single-domain requests stay on the fast paths (about one LLM call). Only requests that span several sources go to the agents.
+
+Reading the turn is what makes follow-ups work. One small LLM call, with word rules as the fallback, says which source the message is about and whether it continues the previous answer, and rewrites it as a full question. "Mail thứ 2 nói gì?", "bài đầu tiên" or "cái cuối" point at an item of the last list; a name mentioned earlier in the conversation is recalled the same way. A follow-up about a listed mail opens that mail and reads the public pages it links to, through a reader that refuses private addresses.
 
 ### Agentic supervisor
 
@@ -58,6 +65,7 @@ flowchart TB
 
 - An agent that wants to write never calls a write tool. It proposes the action, and you approve exactly what it proposed.
 - Tool calls use native OpenAI function calling over the gateway.
+- A task that only needs documents skips the ReAct loop and calls the knowledge pipeline directly; its citations are renumbered into the final answer.
 - If a run fails or times out, the rule pipeline answers instead. Switch with `AGENTIC__SUPERVISOR_MODE=agentic|rules`.
 
 ### Knowledge pipeline (answering from documents)
@@ -67,9 +75,9 @@ flowchart LR
     Q[Question] --> SH{Answer shape}
     SH -->|count · list · filter| SQL[SQL over document profiles]
     SH -->|who · replaced · based on| REL[Relation table]
-    SH -->|content| RW[Query rewrite]
-    RW --> H[Dense + sparse search]
-    H --> F[Fusion → diversity → rerank → expansion]
+    SH -->|content| H[Dense search<br/>top 50]
+    H --> J[Optional judge rerank]
+    J --> F[Keep up to 16 passages<br/>→ expansion to parent sections]
     F --> B[Evidence packing within budget]
     B --> SU{Sufficient?}
     SU -->|no| RT[Bounded retry or say what is missing]
@@ -78,7 +86,7 @@ flowchart LR
 
 Retrieved text reaches the model only inside an injection boundary. Images reach it only as descriptions; the real figure is placed under the step that cites it.
 
-Document questions use the dense order as is. A fine-tuned LLM judge can reorder the candidates when `DECISION_JUDGE__ENABLED=true` (off by default): see [docs/decision_judge.md](docs/decision_judge.md).
+Document questions use the dense order as is, with no cap per document: an answer often sits in several neighbouring passages of one long document. A fine-tuned LLM judge can reorder the candidates when `DECISION_JUDGE__ENABLED=true` (off by default). It is asked one yes/no question per candidate and its score is the probability of "Yes" read from the first token: see [docs/decision_judge.md](docs/decision_judge.md).
 
 ### Ingestion pipeline
 
@@ -86,12 +94,13 @@ Document questions use the dense order as is. A fine-tuned LLM judge can reorder
 flowchart LR
     F[PDF · DOCX · MD · XLSX] --> PA[Parse to a section tree<br/>Docling · PyMuPDF · openpyxl]
     SC[Scanned PDF] --> OCR[Offline OCR<br/>PaddleOCR-VL] --> PA
-    PA --> PR[Profile<br/>type · number · date · signer]
-    PR --> RE[Relations]
-    RE --> FO[Formulas → LaTeX]
+    PA --> FO[Formulas → LaTeX]
     FO --> IM[Images stored by hash<br/>and described by a vision model]
-    IM --> CH[Parent / child chunks]
-    CH --> EM[Vietnamese embeddings]
+    IM --> PR[Profile<br/>type · number · date · signer]
+    PR --> CH[Parent chunks by section]
+    CH --> RE[Relations]
+    RE --> CC[Child chunks by sentence]
+    CC --> EM[Vietnamese embeddings]
     EM --> DB[(PostgreSQL<br/>pgvector + full-text)]
 ```
 
