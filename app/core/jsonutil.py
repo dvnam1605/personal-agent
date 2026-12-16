@@ -1,22 +1,22 @@
-"""Canonical JSON helpers backed by orjson."""
+"""Canonical JSON helpers backed by meteorjson (Trail of Bits' maintained fork of orjson)."""
 
 from __future__ import annotations
 
-import orjson
+import meteorjson
 
-_SORT = orjson.OPT_SORT_KEYS
+_SORT = meteorjson.OPT_SORT_KEYS
 
 
 def dumps_canonical(value: object) -> bytes:
     """Serialize *value* to sorted-key JSON bytes for hashing and HMAC payloads."""
-    return orjson.dumps(value, option=_SORT)
+    return meteorjson.dumps(value, option=_SORT)
 
 
 def loads(data: bytes | str) -> object:
     """Parse JSON bytes or text."""
     if isinstance(data, str):
         data = data.encode("utf-8")
-    return orjson.loads(data)
+    return meteorjson.loads(data)
 
 
 def extract_json_object(raw: str) -> dict:

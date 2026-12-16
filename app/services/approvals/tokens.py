@@ -18,7 +18,7 @@ from concurrent.futures import ThreadPoolExecutor
 from concurrent.futures import TimeoutError as FuturesTimeoutError
 from typing import Any
 
-from orjson import JSONDecodeError as OrjsonDecodeError
+from meteorjson import JSONDecodeError as JsonDecodeError
 
 from app.core.jsonutil import dumps_canonical
 from app.core.jsonutil import loads as json_loads
@@ -281,7 +281,7 @@ def _decode_approval_payload(
         if not hmac.compare_digest(signature, expected_sig):
             return None
         payload = json_loads(payload_bytes)
-    except (ValueError, TypeError, binascii.Error, UnicodeDecodeError, OrjsonDecodeError):
+    except (ValueError, TypeError, binascii.Error, UnicodeDecodeError, JsonDecodeError):
         return None
     if not isinstance(payload, dict):
         return None
