@@ -57,6 +57,17 @@ def _mentions(text: str, target: str) -> bool:
     return not key or key in norm(text)
 
 
+def _followup_history(
+    conversation_history: list[dict[str, str]] | None,
+) -> list[dict[str, str]] | None:
+    """The history the answer may see: only on a follow-up, never on a new topic.
+
+    A new question is already complete on its own; earlier turns would only pull the
+    answer back to the old subject and carry text quoted from mail or the web.
+    """
+    return conversation_history if _FOLLOWUP_REWRITTEN.get() else None
+
+
 @dataclass
 class _KnowledgeRoute:
     """Either a finished structured answer or the RAG query to run."""
@@ -415,6 +426,8 @@ class KnowledgeMixin(FollowupMixin):
             return await self._retrieve(query, user_id)
         from app.services.retrieval.answer.synthesis import SynthesisResult
 
+        conversation_history = _followup_history(conversation_history)
+
         with stage("knowledge_route"):
             route = await self._route_knowledge(query, user_id)
         if route.relation is not None:
@@ -495,6 +508,7 @@ class KnowledgeMixin(FollowupMixin):
         user_id: str,
         conversation_history: list[dict[str, str]] | None = None,
     ) -> AsyncGenerator[dict[str, Any], None]:
+        conversation_history = _followup_history(conversation_history)
         with stage("knowledge_route"):
             route = await self._route_knowledge(query, user_id)
         if route.relation is not None:

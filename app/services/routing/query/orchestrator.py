@@ -28,6 +28,7 @@ from app.domain.errors import (
 )
 from app.domain.models.routing.route import RouteDecision
 from app.services.platform.run_persistence import RunPersistenceService
+from app.services.routing.approval_safety import remember_user_words
 
 from .conversation_memory import load_memory, remember_turn
 from .followup import (
@@ -113,6 +114,7 @@ class QueryOrchestrator(StreamMixin):
         resumed = resume.query != query
         query = resume.query
         history = await self._load_conversation_history(session, conversation_id, user_id)
+        remember_user_words(query, history)
         await load_memory(session, conversation_id, user_id)
         # A resumed request is complete on its own; it must not be re-read as a follow-up.
         effective_query, decision, anchor = await self._triage_in_context(

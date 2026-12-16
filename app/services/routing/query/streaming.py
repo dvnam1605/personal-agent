@@ -28,6 +28,7 @@ from app.domain.errors import (
 )
 from app.services.platform.run_persistence import RunPersistenceService
 from app.services.retrieval.answer.numbering import renumber
+from app.services.routing.approval_safety import remember_user_words
 
 from .conversation_memory import load_memory, remember_turn
 from .mail.detail import FOLLOWUP_MAIL_DETAIL, answer_mail_detail_stream
@@ -113,6 +114,7 @@ class StreamMixin(SpecialistMixin):
             resumed = resume.query != query
             query = resume.query
             history = await self._load_conversation_history(session, conversation_id, user_id)
+            remember_user_words(query, history)
             await load_memory(session, conversation_id, user_id)
         effective_query, decision, anchor = await self._triage_in_context(
             query, None if resumed else history

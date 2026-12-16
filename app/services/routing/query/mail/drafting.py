@@ -12,6 +12,7 @@ from app.services.critic import (
     fill_signature,
     valid_recipients,
 )
+from app.services.routing.approval_safety import warning_block
 
 from ..models import QueryResult, QueryRouteInfo
 
@@ -75,6 +76,24 @@ def ask_recipients(run_id: str, route: QueryRouteInfo, request: str, subject: st
             "resume": {"kind": RESUME_EMAIL_RECIPIENTS, "query": request},
             "suggested_choices": ["Hủy"],
         },
+    )
+
+
+def draft_approval_message(
+    subject: str, recipients: list[str], body: str, note: str, warnings: list[str]
+) -> str:
+    """The draft shown above its approval card, with any warnings first."""
+    block = warning_block(warnings)
+    return (
+        f"{block + chr(10) * 2 if block else ''}"
+        f"Tôi đã soạn sẵn nội dung email theo yêu cầu của bạn:\n\n"
+        f"📌 **Tiêu đề:** {subject}\n\n"
+        f"📬 **Người nhận:** {', '.join(recipients)}\n\n"
+        f"---\n\n"
+        f"{body}\n\n"
+        f"---\n\n"
+        f"{note + chr(10) * 2 if note else ''}"
+        f"Vui lòng kiểm tra nội dung ở trên. Bạn có thể nhấn **Duyệt** trên thẻ xác nhận bên dưới để tự động tạo bản nháp này trên Gmail của bạn."
     )
 
 

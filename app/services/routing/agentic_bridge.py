@@ -54,6 +54,7 @@ from app.services.routing.agentic_proposals import (
 from app.services.routing.approval_safety import (
     approval_warnings,
     proposal_in_scope,
+    user_words,
     warning_block,
 )
 from app.services.routing.query import QueryResult, QueryRouteInfo
@@ -366,7 +367,7 @@ async def _approval_result(
         except ValidationError as exc:
             raise AgenticRunError(f"proposed {tool_name} is incomplete") from exc
         warnings = approval_warnings(
-            request=query,
+            request=user_words(query),
             personal=personal,
             people=[str(item) for item in proposal.parameters.get("attendees") or []],
             text=" ".join(
@@ -414,7 +415,7 @@ async def _approval_result(
         requires_approval=True,
     )
     warnings = approval_warnings(
-        request=query, personal=personal, people=to_list, text=plan.draft.body
+        request=user_words(query), personal=personal, people=to_list, text=plan.draft.body
     )
     try:
         approval = await ApprovalRequestService.create_request(session, run_id, proposal)
