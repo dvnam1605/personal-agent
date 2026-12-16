@@ -188,3 +188,31 @@ def test_knowledge_pipeline_follows_the_judge_switch(
     assert isinstance(pipeline._hybrid, DenseRetrievalService)
     assert isinstance(pipeline._reranker, DecisionReranker if enabled else IdentityReranker)
     assert pipeline._retry_policy.retry_on_partial is False
+
+
+def test_knowledge_pipeline_can_use_viranker_when_the_judge_is_off(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from app.core.settings.knowledge import RetrievalSettings
+    from app.services.retrieval import factory
+
+    built: list[object] = []
+
+    class _FakeViRanker:
+        @classmethod
+        def from_settings(cls, _cfg: object) -> object:
+            built.append(cls)
+            return cls()
+
+    monkeypatch.setattr(factory, "get_shared_embedding_service", lambda _cfg: object())
+    monkeypatch.setattr(factory, "ViRankerReranker", _FakeViRanker)
+    cfg = Settings(retrieval=RetrievalSettings(knowledge_reranker="viranker"))
+    pipeline = factory.build_knowledge_pipeline(cfg)
+    assert isinstance(pipeline._reranker, _FakeViRanker)
+    assert built == [_FakeViRanker]
+
+    judged = Settings(
+        retrieval=RetrievalSettings(knowledge_reranker="viranker"),
+        decision_judge=DecisionJudgeSettings(enabled=True),
+    )
+    assert isinstance(factory.build_knowledge_pipeline(judged)._reranker, DecisionReranker)

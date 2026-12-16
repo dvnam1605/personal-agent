@@ -159,11 +159,16 @@ def build_knowledge_pipeline(
     ``apply_diversity``. Partial coverage is not retried: the same ``max_candidates``
     best chunks would be kept from a deeper pool, so a second round (and a second judge
     pass) could not bring a missing document in.
+
+    With the judge off, ``RETRIEVAL__KNOWLEDGE_RERANKER=viranker`` puts the local
+    cross-encoder over the dense candidates instead (cheap, no GPU server); the
+    sufficiency gate then follows the reranker's calibrated threshold.
     """
-    judge = (settings_obj or global_settings).decision_judge
+    resolved = settings_obj or global_settings
+    judge = resolved.decision_judge
     return build_retrieval_pipeline(
         settings_obj,
-        use_viranker=False,
+        use_viranker=not judge.enabled and resolved.retrieval.knowledge_reranker == "viranker",
         reranker=build_decision_reranker(settings_obj) if judge.enabled else None,
         first_stage=judge.first_stage if judge.enabled else "dense",
         per_document_cap=None,

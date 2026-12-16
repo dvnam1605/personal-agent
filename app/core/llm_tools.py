@@ -24,7 +24,8 @@ import httpx
 
 from app.core.config import settings
 from app.core.http import llm_http_timeout
-from app.core.request_metrics import count_call
+from app.core.request_metrics import count_call, record_usage
+from app.core.tracing import traced
 from app.domain.errors import ExternalServiceError
 from app.domain.models.platform.tool import ToolDefinition
 from app.domain.models.supervisor.specialist import AssistantTurn, ChatMessage, ToolCallRequest
@@ -137,13 +138,16 @@ class GatewayChatBackend:
         temperature: float = 0.0,
         max_retries: int = 1,
         client_factory: Callable[..., httpx.AsyncClient] = httpx.AsyncClient,
+        response_format: dict[str, Any] | None = None,
     ) -> None:
+        self._response_format = response_format
         self._model = model or settings.llm.primary_model
         self._timeout = timeout_seconds or settings.timeouts.llm_request_seconds
         self._temperature = temperature
         self._max_retries = max(0, max_retries)
         self._client_factory = client_factory
 
+    @traced("agent_turn", run_type="llm")
     async def complete(
         self,
         messages: list[ChatMessage],
@@ -164,6 +168,8 @@ class GatewayChatBackend:
         }
         if offered:
             body["tools"] = [_tool_schema(tool) for tool in offered]
+        if self._response_format is not None:
+            body["response_format"] = self._response_format
         payload = await self._post(body, api_key)
         return parse_turn(payload, known)
 
@@ -191,6 +197,7 @@ class GatewayChatBackend:
                 raise ExternalServiceError(
                     "LLM gateway returned a non-object body.", service_name="llm"
                 )
+            record_usage(data.get("usage"))
             return data
         raise ExternalServiceError("LLM gateway unreachable.", service_name="llm")
 

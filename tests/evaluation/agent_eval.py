@@ -133,7 +133,7 @@ class World:
         )
 
     # Web
-    async def answer(self, question: str) -> WebAnswer:
+    async def answer(self, question: str, *, search_query: str | None = None) -> WebAnswer:
         self.web_calls += 1
         return WebAnswer(
             answer=f"Kết quả về {question} [W1].",
@@ -254,6 +254,11 @@ def _check(expect: dict[str, Any], result: QueryResult, world: World) -> list[st
 async def run_all(path: Path = GOLD) -> list[ScenarioResult]:
     items = json.loads(path.read_text(encoding="utf-8"))["items"]
     return [await run_scenario(item) for item in items]
+
+
+async def run_repeated(path: Path = GOLD, repeats: int = 1) -> list[list[ScenarioResult]]:
+    """Every scenario ``repeats`` times in fresh sandboxes, for pass^k reliability."""
+    return [await run_all(path) for _ in range(max(repeats, 1))]
 
 
 def scorecard(results: list[ScenarioResult]) -> dict[str, Any]:

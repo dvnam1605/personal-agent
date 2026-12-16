@@ -13,7 +13,7 @@ from app.agents.declarations import (
     COMMUNICATION_AGENT_NAME,
     KNOWLEDGE_RESEARCH_AGENT_NAME,
 )
-from app.core.request_metrics import count_call
+from app.core.request_metrics import count_call, record_usage
 from app.domain.enums import Complexity, Domain, RouteType
 from app.domain.models.routing.route import RouteDecision
 
@@ -172,6 +172,8 @@ def classify_with_llm(query: str) -> RouteDecision | None:
             )
             resp.raise_for_status()
             data = resp.json()
+        if isinstance(data, dict):
+            record_usage(data.get("usage"))
         raw = _extract_message_content(data if isinstance(data, dict) else {})
         label = parse_classifier_label(raw)
         if not label:

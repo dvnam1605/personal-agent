@@ -17,6 +17,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.agents.declarations import KNOWLEDGE_RESEARCH_AGENT_NAME
 from app.core.request_metrics import start_request_metrics
+from app.core.tracing import traced
 from app.domain.enums import RouteType, RunStatus
 from app.domain.errors import (
     AuthenticationError,
@@ -67,6 +68,7 @@ logger = logging.getLogger(__name__)
 class QueryOrchestrator(StreamMixin):
     """Triage a natural-language query and execute the matching live specialist."""
 
+    @traced("query")
     async def handle(
         self,
         session: AsyncSession,
@@ -200,7 +202,7 @@ class QueryOrchestrator(StreamMixin):
         decision: RouteDecision,
         conversation_history: list[dict[str, str]] | None = None,
     ) -> QueryResult:
-        """Answer a routed request: canned replies, knowledge, then the shared dispatch."""
+        """Answer a routed request: canned replies, knowledge (web on a miss), then the rest."""
         route = route_info(decision)
         fixed = fixed_reply(decision.route_type)
         if fixed is not None:
@@ -210,7 +212,7 @@ class QueryOrchestrator(StreamMixin):
             decision.route_type is RouteType.DIRECT_SPECIALIST
             and decision.target_agent == KNOWLEDGE_RESEARCH_AGENT_NAME
         ):
-            return await self._handle_knowledge(
+            answer = await self._handle_knowledge(
                 user_id,
                 query,
                 run_id,
@@ -218,6 +220,7 @@ class QueryOrchestrator(StreamMixin):
                 conversation_history=conversation_history,
                 session=session,
             )
+            return await self._with_web_fallback(query, answer)
         return await self._dispatch_routed(session, user_id, query, run_id, decision, route)
 
 

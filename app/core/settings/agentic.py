@@ -39,6 +39,14 @@ class AgenticSettings(BaseModel):
         ge=1_000,
         description="Longest retrieved-evidence text a specialist sees per retrieval call.",
     )
+    checkpoint_runs: bool = Field(
+        default=False,
+        description=(
+            "Persist every agentic run's graph state in the LangGraph checkpointer "
+            "(Postgres when configured), keyed by run id, so a run can be inspected "
+            "or resumed. Off by default: each step then costs a database write."
+        ),
+    )
     specialist_max_total_tokens: int = Field(
         default=80_000,
         ge=1_000,

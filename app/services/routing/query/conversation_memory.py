@@ -12,6 +12,12 @@ the bold phrases and list heads of the answer. A name keeps the source of the tu
 that mentioned it first; that is where it comes from, whichever specialist repeats it
 later. The record is bounded (``MAX_ITEMS``) and holds titles and ids only, never the
 content of a mail or page.
+
+A turn answered from a Drive file (``data["drive_document"]``) opens that file: its id and
+name are kept so later turns can be answered from it again, and the turn adds no names,
+since they come from the file rather than a source above. Any other answered turn closes
+the file (``open`` is cleared) but keeps the reference, so only the turn right after a file
+read is assumed to be about it while a later "trong file đó" can still reach it.
 """
 
 from __future__ import annotations
@@ -30,6 +36,8 @@ from app.infrastructure.db.models import Conversation
 logger = logging.getLogger("app.services.routing.query.orchestrator")
 
 MEMORY_KEY = "memory"
+DRIVE_FILE_KEY = "drive_document"
+_DRIVE_FIELDS = ("id", "name", "mime_type", "link", "modified", "open")
 MAX_ITEMS = 40
 _NAMES_PER_TURN = 15
 _NAME_CHARS = 90
@@ -60,6 +68,13 @@ _LIST_HEAD = re.compile(
 _MARKUP = re.compile(r"[*_`#\[\]]|\(https?://[^)]*\)")
 
 
+def drive_ref(value: Any) -> dict[str, str] | None:
+    """A stored Drive file reference (id and name required), or ``None``."""
+    if not isinstance(value, dict) or not value.get("id") or not value.get("name"):
+        return None
+    return {key: str(value.get(key) or "")[:500] for key in _DRIVE_FIELDS}
+
+
 def _fold(text: str) -> str:
     return " ".join(unaccent_vietnamese(text).lower().split())
 
@@ -80,10 +95,11 @@ def names_in(answer: str) -> list[str]:
 
 @dataclass
 class ConversationMemory:
-    """The mail a conversation is about and the items its answers have named."""
+    """The mail a conversation is about, its open Drive file and the items answers named."""
 
     mail: dict[str, str] | None = None
     items: list[dict[str, str]] = field(default_factory=list)
+    drive_file: dict[str, str] | None = None
 
     @classmethod
     def from_metadata(cls, metadata: dict[str, Any] | None) -> ConversationMemory:
@@ -102,10 +118,10 @@ class ConversationMemory:
             if isinstance(mail, dict) and mail.get("id")
             else None
         )
-        return cls(mail=focus, items=items[-MAX_ITEMS:])
+        return cls(mail=focus, items=items[-MAX_ITEMS:], drive_file=drive_ref(stored.get("drive")))
 
     def to_metadata(self) -> dict[str, Any]:
-        return {"mail": self.mail, "items": self.items[-MAX_ITEMS:]}
+        return {"mail": self.mail, "items": self.items[-MAX_ITEMS:], "drive": self.drive_file}
 
     @property
     def mail_id(self) -> str | None:
@@ -219,8 +235,20 @@ async def remember_turn(
     answer: str,
     data: dict[str, Any] | None,
 ) -> None:
-    """Note what an answered turn brought up; turns spanning several domains are skipped."""
-    if len(domains) != 1 or domains[0] not in SOURCES or not answer.strip():
+    """Note what an answered turn brought up and open or close the conversation's Drive file.
+
+    Names are noted only for turns of a single known domain that did not read a Drive file.
+    """
+    opened = drive_ref((data or {}).get(DRIVE_FILE_KEY))
+    current = CURRENT_MEMORY.get()
+    notes = len(domains) == 1 and domains[0] in SOURCES and bool(answer.strip())
+    closes = (
+        opened is None
+        and current is not None
+        and current.drive_file is not None
+        and bool(current.drive_file.get("open"))
+    )
+    if not conversation_id or not (notes or opened or closes):
         return
     try:
         async with session.begin_nested():
@@ -229,7 +257,12 @@ async def remember_turn(
                 return
             metadata = dict(conversation.metadata_ or {})
             memory = ConversationMemory.from_metadata(metadata)
-            memory.note(domains[0], answer, data)
+            if opened is not None:
+                memory.drive_file = {**opened, "open": "1"}
+            elif memory.drive_file is not None:
+                memory.drive_file = {**memory.drive_file, "open": ""}
+            if notes and opened is None:
+                memory.note(domains[0], answer, data)
             metadata[MEMORY_KEY] = memory.to_metadata()
             conversation.metadata_ = metadata
     except Exception:  # noqa: BLE001 - losing a note must not fail an answered turn
@@ -238,9 +271,11 @@ async def remember_turn(
 
 __all__ = [
     "CURRENT_MEMORY",
+    "DRIVE_FILE_KEY",
     "MEMORY_KEY",
     "SOURCES",
     "ConversationMemory",
+    "drive_ref",
     "load_memory",
     "names_in",
     "remember_turn",

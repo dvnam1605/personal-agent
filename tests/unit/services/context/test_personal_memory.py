@@ -135,3 +135,21 @@ def test_recall_message() -> None:
     assert "chưa ghi nhớ" in recall_message([])
     item = MemoryItem(user_id="u", memory_type=MemoryType.FACT, content="anh Nam là nam@x.vn")
     assert "- anh Nam là nam@x.vn" in recall_message([item])
+
+
+async def test_a_changed_fact_replaces_the_old_one_and_a_repeat_is_not_stored(
+    db_session: AsyncSession,
+) -> None:
+    service = PersonalMemoryService(SqlMemoryStore(db_session))
+    first = await service.remember("user_a", "Sếp của tôi là anh Bình")
+    again = await service.remember("user_a", "sếp của tôi là anh  Bình.")
+    assert again.id == first.id
+
+    updated = await service.remember("user_a", "Sếp của tôi là chị Lan")
+    assert updated.metadata["supersedes"] == [first.id]
+    assert updated.metadata["supersedes_content"] == ["Sếp của tôi là anh Bình"]
+    assert [item.content for item in await service.active("user_a")] == ["Sếp của tôi là chị Lan"]
+
+    other = await service.remember("user_a", "Văn phòng ở tầng 5")
+    assert "supersedes" not in other.metadata
+    assert len(await service.active("user_a")) == 2

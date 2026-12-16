@@ -84,14 +84,31 @@ def coerce_report_arguments(arguments: dict[str, Any]) -> dict[str, Any]:
 
 
 PROPOSE_TOOL_NAME = "specialist.propose_action"
-PROPOSABLE_TOOLS = ("gmail.create_draft",)
+# Each proposable write and the arguments it cannot do without. The bridge rebuilds
+# the proposal through the rule pipeline's validated constructors before a person sees it.
+PROPOSAL_REQUIRED_ARGUMENTS: dict[str, tuple[str, ...]] = {
+    "gmail.create_draft": ("to", "subject", "body"),
+    "calendar.create_event": ("summary", "start", "end"),
+    "calendar.update_event": ("event_id",),
+    "calendar.delete_event": ("event_id",),
+    "calendar.add_attendee": ("event_id", "attendees"),
+    "calendar.remove_attendee": ("event_id", "attendees"),
+    "tasks.create": ("title",),
+    "tasks.complete": ("task_id",),
+}
+PROPOSABLE_TOOLS = tuple(PROPOSAL_REQUIRED_ARGUMENTS)
 
 PROPOSE_TOOL_DEFINITION = ToolDefinition(
     name=PROPOSE_TOOL_NAME,
     description=(
-        "Propose a write you are not allowed to run yourself (for example an email draft). "
-        "It ends your task; a person reviews and approves it before anything is written. "
-        "For gmail.create_draft give arguments {to: [emails], subject, body}."
+        "Propose a write you are not allowed to run yourself. It ends your task; a person "
+        "reviews and approves it before anything is written. Arguments per tool: "
+        "gmail.create_draft {to: [emails], subject, body}; "
+        "calendar.create_event {summary, start, end, attendees?: [emails], location?, "
+        "description?} with ISO 8601 times; calendar.update_event {event_id, and the fields "
+        "to change}; calendar.delete_event {event_id}; calendar.add_attendee / "
+        "calendar.remove_attendee {event_id, attendees: [emails]}; "
+        "tasks.create {title, due?: YYYY-MM-DD}; tasks.complete {task_id, title?}."
     ),
     category="specialist",
     capabilities=["specialist.propose"],
@@ -100,15 +117,7 @@ PROPOSE_TOOL_DEFINITION = ToolDefinition(
         "required": ["tool_name", "arguments"],
         "properties": {
             "tool_name": {"type": "string", "enum": list(PROPOSABLE_TOOLS)},
-            "arguments": {
-                "type": "object",
-                "required": ["to", "subject", "body"],
-                "properties": {
-                    "to": {"type": "array", "items": {"type": "string"}},
-                    "subject": {"type": "string"},
-                    "body": {"type": "string"},
-                },
-            },
+            "arguments": {"type": "object"},
             "summary": {"type": "string"},
         },
     },
@@ -123,7 +132,7 @@ def report_from_proposal(call: ToolCallRequest) -> SpecialistReport:
         raise ReportValidationError(
             f"Only {', '.join(PROPOSABLE_TOOLS)} can be proposed, with an arguments object."
         )
-    missing = [key for key in ("to", "subject", "body") if not arguments.get(key)]
+    missing = [key for key in PROPOSAL_REQUIRED_ARGUMENTS[tool_name] if not arguments.get(key)]
     if missing:
         raise ReportValidationError(f"Proposal arguments are missing: {', '.join(missing)}.")
     summary = str(call.arguments.get("summary") or f"Proposed {tool_name} for approval.")

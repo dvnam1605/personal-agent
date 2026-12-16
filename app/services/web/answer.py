@@ -57,9 +57,13 @@ class WebAnswerService:
         self._provider = provider
         self._max_results = max_results
 
-    async def answer(self, question: str) -> WebAnswer:
-        """Search the web and answer from the results, citing them as W1, W2, ..."""
-        page = await self._provider.search(question, max_results=self._max_results)
+    async def answer(self, question: str, *, search_query: str | None = None) -> WebAnswer:
+        """Search the web and answer ``question`` from the results, citing them as W1, W2, ...
+
+        ``search_query`` is what the provider receives (keywords); the question itself
+        is what the model answers.
+        """
+        page = await self._provider.search(search_query or question, max_results=self._max_results)
         if not page.items:
             return WebAnswer(
                 answer="Không tìm thấy kết quả web phù hợp cho câu hỏi này.", status="no_results"

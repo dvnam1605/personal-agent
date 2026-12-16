@@ -20,7 +20,7 @@ An answer from the document library, with numbered citations (invented sample da
 | Document generation | Reports, proposals, minutes as `.docx`, tables as `.xlsx`: outline → you approve → write → self-review |
 | Proactive | Morning briefing, meeting brief 30 minutes before, follow-up suggestion after, important-mail alerts, minutes from Meet transcripts |
 | Goals, watches, routines | "Đặt mục tiêu…", "Báo tôi khi nam@… trả lời", "Tạo quy trình mỗi thứ 6 lúc 17h: tổng hợp email tuần này" |
-| Also | Spreadsheet analysis (the model writes a query plan, never code), long-term memory you control, web search on request, Telegram bot, MCP server |
+| Also | Spreadsheet analysis (the model writes a query plan, never code), long-term memory you control, web search (on request, for live topics such as prices or news, or when your documents have no answer), Telegram bot, MCP server |
 
 ## How it works
 
@@ -153,7 +153,7 @@ Key `.env` settings:
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE__POST_CONNECT_URL` | Google OAuth and where the browser returns |
 | `AGENTIC__SUPERVISOR_MODE` | `agentic` (default) or `rules` for multi-source requests |
 | `SECURITY__ALLOW_REGISTRATION` | Self-registration; unset = open only in development |
-| `TELEGRAM__BOT_TOKEN`, `TAVILY_API_KEY`, `PROACTIVE__*` | Optional: Telegram bot, web search, proactive schedule |
+| `TELEGRAM__BOT_TOKEN`, `WEB_SEARCH__API_KEY` (Tavily), `PROACTIVE__*` | Optional: Telegram bot, web search, proactive schedule |
 
 Then open http://localhost:5173 and press **Kết nối** (Connect) to link Google. The API docs are at http://127.0.0.1:8000/api/v1/docs.
 
@@ -177,6 +177,8 @@ docker start assistant_backend
 - **API:** `POST /query` with `Authorization: Bearer <token>` or `X-API-Key`. A write returns `approval_id`; approve it with `POST /approvals/{id}/approve {"execute": true}`. Documents are generated with `POST /documents/outline` → `/documents/{id}/approve` → `/documents/{id}/download`.
 - **Telegram:** set `TELEGRAM__BOT_TOKEN`, then in the app open Cài đặt → Telegram → Tạo mã liên kết and send `/link <code>` to the bot. Approvals come as buttons. The bot uses long polling, so no public address is needed.
 - **MCP:** `scripts/mcp_server.py` is a stdio server (`ask_assistant`, `list_notifications`, `list_memories`, `remember`) for Claude Desktop and other agents. It has no approval tool, so writes still need your approval.
+- **Google Workspace MCP (optional):** with `GOOGLE_MCP__ENABLED=true` the agentic path reads Gmail, Calendar, Drive and Tasks through Google's MCP servers instead of REST (`app/integrations/google_mcp/`). Writes still go through your approval. See `docs/plans/google-workspace-agent-access.md` for the Google Cloud setup.
+- **Ask about a Drive file in chat:** "tóm tắt file X trên Google Drive" finds the file by name, reads it (MCP when enabled, else REST, read-only) and answers from its text; the next turns ("trong file đó, …") keep answering from the same file.
 
 ## Repository layout
 

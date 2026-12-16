@@ -14,7 +14,6 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
-import time
 
 from app.agents.specialist.guard import RepeatToolGuard, normalize_arguments
 from app.agents.specialist.protocols import ChatBackend, ToolExecutor
@@ -43,12 +42,13 @@ from app.agents.specialist.report import (
     report_from_proposal,
     report_from_stop,
 )
+from app.agents.specialist.tool_calls import ToolExecution, execute_tool, prefetch_reads
 from app.core.sanitization import sanitize_payload, strip_sensitive_keys
 from app.domain.enums import CompactionStage, ExecutionMode, SpecialistStatus, StopReason
 from app.domain.errors import NotFoundError, PermissionDeniedError
 from app.domain.models.platform.agent import AgentDefinition
 from app.domain.models.platform.budget import BudgetUsage, evaluate_budget_violations
-from app.domain.models.platform.tool import ToolContext, ToolDefinition, ToolInput, ToolResult
+from app.domain.models.platform.tool import ToolContext, ToolDefinition
 from app.domain.models.supervisor.specialist import (
     AssistantTurn,
     ChatMessage,
@@ -221,6 +221,11 @@ class SpecialistRunner:
             approval_token=token,
             delegation=task.delegation,
         )
+        read_tool_names = frozenset(
+            tool.name
+            for tool in tool_schemas
+            if not tool.is_mutation and tool.name not in {REPORT_TOOL_NAME, PROPOSE_TOOL_NAME}
+        )
         iteration = 0
 
         if mode is ExecutionMode.DIRECT:
@@ -302,9 +307,25 @@ class SpecialistRunner:
                 )
 
             turn_start = len(state.steps)
-            for call in turn.tool_calls:
+            prefetched = await prefetch_reads(
+                self._executor,
+                turn.tool_calls,
+                context,
+                read_tool_names=read_tool_names,
+                remaining_budget=task.budget.max_tool_calls - state.usage.tool_calls,
+            )
+            for index, call in enumerate(turn.tool_calls):
                 outcome = await self._dispatch_call(
-                    call, task, agent, tools, context, messages, state, guard, iteration
+                    call,
+                    task,
+                    agent,
+                    tools,
+                    context,
+                    messages,
+                    state,
+                    guard,
+                    iteration,
+                    prefetched=prefetched.get(index),
                 )
                 if outcome is not None:
                     report, stop_reason, _needs_approval = outcome
@@ -339,8 +360,10 @@ class SpecialistRunner:
         state: _RunState,
         guard: RepeatToolGuard,
         iteration: int,
+        *,
+        prefetched: ToolExecution | None = None,
     ) -> tuple[SpecialistReport, StopReason, bool] | None:
-        """Execute one call; non-None means the activation terminates."""
+        """Execute one call (or take its prefetched result); non-None ends the activation."""
         if call.tool_name == PROPOSE_TOOL_NAME and self._offer_proposals:
             try:
                 report = report_from_proposal(call)
@@ -432,17 +455,8 @@ class SpecialistRunner:
                 False,
             )
 
-        started = time.perf_counter()
-        result: ToolResult | None
-        executor_error = ""
-        try:
-            result = await self._executor.execute(
-                ToolInput(tool_name=call.tool_name, arguments=call.arguments), context
-            )
-        except Exception as exc:  # noqa: BLE001 - executor failures become observations
-            result = None
-            executor_error = f"Tool executor error for '{call.tool_name}': {exc}"
-        elapsed_ms = (time.perf_counter() - started) * 1000.0
+        execution = prefetched or await execute_tool(self._executor, call, context)
+        result, executor_error = execution.result, execution.error
         state.usage.record_tool_call()
 
         if result is not None and result.success:
@@ -488,7 +502,7 @@ class SpecialistRunner:
         )
         logger.debug(
             "specialist_tool_done",
-            extra={"agent": agent.name, "tool": call.tool_name, "elapsed_ms": elapsed_ms},
+            extra={"agent": agent.name, "tool": call.tool_name, "elapsed_ms": execution.elapsed_ms},
         )
         if result is not None and (result.error or "").startswith(ACCOUNT_NOT_CONNECTED_ERROR):
             return (

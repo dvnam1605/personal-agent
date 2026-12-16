@@ -74,6 +74,15 @@ class RetrievalSettings(BaseModel):
             "the search; turn off only after re-running the evaluation set."
         ),
     )
+    knowledge_reranker: Literal["none", "viranker"] = Field(
+        default="none",
+        description=(
+            "Reranker of the knowledge route when the decision judge is off: 'none' keeps "
+            "the dense order (the measured default), 'viranker' reorders the dense "
+            "candidates with the local cross-encoder in tens of milliseconds. Switch only "
+            "after scoring both on the evaluation set (scripts/benchmarks)."
+        ),
+    )
 
 
 class DecisionJudgeSettings(BaseModel):
@@ -210,6 +219,15 @@ class ChunkingSettings(BaseModel):
         default=40,
         ge=0,
         description="Adjacent tiny paragraphs/lists may merge within one parent",
+    )
+    document_header: bool = Field(
+        default=False,
+        description=(
+            "Prefix each child's embedding text with the document's profiled identity "
+            "(type, number, issuer, date, subject), so a chunk that never names its "
+            "document still matches questions about it. Changes the vectors: re-ingest "
+            "the corpus with --force after switching, and compare on the evaluation set."
+        ),
     )
 
     @model_validator(mode="after")

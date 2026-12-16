@@ -100,9 +100,9 @@ class SpecialistMixin(RoutineMixin):
     ) -> QueryResult | None:
         """Run the first chat command the turn is; ``None`` for an ordinary routed request.
 
-        Commands (memory, web, routine, analysis, minutes, goal, task, document) read the
-        user's own words; only document generation also sees the follow-up rewritten from
-        history. Both the JSON and the SSE path call this inside their error handling, so a
+        Commands (memory, web, routine, analysis, minutes, Drive file, goal, task, document)
+        read the user's own words; only document generation also sees the follow-up
+        rewritten from history. Both the JSON and the SSE path call this inside their error handling, so a
         provider that refuses (an API not enabled, a revoked grant) becomes a "blocked"
         answer, not a 500.
         """
@@ -112,6 +112,7 @@ class SpecialistMixin(RoutineMixin):
             lambda: self._maybe_handle_routines(session, user_id, query, run_id, decision),
             lambda: self._maybe_handle_analysis(session, user_id, query, run_id, decision),
             lambda: self._maybe_handle_minutes(session, user_id, query, run_id, decision),
+            lambda: self._maybe_handle_drive_file(session, user_id, query, run_id, decision),
             lambda: self._maybe_handle_goals(session, user_id, query, run_id, decision),
             lambda: self._maybe_handle_tasks(session, user_id, query, run_id, decision),
             lambda: self._maybe_handle_document(

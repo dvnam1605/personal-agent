@@ -264,7 +264,8 @@ PROPOSAL_RULES: tuple[str, ...] = (
     "Answer in Vietnamese. The user's timezone is Asia/Ho_Chi_Minh (UTC+07:00); "
     "give tool time ranges with that offset.",
     "You can only read. To send, draft, create or change anything, never call a write tool: "
-    "call specialist.propose_action with the tool (e.g. gmail.create_draft) and exactly the "
+    "call specialist.propose_action with the tool (gmail.create_draft, calendar.create_event, "
+    "tasks.create, …) and exactly the "
     "arguments to write, using what earlier tasks found (in your context). A person approves "
     "it before it runs.",
 )
@@ -282,6 +283,22 @@ def live_agent_preambles() -> dict[str, tuple[str, ...]]:
         CALENDAR_AGENT_NAME: (*CALENDAR_SYSTEM_PREAMBLE, *PROPOSAL_RULES),
         COMMUNICATION_AGENT_NAME: (*COMMUNICATION_SYSTEM_PREAMBLE, *PROPOSAL_RULES),
     }
+
+
+def planner_chat_backend(chat: Any) -> Any:
+    """The planner's backend: ``chat`` unless a planner model or JSON mode is configured.
+
+    The planner's answer is parsed as a JSON plan, so it is the call that gains most
+    from a stronger model and from the gateway's JSON mode; specialists keep ``chat``.
+    """
+    if not settings.llm.planner_model and not settings.llm.json_mode:
+        return chat
+    from app.core.llm_tools import GatewayChatBackend
+
+    return GatewayChatBackend(
+        model=settings.llm.planner_model,
+        response_format={"type": "json_object"} if settings.llm.json_mode else None,
+    )
 
 
 def build_live_supervisor_graph_builder(chat: Any, executor: Any) -> SupervisorGraphBuilder:
@@ -321,7 +338,7 @@ def build_live_supervisor_graph_builder(chat: Any, executor: Any) -> SupervisorG
         ),
     )
     return SupervisorGraphBuilder(
-        planner=SupervisorPlanner(chat),
+        planner=SupervisorPlanner(planner_chat_backend(chat)),
         catalog=build_capability_catalog(agents),
         budget=budget,
         task_executor=knowledge_first_executor(

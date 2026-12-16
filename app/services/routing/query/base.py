@@ -2,9 +2,9 @@
 
 The orchestrator is built as a chain — OrchestratorBase → FollowupMixin →
 KnowledgeMixin → MemoryMixin → WebMixin → ClarificationMixin → TaskMixin →
-GoalMixin → MinutesMixin → AnalysisMixin → RoutineMixin → SpecialistMixin →
-StreamMixin → QueryOrchestrator — so each part sees the attributes and methods of
-the parts before it. The command mixins live in ``commands/``, ClarificationMixin in
+GoalMixin → MinutesMixin → AnalysisMixin → DriveFileMixin → RoutineMixin →
+SpecialistMixin → StreamMixin → QueryOrchestrator — so each part sees the attributes
+and methods of the parts before it. The command mixins live in ``commands/``, ClarificationMixin in
 ``mail/``.
 """
 

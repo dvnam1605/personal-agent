@@ -14,6 +14,7 @@ from fastapi.responses import JSONResponse
 from app.api.routes import ROUTERS
 from app.core.config import Environment, settings
 from app.core.logging import get_logger, setup_logging
+from app.core.tracing import configure_tracing
 from app.domain.errors import AppError
 from app.harness.checkpointer import (
     close_checkpointer_lifespan,
@@ -53,6 +54,7 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
     """Application startup and shutdown lifespan events."""
     setup_logging()
     logger = get_logger("app.lifespan")
+    configure_tracing()
     logger.info(
         "application.startup",
         app=settings.app_name,

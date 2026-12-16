@@ -11,6 +11,9 @@ action is executed later by ``ApprovalExecutionService`` — the one write path.
 
 Each call opens its own database session, because the supervisor runs specialist
 tasks in parallel and an ``AsyncSession`` must not be shared between them.
+
+With ``GOOGLE_MCP__ENABLED`` on, the Google reads that have an MCP counterpart go to
+Google's Workspace MCP servers (``app.tools.google_mcp``); the rest stay on REST.
 """
 
 from __future__ import annotations
@@ -161,13 +164,29 @@ def default_tool_factories(oauth_service: Any | None = None) -> dict[str, ToolFa
         tools = await GoogleTasksTools.for_user(_oauth(), session, user_id)
         return tools.execute
 
+    def via_mcp(rest: ToolFactory) -> ToolFactory:
+        async def factory(session: AsyncSession, user_id: str, tool_name: str) -> ToolExecuteFn:
+            from app.core.config import settings
+            from app.integrations.google_mcp.read_tools import READ_ROUTES
+
+            if not settings.google_mcp.enabled or tool_name not in READ_ROUTES:
+                return await rest(session, user_id, tool_name)
+            from app.tools.google_mcp import GoogleMcpReadTools
+
+            tools = await GoogleMcpReadTools.for_user(
+                _oauth(), session, user_id, tool_name, settings.google_mcp
+            )
+            return tools.execute
+
+        return factory
+
     return {
         "retrieval": retrieval,
         "web": web,
-        "calendar": calendar,
-        "gmail": gmail,
-        "drive": drive,
-        "tasks": tasks,
+        "calendar": via_mcp(calendar),
+        "gmail": via_mcp(gmail),
+        "drive": via_mcp(drive),
+        "tasks": via_mcp(tasks),
     }
 
 

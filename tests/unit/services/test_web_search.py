@@ -12,8 +12,15 @@ from app.core.settings.web import WebSearchSettings
 from app.domain.errors import ExternalServiceError
 from app.domain.models.retrieval.web import WebSearchPage, WebSearchResultItem
 from app.integrations.tavily import TavilyWebSearchProvider
-from app.services.web import WebAnswerService, parse_web_request, sources_markdown
+from app.services.web import (
+    WebAnswerService,
+    allows_web_fallback,
+    parse_web_request,
+    search_terms,
+    sources_markdown,
+)
 from app.services.web import answer as answer_module
+from app.services.web import terms as terms_module
 from app.tools.knowledge import MockWebSearchProvider
 
 
@@ -28,6 +35,17 @@ from app.tools.knowledge import MockWebSearchProvider
         ("Trong tài liệu có những quyết định nào", None),
         ("tìm quyết định bổ nhiệm", None),
         ("xem trên web", None),
+        ("Giá vàng SJC hôm nay bao nhiêu?", "Giá vàng SJC hôm nay bao nhiêu?"),
+        ("Thời tiết Hà Nội cuối tuần này", "Thời tiết Hà Nội cuối tuần này"),
+        (
+            "Python 3.14 có gì mới, tra trên mạng giúp mình",
+            "Python 3.14 có gì mới, tra trên mạng giúp mình",
+        ),
+        ("tìm email tin tức tuần này", None),
+        ("Quyết định về tỷ giá trong tài liệu", None),
+        ("giúp mình xem trên mạng nhé", None),
+        ("Quy định về tỷ giá thanh toán công tác phí thế nào?", None),
+        ("Chính sách của công ty về giá xăng khi đi công tác", None),
     ],
 )
 def test_parse_web_request(query: str, expected: str | None) -> None:
@@ -36,6 +54,63 @@ def test_parse_web_request(query: str, expected: str | None) -> None:
 
 def _transport(handler: Any) -> httpx.AsyncClient:
     return httpx.AsyncClient(transport=httpx.MockTransport(handler))
+
+
+@pytest.mark.parametrize(
+    ("query", "allowed"),
+    [
+        ("Giải Turing năm 2024 trao cho ai?", True),
+        ("Quy định nghỉ phép trong tài liệu nội bộ", False),
+        ("Trong các văn bản có nói về giải Turing không", False),
+        ("Quyết định 80/QĐ-TNVN nói gì", False),
+        ("Trong kho có báo cáo về AI không", False),
+    ],
+)
+def test_allows_web_fallback(query: str, allowed: bool) -> None:
+    assert allows_web_fallback(query) is allowed
+
+
+@pytest.mark.parametrize(
+    ("reply", "expected"),
+    [
+        ("giá vàng SJC hôm nay\nGiải thích: ...", "giá vàng SJC hôm nay"),
+        ('"giải Turing 2024"', "giải Turing 2024"),
+        (None, "cho mình hỏi giải Turing 2024 trao cho ai"),
+        ("   ", "cho mình hỏi giải Turing 2024 trao cho ai"),
+        ("x" * 200, "cho mình hỏi giải Turing 2024 trao cho ai"),
+    ],
+)
+async def test_search_terms_keeps_a_one_line_rewrite_or_the_question(
+    monkeypatch: pytest.MonkeyPatch, reply: str | None, expected: str
+) -> None:
+    async def fake_llm(*_args: Any, **_kwargs: Any) -> str | None:
+        return reply
+
+    monkeypatch.setattr(terms_module, "llm_text", fake_llm)
+    assert await search_terms("cho mình hỏi  giải Turing 2024 trao cho ai") == expected
+
+
+async def test_answer_searches_the_keywords_and_answers_the_question(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    prompts: list[str] = []
+
+    async def fake_llm(system: str, user: str, **_kwargs: Any) -> str:
+        prompts.append(user)
+        return "Có [W1]."
+
+    queries: list[str] = []
+
+    class Recording(MockWebSearchProvider):
+        async def search(self, query: str, *, max_results: int = 5) -> WebSearchPage:
+            queries.append(query)
+            return _page(("https://a.vn", "A", "x"))
+
+    monkeypatch.setattr(answer_module, "llm_text", fake_llm)
+    provider = Recording()
+    await WebAnswerService(provider).answer("Cho mình hỏi giải Turing?", search_query="giải Turing")
+    assert queries == ["giải Turing"]
+    assert "Cho mình hỏi giải Turing?" in prompts[0]
 
 
 async def test_tavily_maps_results_and_drops_non_http_links() -> None:
