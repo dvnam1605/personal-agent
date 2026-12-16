@@ -240,7 +240,9 @@ class FollowupMixin(OrchestratorBase):
                 .join(Conversation, Conversation.id == Message.conversation_id)
                 .outerjoin(AssistantRun, AssistantRun.id == Message.run_id)
                 .where(Message.conversation_id == conversation_id, Conversation.user_id == user_id)
-                .order_by(Message.created_at.desc())
+                # Older turns saved both messages with one timestamp: the answer sorts after
+                # its question.
+                .order_by(Message.created_at.desc(), Message.role == "user")
                 .limit(limit)
             )
             # A savepoint, so a failed read leaves the request's transaction usable.

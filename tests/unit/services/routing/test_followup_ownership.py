@@ -137,3 +137,21 @@ async def test_rewritten_followup_skips_the_llm_query_rewrite(session: AsyncSess
 
     await FollowupMixin._set_followup_scope(session, None, OWNER, "anchor")
     assert KnowledgeMixin._live_retrieval_query("câu hỏi", OWNER).llm_rewrite is False
+
+
+async def test_a_turn_saved_with_one_timestamp_keeps_question_before_answer(
+    session: AsyncSession,
+) -> None:
+    from datetime import UTC, datetime
+
+    same = datetime(2030, 1, 1, tzinfo=UTC)
+    session.add(Conversation(id="conv-tie", user_id=OWNER, title="t"))
+    session.add_all(
+        [
+            Message(conversation_id="conv-tie", role="assistant", content="ĐÁP", created_at=same),
+            Message(conversation_id="conv-tie", role="user", content="HỎI", created_at=same),
+        ]
+    )
+    await session.flush()
+    history = await FollowupMixin._load_conversation_history(session, "conv-tie", OWNER)
+    assert [turn["role"] for turn in history] == ["user", "assistant"]

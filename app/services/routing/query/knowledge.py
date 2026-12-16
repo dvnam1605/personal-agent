@@ -57,6 +57,17 @@ def _mentions(text: str, target: str) -> bool:
     return not key or key in norm(text)
 
 
+def _scoped_search_query(query: str, anchor: str) -> str:
+    """The question first, then the previous answer's words, within the 600-char budget.
+
+    Putting the anchor first let a long excerpt push the question itself out of the
+    search text; an anchor that is the question adds nothing.
+    """
+    if not anchor or anchor.strip() == query.strip():
+        return query[:600]
+    return f"{query} {anchor}"[:600]
+
+
 def _followup_history(
     conversation_history: list[dict[str, str]] | None,
 ) -> list[dict[str, str]] | None:
@@ -202,7 +213,7 @@ class KnowledgeMixin(FollowupMixin):
                     update={
                         "mode": RetrievalMode.DOCUMENT_SEARCH,
                         "document_ids": document_ids,
-                        "search_query": f"{anchor} {query}"[:600],
+                        "search_query": _scoped_search_query(query, anchor),
                         "require_source_diversity": len(document_ids) > 1,
                     }
                 )

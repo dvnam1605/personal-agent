@@ -356,3 +356,14 @@ async def test_streamed_synthesis_reports_its_first_token_and_total_time() -> No
     stages = metrics.stages
     assert "synthesis_first_token" in stages and "synthesis" in stages
     assert stages["synthesis_first_token"] <= stages["synthesis"]
+
+
+def test_a_scoped_follow_up_keeps_the_question_in_its_search_text() -> None:
+    from app.services.routing.query.knowledge import _scoped_search_query
+
+    question = "Còn điều 6 thì sao?"
+    long_anchor = "đoạn trả lời trước " * 60
+    assert _scoped_search_query(question, long_anchor).startswith(question)
+    assert len(_scoped_search_query(question, long_anchor)) == 600
+    assert _scoped_search_query(question, question) == question
+    assert _scoped_search_query(question, "") == question

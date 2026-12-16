@@ -1,7 +1,7 @@
 """Conversation threads and messages persistence API."""
 
 import uuid
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, status
@@ -359,7 +359,8 @@ async def save_turn(
             role="assistant",
             content=body.assistant_response,
             metadata_=await _server_side_citations(session, user_id, body),
-            created_at=now,
+            # One microsecond after the question, so history never orders the pair backwards.
+            created_at=now + timedelta(microseconds=1),
         )
         session.add(assistant_msg)
 
