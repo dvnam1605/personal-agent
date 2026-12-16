@@ -268,6 +268,8 @@ async def test_postgres_dialect_detection_triggers_for_update() -> None:
     mock_session = MagicMock(spec=AsyncSession)
     mock_bind = MagicMock()
     mock_bind.dialect.name = "postgresql"
+    # SQLAlchemy 2.1 gives AsyncSession a ``bind`` attribute, which the repository reads first.
+    mock_session.bind = mock_bind
     mock_session.get_bind.return_value = mock_bind
 
     # Mock execute result
