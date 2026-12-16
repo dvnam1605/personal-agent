@@ -24,10 +24,12 @@ _LEADING_VERB = re.compile(
     r"(?:tom tat|tom luoc|doc|xem|hoi ve|noi dung|cho biet noi dung|trong)\s+"
 )
 _OWNER_SUFFIX = re.compile(r"\s+(?:cua\s+)?(?:toi|minh|em)$")
-# Changing, sharing or listing Drive goes through its own route (and an approval for writes).
+# Changing, sharing, listing or looking for files goes through its own route (and an
+# approval for writes); "tìm trong file X" still reads X.
 _NOT_A_READ = re.compile(
     r"\b(?:xoa|chia se|share|doi ten|di chuyen|tai len|upload|tao|sao chep|copy|gui|"
-    r"tim|liet ke|danh sach|cap quyen|phan quyen|nhung file|cac file)\b"
+    r"tim (?:kiem )?(?:cac |nhung )?(?:file|tep|tai lieu|van ban)|"
+    r"liet ke|danh sach|cap quyen|phan quyen|nhung file|cac file)\b"
 )
 # Names that describe a listing ("file nào", "file mới nhất") rather than one file.
 _VAGUE_NAMES = frozenset(
@@ -35,7 +37,7 @@ _VAGUE_NAMES = frozenset(
 )
 _POINTS_BACK = re.compile(
     r"\b(?:file|tep|tai lieu|van ban|cv|ban do)\s+(?:do|nay|kia|vua roi|vua doc|vua nay|tren)\b"
-    r"|\btrong do\b|\bfile vua\b"
+    r"|\bfile vua\b"
 )
 _QUOTES = "\"'“”‘’«»`"
 MAX_NAME_CHARS = 120

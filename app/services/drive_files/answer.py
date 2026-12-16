@@ -51,9 +51,9 @@ async def answer_from_file(question: str, file: DriveFileRef, text: str) -> str 
     When the model is unavailable the start of the file is returned instead.
     """
     body = neutralize_tag(text, DOCUMENT_TAG)
-    prompt = (
-        f"Câu hỏi: {question}\nTên file: {file.name}\n\n<{DOCUMENT_TAG}>\n{body}\n</{DOCUMENT_TAG}>"
-    )
+    # The name comes from Drive (possibly a shared file), so it is as untrusted as the body.
+    name = neutralize_tag(" ".join(file.name.split()), DOCUMENT_TAG)
+    prompt = f"Câu hỏi: {question}\nTên file: {name}\n\n<{DOCUMENT_TAG}>\n{body}\n</{DOCUMENT_TAG}>"
     reply = await llm_text(ANSWER_SYSTEM, prompt, timeout=90.0, temperature=0.1)
     if reply and NOT_IN_FILE in reply:
         return None

@@ -44,6 +44,8 @@ from app.tools.knowledge import MockWebSearchProvider
         ("tìm email tin tức tuần này", None),
         ("Quyết định về tỷ giá trong tài liệu", None),
         ("giúp mình xem trên mạng nhé", None),
+        ("Quy định về tỷ giá thanh toán công tác phí thế nào?", None),
+        ("Chính sách của công ty về giá xăng khi đi công tác", None),
     ],
 )
 def test_parse_web_request(query: str, expected: str | None) -> None:

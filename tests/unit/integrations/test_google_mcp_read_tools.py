@@ -82,6 +82,10 @@ def test_drive_queries_are_rewritten() -> None:
     assert drive_query("O'Brien", folder_id=None, include_trashed=True) == (
         "fullText contains 'O\\'Brien'"
     )
+    assert drive_query("rock and roll in Excel", folder_id=None, include_trashed=True) == (
+        "fullText contains 'rock and roll in Excel'"
+    )
+    assert drive_query("owner = 'me'", folder_id=None, include_trashed=True) == "(owner = 'me')"
 
 
 def test_list_folder_defaults_to_my_drive() -> None:

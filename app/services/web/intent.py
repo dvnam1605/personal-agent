@@ -3,8 +3,9 @@
 Two kinds of turn search the web directly: an explicit request ("tìm trên web …",
 "google: …") and a question whose words point outside the user's own data (the web
 named anywhere in the sentence, or live topics such as news, prices, weather). A turn
-that mentions internal sources (documents, mail, meetings, Drive) never goes there on
-these cues. Anything else may still reach the web as a fallback when the internal
+that mentions internal sources (documents, mail, meetings, Drive) or the organisation's
+rules (quy chế, quy định, chính sách, công ty) never goes there on these cues; it asks
+the knowledge base first and reaches the web only through the fallback. Anything else may still reach the web as a fallback when the internal
 knowledge base has nothing, unless the user scoped it to internal documents or named
 an internal document number.
 """
@@ -35,7 +36,7 @@ _LIVE_TOPIC = re.compile(
 )
 _INTERNAL = re.compile(
     r"\b(?:noi bo|tai lieu|van ban|quyet dinh|cong van|email|mail|hop thu|lich hop"
-    r"|cuoc hop|file|drive)\b"
+    r"|cuoc hop|file|drive|quy che|quy dinh|noi quy|chinh sach|cong ty)\b"
 )
 _INTERNAL_SCOPE = re.compile(r"\b(?:noi bo|trong kho|trong (?:cac )?(?:tai lieu|van ban))\b")
 _DOCUMENT_NUMBER = re.compile(r"\b\d+\s*/\s*[a-z]")

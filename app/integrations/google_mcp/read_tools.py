@@ -31,7 +31,15 @@ _MESSAGE_FORMATS = {"minimal": "MINIMAL", "metadata": "METADATA_ONLY", "raw": "R
 _DRIVE_ORDER_FIELDS = ("modifiedTime", "viewedByMeTime")
 _NAME_TERM = re.compile(r"\bname\s*(contains|!=|=)", re.IGNORECASE)
 _PARENTS_TERM = re.compile(r"'([^'\\]+)'\s+in\s+parents", re.IGNORECASE)
-_QUERY_OPERATOR = re.compile(r"\b(contains|in|and|or|not)\b|[=<>]", re.IGNORECASE)
+# A Drive query names a field and compares it ("name contains '…'", "'id' in parents");
+# plain words such as "rock and roll" or "tips in Excel" are a full-text search.
+_QUERY_TERM = re.compile(
+    r"\b(?:name|title|fulltext|mimetype|modifiedtime|createdtime|viewedbymetime|trashed"
+    r"|starred|sharedwithme|owner|parentid|visibility|properties|appproperties)\s*"
+    r"(?:contains\b|!=|<=|>=|=|<|>)"
+    r"|'[^']*'\s+in\s+(?:parents|owners|writers|readers)\b",
+    re.IGNORECASE,
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -158,7 +166,7 @@ def drive_query(query: str | None, *, folder_id: str | None, include_trashed: bo
     clauses: list[str] = []
     text = (query or "").strip()
     if text:
-        if _QUERY_OPERATOR.search(text):
+        if _QUERY_TERM.search(text):
             text = _NAME_TERM.sub(lambda m: f"title {m.group(1)}", text)
             text = _PARENTS_TERM.sub(lambda m: f"parentId = '{m.group(1)}'", text)
             clauses.append(f"({text})")

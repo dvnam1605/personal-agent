@@ -10,6 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_asyn
 
 from app.agents.declarations import CALENDAR_AGENT_NAME, KNOWLEDGE_RESEARCH_AGENT_NAME
 from app.domain.enums import Domain, RouteType
+from app.domain.errors import AuthenticationError
 from app.domain.models.google.drive import DriveDownloadResult, DriveFile, DriveFilePage
 from app.domain.models.routing.route import RouteDecision
 from app.infrastructure.db.base import Base
@@ -250,3 +251,27 @@ async def test_a_named_file_without_the_answer_says_so(
     )
     assert "không đề cập tới điều bạn hỏi" in result.message
     assert result.data[DRIVE_FILE_KEY]["id"] == "cv-new"
+
+
+async def test_an_assumed_turn_goes_on_when_google_is_unavailable(
+    db_session: AsyncSession,
+) -> None:
+    async def disconnected(*_args: Any) -> FakeDrive:
+        raise AuthenticationError("Google is not connected.")
+
+    orchestrator = QueryOrchestrator(drive_for_user=disconnected)
+    knowledge = _decision(Domain.KNOWLEDGE_RESEARCH, KNOWLEDGE_RESEARCH_AGENT_NAME)
+    token = CURRENT_MEMORY.set(
+        ConversationMemory(drive_file={"id": "cv-new", "name": "CV Nam", "open": "1"})
+    )
+    try:
+        assumed = await orchestrator._maybe_handle_drive_file(
+            db_session, "user_a", "quy định nghỉ phép thế nào?", "run-1", knowledge
+        )
+        with pytest.raises(AuthenticationError):
+            await orchestrator._maybe_handle_drive_file(
+                db_session, "user_a", "trong file đó có gì?", "run-2", knowledge
+            )
+    finally:
+        CURRENT_MEMORY.reset(token)
+    assert assumed is None

@@ -23,6 +23,8 @@ import re
 from collections.abc import Iterable
 
 _URL = re.compile(r"https?://[^\s<>()\"']+", re.IGNORECASE)
+_EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
+_TRAILING = ".,;:!?"
 _DOMAIN_OF_TOOL = {"gmail.": "communication", "calendar.": "calendar"}
 _DOMAIN_OF_AGENT = {"CommunicationAgent": "communication", "CalendarAgent": "calendar"}
 
@@ -46,10 +48,22 @@ def approval_warnings(
     people: Iterable[str] = (),
     text: str = "",
 ) -> list[str]:
-    """Vietnamese warnings for people and links the user did not supply themselves."""
+    """Vietnamese warnings for people and links the user did not supply themselves.
+
+    An address or link counts as the user's only when the user wrote that whole value:
+    ``a@x.vn`` is not vouched for by ``ba@x.vn``, nor a page by a longer link to it.
+    """
     trusted = f"{request}\n{personal}".casefold()
-    unknown_people = [p for p in dict.fromkeys(people) if p and p.casefold() not in trusted]
-    unknown_links = [u for u in dict.fromkeys(_URL.findall(text)) if u.casefold() not in trusted]
+    supplied = {_bare(value) for value in _EMAIL.findall(trusted) + _URL.findall(trusted)}
+
+    def from_user(value: str) -> bool:
+        bare = _bare(value)
+        if "@" in bare or bare.startswith(("http://", "https://")):
+            return bare in supplied
+        return re.search(rf"(?<!\w){re.escape(bare)}(?!\w)", trusted) is not None
+
+    unknown_people = [p for p in dict.fromkeys(people) if p and not from_user(p)]
+    unknown_links = [u for u in dict.fromkeys(_URL.findall(text)) if not from_user(u)]
     warnings: list[str] = []
     if unknown_people:
         warnings.append(
@@ -59,6 +73,10 @@ def approval_warnings(
     if unknown_links:
         warnings.append("Đường link không có trong yêu cầu của bạn: " + ", ".join(unknown_links))
     return warnings
+
+
+def _bare(value: str) -> str:
+    return value.strip().rstrip(_TRAILING).casefold()
 
 
 def warning_block(warnings: list[str]) -> str:

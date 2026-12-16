@@ -55,6 +55,14 @@ def test_a_later_turn_points_back_or_names_the_file() -> None:
     assert points_back("2026_AICourse_TranThiMai có nhắc tới ACME không", name)
     assert not points_back("Lịch ngày mai thế nào?", name)
     assert not points_back("CPA là gì", "ab.pdf")
+    assert not points_back("Trong đó, quy định nào mới nhất?", name)
+
+
+def test_looking_inside_a_named_file_is_a_read() -> None:
+    assert drive_file_name("Tìm trong file Kế hoạch 2026 trên Drive mục ngân sách") == (
+        "Kế hoạch 2026"
+    )
+    assert drive_file_name("tìm các file hợp đồng trên drive") is None
 
 
 def test_names_compare_without_case_accents_or_extension() -> None:

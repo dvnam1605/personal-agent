@@ -12,6 +12,7 @@ from app.agents.declarations import KNOWLEDGE_RESEARCH_AGENT_NAME
 from app.core.config import settings
 from app.core.text import inert_markdown
 from app.domain.enums import RouteType
+from app.domain.errors import AppError
 from app.domain.models.routing.route import RouteDecision
 from app.services.drive_files.answer import answer_from_file, not_in_file_message
 from app.services.drive_files.reader import (
@@ -87,9 +88,9 @@ class DriveFileMixin(AnalysisMixin):
             return None
         open_file, assumed = opened if opened is not None else (None, False)
         route = route_info(decision)
-        reader = await self._drive_reader(session, user_id)
         note: str | None = None
         try:
+            reader = await self._drive_reader(session, user_id)
             if open_file is not None:
                 file = open_file
             elif name is not None:
@@ -118,6 +119,13 @@ class DriveFileMixin(AnalysisMixin):
                 return None
             message = NEEDS_CONFIRMATION_MESSAGE if exc.needs_confirmation else READ_FAILED_MESSAGE
             return QueryResult(run_id=run_id, status="completed", message=message, route=route)
+        except AppError:
+            # Google not connected or unreachable: a turn only assumed to be about the file
+            # goes on to its own route; a turn that named the file is told why it failed.
+            if assumed:
+                logger.info("drive_file_unavailable_routing_on")
+                return None
+            raise
         data = {DRIVE_FILE_KEY: _ref_data(file)}
         if not content.text.strip():
             if assumed:
