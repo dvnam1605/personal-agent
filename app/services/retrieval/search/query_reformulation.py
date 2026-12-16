@@ -136,12 +136,21 @@ def reformulate_query(
 
 _extract_json_object = extract_json_object
 
+# The rewrite sits in front of every knowledge search; past this the rule-based
+# query is used instead (a cached failure), so a slow gateway costs seconds, not 90.
+_REWRITE_TIMEOUT_SECONDS = 8.0
+_REWRITE_MAX_TOKENS = 200
+
 
 async def areformulate_with_llm(query: str) -> tuple[str, str]:
-    """Rewrite and expand query using LLM for difficult, ambiguous, or multi-faceted queries."""
+    """Rewrite and expand query using LLM for difficult, ambiguous, or multi-faceted queries.
+
+    Runs on the fast model with a short deadline and a small output cap: it is one
+    short JSON object, and it delays every knowledge answer that needs it.
+    """
     api_key = str(settings.llm.openai_api_key or "")
     url = settings.llm.chat_completions_url()
-    timeout = settings.timeouts.llm_request_seconds
+    timeout = min(settings.timeouts.llm_request_seconds, _REWRITE_TIMEOUT_SECONDS)
 
     prompt = (
         "Bạn là chuyên gia xử lý truy vấn cho hệ thống tìm kiếm văn bản hành chính RAG.\n"
@@ -165,7 +174,8 @@ async def areformulate_with_llm(query: str) -> tuple[str, str]:
             url,
             headers={"Authorization": f"Bearer {api_key}"},
             json={
-                "model": settings.llm.primary_model,
+                "model": settings.llm.fast_model,
+                "max_tokens": _REWRITE_MAX_TOKENS,
                 "messages": [
                     {
                         "role": "system",
