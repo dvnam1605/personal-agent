@@ -16,6 +16,7 @@ from typing import Literal
 from app.domain.enums import MemoryType
 from app.domain.models.context.memory import MemoryItem
 from app.services.context.memory_store import MemoryStore
+from app.services.context.memory_update import decide_fact
 from app.services.context.preference_service import PreferenceService
 from app.services.skills.matching import unaccent_vietnamese
 
@@ -102,7 +103,12 @@ class PersonalMemoryService:
         self._preferences = PreferenceService(store)
 
     async def remember(self, user_id: str, content: str) -> MemoryItem:
-        """Store one fact or preference; a preference replaces the previous one of its kind."""
+        """Store one fact or preference without leaving contradictions behind.
+
+        A preference replaces the previous one of its kind. A fact already remembered
+        is not stored twice, and a fact giving a subject a new value replaces the old
+        one (see ``memory_update``); the replaced text is kept in ``metadata``.
+        """
         text = content.strip()[:MAX_CONTENT_LEN]
         folded = unaccent_vietnamese(text)
         if _PREFERENCE.search(folded):
@@ -110,12 +116,22 @@ class PersonalMemoryService:
                 (name for key, name in _CATEGORIES.items() if key in folded), f"note:{folded}"
             )
             return await self._preferences.record_preference(user_id, text, category=category)
+        decision = decide_fact(
+            text, await self._store.list_memories(user_id, memory_type=MemoryType.FACT)
+        )
+        if decision.duplicate is not None:
+            return decision.duplicate
+        replaced = [old for old in decision.replaces if await self._store.mark_stale(old.id)]
+        metadata: dict[str, object] = {"source": "chat"}
+        if replaced:
+            metadata["supersedes"] = [old.id for old in replaced]
+            metadata["supersedes_content"] = [old.content for old in replaced]
         item = MemoryItem(
             user_id=user_id,
             memory_type=MemoryType.FACT,
             content=text,
             importance=0.7,
-            metadata={"source": "chat"},
+            metadata=metadata,
         )
         return await self._store.save_memory(item)
 

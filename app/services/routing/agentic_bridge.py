@@ -11,9 +11,11 @@ into the ``QueryResult`` the chat API and the SSE stream already speak:
 * results of tasks that depend on each other are written up in Vietnamese by one
   LLM call, with every specialist output passed as untrusted data;
 * citations of document answers are returned with the result, numbered across tasks;
-* a specialist that wants to write returns a ``proposed_action``. Only an email
-  draft is accepted; it goes through the same recipient check and critic as a
-  direct draft and becomes an approval request — nothing is written here;
+* a specialist that wants to write returns a ``proposed_action``. An email draft
+  goes through the same recipient check and critic as a direct draft; a calendar
+  event or a task is rebuilt by the rule pipeline's validated constructors
+  (``agentic_proposals``). Either way it becomes an approval request, shown with
+  what the other tasks found — nothing is written here;
 * a run that needs more context asks the user;
 * anything else raises ``AgenticRunError`` so the caller can fall back to the
   rule-based pipeline.
@@ -35,7 +37,7 @@ from app.core.config import settings
 from app.core.live_tokens import emit_status, emit_token, live_tokens_wanted
 from app.core.llm import llm_text, llm_text_stream
 from app.domain.enums import ActionRiskLevel
-from app.domain.errors import AppError
+from app.domain.errors import AppError, ValidationError
 from app.domain.models import ProposedAction
 from app.services.approvals import ApprovalRequestService
 from app.services.critic import DraftCritic
@@ -43,12 +45,22 @@ from app.services.retrieval.answer.injection_boundary import (
     BOUNDARY_INSTRUCTIONS,
     wrap_untrusted_tool_result,
 )
+from app.services.routing.agentic_proposals import (
+    DRAFT_TOOL,
+    build_proposal,
+    pick_proposal,
+    proposal_message,
+)
+from app.services.routing.approval_safety import (
+    approval_warnings,
+    proposal_in_scope,
+    warning_block,
+)
 from app.services.routing.query import QueryResult, QueryRouteInfo
 from app.services.routing.query.mail.drafting import ask_recipients, prepare_draft
 
 logger = logging.getLogger(__name__)
 
-DRAFT_TOOL = "gmail.create_draft"
 _SYNTHESIS_TIMEOUT_SECONDS = 45.0
 _SUCCESS_STATUSES = {"completed", "partial_failure"}
 
@@ -95,6 +107,15 @@ def _default_builder() -> Any:
     return build_live_supervisor_graph_builder(GatewayChatBackend(), _executor)
 
 
+def _run_checkpointer() -> Any | None:
+    """The process checkpointer when runs are to be kept (``agentic.checkpoint_runs``)."""
+    if not settings.agentic.checkpoint_runs:
+        return None
+    from app.harness.checkpointer import get_default_checkpointer
+
+    return get_default_checkpointer()
+
+
 async def run_agentic_supervisor(
     *,
     session: AsyncSession,
@@ -109,7 +130,9 @@ async def run_agentic_supervisor(
     synthesize: Callable[[str, str], Any] | None = None,
 ) -> QueryResult:
     """Plan and run ``query`` with the supervisor graph and map its outcome."""
-    graph = (builder or _default_builder)().build()
+    checkpointer = _run_checkpointer()
+    made = (builder or _default_builder)()
+    graph = made.build(checkpointer=checkpointer) if checkpointer is not None else made.build()
     channels = {
         "query": query,
         "goal": query,
@@ -307,17 +330,6 @@ def _clarification_result(
     )
 
 
-def _proposed_draft(state: dict[str, Any]) -> dict[str, Any] | None:
-    """The first proposed email draft, or None when no acceptable proposal exists."""
-    for entry in state.get("needs_approval") or []:
-        proposal = entry.get("proposed_action") if isinstance(entry, dict) else None
-        if isinstance(proposal, dict) and proposal.get("tool_name") == DRAFT_TOOL:
-            arguments = proposal.get("arguments")
-            if isinstance(arguments, dict):
-                return arguments
-    return None
-
-
 def _recipients(value: Any) -> list[str]:
     if isinstance(value, str):
         return [part.strip() for part in value.replace(";", ",").split(",") if part.strip()]
@@ -339,10 +351,42 @@ async def _approval_result(
     signature: str | None,
     critic: DraftCritic | None,
 ) -> QueryResult:
-    """Turn a proposed email draft into an approval request after the usual checks."""
-    arguments = _proposed_draft(state)
-    if arguments is None:
-        raise AgenticRunError("agentic run proposed an action that is not an email draft")
+    """Turn the run's proposed write into an approval request after the usual checks."""
+    picked = pick_proposal(state)
+    if picked is None:
+        raise AgenticRunError("agentic run proposed an action this bridge cannot approve")
+    tool_name, arguments = picked
+    planned = [task.assigned_agent for task in getattr(state.get("plan"), "tasks", None) or []]
+    if not proposal_in_scope(tool_name, route.domains, planned):
+        raise AgenticRunError(f"proposed {tool_name} is outside the request's domains")
+    findings = _plain_summary([o for o in outputs if o[1] != "needs_approval"])
+    if tool_name != DRAFT_TOOL:
+        try:
+            proposal = build_proposal(tool_name, arguments)
+        except ValidationError as exc:
+            raise AgenticRunError(f"proposed {tool_name} is incomplete") from exc
+        warnings = approval_warnings(
+            request=query,
+            personal=personal,
+            people=[str(item) for item in proposal.parameters.get("attendees") or []],
+            text=" ".join(
+                str(proposal.parameters.get(key) or "")
+                for key in ("summary", "description", "location", "title")
+            ),
+        )
+        try:
+            approval = await ApprovalRequestService.create_request(session, run_id, proposal)
+        except AppError as exc:
+            raise AgenticRunError("could not create the approval request") from exc
+        message = proposal_message(findings, proposal)
+        return QueryResult(
+            run_id=run_id,
+            status="needs_approval",
+            message=f"{warning_block(warnings)}\n\n{message}" if warnings else message,
+            route=route,
+            data={**data, "proposal": proposal.model_dump(mode="json"), "warnings": warnings},
+            approval_id=approval.id,
+        )
     subject = str(arguments.get("subject") or "").strip()
     body = str(arguments.get("body_text") or arguments.get("body") or "").strip()
     if not subject or not body:
@@ -369,13 +413,16 @@ async def _approval_result(
         risk_level=ActionRiskLevel.LOW_IMPACT_WRITE,
         requires_approval=True,
     )
+    warnings = approval_warnings(
+        request=query, personal=personal, people=to_list, text=plan.draft.body
+    )
     try:
         approval = await ApprovalRequestService.create_request(session, run_id, proposal)
     except AppError as exc:
         raise AgenticRunError("could not create the approval request") from exc
-    findings = _plain_summary([o for o in outputs if o[1] != "needs_approval"])
     message = "\n".join(
         [
+            *([warning_block(warnings), ""] if warnings else []),
             *([findings, ""] if findings else []),
             "#### ✉️ Bản nháp email",
             f"📌 **Tiêu đề:** {plan.draft.subject}  ",
@@ -401,6 +448,7 @@ async def _approval_result(
             "subject": plan.draft.subject,
             "body": plan.draft.body,
             "to": to_list,
+            "warnings": warnings,
         },
         approval_id=approval.id,
     )

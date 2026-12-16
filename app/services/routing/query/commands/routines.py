@@ -10,10 +10,10 @@ from app.services.routines.commands import describe, parse_routine_command
 from app.services.routines.service import RoutineError, RoutineService
 
 from ..models import QueryResult, route_info
-from .analysis import AnalysisMixin
+from .drive_files import DriveFileMixin
 
 
-class RoutineMixin(AnalysisMixin):
+class RoutineMixin(DriveFileMixin):
     """Save a request with a weekly schedule, list routines, and switch them off.
 
     Saving a routine stores text only; when it runs, the proactive worker sends it

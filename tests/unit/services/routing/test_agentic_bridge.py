@@ -195,13 +195,69 @@ async def test_proposed_draft_becomes_an_approval_after_review(
     assert "Cần duyệt bản nháp" not in result.message
 
 
-async def test_a_proposal_other_than_an_email_draft_is_refused() -> None:
+async def test_an_unsupported_proposal_is_refused() -> None:
     with pytest.raises(AgenticRunError):
         await _run(
             {
                 "status": "needs_approval",
                 "needs_approval": [
                     {"proposed_action": {"tool_name": "gmail.send_message", "arguments": {}}}
+                ],
+            }
+        )
+
+
+async def test_proposed_event_becomes_an_approval_with_the_other_findings(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    created: list[Any] = []
+
+    async def create_request(session: Any, run_id: str, proposal: Any) -> Any:
+        created.append(proposal)
+        return SimpleNamespace(id="ap2")
+
+    monkeypatch.setattr(agentic_bridge.ApprovalRequestService, "create_request", create_request)
+    result = await _run(
+        {
+            "status": "needs_approval",
+            "plan": PLAN,
+            "task_results": {
+                "t1": {"status": "completed", "output": "Hạn nộp là 20/12."},
+                "t2": {"status": "needs_approval", "output": "Cần duyệt lịch"},
+            },
+            "needs_approval": [
+                {
+                    "proposed_action": {
+                        "tool_name": "calendar.create_event",
+                        "arguments": {
+                            "summary": "Nộp báo cáo",
+                            "start": "2026-12-19T09:00:00+07:00",
+                            "end": "2026-12-19T10:00:00+07:00",
+                            "attendees": [{"email": "an@example.com"}],
+                        },
+                    }
+                }
+            ],
+        }
+    )
+    assert result.status == "needs_approval" and result.approval_id == "ap2"
+    assert created[0].tool_name == "calendar.create_event"
+    assert created[0].parameters["attendees"] == ["an@example.com"]
+    assert "Hạn nộp là 20/12." in result.message
+
+
+async def test_an_incomplete_event_proposal_falls_back() -> None:
+    with pytest.raises(AgenticRunError):
+        await _run(
+            {
+                "status": "needs_approval",
+                "needs_approval": [
+                    {
+                        "proposed_action": {
+                            "tool_name": "calendar.create_event",
+                            "arguments": {"summary": "Họp"},
+                        }
+                    }
                 ],
             }
         )

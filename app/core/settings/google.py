@@ -117,3 +117,40 @@ class GoogleOAuthSettings(BaseModel):
                 type(exc).__name__,
             )
         return self
+
+
+class GoogleMcpSettings(BaseModel):
+    """Google's remote Workspace MCP servers, used by the agentic path instead of REST.
+
+    Off by default. Turning it on needs Google Cloud setup done by hand: the MCP services
+    (``gmailmcp``, ``calendarmcp``, ``drivemcp``, ``tasksmcp``) enabled in the project and
+    the OAuth client marked "Use this client for an AI-powered agent"; without that mark
+    Google answers every call with a generic invalid-token error.
+    """
+
+    model_config = ConfigDict(extra="ignore")
+
+    enabled: bool = Field(
+        default=False,
+        description="Route the agentic path's read-only Google tools through the MCP servers",
+    )
+    endpoint_path: str = Field(
+        default="/mcp/v1",
+        description="'/mcp/v1' (needs form elicitation) or '/mcp/v1self' (approval-free tools only)",
+    )
+    protocol_version: str = Field(default="2026-07-28", description="MCP protocol version header")
+    accept_language: str = Field(
+        default="vi-VN", description="BCP 47 tag Google uses to localise confirmation prompts"
+    )
+    timeout_seconds: float = Field(default=20.0, gt=0, description="Timeout of one MCP request")
+    default_time_zone: str = Field(
+        default="Asia/Ho_Chi_Minh",
+        description="Zone used to turn offset datetimes into the local times the MCP tools expect",
+    )
+
+    @field_validator("endpoint_path")
+    @classmethod
+    def _known_endpoint(cls, value: str) -> str:
+        if value not in ("/mcp/v1", "/mcp/v1self"):
+            raise ValueError("endpoint_path must be '/mcp/v1' or '/mcp/v1self'.")
+        return value

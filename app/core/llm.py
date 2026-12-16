@@ -18,19 +18,22 @@ import httpx
 from app.core.config import settings
 from app.core.http import llm_http_timeout
 from app.core.jsonutil import extract_json_object
-from app.core.request_metrics import count_call
+from app.core.request_metrics import count_call, record_usage
+from app.core.tracing import traced
 
 logger = logging.getLogger(__name__)
 
 
+@traced("llm_text", run_type="llm")
 async def llm_text(
     system: str,
     user: str | list[dict[str, Any]],
     *,
     timeout: float,
     temperature: float = 0.2,
+    model: str | None = None,
 ) -> str | None:
-    """``user`` is plain text or OpenAI content parts (text and image_url)."""
+    """``user`` is plain text or OpenAI content parts; ``model`` overrides the primary model."""
     api_key = str(settings.llm.openai_api_key or "")
     if not api_key:
         return None
@@ -41,7 +44,7 @@ async def llm_text(
                 settings.llm.chat_completions_url(),
                 headers={"Authorization": f"Bearer {api_key}"},
                 json={
-                    "model": settings.llm.primary_model,
+                    "model": model or settings.llm.primary_model,
                     "messages": [
                         {"role": "system", "content": system},
                         {"role": "user", "content": user},
@@ -52,7 +55,9 @@ async def llm_text(
                 },
             )
             resp.raise_for_status()
-            content = resp.json()["choices"][0]["message"].get("content") or ""
+            data = resp.json()
+            record_usage(data.get("usage"))
+            content = data["choices"][0]["message"].get("content") or ""
     except Exception as exc:  # noqa: BLE001 - callers fall back deterministically
         logger.warning("document_llm_call_failed error=%s", exc)
         return None

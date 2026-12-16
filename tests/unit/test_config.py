@@ -196,6 +196,45 @@ def test_llm_mode_router_uses_local_endpoint() -> None:
     assert cfg.llm.chat_completions_url() == "http://localhost:20128/v1/chat/completions"
 
 
+def test_router_mode_can_route_short_calls_to_a_faster_model() -> None:
+    cfg = Settings(
+        environment=Environment.DEVELOPMENT,
+        llm_mode="router",
+        router_api_key="local",
+        router_model="big",
+        router_fast_model="small",
+        _env_file=None,  # type: ignore[call-arg]
+    )
+    assert cfg.llm.primary_model == "big"
+    assert cfg.llm.fast_model == "small"
+
+
+def test_router_fast_model_defaults_to_the_router_model() -> None:
+    cfg = Settings(
+        environment=Environment.DEVELOPMENT,
+        llm_mode="router",
+        router_api_key="local",
+        router_model="big",
+        _env_file=None,  # type: ignore[call-arg]
+    )
+    assert cfg.llm.fast_model == "big"
+
+
+def test_planner_backend_is_shared_unless_configured(monkeypatch: pytest.MonkeyPatch) -> None:
+    from app.core.config import settings as app_settings
+    from app.core.llm_tools import GatewayChatBackend
+    from app.harness.runtime import planner_chat_backend
+
+    shared = object()
+    monkeypatch.setattr(app_settings.llm, "planner_model", None)
+    monkeypatch.setattr(app_settings.llm, "json_mode", False)
+    assert planner_chat_backend(shared) is shared
+    monkeypatch.setattr(app_settings.llm, "json_mode", True)
+    planner = planner_chat_backend(shared)
+    assert isinstance(planner, GatewayChatBackend)
+    assert planner._response_format == {"type": "json_object"}
+
+
 def test_production_signing_key_never_falls_back_to_test_key(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
@@ -210,9 +249,11 @@ def test_production_signing_key_never_falls_back_to_test_key(
     assert _get_signing_key() != _TEST_SIGNING_KEY
 
 
-def test_tavily_api_key_feeds_web_search() -> None:
+def test_tavily_api_key_feeds_web_search(monkeypatch: pytest.MonkeyPatch) -> None:
     from app.core.config import Settings
 
+    # No .env here: a real WEB_SEARCH__API_KEY there would win over the legacy alias.
+    monkeypatch.setitem(Settings.model_config, "env_file", None)
     assert Settings(tavily_api_key="tvly-x").web_search.api_key == "tvly-x"
     explicit = Settings(tavily_api_key="a", web_search={"api_key": "b"})  # type: ignore[arg-type]
     assert explicit.web_search.api_key == "b"

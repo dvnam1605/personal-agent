@@ -11,8 +11,8 @@ import asyncio
 import logging
 import re
 import time
-from collections.abc import AsyncGenerator
-from typing import Any
+from collections.abc import AsyncGenerator, Callable, Coroutine
+from typing import Any, TypeVar
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -49,6 +49,36 @@ logger = logging.getLogger("app.services.routing.query.orchestrator")
 # calendar lists, drafts, multi-domain answers): at most this many pieces over this long.
 _PACED_PIECES_MAX = 60
 _PACED_SECONDS = 1.0
+
+_T = TypeVar("_T")
+
+
+async def _with_status(
+    work: Coroutine[Any, Any, _T],
+    sse: Callable[[str, dict[str, Any]], str],
+    out: list[_T],
+) -> AsyncGenerator[str, None]:
+    """Run ``work`` while the progress lines it emits stream out; its result lands in ``out``.
+
+    Only ``emit_status`` is routed, not tokens: handlers run here finish their text
+    before it is shown. The work shares the request's database session, so it is
+    stopped before the caller goes on.
+    """
+    statuses: asyncio.Queue[str] = asyncio.Queue()
+    with status_sink(statuses.put_nowait):
+        task = asyncio.create_task(work)
+    try:
+        while not (task.done() and statuses.empty()):
+            try:
+                message = await asyncio.wait_for(statuses.get(), timeout=0.1)
+            except TimeoutError:
+                continue
+            yield sse("status", {"message": message})
+        out.append(await task)
+    finally:
+        if not task.done():
+            task.cancel()
+            await asyncio.gather(task, return_exceptions=True)
 
 
 def _final_answer(streamed: str, placed: str | None) -> dict[str, str]:
@@ -247,9 +277,16 @@ class StreamMixin(SpecialistMixin):
                 yield _emit_done("completed")
                 return
 
-            result: QueryResult | None = await self._handle_command(
-                session, user_id, query, effective_query, run_id, decision, conversation_id
-            )
+            commanded: list[QueryResult | None] = []
+            async for item in _with_status(
+                self._handle_command(
+                    session, user_id, query, effective_query, run_id, decision, conversation_id
+                ),
+                _sse,
+                commanded,
+            ):
+                yield item
+            result = commanded[0]
             if result is None:
                 fixed = fixed_reply(decision.route_type)
                 if fixed is not None:
@@ -264,6 +301,7 @@ class StreamMixin(SpecialistMixin):
             agent = decision.target_agent
             if direct and agent == KNOWLEDGE_RESEARCH_AGENT_NAME:
                 streamed: list[str] = []
+                outcome: dict[str, Any] = {}
                 async for event in self._run_retrieval_stream(
                     effective_query, user_id, conversation_history=history
                 ):
@@ -275,6 +313,10 @@ class StreamMixin(SpecialistMixin):
                             async for item in _yield_token(delta):
                                 yield item
                     elif ev_type == "citations":
+                        outcome = {
+                            "sufficiency": event.get("status"),
+                            "citations": event.get("citations"),
+                        }
                         # The prompt-text snapshot is stored server-side, not streamed.
                         await self._record_evidence(
                             session,
@@ -292,6 +334,19 @@ class StreamMixin(SpecialistMixin):
                                 **_final_answer("".join(streamed), event.get("answer")),
                             },
                         )
+                if self._wants_web_fallback(effective_query, outcome):
+                    found: list[tuple[str, dict[str, Any]] | None] = []
+                    async for item in _with_status(
+                        self._web_fallback(effective_query), _sse, found
+                    ):
+                        yield item
+                    if found[0] is not None:
+                        text, web_data = found[0]
+                        async for item in _stream_text(text):
+                            yield item
+                        if web_data:
+                            turn_data = web_data
+                            yield _sse("citations", {"data": web_data})
                 final_status = RunStatus.COMPLETED
                 yield _emit_done("completed")
                 return

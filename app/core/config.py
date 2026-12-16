@@ -17,7 +17,7 @@ from app.core.settings.budgets import (
     SupervisorBudgetSettings,
     TimeoutsSettings,
 )
-from app.core.settings.google import GoogleOAuthSettings
+from app.core.settings.google import GoogleMcpSettings, GoogleOAuthSettings
 from app.core.settings.infrastructure import (
     DatabaseSettings,
     LangSmithSettings,
@@ -103,6 +103,7 @@ class Settings(BaseSettings):
     redis: RedisSettings = Field(default_factory=RedisSettings)
     llm: LLMProviderSettings = Field(default_factory=LLMProviderSettings)
     google: GoogleOAuthSettings = Field(default_factory=GoogleOAuthSettings)
+    google_mcp: GoogleMcpSettings = Field(default_factory=GoogleMcpSettings)
     # Backward-compatible flat dotenv names used by the repository's existing .env files.
     google_client_id: str | None = Field(default=None, repr=False, exclude=True)
     google_client_secret: str | None = Field(default=None, repr=False, exclude=True)
@@ -120,6 +121,7 @@ class Settings(BaseSettings):
     kira_base_url: str | None = Field(default=None, repr=False, exclude=True)
     router_api_key: str | None = Field(default=None, repr=False, exclude=True)
     router_model: str | None = Field(default=None, repr=False, exclude=True)
+    router_fast_model: str | None = Field(default=None, repr=False, exclude=True)
     router_base_url: str | None = Field(default=None, repr=False, exclude=True)
     tavily_api_key: str | None = Field(default=None, repr=False, exclude=True)
     langsmith: LangSmithSettings = Field(default_factory=LangSmithSettings)
@@ -205,6 +207,7 @@ class Settings(BaseSettings):
         kira_base = (self.kira_base_url or "").strip()
         router_key = (self.router_api_key or "").strip()
         router_model = (self.router_model or "").strip()
+        router_fast_model = (self.router_fast_model or "").strip()
         router_base = (self.router_base_url or "").strip()
         mode = (self.llm_mode or "").strip().lower()
         if openai_key and not self.llm.openai_api_key:
@@ -225,6 +228,8 @@ class Settings(BaseSettings):
             llm_updates["router_model"] = router_model
         if router_base:
             llm_updates["router_base_url"] = router_base
+        if router_fast_model:
+            llm_updates["router_fast_model"] = router_fast_model
         if mode in {LLMMode.OPENAI, LLMMode.KIRA, LLMMode.ROUTER}:
             llm_updates["mode"] = mode
         if llm_updates:

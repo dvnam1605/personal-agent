@@ -17,7 +17,7 @@ import httpx
 
 from app.core.config import settings
 from app.core.http import llm_http_timeout
-from app.core.request_metrics import count_call
+from app.core.request_metrics import count_call, record_usage
 
 logger = logging.getLogger(__name__)
 
@@ -127,6 +127,7 @@ def build_default_generate() -> GenerateCallback | None:
                     resp.raise_for_status()
                     if resp.content:
                         data = resp.json()
+                        record_usage(data.get("usage"))
                         content = data["choices"][0]["message"].get("content") or ""
 
             if not content or not str(content).strip():

@@ -1,4 +1,13 @@
-"""Recognise an explicit request to search the web and extract what to search for."""
+"""Recognise when a turn should go to the web, and when a miss may fall back to it.
+
+Two kinds of turn search the web directly: an explicit request ("tìm trên web …",
+"google: …") and a question whose words point outside the user's own data (the web
+named anywhere in the sentence, or live topics such as news, prices, weather). A turn
+that mentions internal sources (documents, mail, meetings, Drive) never goes there on
+these cues. Anything else may still reach the web as a fallback when the internal
+knowledge base has nothing, unless the user scoped it to internal documents or named
+an internal document number.
+"""
 
 from __future__ import annotations
 
@@ -7,8 +16,7 @@ import re
 from app.services.skills.matching import unaccent_vietnamese
 
 # Matched on accent-folded text; folding keeps offsets, so the question is cut from the
-# original string with its diacritics. Only explicit phrasings count: a question about
-# internal documents is never sent to the web provider on the assistant's own initiative.
+# original string with its diacritics.
 _PREFIX = re.compile(
     r"^\s*(?:(?:hay |giup (?:toi |minh )?)?(?:tim|tra|tra cuu|search|kiem tra|xem)"
     r"(?: kiem)?(?: thong tin)? (?:tren|qua|bang) (?:web|mang|internet|google)"
@@ -17,16 +25,54 @@ _PREFIX = re.compile(
     r")\s*(?:(?:ve|cho)\b)?\s*[:,]?\s*(?P<question>\S.*)$"
 )
 _NEWS = re.compile(r"^\s*(?P<question>tin tuc\b.*)$")
+_CHANNEL = re.compile(
+    r"\b(?:tren|qua|bang) (?:web|mang|internet|google)\b"
+    r"|\bsearch (?:web|google)\b|\bgoogle (?:giup|thu|xem)\b"
+)
+_LIVE_TOPIC = re.compile(
+    r"\b(?:tin tuc|gia vang|ty gia|gia xang|gia dau|gia (?:bitcoin|btc|usd|do la|ca phe)"
+    r"|thoi tiet|chung khoan|vn ?index|ket qua (?:tran|bong da|xo so)|lich thi dau)\b"
+)
+_INTERNAL = re.compile(
+    r"\b(?:noi bo|tai lieu|van ban|quyet dinh|cong van|email|mail|hop thu|lich hop"
+    r"|cuoc hop|file|drive)\b"
+)
+_INTERNAL_SCOPE = re.compile(r"\b(?:noi bo|trong kho|trong (?:cac )?(?:tai lieu|van ban))\b")
+_DOCUMENT_NUMBER = re.compile(r"\b\d+\s*/\s*[a-z]")
+_FILLER = frozenset(
+    "tim tra cuu xem giup toi minh hay kiem thong tin search ve cho voi nhe nha di a".split()
+)
 
 
 def parse_web_request(query: str) -> str | None:
-    """The question to search for when the user explicitly asks for the web; else ``None``.
+    """What to look up when the turn is a web request; ``None`` when it is not one.
 
-    "tìm trên web …", "tra cứu trên mạng về …", "google: …", "tin tức …".
+    An explicit prefix yields the question after it ("tìm trên web về X" → "X"); a cue
+    elsewhere in the sentence yields the whole sentence, which needs at least two words
+    of substance besides the cue itself ("xem trên web" alone is not a question).
     """
     folded = unaccent_vietnamese(query)
     match = _PREFIX.match(folded) or _NEWS.match(folded)
-    if match is None:
+    if match is not None:
+        if all(word.strip(".,!?") in _FILLER for word in folded[match.start("question") :].split()):
+            return None
+        return query[match.start("question") :].strip()
+    if _INTERNAL.search(folded):
         return None
-    question = query[match.start("question") :].strip()
-    return question or None
+    if _LIVE_TOPIC.search(folded):
+        return query.strip() or None
+    if _CHANNEL.search(folded):
+        words = [word for word in _CHANNEL.sub(" ", folded).split() if word not in _FILLER]
+        return query.strip() if len(words) >= 2 else None
+    return None
+
+
+def allows_web_fallback(query: str) -> bool:
+    """Whether a question the knowledge base could not answer may be searched on the web.
+
+    Not when the user limited it to internal documents or named an internal document
+    number ("80/QĐ-…"): the web cannot answer those, and the number would leave the
+    organisation for nothing.
+    """
+    folded = unaccent_vietnamese(query)
+    return not (_INTERNAL_SCOPE.search(folded) or _DOCUMENT_NUMBER.search(folded))

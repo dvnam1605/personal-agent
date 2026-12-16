@@ -1,0 +1,69 @@
+"""Checks on an agentic write proposal that come from where its values came from.
+
+An agentic run reads untrusted text (mail, documents, web pages) before it proposes
+a write, and a prompt injection in that text can try to steer the write: a new
+recipient, an extra attendee, a link to an attacker's page, or a write in a domain
+the user never mentioned. The approval gate stops anything from running unseen;
+these checks make the gate easier to use well:
+
+* ``proposal_in_scope`` — a proposed Gmail or Calendar write must belong to a
+  domain the request was routed to, or to an agent the planner assigned. Both are
+  decided from the user's words before any untrusted text is read (plan, then
+  execute), so a write that only an injected instruction asked for is refused.
+  Tasks are low impact and not domain-routed, so they pass;
+* ``approval_warnings`` — recipients, attendees and links that appear neither in
+  the user's request nor in what the user asked the assistant to remember are
+  listed above the approval card, so the person approving sees which values only
+  untrusted content supplied.
+"""
+
+from __future__ import annotations
+
+import re
+from collections.abc import Iterable
+
+_URL = re.compile(r"https?://[^\s<>()\"']+", re.IGNORECASE)
+_DOMAIN_OF_TOOL = {"gmail.": "communication", "calendar.": "calendar"}
+_DOMAIN_OF_AGENT = {"CommunicationAgent": "communication", "CalendarAgent": "calendar"}
+
+
+def proposal_in_scope(
+    tool_name: str, domains: Iterable[str], planned_agents: Iterable[str] = ()
+) -> bool:
+    """Whether the routed domains or the planned agents cover the proposed write."""
+    allowed = {str(domain) for domain in domains}
+    allowed |= {_DOMAIN_OF_AGENT.get(str(agent), "") for agent in planned_agents}
+    for prefix, domain in _DOMAIN_OF_TOOL.items():
+        if tool_name.startswith(prefix):
+            return domain in allowed
+    return True
+
+
+def approval_warnings(
+    *,
+    request: str,
+    personal: str = "",
+    people: Iterable[str] = (),
+    text: str = "",
+) -> list[str]:
+    """Vietnamese warnings for people and links the user did not supply themselves."""
+    trusted = f"{request}\n{personal}".casefold()
+    unknown_people = [p for p in dict.fromkeys(people) if p and p.casefold() not in trusted]
+    unknown_links = [u for u in dict.fromkeys(_URL.findall(text)) if u.casefold() not in trusted]
+    warnings: list[str] = []
+    if unknown_people:
+        warnings.append(
+            "Địa chỉ không có trong yêu cầu của bạn (lấy từ nội dung đã đọc): "
+            + ", ".join(unknown_people)
+        )
+    if unknown_links:
+        warnings.append("Đường link không có trong yêu cầu của bạn: " + ", ".join(unknown_links))
+    return warnings
+
+
+def warning_block(warnings: list[str]) -> str:
+    """The warnings as a quoted block for the top of the approval message, or nothing."""
+    return "\n".join(f"> ⚠️ **Kiểm tra kỹ:** {warning}" for warning in warnings)
+
+
+__all__ = ["approval_warnings", "proposal_in_scope", "warning_block"]

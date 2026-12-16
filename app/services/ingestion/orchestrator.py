@@ -27,6 +27,7 @@ from app.domain.models.ingestion.chunks import ChunkLevel
 from app.domain.models.ingestion.documents import FingerprintInputs, SourceDocument
 from app.domain.models.ingestion.parsed_document import ParseResult, ParseStatus
 from app.services.ingestion.chunking.children import SentenceChildChunker
+from app.services.ingestion.chunking.document_header import document_header, with_document_header
 from app.services.ingestion.chunking.identity import (
     CHILD_CHUNKER_VERSION,
     PARENT_CHUNKER_VERSION,
@@ -261,7 +262,10 @@ class IngestionOrchestrator:
             obs.durations["children"] = stage_elapsed()
 
             await mark(IngestionStatus.EMBEDDING)
-            texts = [child.embedding_text for child, _ in children]
+            header = (
+                document_header(profile_draft) if self._chunking_settings.document_header else ""
+            )
+            texts = [with_document_header(header, child.embedding_text) for child, _ in children]
             heartbeat_fn = self._heartbeat
             if heartbeat_fn is not None and _accepts_batch_callback(self._embedding):
                 vectors = await self._embedding.embed_documents(

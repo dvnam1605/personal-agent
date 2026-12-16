@@ -50,7 +50,12 @@ class MemoryMixin(KnowledgeMixin):
         data: dict[str, Any] = {"memory_command": command.kind}
         if command.kind == "remember":
             item = await memory.remember(user_id, command.content)
-            message = f"Đã ghi nhớ: {item.content}"
+            replaced = item.metadata.get("supersedes_content") or []
+            message = (
+                f"Đã cập nhật ghi nhớ: {item.content} (thay cho: {'; '.join(map(str, replaced))})"
+                if replaced
+                else f"Đã ghi nhớ: {item.content}"
+            )
             data["memory_id"] = item.id
         elif command.kind == "forget":
             result = await memory.forget(user_id, command.content)

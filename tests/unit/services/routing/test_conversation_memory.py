@@ -198,3 +198,34 @@ def test_the_words_of_an_ordinary_section_head_recall_nothing() -> None:
     assert memory.recall("thông tin chi tiết về nghỉ phép") is None
     named = memory.recall("kể thêm về senior backend engineer")
     assert named is not None and named["name"].startswith("Senior Backend")
+
+
+async def test_a_drive_file_turn_opens_the_file_and_the_next_other_turn_closes_it(
+    db_session: AsyncSession,
+) -> None:
+    opened = {"id": "f1", "name": "CV Nam.pdf", "link": "https://x/f1", "extra": "dropped"}
+    await remember_turn(
+        db_session,
+        "conv-1",
+        "user_a",
+        domains=["knowledge_research"],
+        answer="**CPA 3.15**",
+        data={"drive_document": opened},
+    )
+    memory = await load_memory(db_session, "conv-1", "user_a")
+    assert memory is not None and memory.drive_file is not None
+    assert memory.drive_file["id"] == "f1" and "extra" not in memory.drive_file
+    assert memory.drive_file["open"] == "1" and memory.items == []
+
+    await remember_turn(
+        db_session,
+        "conv-1",
+        "user_a",
+        domains=["calendar", "communication"],
+        answer="Lịch và thư.",
+        data={},
+    )
+    closed = await load_memory(db_session, "conv-1", "user_a")
+    assert closed is not None and closed.drive_file is not None
+    assert closed.drive_file["id"] == "f1" and closed.drive_file["open"] == ""
+    assert ConversationMemory.from_metadata({MEMORY_KEY: {"drive": {"id": "x"}}}).drive_file is None

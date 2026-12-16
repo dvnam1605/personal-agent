@@ -271,6 +271,7 @@ async def read_turn(query: str, history: list[dict[str, str]]) -> TurnReading | 
             f"QUESTION phải nêu rõ nội dung mục này và giữ số {item[0]}):\n{item[1]}"
         )
     try:
+        from app.core.config import settings
         from app.core.llm import llm_text
 
         reply = await llm_text(
@@ -278,6 +279,7 @@ async def read_turn(query: str, history: list[dict[str, str]]) -> TurnReading | 
             f"Các lượt trước:\n{_transcript(history)}{notes}\n\nLượt mới của người dùng: {query}",
             timeout=_TIMEOUT_SECONDS,
             temperature=0.0,
+            model=settings.llm.fast_model,
         )
     except Exception:  # noqa: BLE001 - routing falls back to the question alone
         logger.warning("turn_reading_failed", exc_info=True)

@@ -35,6 +35,34 @@ class LLMProviderSettings(BaseModel):
     )
     router_api_key: str | None = Field(default=None, description="Local router API key")
     router_model: str = Field(default="cu/default", description="Local router model id")
+    router_fast_model: str | None = Field(
+        default=None,
+        description=(
+            "Router model for the short routing calls (LLM classifier, turn reading). "
+            "Empty means the same model as every other call."
+        ),
+    )
+    planner_model: str | None = Field(
+        default=None,
+        description="Model for the agentic supervisor planner; empty means the primary model.",
+    )
+    price_input_per_mtok: float = Field(
+        default=0.0, ge=0, description="USD per million prompt tokens, for the cost estimate"
+    )
+    price_cached_input_per_mtok: float = Field(
+        default=0.0, ge=0, description="USD per million cached prompt tokens"
+    )
+    price_output_per_mtok: float = Field(
+        default=0.0, ge=0, description="USD per million completion tokens"
+    )
+    json_mode: bool = Field(
+        default=False,
+        description=(
+            "Ask the gateway for a JSON object (response_format json_object) on calls whose "
+            "answer is parsed as JSON, such as the planner. Enable only when the gateway "
+            "and its models accept that parameter."
+        ),
+    )
     router_base_url: str = Field(
         default="http://localhost:20128/v1",
         description="Local OpenAI-compatible router base URL",
@@ -45,6 +73,8 @@ class LLMProviderSettings(BaseModel):
         "kira_api_key",
         "kira_base_url",
         "router_api_key",
+        "router_fast_model",
+        "planner_model",
         "base_url",
         mode="before",
     )
@@ -66,7 +96,7 @@ class LLMProviderSettings(BaseModel):
             base = (self.router_base_url or "").strip() or "http://localhost:20128/v1"
             self.openai_api_key = key
             self.primary_model = model
-            self.fast_model = model
+            self.fast_model = self.router_fast_model or model
             self.base_url = base
             return self
         if self.mode == LLMMode.KIRA:

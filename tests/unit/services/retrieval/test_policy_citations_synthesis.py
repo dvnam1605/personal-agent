@@ -242,3 +242,20 @@ class TestPromptTemplates:
         msg = build_synthesis_user_message("What is X?", bundle, missing_documents=["d2"])
         assert "Coverage Warning" in msg
         assert "d2" in msg
+
+
+@pytest.mark.parametrize(
+    ("answer", "refusal"),
+    [
+        ("Thông tin về giải Turing 2024 không có trong các tài liệu đã được cung cấp.", True),
+        ("Do đó, tôi không thể trả lời câu hỏi này.", True),
+        ("Tôi không tìm thấy tài liệu nội bộ nào phù hợp.", True),
+        ("Quy chế có hiệu lực từ ngày 21/04/2026.", False),
+    ],
+)
+def test_refusal_pattern_recognises_a_not_in_the_documents_answer(
+    answer: str, refusal: bool
+) -> None:
+    from app.services.retrieval.answer.citations import REFUSAL_RE
+
+    assert bool(REFUSAL_RE.search(answer)) is refusal

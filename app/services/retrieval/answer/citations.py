@@ -35,7 +35,8 @@ _QUOTED_RE = re.compile(r"[\"“']([^\"”']{4,})[\"”']")
 
 REFUSAL_RE = re.compile(
     r"(?i)\b(?:không tìm thấy|không có thông tin|chưa có thông tin|không đủ (?:thông tin|bằng chứng)|"
-    r"tài liệu không đề cập|không được đề cập)\b"
+    r"tài liệu không đề cập|không được đề cập|không có trong (?:các |những )?(?:tài liệu|văn bản)|"
+    r"không thể trả lời)\b"
 )
 
 
