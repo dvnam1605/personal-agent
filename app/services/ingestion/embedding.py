@@ -80,15 +80,20 @@ class LocalEmbeddingService:
     ) -> list[list[float]]:
         """Embed ``texts`` batch by batch, calling ``batch_callback`` after each one.
 
-        The callback (a job heartbeat) is isolated: its failure never stops
+        Texts are embedded longest first so each batch holds texts of similar
+        length and pads little; the vectors come back in the input order. The
+        callback (a job heartbeat) is isolated: its failure never stops
         embedding.
         """
         if not texts:
             return []
-        vectors: list[list[float]] = []
-        for start in range(0, len(texts), self._batch_size):
-            batch = texts[start : start + self._batch_size]
-            vectors.extend(await self._embed_batch(batch))
+        order = sorted(range(len(texts)), key=lambda i: len(texts[i]), reverse=True)
+        vectors: list[list[float]] = [[] for _ in texts]
+        for start in range(0, len(order), self._batch_size):
+            indices = order[start : start + self._batch_size]
+            batch_vectors = await self._embed_batch([texts[i] for i in indices])
+            for index, vector in zip(indices, batch_vectors, strict=True):
+                vectors[index] = vector
             if batch_callback is not None:
                 try:
                     res = batch_callback()

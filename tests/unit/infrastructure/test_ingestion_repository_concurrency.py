@@ -301,3 +301,47 @@ async def test_postgres_dialect_detection_triggers_for_update() -> None:
     assert mock_session.execute.called
     query = mock_session.execute.call_args[0][0]
     assert query._for_update_arg is not None
+
+
+@pytest.mark.asyncio
+async def test_active_sources_lists_corpus_documents_by_uri(
+    session_maker: async_sessionmaker[AsyncSession],
+) -> None:
+    """Documents keep their corpus URI and title; archived or URI-less ones are not listed."""
+    repo = SqlAlchemyIngestionRepository(session_maker)
+    sources = {
+        "ldg-uri": _build_test_source("src-uri").model_copy(
+            update={"external_uri": "QuyetDinh/a.md", "title": "a.pdf"}
+        ),
+        "ldg-none": _build_test_source("src-none"),
+        "ldg-gone": _build_test_source("src-gone").model_copy(
+            update={"external_uri": "QuyetDinh/gone.md"}
+        ),
+    }
+    for logical_id, source in sources.items():
+        parent, child = _build_drafts(f"doc-{logical_id}")
+        async with session_maker() as session:
+            doc_id, _ = await repo.persist_candidate(
+                session,
+                source=source,
+                logical_document_id=logical_id,
+                document_id=f"doc-{logical_id}",
+                version_number=1,
+                fingerprint="f" * 64,
+                parser_name="markdown",
+                parser_version="1.0",
+                parents=[parent],
+                children=[(child, [0.1] * 1024)],
+            )
+            await repo.activate_candidate(
+                session, logical_document_id=logical_id, document_id=doc_id
+            )
+            await session.commit()
+    async with session_maker() as session:
+        assert await repo.deactivate_logical_document(session, "ldg-gone") is True
+        await session.commit()
+
+    listed = await repo.active_sources()
+    assert [(s.logical_document_id, s.uri, s.title) for s in listed] == [
+        ("ldg-uri", "QuyetDinh/a.md", "a.pdf")
+    ]

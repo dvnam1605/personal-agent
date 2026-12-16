@@ -20,6 +20,12 @@ _HEX_ID_RE = re.compile(r"[0-9a-fA-F]{32}")
 _BRACKET_CITE_RE = re.compile(r"\[(?:\s*(?:evidence_id=)?[\"']?[0-9a-fA-F]{32}[\"']?\s*[,;\s]*)+\]")
 
 
+def web_uri(value: Any) -> str | None:
+    """A citation link only for http(s) URLs; a corpus path is not something to open."""
+    text = str(value or "").strip()
+    return text if text.lower().startswith(("http://", "https://")) else None
+
+
 def _vn_date(value: Any) -> str | None:
     if not value:
         return None
@@ -117,7 +123,7 @@ def build_citations_from_bundle(
                 page_number=page_start or 1,
                 section_title=section_title,
                 score=item.score or item.rerank_score,
-                source_uri=item.anchors.get("source_uri") or item.anchors.get("uri"),
+                source_uri=web_uri(item.anchors.get("source_uri") or item.anchors.get("uri")),
                 document_version_id=item.document_version_id,
                 version_number=item.anchors.get("version_number"),
             )

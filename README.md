@@ -170,7 +170,7 @@ docker compose run --rm --no-deps --entrypoint /app/.venv/bin/python \
 docker start assistant_backend
 ```
 
-`scripts/backfill/` refreshes profiles, relations or formulas without parsing again (each script has `--dry-run`). Scanned PDFs go through offline OCR first: see [docs/ocr.md](docs/ocr.md).
+Add `--prune` to archive the documents under `--root` whose file was deleted, renamed or moved (`--prune --dry-run` only lists them). `scripts/backfill/` refreshes profiles, relations or formulas without parsing again (each script has `--dry-run`). Scanned PDFs go through offline OCR first: see [docs/ocr.md](docs/ocr.md).
 
 ## Other ways in
 

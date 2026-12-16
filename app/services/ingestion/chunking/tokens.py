@@ -77,12 +77,16 @@ def sum_metrics(metrics: list[TextMetrics]) -> TextMetrics:
 
 
 def normalize_text(text: str) -> str:
-    """Allowed cleanup only: whitespace normalization + parser-artifact removal.
+    """Allowed cleanup only: NFC, whitespace normalization + parser-artifact removal.
+
+    NFC comes first because Vietnamese diacritics reach ingestion both composed
+    and decomposed; one form keeps hashes, full-text search and the tokenizer
+    consistent.
 
     Forbidden operations (flatten-to-one-string, heading removal, metadata
     drops, generative rewriting) are structurally impossible here.
     """
-    cleaned = _ZERO_WIDTH.sub("", text)
+    cleaned = _ZERO_WIDTH.sub("", unicodedata.normalize("NFC", text))
     cleaned = "\n".join(line.rstrip() for line in cleaned.splitlines())
     cleaned = re.sub(r"\n{3,}", "\n\n", cleaned)
     return cleaned.strip()

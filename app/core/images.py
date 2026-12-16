@@ -13,6 +13,7 @@ import hashlib
 import json
 import os
 import re
+import tempfile
 from pathlib import Path
 
 from app.core.settings.paths import resolve_project_path
@@ -56,12 +57,28 @@ def image_file(key: str) -> Path | None:
     return None
 
 
+def _write_atomically(path: Path, data: bytes) -> None:
+    """Write through a temporary file in the same folder and rename it into place.
+
+    A reader (the image route, a concurrent ingest) then sees either no file or
+    the whole file, never a half-written one.
+    """
+    path.parent.mkdir(parents=True, exist_ok=True)
+    handle, temporary = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.", suffix=".tmp")
+    try:
+        with os.fdopen(handle, "wb") as stream:
+            stream.write(data)
+        os.replace(temporary, path)
+    except BaseException:
+        Path(temporary).unlink(missing_ok=True)
+        raise
+
+
 def save_image(key: str, data: bytes, ext: str) -> Path:
     """Store an image once under its key; an existing file is left untouched."""
     path = images_dir() / f"{key}.{ext}"
     if not path.exists():
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(data)
+        _write_atomically(path, data)
     return path
 
 
@@ -75,9 +92,8 @@ def cached_description(key: str) -> str | None:
 
 def cache_description(key: str, text: str) -> None:
     """Save an image's automatic description next to the image."""
-    path = images_dir() / f"{key}.json"
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps({"text": text}, ensure_ascii=False), encoding="utf-8")
+    payload = json.dumps({"text": text}, ensure_ascii=False).encode("utf-8")
+    _write_atomically(images_dir() / f"{key}.json", payload)
 
 
 def for_prompt(text: str) -> str:

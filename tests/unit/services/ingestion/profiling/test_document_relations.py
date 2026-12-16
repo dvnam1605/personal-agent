@@ -130,3 +130,18 @@ def test_llm_reply_is_validated(item: dict, kept: bool) -> None:
 def test_llm_reply_garbage_is_empty() -> None:
     assert parse_llm_relations(None, DECISION) == []
     assert parse_llm_relations({"relations": "x"}, DECISION) == []
+
+
+def test_long_decision_body_is_cut_with_a_warning(caplog: pytest.LogCaptureFixture) -> None:
+    from app.services.ingestion.relations.llm import BODY_CHARS, decision_body
+
+    text = "Căn cứ Luật.\nQUYẾT ĐỊNH:\n" + "Tặng Bằng khen cho Ông Nguyễn Văn A. " * 400
+    with caplog.at_level("WARNING", logger="app.services.ingestion.relations.llm"):
+        body = decision_body(text)
+    assert body.startswith("QUYẾT ĐỊNH:") and len(body) == BODY_CHARS
+    assert any("relation_llm_body_truncated" in r.getMessage() for r in caplog.records)
+
+    caplog.clear()
+    with caplog.at_level("WARNING", logger="app.services.ingestion.relations.llm"):
+        decision_body("QUYẾT ĐỊNH: ngắn")
+    assert not caplog.records

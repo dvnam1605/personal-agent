@@ -2,12 +2,15 @@
 
 Pure-Python line-based parsing into the canonical tree. This is the shape the
 offline OCR batch script feeds back into the pipeline, so headings and
-table structure must survive intact.
+table structure must survive intact. The text is NFC-normalised first (Vietnamese
+diacritics arrive in either form) and the OCR's HTML tables are rewritten as pipe
+tables, so both kinds of table become ``TableNode``s.
 """
 
 from __future__ import annotations
 
 import re
+import unicodedata
 
 from app.domain.models.ingestion.documents import SourceDocument
 from app.domain.models.ingestion.parsed_document import (
@@ -20,17 +23,20 @@ from app.domain.models.ingestion.parsed_document import (
     TableNode,
 )
 from app.services.ingestion.parsing.base import DocumentParseError
+from app.services.ingestion.parsing.html_tables import convert_html_tables
 from app.services.ingestion.profiling.administrative_extractor import (
     AdministrativeMetadataExtractor,
 )
 
 MARKDOWN_PARSER_NAME = "markdown"
-MARKDOWN_PARSER_VERSION = "1.0.0"
+# 1.1.0: NFC normalisation and HTML tables rewritten as pipe tables.
+MARKDOWN_PARSER_VERSION = "1.1.0"
 
 _HEADING_RE = re.compile(r"^(#{1,6})\s+(.+?)\s*#*\s*$")
 _LIST_ITEM_RE = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s+(.*)$")
 _TABLE_SEPARATOR_RE = re.compile(r"^\s*\|?\s*:?-{1,}:?\s*(\|\s*:?-{1,}:?\s*)+\|?\s*$")
 _FENCE_RE = re.compile(r"^\s*(```|~~~)")
+_CELL_SPLIT_RE = re.compile(r"(?<!\\)\|")
 
 
 def _anchor(block_index: int) -> SourceAnchor:
@@ -42,6 +48,11 @@ def _looks_like_table_row(line: str) -> bool:
     return "|" in stripped and stripped.count("|") >= 2
 
 
+def _strip_pipes(row: str) -> str:
+    stripped = row.strip().removeprefix("|")
+    return stripped[:-1] if stripped.endswith("|") and not stripped.endswith("\\|") else stripped
+
+
 class MarkdownDocumentParser:
     """Parses Markdown bytes into the normalized document tree."""
 
@@ -51,6 +62,7 @@ class MarkdownDocumentParser:
             text = content.decode("utf-8")
         except UnicodeDecodeError as exc:
             raise DocumentParseError(f"markdown is not valid utf-8: {source.filename}") from exc
+        text = convert_html_tables(unicodedata.normalize("NFC", text))
 
         nodes: list[HeadingNode | ListNode | ParagraphNode | TableNode] = []
         heading_stack: list[tuple[int, str]] = []
@@ -120,7 +132,7 @@ class MarkdownDocumentParser:
                     table_lines.append(lines[j])
                     j += 1
                 rows = [
-                    [cell.strip() for cell in row.strip().strip("|").split("|")]
+                    [cell.strip() for cell in _CELL_SPLIT_RE.split(_strip_pipes(row))]
                     for row in table_lines
                     if not _TABLE_SEPARATOR_RE.match(row)
                 ]

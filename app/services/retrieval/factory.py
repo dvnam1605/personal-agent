@@ -97,6 +97,7 @@ def build_embedding_service(
     cfg = resolved.embedding
     service_backend = backend or TransformersPoolingBackend(
         resolve_embedding_snapshot_path(resolved),
+        max_length=cfg.max_length,
         device=(cfg.device.strip() if cfg.device else None),
     )
     return LocalEmbeddingService(

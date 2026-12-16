@@ -46,7 +46,10 @@ class IngestionObservability(BaseModel):
     embedding_model: str | None = None
 
     parse_duration_seconds: float = 0.0
+    enrichment_duration_seconds: float = 0.0
+    profile_duration_seconds: float = 0.0
     parent_build_duration_seconds: float = 0.0
+    relations_duration_seconds: float = 0.0
     child_build_duration_seconds: float = 0.0
     embedding_duration_seconds: float = 0.0
     persist_duration_seconds: float = 0.0
@@ -57,6 +60,20 @@ class IngestionObservability(BaseModel):
 
     warnings: tuple[str, ...] = ()
     failure_reason: str | None = None
+
+    @property
+    def total_duration_seconds(self) -> float:
+        """Sum of the stage durations."""
+        return (
+            self.parse_duration_seconds
+            + self.enrichment_duration_seconds
+            + self.profile_duration_seconds
+            + self.parent_build_duration_seconds
+            + self.relations_duration_seconds
+            + self.child_build_duration_seconds
+            + self.embedding_duration_seconds
+            + self.persist_duration_seconds
+        )
 
 
 class StoredFingerprintState(BaseModel):

@@ -1,11 +1,16 @@
-"""Source discovery helpers: checksums and SourceDocument construction."""
+"""Source discovery helpers: checksums and SourceDocument construction.
+
+A file of the local corpus is located by its path relative to the corpus root,
+with forward slashes, so the same file has the same URI on Windows and in the
+container; that URI is what lets a run find documents whose file is gone.
+"""
 
 from __future__ import annotations
 
 import hashlib
 import json
 from datetime import UTC, datetime
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import Any
 
 from app.domain.models.ingestion.documents import SourceDocument, SourceType
@@ -73,17 +78,36 @@ def _find_ocr_sidecar(path: Path) -> dict[str, Any] | None:
     return None
 
 
+def corpus_uri(path: Path, corpus_root: Path) -> str | None:
+    """``path`` relative to ``corpus_root`` with forward slashes; None when outside it."""
+    resolved, root = path.resolve(), corpus_root.resolve()
+    if not resolved.is_relative_to(root) or resolved == root:
+        return None
+    return PurePosixPath(*resolved.relative_to(root).parts).as_posix()
+
+
+def _sidecar_title(sidecar: dict[str, Any] | None) -> str | None:
+    """The original file name an OCR sidecar records (``source_file``), if any."""
+    source_file = (sidecar or {}).get("source_file")
+    if not isinstance(source_file, str) or not source_file.strip():
+        return None
+    return PurePosixPath(source_file.replace("\\", "/")).name or None
+
+
 def build_local_source_document(
     path: Path,
     *,
     source_type: SourceType = "local_fixture",
     source_id: str | None = None,
     metadata: dict[str, Any] | None = None,
+    corpus_root: Path | None = None,
 ) -> SourceDocument:
     """Build a SourceDocument from a local file (fixtures, preparsed markdown).
 
     The checksum is always computed from content; size and mtime are read from
-    the filesystem with UTC timezone. Companion OCR sidecars are loaded when present.
+    the filesystem with UTC timezone. Companion OCR sidecars are loaded when
+    present and name the document after the original file. With ``corpus_root``
+    the URI is the file's path under that root.
     """
     resolved = path.resolve()
     stat_result = resolved.stat()
@@ -102,6 +126,7 @@ def build_local_source_document(
         modified_at=modified_at,
         size_bytes=stat_result.st_size,
         checksum=checksum_file(resolved),
-        external_uri=None,
+        external_uri=corpus_uri(resolved, corpus_root) if corpus_root is not None else None,
+        title=_sidecar_title(doc_metadata.get("ocr_sidecar")),
         metadata=doc_metadata,
     )

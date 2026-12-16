@@ -81,8 +81,19 @@ def needs_llm(text: str) -> bool:
 
 
 def decision_body(text: str) -> str:
+    """The text from the decision's operative part on, cut to ``BODY_CHARS``.
+
+    A cut is logged: relations past it (long award or personnel lists) are lost.
+    """
     m = _DECISION_START.search(text)
-    return (text[m.start() :] if m else text)[:BODY_CHARS]
+    body = text[m.start() :] if m else text
+    if len(body) > BODY_CHARS:
+        logger.warning(
+            "relation_llm_body_truncated chars=%d kept=%d; later relations are not extracted",
+            len(body),
+            BODY_CHARS,
+        )
+    return body[:BODY_CHARS]
 
 
 def _prompt(body: str) -> str:

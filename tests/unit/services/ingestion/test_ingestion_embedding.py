@@ -44,6 +44,22 @@ class TestBatching:
         assert len(vectors) == 7
         assert backend.calls == [3, 3, 1]
 
+    async def test_batches_group_similar_lengths_and_keep_input_order(self) -> None:
+        class EchoBackend:
+            def __init__(self) -> None:
+                self.batches: list[list[str]] = []
+
+            def embed(self, texts: list[str]) -> list[list[float]]:
+                self.batches.append(list(texts))
+                return [[float(len(text))] * 8 for text in texts]
+
+        backend = EchoBackend()
+        service = LocalEmbeddingService(backend, contract=CONTRACT, batch_size=2)
+        texts = ["a", "aaaa", "aa", "aaaaa", "aaa"]
+        vectors = await service.embed_documents(texts)
+        assert [v[0] for v in vectors] == [1.0, 4.0, 2.0, 5.0, 3.0]
+        assert backend.batches == [["aaaaa", "aaaa"], ["aaa", "aa"], ["a"]]
+
     async def test_empty_input_short_circuits(self) -> None:
         backend = RecordingBackend()
         service = LocalEmbeddingService(backend, contract=CONTRACT)

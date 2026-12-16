@@ -10,7 +10,6 @@ child anchors to the specific parent segment(s) it was built from via
 
 from __future__ import annotations
 
-import re
 from typing import TYPE_CHECKING
 
 from app.core.config import ChunkingSettings
@@ -21,6 +20,7 @@ from app.services.ingestion.chunking.identity import (
     child_chunk_id,
     content_hash,
 )
+from app.services.ingestion.chunking.tables import is_table_segment, table_row_groups
 from app.services.ingestion.chunking.tokens import (
     estimate_tokens,
     normalize_text,
@@ -31,8 +31,6 @@ from app.services.ingestion.chunking.tokens import (
 if TYPE_CHECKING:  # pragma: no cover - typing only
     from app.services.ingestion.chunking.parents import SegmentAnchor
     from app.services.ingestion.chunking.protocols import ChunkContext
-
-_TABLE_SEPARATOR_RE = re.compile(r"^\s*\|?\s*:?-{1,}:?\s*(\|\s*:?-{1,}:?\s*)+\|?\s*$")
 
 
 def _embedding_text(heading_path: tuple[str, ...], text: str) -> str:
@@ -65,68 +63,10 @@ class _Unit:
         )
 
 
-def _is_table_segment(segment: str) -> bool:
-    lines = [line for line in segment.splitlines() if line.strip().startswith("|")]
-    return len(lines) >= 2 and any(_TABLE_SEPARATOR_RE.match(line) for line in lines)
-
-
 def _table_units(segment: str, anchor: SegmentAnchor, settings: ChunkingSettings) -> list[_Unit]:
     """Small table -> one unit; large table -> header-repeating row groups."""
-    lines = [line for line in segment.splitlines() if line.strip()]
-    separator_index = next(
-        (i for i, line in enumerate(lines) if _TABLE_SEPARATOR_RE.match(line)),
-        None,
-    )
-    # L1: explicit guards — a separator at index 0 means "no header row";
-    # truthiness alone would misclassify it as "no table".
-    if separator_index is None or separator_index == 0:
-        return [_Unit(ChunkLevel.TABLE_CHILD, segment, (anchor,))]
-
-    header = lines[separator_index - 1]
-    separator = lines[separator_index]
-    body_rows = lines[separator_index + 1 :]
-    if not body_rows:
-        return [_Unit(ChunkLevel.TABLE_CHILD, segment, (anchor,))]
-
-    budget = settings.child_hard_max_tokens
-    header_tokens = estimate_tokens(header) + estimate_tokens(separator)
-    units: list[_Unit] = []
-    group: list[str] = []
-    group_tokens = 0
-    for row in body_rows:
-        row_tokens = estimate_tokens(row)
-        # L2: a single oversized row stays atomic (never character-split a
-        # table row); it becomes its own budget-exceeding TABLE_CHILD.
-        if row_tokens + header_tokens > budget:
-            if group:
-                units.append(
-                    _Unit(
-                        ChunkLevel.TABLE_CHILD,
-                        "\n".join([header, separator, *group]),
-                        (anchor,),
-                    )
-                )
-                group, group_tokens = [], 0
-            units.append(
-                _Unit(ChunkLevel.TABLE_CHILD, "\n".join([header, separator, row]), (anchor,))
-            )
-            continue
-        if group and group_tokens + row_tokens > budget:
-            units.append(
-                _Unit(
-                    ChunkLevel.TABLE_CHILD,
-                    "\n".join([header, separator, *group]),
-                    (anchor,),
-                )
-            )
-            group, group_tokens = [], 0
-        group.append(row)
-        group_tokens += row_tokens
-    if group:
-        units.append(
-            _Unit(ChunkLevel.TABLE_CHILD, "\n".join([header, separator, *group]), (anchor,))
-        )
-    return units
+    groups = table_row_groups(segment, settings.child_hard_max_tokens) or [segment]
+    return [_Unit(ChunkLevel.TABLE_CHILD, group, (anchor,)) for group in groups]
 
 
 def _text_units(segment: str, anchor: SegmentAnchor, settings: ChunkingSettings) -> list[_Unit]:
@@ -228,7 +168,7 @@ class SentenceChildChunker:
             # Section: prefix, so it never becomes its own child.
             if parent.heading_path and segment == heading_segment:
                 continue
-            if _is_table_segment(segment):
+            if is_table_segment(segment):
                 units.extend(_table_units(segment, anchor, self._settings))
             else:
                 units.extend(_text_units(segment, anchor, self._settings))

@@ -11,9 +11,10 @@ import hashlib
 import json
 
 # 1.1.0: token estimator recalibrated with structural pricing.
+# 1.2.0: NFC text and heading paths; oversized tables split into header-repeating groups.
 # Version bumps deliberately force reindexing of anything chunked before.
-PARENT_CHUNKER_VERSION = "p9c-parent-1.1.0"
-CHILD_CHUNKER_VERSION = "p9c-child-1.1.0"
+PARENT_CHUNKER_VERSION = "p9c-parent-1.2.0"
+CHILD_CHUNKER_VERSION = "p9c-child-1.2.0"
 
 
 def _canonical_digest(payload: list[object]) -> str:

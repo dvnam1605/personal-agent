@@ -18,6 +18,7 @@ from app.domain.models.ingestion.chunks import ChildChunkDraft, ChunkLevel, Pare
 from app.domain.models.ingestion.documents import SourceDocument
 from app.infrastructure.db.models import Document, DocumentChunk
 from app.services.ingestion.chunking.identity import child_chunk_id, parent_chunk_id
+from app.services.ingestion.maintenance.prune import StoredSource
 
 if TYPE_CHECKING:  # pragma: no cover - typing only
     from collections.abc import Sequence
@@ -192,7 +193,7 @@ class SqlAlchemyIngestionRepository:
             version_number=actual_version,
             source_type=source.source_type,
             external_id=source.source_id[:255],
-            title=source.filename[:255],
+            title=source.display_title[:255],
             uri=source.external_uri,
             mime_type=source.mime_type,
             source_content_hash=source.checksum,
@@ -304,6 +305,19 @@ class SqlAlchemyIngestionRepository:
             .where(Document.id == document_id)
             .values(is_active=True, status="active")
         )
+
+    async def active_sources(self) -> list[StoredSource]:
+        """Active documents that carry a URI, for pruning sources whose file is gone."""
+        async with self._session_maker() as session:
+            stmt = select(Document.logical_document_id, Document.uri, Document.title).where(
+                Document.is_active.is_(True), Document.uri.is_not(None)
+            )
+            rows = (await session.execute(stmt)).all()
+        return [
+            StoredSource(logical_document_id=row.logical_document_id, uri=row.uri, title=row.title)
+            for row in rows
+            if row.uri
+        ]
 
     async def deactivate_logical_document(self, session: object, logical_document_id: str) -> bool:
         """Archive every version of a logical document; True when any row changed."""

@@ -48,7 +48,12 @@ class IngestDecision(StrEnum):
 
 
 class SourceDocument(BaseModel):
-    """Source-neutral description of one ingestible file."""
+    """Source-neutral description of one ingestible file.
+
+    ``external_uri`` locates the file in its origin (for the local corpus, its
+    path under the corpus root); ``title`` is the human name shown for it when it
+    differs from ``filename`` (an OCR'd Markdown file shows its original PDF).
+    """
 
     model_config = ConfigDict(frozen=True)
 
@@ -60,7 +65,13 @@ class SourceDocument(BaseModel):
     size_bytes: int | None = Field(default=None, ge=0)
     checksum: str | None = None
     external_uri: str | None = None
+    title: str | None = None
     metadata: dict[str, Any] = Field(default_factory=dict)
+
+    @property
+    def display_title(self) -> str:
+        """The title when there is one, else the file name."""
+        return self.title or self.filename
 
     @field_validator("filename")
     @classmethod
@@ -95,7 +106,11 @@ def _default_child_hard_max() -> int:
 
 
 class FingerprintInputs(BaseModel):
-    """Every input that influences parsed/chunked/embedded identity."""
+    """Every input that influences parsed/chunked/embedded identity.
+
+    ``modified_at`` and ``size_bytes`` are carried for provenance only; the
+    fingerprint ignores them because the checksum already covers the bytes.
+    """
 
     model_config = ConfigDict(frozen=True)
 
@@ -116,6 +131,12 @@ class FingerprintInputs(BaseModel):
     ocr_engine: str | None = None
     ocr_engine_version: str | None = None
     ocr_device: str | None = None
+    document_header: bool = False
+    llm_enrichment: bool = False
+    profile_extractor_version: str | None = None
+    relations_extractor_version: str | None = None
+    embedding_revision: str | None = None
+    embedding_max_length: int | None = None
 
 
 class DocumentFingerprint(BaseModel):

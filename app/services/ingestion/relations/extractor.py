@@ -78,6 +78,11 @@ class DocumentRelationExtractor:
     def __init__(self, *, use_llm: bool | None = None) -> None:
         self._use_llm = settings.profiling.llm_enabled if use_llm is None else use_llm
 
+    @property
+    def use_llm(self) -> bool:
+        """Whether person/unit relations are extracted by an LLM (part of the fingerprint)."""
+        return self._use_llm
+
     async def aextract(
         self,
         text: str,
