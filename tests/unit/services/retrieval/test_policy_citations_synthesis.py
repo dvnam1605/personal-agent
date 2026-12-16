@@ -343,3 +343,16 @@ def test_only_a_follow_up_hands_history_to_the_answer() -> None:
         assert _followup_history(history) == history
     finally:
         _FOLLOWUP_REWRITTEN.reset(token)
+
+
+@pytest.mark.asyncio
+async def test_streamed_synthesis_reports_its_first_token_and_total_time() -> None:
+    from app.core.request_metrics import start_request_metrics
+
+    metrics = start_request_metrics()
+    synth = PromptAnswerSynthesizer(stream_generate=_chunks(["Có ", "[" + "c" * 32 + "]."]))
+    bundle = make_bundle([make_evidence(eid="c" * 32, content="x")])
+    _ = [event async for event in synth.synthesize_stream("Hỏi?", bundle)]
+    stages = metrics.stages
+    assert "synthesis_first_token" in stages and "synthesis" in stages
+    assert stages["synthesis_first_token"] <= stages["synthesis"]

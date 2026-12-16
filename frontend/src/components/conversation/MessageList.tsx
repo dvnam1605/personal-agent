@@ -165,7 +165,7 @@ export const MessageList: React.FC<MessageListProps> = ({
         />
       ))}
 
-      {isLoading && <LoadingIndicator progress={progress} />}
+      {(isLoading || progress) && <LoadingIndicator progress={progress} />}
 
 
       <div ref={bottomRef} />

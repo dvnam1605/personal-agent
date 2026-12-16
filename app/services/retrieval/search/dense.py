@@ -66,7 +66,8 @@ class DenseRetrievalService:
         put the nearest chunks last and lose them first when the context is full.
         """
         catalog = get_entity_catalog(query.requester_id)
-        await catalog.ensure_loaded()
+        with stage("entity_catalog"):
+            await catalog.ensure_loaded()
         with stage("query_rewrite"):
             cleaned_query, _ = await areformulate_query(
                 query.search_query, catalog=catalog, use_llm_fallback=query.llm_rewrite

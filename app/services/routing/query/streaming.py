@@ -306,14 +306,15 @@ class StreamMixin(SpecialistMixin):
                 return
 
             commanded: list[QueryResult | None] = []
-            async for item in _with_status(
-                self._handle_command(
-                    session, user_id, query, effective_query, run_id, decision, conversation_id
-                ),
-                _sse,
-                commanded,
-            ):
-                yield item
+            with stage("commands"):
+                async for item in _with_status(
+                    self._handle_command(
+                        session, user_id, query, effective_query, run_id, decision, conversation_id
+                    ),
+                    _sse,
+                    commanded,
+                ):
+                    yield item
             result = commanded[0]
             if result is None:
                 fixed = fixed_reply(decision.route_type)
@@ -330,11 +331,14 @@ class StreamMixin(SpecialistMixin):
             if direct and agent == KNOWLEDGE_RESEARCH_AGENT_NAME:
                 streamed: list[str] = []
                 outcome: dict[str, Any] = {}
+                yield _sse("status", {"message": "Đang tìm trong tài liệu…"})
                 async for event in self._run_retrieval_stream(
                     effective_query, user_id, conversation_history=history
                 ):
                     ev_type = event.get("type")
-                    if ev_type == "token":
+                    if ev_type == "status":
+                        yield _sse("status", {"message": event.get("message", "")})
+                    elif ev_type == "token":
                         delta = event.get("delta", "")
                         if delta:
                             streamed.append(delta)
@@ -364,10 +368,11 @@ class StreamMixin(SpecialistMixin):
                         )
                 if self._wants_web_fallback(effective_query, outcome):
                     found: list[tuple[str, dict[str, Any]] | None] = []
-                    async for item in _with_status(
-                        self._web_fallback(effective_query), _sse, found
-                    ):
-                        yield item
+                    with stage("web_fallback"):
+                        async for item in _with_status(
+                            self._web_fallback(effective_query), _sse, found
+                        ):
+                            yield item
                     if found[0] is not None:
                         text, web_data = found[0]
                         async for item in _stream_text(text):

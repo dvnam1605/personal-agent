@@ -16,6 +16,7 @@ from __future__ import annotations
 import asyncio
 import contextlib
 import logging
+import time
 import uuid
 from collections.abc import AsyncGenerator, Callable
 from typing import Any, Protocol, runtime_checkable
@@ -24,6 +25,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from app.core.config import settings
 from app.core.images import strip_images
+from app.core.request_metrics import add_stage, stage
 from app.domain.models.retrieval import EvidenceBundle
 from app.domain.models.retrieval.citation import Citation
 from app.domain.models.retrieval.sufficiency import SufficiencyStatus
@@ -197,7 +199,8 @@ class PromptAnswerSynthesizer:
 
         interrupted = False
         try:
-            answer_text = await self._generate(system_msg, user_msg)
+            with stage("synthesis"):
+                answer_text = await self._generate(system_msg, user_msg)
         except SynthesisInterruptedError as cut:
             logger.warning("synthesis_generate_interrupted chars=%d", len(cut.partial))
             answer_text = cut.partial
@@ -341,6 +344,7 @@ class PromptAnswerSynthesizer:
         loop = asyncio.get_running_loop()
         deadline = loop.time() + settings.timeouts.llm_request_seconds
         failure: str | None = None
+        started = time.perf_counter()
         try:
             # aclosing: stopping at the deadline must also close the HTTP stream.
             async with contextlib.aclosing(self._stream_generate(system_msg, user_msg)) as stream:
@@ -348,6 +352,8 @@ class PromptAnswerSynthesizer:
                     buf += chunk
                     emitted = _process_buffer(force=False)
                     if emitted:
+                        if not emitted_any:
+                            add_stage("synthesis_first_token", time.perf_counter() - started)
                         emitted_any = True
                         streamed.append(emitted)
                         yield {"type": "token", "delta": emitted}
@@ -358,6 +364,7 @@ class PromptAnswerSynthesizer:
             logger.error("synthesis_stream_generate_failed error=%s", stream_err)
             failure = "error"
 
+        add_stage("synthesis", time.perf_counter() - started)
         final_emitted = _process_buffer(force=True)
         if final_emitted:
             emitted_any = True

@@ -396,6 +396,8 @@ class KnowledgeMixin(FollowupMixin):
                 if event.get("type") == "token":
                     streamed.append(str(event.get("delta", "")))
                     yield event
+                elif event.get("type") == "status":
+                    yield event
                 elif event.get("type") == "citations":
                     final = event
         except Exception:  # noqa: BLE001 - fall back to the fact list

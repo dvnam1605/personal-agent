@@ -72,6 +72,17 @@ def stage(name: str) -> Iterator[None]:
         metrics.stages[name] = metrics.stages.get(name, 0.0) + time.perf_counter() - started
 
 
+def add_stage(name: str, seconds: float) -> None:
+    """Add ``seconds`` to stage ``name``, for a span measured by hand.
+
+    A streamed step (time to first token, a generator crossing ``yield``) cannot sit
+    inside one ``with stage(...)`` block, so it reports its own duration here.
+    """
+    metrics = _CURRENT.get()
+    if metrics is not None:
+        metrics.stages[name] = metrics.stages.get(name, 0.0) + seconds
+
+
 def count_call(kind: str) -> None:
     """Record one model call of ``kind`` (``JUDGE_CALL`` for the decision judge)."""
     metrics = _CURRENT.get()
