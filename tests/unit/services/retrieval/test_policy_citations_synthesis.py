@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from collections.abc import AsyncGenerator, Callable
+
 import pytest
 
 from app.domain.models.retrieval import (
@@ -259,3 +261,56 @@ def test_refusal_pattern_recognises_a_not_in_the_documents_answer(
     from app.services.retrieval.answer.citations import REFUSAL_RE
 
     assert bool(REFUSAL_RE.search(answer)) is refusal
+
+
+@pytest.mark.parametrize(
+    ("answer", "refusal"),
+    [
+        ("Các tài liệu không có thông tin về nghỉ phép năm [1].", True),
+        ("**Các tài liệu không đề cập** tới chế độ nghỉ phép năm [1][2].", True),
+        ("Tài liệu nội bộ không quy định về nghỉ phép năm. Quy chế chỉ nói về công tác [1].", True),
+        ("Văn bản hiện có chưa nêu số ngày nghỉ phép [2].", True),
+        ("Quyết định không quy định mức phạt cụ thể [1].", False),
+        ("Nghỉ phép năm là 12 ngày [1]. Tài liệu không đề cập ngày nghỉ bù.", False),
+        ("", False),
+    ],
+)
+def test_an_opening_refusal_is_recognised(answer: str, refusal: bool) -> None:
+    from app.services.retrieval.answer.citations import opens_with_refusal
+
+    assert opens_with_refusal(answer) is refusal
+
+
+@pytest.mark.asyncio
+async def test_a_refusal_that_cites_what_it_checked_is_insufficient() -> None:
+    eid = "c" * 32
+    bundle = make_bundle([make_evidence(eid=eid, content="Quy chế công tác")])
+
+    async def refuse(_system: str, _user: str) -> str:
+        return f"Các tài liệu không có thông tin về nghỉ phép năm; quy chế chỉ nói về công tác [{eid}]."
+
+    result = await PromptAnswerSynthesizer(generate=refuse).synthesize("Nghỉ phép năm?", bundle)
+    assert result.status is SufficiencyStatus.INSUFFICIENT
+    assert len(result.citations) == 1
+
+    stream = PromptAnswerSynthesizer(
+        stream_generate=_chunks(["Các tài liệu không có ", f"thông tin về nghỉ phép năm [{eid}]."])
+    )
+    events = [event async for event in stream.synthesize_stream("Nghỉ phép năm?", bundle)]
+    assert events[-1]["status"] == SufficiencyStatus.INSUFFICIENT.value
+
+
+def _chunks(pieces: list[str]) -> Callable[[str, str], AsyncGenerator[str, None]]:
+    async def generate(_system: str, _user: str) -> AsyncGenerator[str, None]:
+        for piece in pieces:
+            yield piece
+
+    return generate
+
+
+def test_the_synthesis_prompt_asks_for_a_fixed_opening_when_the_evidence_misses() -> None:
+    from app.services.retrieval.answer.citations import opens_with_refusal
+    from app.services.retrieval.answer.prompts import SYNTHESIS_SYSTEM_PROMPT
+
+    assert "Các tài liệu không có thông tin về <điều được hỏi>." in SYNTHESIS_SYSTEM_PROMPT
+    assert opens_with_refusal("Các tài liệu không có thông tin về hạn mức công tác phí.")

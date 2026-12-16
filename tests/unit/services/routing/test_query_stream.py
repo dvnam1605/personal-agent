@@ -245,3 +245,62 @@ async def test_progress_a_handler_reports_is_sent_as_status_events(
         json.loads(c.split("data: ", 1)[1])["delta"] for c in chunks if "event: token" in c
     )
     assert text == "Không có lịch."
+
+
+def _record_commits(session: AsyncSession, events: list[str]) -> None:
+    commit = session.commit
+
+    async def recording_commit() -> None:
+        events.append("commit")
+        await commit()
+
+    session.commit = recording_commit  # type: ignore[method-assign]
+
+
+async def test_the_turn_and_run_are_committed_before_done(db_session: AsyncSession) -> None:
+    events: list[str] = []
+    _record_commits(db_session, events)
+    async for chunk in _orchestrator().handle_stream(db_session, "user_a", "việc cần làm hôm nay?"):
+        if chunk.startswith("event: done"):
+            events.append("done")
+            assert (await _only_run(db_session)).status == RunStatus.COMPLETED.value
+    assert "commit" in events and events.index("commit") < events.index("done")
+
+
+async def test_an_approval_is_committed_before_its_id_is_streamed(
+    db_session: AsyncSession,
+) -> None:
+    orchestrator = _orchestrator()
+    route = QueryRouteInfo(route_type=RouteType.DIRECT_SPECIALIST, confidence=1.0, domains=[])
+
+    async def approval(*_args: Any, **_kwargs: Any) -> QueryResult | None:
+        return QueryResult(
+            run_id="r", status="needs_approval", message="Cần duyệt", route=route, approval_id="ap1"
+        )
+
+    orchestrator._handle_command = approval  # type: ignore[method-assign]
+    events: list[str] = []
+    _record_commits(db_session, events)
+    async for chunk in orchestrator.handle_stream(db_session, "user_a", "gửi mail cho Lan"):
+        if chunk.startswith("event: citations") and "ap1" in chunk:
+            events.append("approval_id")
+    assert events.index("commit") < events.index("approval_id")
+
+
+async def test_a_failed_run_is_recorded_without_its_half_done_work(
+    db_session: AsyncSession,
+) -> None:
+    orchestrator = _orchestrator()
+
+    async def half_done(session: AsyncSession, *_args: Any, **_kwargs: Any) -> QueryResult | None:
+        session.add(User(id="ghost", email="ghost@x.vn"))
+        await session.flush()
+        raise RuntimeError("boom")
+
+    orchestrator._handle_command = half_done  # type: ignore[method-assign]
+    with pytest.raises(RuntimeError):
+        async for _ in orchestrator.handle_stream(db_session, "user_a", "xin chào"):
+            pass
+    await db_session.rollback()
+    assert (await _only_run(db_session)).status == RunStatus.FAILED.value
+    assert await db_session.get(User, "ghost") is None

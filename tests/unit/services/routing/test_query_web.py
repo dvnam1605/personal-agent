@@ -222,3 +222,23 @@ async def test_stream_shows_the_keywords_of_an_explicit_web_request(
     assert [frame["message"] for frame in _sse(chunks, "status")] == [
         "Đang tìm kiếm: giá vàng hôm nay"
     ]
+
+
+async def test_a_refusal_that_cites_what_it_checked_still_reaches_the_web(
+    db_session: AsyncSession, web_service: WebAnswerService
+) -> None:
+    from app.domain.models.retrieval.citation import Citation
+
+    refusal = "Các tài liệu không có thông tin về giải Turing năm 2024 [1]."
+
+    async def cited_miss(_query: str, _user_id: str) -> SynthesisResult:
+        return SynthesisResult(
+            answer=refusal,
+            status=SufficiencyStatus.INSUFFICIENT,
+            citations=[Citation(evidence_id="e1", document_id="d1")],
+        )
+
+    orchestrator = QueryOrchestrator(retrieve=cited_miss, web_answer_service=web_service)
+    result = await orchestrator.handle(db_session, "user_a", TURING)
+    assert result.message.startswith(refusal)
+    assert "**Kết quả trên web**" in result.message

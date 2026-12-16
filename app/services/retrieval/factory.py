@@ -200,8 +200,9 @@ def build_retrieval_pipeline(
     An explicit ``reranker`` (or ``sufficiency_checker``) always wins; otherwise
     a ``ViRankerReranker`` is built when ``use_viranker`` is true and the
     sufficiency gate is calibrated to ``RERANKER__THRESHOLD`` (sigmoid-scale
-    cross-encoder scores). With ``IdentityReranker`` the zero-threshold RRF
-    baseline is kept. Dense, sparse and expansion share one ``RowProvider``.
+    cross-encoder scores). A dense first stage kept in its own order is gated on
+    ``RETRIEVAL__DENSE_MIN_SCORE`` (cosine); hybrid RRF with ``IdentityReranker``
+    keeps the zero-threshold baseline. Dense, sparse and expansion share one ``RowProvider``.
     ``first_stage="dense"`` drops the sparse branch: the candidate generator is
     then dense retrieval alone (the DecisionRAG paper's "dense + reranker" setup).
     """
@@ -233,6 +234,11 @@ def build_retrieval_pipeline(
         if isinstance(effective_reranker, ViRankerReranker):
             effective_sufficiency = SufficiencyChecker(
                 min_score_threshold=resolved.reranker.threshold
+            )
+        elif first_stage == "dense" and isinstance(effective_reranker, IdentityReranker):
+            # Dense order kept as is: the scores are cosine similarities.
+            effective_sufficiency = SufficiencyChecker(
+                min_score_threshold=resolved.retrieval.dense_min_score
             )
         else:
             effective_sufficiency = SufficiencyChecker(

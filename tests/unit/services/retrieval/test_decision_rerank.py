@@ -216,3 +216,24 @@ def test_knowledge_pipeline_can_use_viranker_when_the_judge_is_off(
         decision_judge=DecisionJudgeSettings(enabled=True),
     )
     assert isinstance(factory.build_knowledge_pipeline(judged)._reranker, DecisionReranker)
+
+
+def test_a_dense_knowledge_pipeline_gates_on_the_cosine_floor() -> None:
+    class _Embedding:
+        async def embed_query(self, text: str) -> list[float]:
+            return [0.0]
+
+    cfg = Settings()
+    dense = build_retrieval_pipeline(
+        cfg,
+        embedding_service=_Embedding(),  # type: ignore[arg-type]
+        use_viranker=False,
+        first_stage="dense",
+    )
+    hybrid = build_retrieval_pipeline(
+        cfg,
+        embedding_service=_Embedding(),  # type: ignore[arg-type]
+        use_viranker=False,
+    )
+    assert dense._sufficiency._min_score == cfg.retrieval.dense_min_score == 0.30
+    assert hybrid._sufficiency._min_score == 0.0

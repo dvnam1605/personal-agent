@@ -74,6 +74,18 @@ class RetrievalSettings(BaseModel):
             "the search; turn off only after re-running the evaluation set."
         ),
     )
+    dense_min_score: float = Field(
+        default=0.30,
+        ge=0.0,
+        le=1.0,
+        description=(
+            "Sufficiency floor on the cosine score of the best dense candidate when the "
+            "knowledge route ranks by dense similarity alone: below it the documents are "
+            "treated as having nothing on the question (refusal, then the web fallback). "
+            "Measured on this corpus: answerable questions scored 0.32-0.64, unrelated "
+            "ones 0.26-0.46, so the floor only removes the clearly unrelated; 0 turns it off."
+        ),
+    )
     knowledge_reranker: Literal["none", "viranker"] = Field(
         default="none",
         description=(

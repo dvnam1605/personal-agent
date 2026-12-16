@@ -10,11 +10,13 @@ and methods of the parts before it. The command mixins live in ``commands/``, Cl
 
 from __future__ import annotations
 
+import logging
 import time
 import uuid
 from datetime import UTC, datetime
 from typing import Any
 
+import anyio
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -31,6 +33,9 @@ from .models import (
     RunIdFn,
     SummarizeEmailsFn,
 )
+
+# Records keep the orchestrator's logger name.
+logger = logging.getLogger("app.services.routing.query.orchestrator")
 
 
 class OrchestratorBase:
@@ -147,3 +152,35 @@ class OrchestratorBase:
         await RunPersistenceService.complete_run(
             session, run_id, status, latency_ms, error_summary=error_summary
         )
+
+    async def _record_unfinished(
+        self,
+        session: AsyncSession,
+        run_fields: dict[str, Any],
+        started: float,
+        *,
+        status: RunStatus,
+        error_summary: str | None = None,
+    ) -> None:
+        """Record a run that failed or was cancelled, without its half-done work.
+
+        The request's transaction is rolled back, so nothing it left half made (an
+        approval, a note) survives; the run row is written again with its final status
+        and committed, so the audit trail keeps exactly the requests that went wrong.
+        Shielded from cancellation: a client that went away still gets its run recorded.
+        """
+        with anyio.CancelScope(shield=True):
+            try:
+                await session.rollback()
+                await self.ensure_user(session, run_fields["user_id"])
+                await RunPersistenceService.create_run(session, **run_fields)
+                await self._complete(
+                    session,
+                    run_fields["run_id"],
+                    started,
+                    status=status,
+                    error_summary=error_summary,
+                )
+                await session.commit()
+            except Exception:  # noqa: BLE001 - recording a failure must not mask the failure
+                logger.warning("run_unfinished_record_failed", exc_info=True)

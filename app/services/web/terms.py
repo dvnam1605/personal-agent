@@ -14,7 +14,8 @@ MAX_QUESTION_CHARS = 200
 
 TERMS_SYSTEM = (
     "Chuyển câu hỏi của người dùng thành một truy vấn tìm kiếm web ngắn gọn. "
-    "Giữ ngôn ngữ của câu hỏi, giữ tên riêng, con số và mốc thời gian. Bỏ phần nhờ vả "
+    "Giữ ngôn ngữ của câu hỏi, giữ tên riêng, con số và mốc thời gian có trong câu hỏi; "
+    "không thêm năm, địa điểm hay chi tiết mà câu hỏi không nói. Bỏ phần nhờ vả "
     '("tìm giúp tôi", "trên mạng", "cho mình hỏi") và lời chào. Tối đa 12 từ. '
     "Chỉ trả về truy vấn trên một dòng, không giải thích, không dấu ngoặc kép."
 )

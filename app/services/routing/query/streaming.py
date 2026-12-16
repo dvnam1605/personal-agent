@@ -121,19 +121,19 @@ class StreamMixin(SpecialistMixin):
         route = route_info(decision)
         await self.ensure_user(session, user_id)
         run_id = self._new_run_id()
-        await RunPersistenceService.create_run(
-            session,
-            run_id=run_id,
-            user_id=user_id,
-            request=query,
-            route_type=decision.route_type.value,
-            domains=[domain.value for domain in decision.domains],
-            complexity=decision.complexity.value,
-            correlation_id=correlation_id or run_id,
-            workflow_name=decision.target_workflow_id,
-            active_skill=decision.target_agent,
-            goal=query,
-        )
+        run_fields: dict[str, Any] = {
+            "run_id": run_id,
+            "user_id": user_id,
+            "request": query,
+            "route_type": decision.route_type.value,
+            "domains": [domain.value for domain in decision.domains],
+            "complexity": decision.complexity.value,
+            "correlation_id": correlation_id or run_id,
+            "workflow_name": decision.target_workflow_id,
+            "active_skill": decision.target_agent,
+            "goal": query,
+        }
+        await RunPersistenceService.create_run(session, **run_fields)
 
         stream_started_at = time.perf_counter()
         first_token_at: float | None = None
@@ -239,6 +239,32 @@ class StreamMixin(SpecialistMixin):
                 done_payload.update(extra)
             return _sse("done", done_payload)
 
+        settled = False
+
+        async def _finish(status: str, extra: dict[str, Any] | None = None) -> str:
+            """Persist the turn and the run's final status, commit, then build ``done``.
+
+            The client saves the turn and looks up approvals as soon as ``done`` arrives,
+            in new requests: everything they read must be committed by then.
+            """
+            nonlocal settled
+            if final_status == RunStatus.COMPLETED:
+                await remember_turn(
+                    session,
+                    conversation_id,
+                    user_id,
+                    domains=[domain.value for domain in decision.domains],
+                    answer="".join(spoken),
+                    data=turn_data,
+                )
+            if final_status != RunStatus.WAITING_APPROVAL:
+                await self._complete(
+                    session, run_id, started, status=final_status, error_summary=final_error
+                )
+            await session.commit()
+            settled = True
+            return _emit_done(status, extra)
+
         async def _stream_result(result: QueryResult, shown: str = "") -> AsyncGenerator[str, None]:
             """Stream a finished result like the JSON path returns it: text, then its data.
 
@@ -274,7 +300,7 @@ class StreamMixin(SpecialistMixin):
                 async for item in _stream_text(resume.message):
                     yield item
                 final_status = RunStatus.COMPLETED
-                yield _emit_done("completed")
+                yield await _finish("completed")
                 return
 
             commanded: list[QueryResult | None] = []
@@ -294,7 +320,7 @@ class StreamMixin(SpecialistMixin):
                     async for item in _stream_text(msg):
                         yield item
                     final_status = RunStatus.COMPLETED
-                    yield _emit_done(status)
+                    yield await _finish(status)
                     return
 
             direct = result is None and decision.route_type is RouteType.DIRECT_SPECIALIST
@@ -348,7 +374,7 @@ class StreamMixin(SpecialistMixin):
                             turn_data = web_data
                             yield _sse("citations", {"data": web_data})
                 final_status = RunStatus.COMPLETED
-                yield _emit_done("completed")
+                yield await _finish("completed")
                 return
 
             if (
@@ -373,7 +399,7 @@ class StreamMixin(SpecialistMixin):
                     turn_data = detail.data()
                     yield _sse("citations", {"data": turn_data})
                     final_status = RunStatus.COMPLETED
-                    yield _emit_done("completed")
+                    yield await _finish("completed")
                     return
                 gmail_query, page_size = build_gmail_search_query(effective_query)
                 service = await self._communication(session, user_id)
@@ -390,7 +416,7 @@ class StreamMixin(SpecialistMixin):
                             yield item
                 yield _sse("citations", {"data": {"query": gmail_query, "count": len(messages)}})
                 final_status = RunStatus.COMPLETED
-                yield _emit_done("completed")
+                yield await _finish("completed")
                 return
 
             shown: list[str] = []
@@ -429,6 +455,9 @@ class StreamMixin(SpecialistMixin):
                             await asyncio.gather(work, return_exceptions=True)
             await self._remember_pending(session, conversation_id, user_id, result)
             turn_data = result.data
+            if result.approval_id:
+                # The client fetches the approval as soon as its id is streamed.
+                await session.commit()
             async for item in _stream_result(result, "".join(shown)):
                 yield item
             final_status = (
@@ -436,7 +465,7 @@ class StreamMixin(SpecialistMixin):
                 if result.status == "needs_approval"
                 else RunStatus.COMPLETED
             )
-            yield _emit_done(result.status)
+            yield await _finish(result.status)
 
         except (
             AuthenticationError,
@@ -447,7 +476,7 @@ class StreamMixin(SpecialistMixin):
             final_status = RunStatus.COMPLETED
             async for item in _stream_text(blocked_message(exc)):
                 yield item
-            yield _emit_done("blocked", {"error_code": exc.code})
+            yield await _finish("blocked", {"error_code": exc.code})
         except Exception:
             final_status = RunStatus.FAILED
             final_error = "Query execution failed."
@@ -455,19 +484,14 @@ class StreamMixin(SpecialistMixin):
             yield _sse("error", {"message": "Đã xảy ra lỗi khi xử lý yêu cầu."})
             raise
         finally:
-            if final_status == RunStatus.COMPLETED:
-                await remember_turn(
+            if not settled:
+                # Failed, cancelled (the client went away) or stopped before ``done``.
+                await self._record_unfinished(
                     session,
-                    conversation_id,
-                    user_id,
-                    domains=[domain.value for domain in decision.domains],
-                    answer="".join(spoken),
-                    data=turn_data,
+                    run_fields,
+                    started,
+                    status=final_status
+                    if final_status in (RunStatus.FAILED, RunStatus.CANCELLED)
+                    else RunStatus.CANCELLED,
+                    error_summary=final_error,
                 )
-            try:
-                if final_status != RunStatus.WAITING_APPROVAL:
-                    await self._complete(
-                        session, run_id, started, status=final_status, error_summary=final_error
-                    )
-            except Exception:  # noqa: BLE001 - finalising telemetry must not mask the stream outcome
-                logger.warning("stream_complete_run_failed", exc_info=True)
