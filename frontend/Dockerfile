@@ -2,7 +2,7 @@
 # Multi-stage frontend image: Node (the version CI builds with) bundles the Vite
 # app, an unprivileged nginx serves it and proxies the API to the backend.
 
-FROM node:22-alpine AS builder
+FROM node:26-alpine AS builder
 
 WORKDIR /app
 
@@ -13,7 +13,7 @@ COPY . .
 RUN npm run build
 
 # --- Stage 2: Nginx (unprivileged image: runs as user nginx, listens on 8080) ---
-FROM nginxinc/nginx-unprivileged:1.27-alpine AS runner
+FROM nginxinc/nginx-unprivileged:1.31-alpine AS runner
 
 USER root
 
