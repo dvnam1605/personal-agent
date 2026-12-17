@@ -107,3 +107,10 @@ async def test_empty_markdown_produces_empty_tree() -> None:
 async def test_invalid_utf8_raises_document_parse_error() -> None:
     with pytest.raises(DocumentParseError):
         await MarkdownDocumentParser().parse(_source(), b"\xff\xfe\x00bad")
+
+
+async def test_br_joined_heading_lines_read_as_one_title() -> None:
+    text = "# QUYẾT ĐỊNH<br>Về việc tặng Bằng khen\n\nĐiều 1. Nội dung.\n"
+    parsed = await MarkdownDocumentParser().parse(_source(), text.encode("utf-8"))
+    heading = next(n for n in parsed.nodes if n.node_type is NodeType.HEADING)
+    assert heading.text == "QUYẾT ĐỊNH Về việc tặng Bằng khen"

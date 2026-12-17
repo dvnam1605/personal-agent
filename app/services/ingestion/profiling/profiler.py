@@ -43,7 +43,7 @@ from app.services.ingestion.profiling.signals import (
     build_signals_from_text,
 )
 
-EXTRACTOR_VERSION = "profile-v8"
+EXTRACTOR_VERSION = "profile-v9"
 
 _PERSON_KINDS = {"author", "signer", "supervisor", "party", "attendee", "chair"}
 _TITLE_MAX_CHARS = 220
@@ -334,6 +334,10 @@ class DocumentProfiler:
                 return cont  # the thesis topic, not "ĐỒ ÁN TỐT NGHIỆP"
             text = f"{head} {cont}".strip() if cont and len(head.split()) <= 3 else head
             return text[:_TITLE_MAX_CHARS]
+        if cls.category is DocCategory.ADMINISTRATIVE:
+            typed = _typed_title_line(lines[:15])
+            if typed:
+                return typed[:_TITLE_MAX_CHARS]
         # A thesis's inner headings are never its title (the topic is on the cover).
         headings = () if cls.category is DocCategory.ACADEMIC else signals.headings
         for heading in headings:
@@ -499,6 +503,23 @@ _TYPE_PREFIX = re.compile(
     r"^(?:(?:quyet dinh|chi thi|thong bao|ke hoach|to trinh|bao cao|cong van|nghi quyet|"
     r"huong dan|quy che|quy dinh)\s*:?\s*)+"
 )
+
+
+def _typed_title_line(lines: tuple[str, ...]) -> str | None:
+    """The line that opens with the upper-case type and carries the subject.
+
+    "QUYẾT ĐỊNH về chức năng, nhiệm vụ …" is the title even when it is too long to be
+    a title candidate; references ("Căn cứ Quyết định số …") and the bare label
+    before the articles ("QUYẾT ĐỊNH:") do not open with an upper-case type word.
+    """
+    for line in lines:
+        text = line.lstrip("# ").strip()
+        match = _TYPE_PREFIX.match(unaccent_vietnamese(text).lower())
+        if not match or not text[: match.end()].strip(" :").isupper():
+            continue
+        if len(text[match.end() :].split()) >= 3 and not _bare_type_label(text):
+            return text
+    return None
 
 
 def _bare_type_label(line: str) -> bool:
