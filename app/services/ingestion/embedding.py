@@ -230,7 +230,7 @@ class TransformersPoolingBackend:
         return self._tokenizer, self._model
 
     def embed(self, texts: list[str]) -> list[list[float]]:
-        """CLS-token, L2-normalised vectors for ``texts``, in sub-batches that fit GPU memory."""
+        """L2-normalised vectors of the first (CLS) position, in sub-batches that fit GPU memory."""
         import torch
 
         tokenizer, model = self._ensure_loaded()
