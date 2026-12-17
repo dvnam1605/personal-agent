@@ -31,6 +31,7 @@ from app.services.retrieval.answer.citations import (
     REFUSAL_RE,
     CitationNumberer,
     evidence_snapshot,
+    opens_with_refusal,
     strip_orphan_ids,
 )
 from app.services.retrieval.answer.grounding import GroundingReport, check_answer
@@ -218,7 +219,7 @@ class PromptAnswerSynthesizer:
         cleaned_answer = markers.replace(numberer.rewrite(answer_text), numberer.cited_ids)
         # Only what the model actually cited — never a stand-in "top 3".
         citations = build_citations_from_bundle(numberer.cited_ids, bundle)
-        status = _uncited_status(strip_images(cleaned_answer), citations, verdict_status)
+        status = _answer_status(strip_images(cleaned_answer), citations, verdict_status)
         cleaned_answer = _with_fallback_images(cleaned_answer, markers, bundle, numberer)
         if interrupted:
             return SynthesisResult(
@@ -378,7 +379,7 @@ class PromptAnswerSynthesizer:
         )
         grounding = check_answer(strip_images("".join(streamed)))
         if failure is None:
-            status = _uncited_status("".join(streamed), citations, status)
+            status = _answer_status("".join(streamed), citations, status)
             if not citations and status is SufficiencyStatus.PARTIAL:
                 yield {"type": "token", "delta": _UNCITED_NOTE}
             status = _grounded_status(status, grounding)
@@ -427,14 +428,19 @@ _UNCITED_NOTE = (
 )
 
 
-def _uncited_status(
+def _answer_status(
     answer: str, citations: list[Citation], verdict: SufficiencyStatus
 ) -> SufficiencyStatus:
-    """An answer with no real citation is never SUFFICIENT.
+    """The status the answer itself supports.
 
-    A refusal ("không tìm thấy …") is INSUFFICIENT; any other uncited answer
-    is PARTIAL and gets a visible note rather than borrowed citations.
+    An answer that opens by saying the documents do not cover the question is
+    INSUFFICIENT even when it cites the evidence it looked at. An answer with no
+    real citation is never SUFFICIENT: a refusal anywhere is INSUFFICIENT, any
+    other uncited answer is PARTIAL and gets a visible note rather than borrowed
+    citations.
     """
+    if opens_with_refusal(answer):
+        return SufficiencyStatus.INSUFFICIENT
     if citations:
         return verdict
     if REFUSAL_RE.search(answer):

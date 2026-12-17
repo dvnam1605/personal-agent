@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import logging
 import time
+from typing import Any
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -120,19 +121,19 @@ class QueryOrchestrator(StreamMixin):
         await self._set_followup_scope(session, conversation_id, user_id, anchor)
         await self.ensure_user(session, user_id)
         run_id = self._new_run_id()
-        await RunPersistenceService.create_run(
-            session,
-            run_id=run_id,
-            user_id=user_id,
-            request=query,
-            route_type=decision.route_type.value,
-            domains=[domain.value for domain in decision.domains],
-            complexity=decision.complexity.value,
-            correlation_id=correlation_id or run_id,
-            workflow_name=decision.target_workflow_id,
-            active_skill=decision.target_agent,
-            goal=query,
-        )
+        run_fields: dict[str, Any] = {
+            "run_id": run_id,
+            "user_id": user_id,
+            "request": query,
+            "route_type": decision.route_type.value,
+            "domains": [domain.value for domain in decision.domains],
+            "complexity": decision.complexity.value,
+            "correlation_id": correlation_id or run_id,
+            "workflow_name": decision.target_workflow_id,
+            "active_skill": decision.target_agent,
+            "goal": query,
+        }
+        await RunPersistenceService.create_run(session, **run_fields)
         if resume.message is not None:
             await self._complete(session, run_id, started, status=RunStatus.COMPLETED)
             return QueryResult(
@@ -169,10 +170,10 @@ class QueryOrchestrator(StreamMixin):
                 route=route_info(decision),
                 data={"error_code": exc.code},
             )
-        except Exception:  # noqa: BLE001 - persist FAILED then let FastAPI's 500 handler run
-            await self._complete(
+        except Exception:  # noqa: BLE001 - record FAILED then let FastAPI's 500 handler run
+            await self._record_unfinished(
                 session,
-                run_id,
+                run_fields,
                 started,
                 status=RunStatus.FAILED,
                 error_summary="Query execution failed.",

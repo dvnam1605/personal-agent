@@ -33,11 +33,31 @@ _ANY_BRACKET_RE = re.compile(r"\[[^\[\]]{1,700}\]")
 _PAGES_RE = re.compile(r"trang\s+(\d+)(?:\s*[-–]\s*(\d+))?", re.IGNORECASE)
 _QUOTED_RE = re.compile(r"[\"“']([^\"”']{4,})[\"”']")
 
+# Phrases that say the documents hold nothing on the question. Negations about a
+# document's content ("quyết định không quy định mức phạt") are answers, so only
+# sentences whose subject is the documents themselves, or that say "no information",
+# count.
 REFUSAL_RE = re.compile(
     r"(?i)\b(?:không tìm thấy|không có thông tin|chưa có thông tin|không đủ (?:thông tin|bằng chứng)|"
     r"tài liệu không đề cập|không được đề cập|không có trong (?:các |những )?(?:tài liệu|văn bản)|"
-    r"không thể trả lời)\b"
+    r"không thể trả lời|"
+    r"(?:tài liệu|văn bản|bằng chứng)(?: nội bộ)?(?: hiện có| được cung cấp| đã cung cấp)? "
+    r"(?:đều )?(?:không|chưa) (?:có|đề cập|nêu|chứa|nhắc|quy định)|"
+    r"không (?:chứa|thấy) (?:thông tin|nội dung|quy định)|chưa có quy định nào)\b"
 )
+_SENTENCE_END = re.compile(r"(?<=[.!?])\s+|\n")
+_MARKUP = re.compile(r"[*_#>`]")
+
+
+def opens_with_refusal(answer: str) -> bool:
+    """Whether the answer's first sentence says the documents do not answer the question.
+
+    The synthesis prompt asks for exactly that opening when the evidence misses, so a
+    refusal that still cites what it looked at is recognised as one.
+    """
+    text = _MARKUP.sub("", answer).strip()
+    first = _SENTENCE_END.split(text, maxsplit=1)[0][:400] if text else ""
+    return bool(REFUSAL_RE.search(first))
 
 
 def _labels_only(bracket: str) -> str:

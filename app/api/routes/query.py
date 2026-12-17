@@ -56,13 +56,16 @@ async def submit_query(
 ) -> QueryResult:
     """Answer one request and return the full result."""
     correlation_id = request.headers.get("X-Request-ID")
-    return await orchestrator.handle(
+    result = await orchestrator.handle(
         session,
         user_id,
         body.query,
         correlation_id=correlation_id,
         conversation_id=body.conversation_id,
     )
+    # Committed before the response: the client saves the turn and opens approvals next.
+    await session.commit()
+    return result
 
 
 @router.post(

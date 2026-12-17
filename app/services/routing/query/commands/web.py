@@ -116,11 +116,14 @@ class WebMixin(MemoryMixin):
         )
 
     def _wants_web_fallback(self, query: str, data: dict[str, Any] | None) -> bool:
-        """Whether an internal answer found nothing at all and the web may be tried."""
+        """Whether the internal answer says the documents have nothing and the web may be tried.
+
+        Citations do not rule it out: a refusal may still cite the evidence it checked.
+        """
         data = data or {}
         if data.get("sufficiency") != SufficiencyStatus.INSUFFICIENT.value:
             return False
-        if data.get("citations") or not settings.web_search.fallback_on_miss:
+        if not settings.web_search.fallback_on_miss:
             return False
         configured = self._web_answer_service is not None or bool(settings.web_search.api_key)
         return configured and allows_web_fallback(query)
