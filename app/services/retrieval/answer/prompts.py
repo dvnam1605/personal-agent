@@ -11,6 +11,7 @@ from app.services.retrieval.answer.citations import evidence_label
 from app.services.retrieval.answer.injection_boundary import (
     BOUNDARY_INSTRUCTIONS,
     sanitize_evidence_for_prompt,
+    wrap_conversation_history,
 )
 
 _COMMON_RULES = (
@@ -112,19 +113,21 @@ def build_synthesis_user_message(
     parts: list[str] = []
 
     if conversation_history:
-        history_lines: list[str] = [
-            "## Previous Conversation Context",
-            "(Bối cảnh trao đổi trước đó. Dùng để giữ chủ đề/người/tài liệu đang được hỏi và tránh lặp lại nội dung đã nêu:)",
-        ]
+        turns: list[str] = []
         for m in conversation_history[-4:]:
             role_label = "Người dùng" if m.get("role") == "user" else "Trợ lý"
             content = (m.get("content") or "").strip()
             # Cap long turns so history does not eat the prompt budget.
             if len(content) > 1200:
                 content = content[:1200] + "... [phần tóm tắt phía trước]"
-            history_lines.append(f"**{role_label}:** {content}\n")
-        history_lines.append("\n---\n")
-        parts.append("\n".join(history_lines))
+            turns.append(f"{role_label}: {content}")
+        parts.append(
+            "## Previous Conversation Context\n"
+            "(Bối cảnh trao đổi trước đó. Dùng để giữ chủ đề/người/tài liệu đang được hỏi và "
+            "tránh lặp lại nội dung đã nêu:)\n"
+            + wrap_conversation_history("\n\n".join(turns))
+            + "\n\n---\n"
+        )
 
     parts.append(_QUESTION_HEADER.format(question=question))
 

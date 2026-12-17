@@ -57,6 +57,28 @@ def _mentions(text: str, target: str) -> bool:
     return not key or key in norm(text)
 
 
+def _scoped_search_query(query: str, anchor: str) -> str:
+    """The question first, then the previous answer's words, within the 600-char budget.
+
+    Putting the anchor first let a long excerpt push the question itself out of the
+    search text; an anchor that is the question adds nothing.
+    """
+    if not anchor or anchor.strip() == query.strip():
+        return query[:600]
+    return f"{query} {anchor}"[:600]
+
+
+def _followup_history(
+    conversation_history: list[dict[str, str]] | None,
+) -> list[dict[str, str]] | None:
+    """The history the answer may see: only on a follow-up, never on a new topic.
+
+    A new question is already complete on its own; earlier turns would only pull the
+    answer back to the old subject and carry text quoted from mail or the web.
+    """
+    return conversation_history if _FOLLOWUP_REWRITTEN.get() else None
+
+
 @dataclass
 class _KnowledgeRoute:
     """Either a finished structured answer or the RAG query to run."""
@@ -191,7 +213,7 @@ class KnowledgeMixin(FollowupMixin):
                     update={
                         "mode": RetrievalMode.DOCUMENT_SEARCH,
                         "document_ids": document_ids,
-                        "search_query": f"{anchor} {query}"[:600],
+                        "search_query": _scoped_search_query(query, anchor),
                         "require_source_diversity": len(document_ids) > 1,
                     }
                 )
@@ -385,6 +407,8 @@ class KnowledgeMixin(FollowupMixin):
                 if event.get("type") == "token":
                     streamed.append(str(event.get("delta", "")))
                     yield event
+                elif event.get("type") == "status":
+                    yield event
                 elif event.get("type") == "citations":
                     final = event
         except Exception:  # noqa: BLE001 - fall back to the fact list
@@ -414,6 +438,8 @@ class KnowledgeMixin(FollowupMixin):
         if self._retrieve is not None:
             return await self._retrieve(query, user_id)
         from app.services.retrieval.answer.synthesis import SynthesisResult
+
+        conversation_history = _followup_history(conversation_history)
 
         with stage("knowledge_route"):
             route = await self._route_knowledge(query, user_id)
@@ -495,6 +521,7 @@ class KnowledgeMixin(FollowupMixin):
         user_id: str,
         conversation_history: list[dict[str, str]] | None = None,
     ) -> AsyncGenerator[dict[str, Any], None]:
+        conversation_history = _followup_history(conversation_history)
         with stage("knowledge_route"):
             route = await self._route_knowledge(query, user_id)
         if route.relation is not None:

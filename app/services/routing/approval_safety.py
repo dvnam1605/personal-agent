@@ -14,19 +14,34 @@ these checks make the gate easier to use well:
 * ``approval_warnings`` — recipients, attendees and links that appear neither in
   the user's request nor in what the user asked the assistant to remember are
   listed above the approval card, so the person approving sees which values only
-  untrusted content supplied.
+  untrusted content supplied. "The user's request" is what the user typed (this
+  turn and their earlier turns, see ``remember_user_words``), never a rewrite of
+  it: a follow-up rewritten from history can carry text quoted from mail.
 """
 
 from __future__ import annotations
 
 import re
 from collections.abc import Iterable
+from contextvars import ContextVar
 
 _URL = re.compile(r"https?://[^\s<>()\"']+", re.IGNORECASE)
 _EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 _TRAILING = ".,;:!?"
 _DOMAIN_OF_TOOL = {"gmail.": "communication", "calendar.": "calendar"}
 _DOMAIN_OF_AGENT = {"CommunicationAgent": "communication", "CalendarAgent": "calendar"}
+_USER_WORDS: ContextVar[str | None] = ContextVar("approval_user_words", default=None)
+
+
+def remember_user_words(query: str, history: Iterable[dict[str, str]] = ()) -> None:
+    """Keep what the user typed in this request: their message and earlier user turns."""
+    earlier = [turn.get("content") or "" for turn in history if turn.get("role") == "user"]
+    _USER_WORDS.set("\n".join([*earlier, query]))
+
+
+def user_words(fallback: str) -> str:
+    """The user's own words for this request; ``fallback`` outside a chat request."""
+    return _USER_WORDS.get() or fallback
 
 
 def proposal_in_scope(
@@ -84,4 +99,10 @@ def warning_block(warnings: list[str]) -> str:
     return "\n".join(f"> ⚠️ **Kiểm tra kỹ:** {warning}" for warning in warnings)
 
 
-__all__ = ["approval_warnings", "proposal_in_scope", "warning_block"]
+__all__ = [
+    "approval_warnings",
+    "proposal_in_scope",
+    "remember_user_words",
+    "user_words",
+    "warning_block",
+]

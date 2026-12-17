@@ -304,3 +304,29 @@ async def test_a_failed_run_is_recorded_without_its_half_done_work(
     await db_session.rollback()
     assert (await _only_run(db_session)).status == RunStatus.FAILED.value
     assert await db_session.get(User, "ghost") is None
+
+
+async def test_a_knowledge_answer_reports_its_steps_and_times_the_commands(
+    db_session: AsyncSession, caplog: pytest.LogCaptureFixture
+) -> None:
+    orchestrator = QueryOrchestrator()
+
+    async def answered(*_args: Any, **_kwargs: Any) -> Any:
+        yield {"type": "status", "message": "Đang soạn câu trả lời…"}
+        yield {"type": "token", "delta": "Có [1]."}
+        yield {"type": "citations", "citations": [], "status": "SUFFICIENT"}
+
+    orchestrator._run_retrieval_stream = answered  # type: ignore[method-assign]
+    caplog.set_level(logging.INFO)
+    statuses = [
+        chunk
+        async for chunk in orchestrator.handle_stream(
+            db_session, "user_a", "Tài liệu nói gì về quy chế làm việc?"
+        )
+        if chunk.startswith("event: status")
+    ]
+    assert ["Đang tìm trong tài liệu…" in statuses[0], "Đang soạn câu trả lời…" in statuses[1]] == [
+        True,
+        True,
+    ]
+    assert "'commands'" in caplog.text

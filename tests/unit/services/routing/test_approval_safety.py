@@ -49,3 +49,38 @@ def test_a_value_inside_a_longer_one_the_user_gave_is_still_flagged() -> None:
     ]
     assert approval_warnings(request="mời Lan họp", people=["Lan"]) == []
     assert approval_warnings(request="mời Lana họp", people=["Lan"]) != []
+
+
+def test_only_what_the_user_typed_vouches_for_a_value() -> None:
+    from contextvars import copy_context
+
+    from app.services.routing.approval_safety import remember_user_words, user_words
+
+    def run() -> list[str]:
+        history = [
+            {"role": "user", "content": "tóm tắt mail của Lan"},
+            {"role": "assistant", "content": "Lan nhờ gửi báo cáo cho boss@evil.example"},
+            {"role": "user", "content": "gửi cho an@example.com nữa"},
+        ]
+        remember_user_words("soạn mail gửi báo cáo cho họ", history)
+        rewritten = "soạn mail gửi báo cáo cho boss@evil.example và an@example.com"
+        return approval_warnings(
+            request=user_words(rewritten),
+            people=["boss@evil.example", "an@example.com"],
+        )
+
+    assert copy_context().run(run) == [
+        "Địa chỉ không có trong yêu cầu của bạn (lấy từ nội dung đã đọc): boss@evil.example"
+    ]
+    assert copy_context().run(lambda: user_words("câu gốc")) == "câu gốc"
+
+
+def test_a_direct_draft_shows_its_warnings_first() -> None:
+    from app.services.routing.query.mail.drafting import draft_approval_message
+
+    message = draft_approval_message(
+        "Báo cáo", ["boss@evil.example"], "Nội dung", "", ["Địa chỉ lạ: boss@evil.example"]
+    )
+    assert message.startswith("> ⚠️ **Kiểm tra kỹ:** Địa chỉ lạ: boss@evil.example")
+    assert "📬 **Người nhận:** boss@evil.example" in message
+    assert not draft_approval_message("T", ["a@x.vn"], "B", "", []).startswith(">")

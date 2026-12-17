@@ -203,7 +203,7 @@ async def test_stream_shows_the_keywords_then_adds_the_web_after_a_miss(
     chunks = [chunk async for chunk in orchestrator.handle_stream(db_session, "user_a", TURING)]
 
     statuses = [frame["message"] for frame in _sse(chunks, "status")]
-    assert statuses == ["Đang tìm kiếm: " + TURING]
+    assert statuses == ["Đang tìm trong tài liệu…", "Đang tìm kiếm: " + TURING]
     text = "".join(frame["delta"] for frame in _sse(chunks, "token"))
     assert text.startswith(MISS) and "**Kết quả trên web**" in text
     assert _sse(chunks, "citations")[-1]["data"]["web_query"] == TURING

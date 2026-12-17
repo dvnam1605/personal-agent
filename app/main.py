@@ -99,25 +99,46 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
     await _configure_consumed_token_store(logger)
     checkpointer_cm = await configure_checkpointer_lifespan(logger)
 
+    warmup_task: asyncio.Task[None] | None = None
     if settings.environment is not Environment.TESTING:
 
-        async def _warmup_embedding() -> None:
+        async def _warmup() -> None:
+            """Load what the first knowledge question would otherwise wait for.
+
+            The embedding model, the chat route's knowledge pipeline, and one dense search
+            (a requester that owns nothing, so it reads the index without returning text).
+            """
             try:
+                from app.api.routes.query import get_query_orchestrator
+                from app.domain.models.retrieval import RetrievalQuery
                 from app.services.retrieval.factory import get_shared_embedding_service
 
                 logger.info("embedding.model_warmup_start")
                 embedding_svc = get_shared_embedding_service()
                 await embedding_svc.embed_query("khởi động mô hình kiểm tra")
                 logger.info("embedding.model_warmup_complete")
+                pipeline = get_query_orchestrator()._live_pipeline()
+                await pipeline.run_with_sufficiency(
+                    RetrievalQuery(
+                        original_query="khởi động",
+                        search_query="khởi động",
+                        requester_id="warmup",
+                        llm_rewrite=False,
+                    )
+                )
+                logger.info("knowledge.pipeline_warmup_complete")
             except Exception as exc:  # noqa: BLE001 - warmup error should not block boot
-                logger.warning("embedding.model_warmup_failed", error=str(exc))
+                logger.warning("knowledge.warmup_failed", error=str(exc))
 
-        asyncio.create_task(_warmup_embedding(), name="embedding-warmup")
+        # Keep a reference: an unreferenced task can be garbage-collected mid-run.
+        warmup_task = asyncio.create_task(_warmup(), name="knowledge-warmup")
 
     try:
         yield
     finally:
         stop_event.set()
+        if warmup_task is not None and not warmup_task.done():
+            warmup_task.cancel()
         await asyncio.gather(*worker_tasks, return_exceptions=True)
         await close_checkpointer_lifespan(checkpointer_cm, logger)
         try:

@@ -23,6 +23,7 @@ from app.domain.enums import RouteType, is_supervisor_route, is_workflow_route
 from app.domain.errors import AppError, ValidationError
 from app.domain.models.routing.route import RouteDecision
 from app.services.approvals import ApprovalRequestService
+from app.services.routing.approval_safety import approval_warnings, user_words
 
 from .commands.routines import RoutineMixin
 from .mail.detail import (
@@ -33,7 +34,7 @@ from .mail.detail import (
     gather_mail_detail,
     wants_mail_detail,
 )
-from .mail.drafting import ask_recipients, prepare_draft, review_note
+from .mail.drafting import ask_recipients, draft_approval_message, prepare_draft, review_note
 from .mail.email_synthesis import compose_email_draft, summarize_emails
 from .models import QueryResult, QueryRouteInfo, route_info
 from .parsing import (
@@ -554,18 +555,10 @@ class SpecialistMixin(RoutineMixin):
             requires_approval=True,
         )
         approval = await ApprovalRequestService.create_request(session, run_id, proposal)
-
-        note = review_note(plan)
-        msg = (
-            f"Tôi đã soạn sẵn nội dung email theo yêu cầu của bạn:\n\n"
-            f"📌 **Tiêu đề:** {subject}\n\n"
-            f"📬 **Người nhận:** {', '.join(to_list)}\n\n"
-            f"---\n\n"
-            f"{body}\n\n"
-            f"---\n\n"
-            f"{note + chr(10) * 2 if note else ''}"
-            f"Vui lòng kiểm tra nội dung ở trên. Bạn có thể nhấn **Duyệt** trên thẻ xác nhận bên dưới để tự động tạo bản nháp này trên Gmail của bạn."
+        warnings = approval_warnings(
+            request=user_words(query), personal=personal, people=to_list, text=body
         )
+        msg = draft_approval_message(subject, to_list, body, review_note(plan), warnings)
         return QueryResult(
             run_id=run_id,
             status="needs_approval",

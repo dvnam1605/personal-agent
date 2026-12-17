@@ -28,6 +28,7 @@ from app.domain.errors import (
 )
 from app.services.platform.run_persistence import RunPersistenceService
 from app.services.retrieval.answer.numbering import renumber
+from app.services.routing.approval_safety import remember_user_words
 
 from .conversation_memory import load_memory, remember_turn
 from .mail.detail import FOLLOWUP_MAIL_DETAIL, answer_mail_detail_stream
@@ -113,6 +114,7 @@ class StreamMixin(SpecialistMixin):
             resumed = resume.query != query
             query = resume.query
             history = await self._load_conversation_history(session, conversation_id, user_id)
+            remember_user_words(query, history)
             await load_memory(session, conversation_id, user_id)
         effective_query, decision, anchor = await self._triage_in_context(
             query, None if resumed else history
@@ -304,14 +306,15 @@ class StreamMixin(SpecialistMixin):
                 return
 
             commanded: list[QueryResult | None] = []
-            async for item in _with_status(
-                self._handle_command(
-                    session, user_id, query, effective_query, run_id, decision, conversation_id
-                ),
-                _sse,
-                commanded,
-            ):
-                yield item
+            with stage("commands"):
+                async for item in _with_status(
+                    self._handle_command(
+                        session, user_id, query, effective_query, run_id, decision, conversation_id
+                    ),
+                    _sse,
+                    commanded,
+                ):
+                    yield item
             result = commanded[0]
             if result is None:
                 fixed = fixed_reply(decision.route_type)
@@ -328,11 +331,14 @@ class StreamMixin(SpecialistMixin):
             if direct and agent == KNOWLEDGE_RESEARCH_AGENT_NAME:
                 streamed: list[str] = []
                 outcome: dict[str, Any] = {}
+                yield _sse("status", {"message": "Đang tìm trong tài liệu…"})
                 async for event in self._run_retrieval_stream(
                     effective_query, user_id, conversation_history=history
                 ):
                     ev_type = event.get("type")
-                    if ev_type == "token":
+                    if ev_type == "status":
+                        yield _sse("status", {"message": event.get("message", "")})
+                    elif ev_type == "token":
                         delta = event.get("delta", "")
                         if delta:
                             streamed.append(delta)
@@ -362,10 +368,11 @@ class StreamMixin(SpecialistMixin):
                         )
                 if self._wants_web_fallback(effective_query, outcome):
                     found: list[tuple[str, dict[str, Any]] | None] = []
-                    async for item in _with_status(
-                        self._web_fallback(effective_query), _sse, found
-                    ):
-                        yield item
+                    with stage("web_fallback"):
+                        async for item in _with_status(
+                            self._web_fallback(effective_query), _sse, found
+                        ):
+                            yield item
                     if found[0] is not None:
                         text, web_data = found[0]
                         async for item in _stream_text(text):

@@ -213,6 +213,7 @@ class RetrievalPipeline:
         """Full path with real-time token streaming: retrieval → sufficiency → streaming synthesis.
 
         Yields dicts with:
+        - `{"type": "status", "message": "..."}` once the evidence is ready
         - `{"type": "token", "delta": "..."}`
         - `{"type": "citations", "citations": [...], "status": "..."}`
         """
@@ -227,6 +228,7 @@ class RetrievalPipeline:
             }
             return
 
+        yield {"type": "status", "message": "Đang soạn câu trả lời…"}
         async for item in self._synthesizer.synthesize_stream(
             query.original_query,
             bundle,

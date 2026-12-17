@@ -94,6 +94,8 @@ export function useQueryStream({ setTurns, setConversations, showToast }: UseQue
           },
           onStatus: (message) => setProgress(message),
           onToken: (delta) => {
+            // Text is flowing again: a step reported mid-answer (a web search) is over.
+            setProgress(null)
             const now = Date.now()
             if (firstTokenTime === null) {
               firstTokenTime = now
@@ -232,6 +234,7 @@ export function useQueryStream({ setTurns, setConversations, showToast }: UseQue
         controllerRef.current = null
         setIsLoading(false)
         setIsStreaming(false)
+        setProgress(null)
       }
     }
   }

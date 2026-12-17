@@ -389,3 +389,37 @@ async def test_search_branches_skip_the_llm_rewrite_when_the_query_forbids_it(
     assert await dense.retrieve(query) == []
     assert await sparse_module.SparseRetrievalService(_Provider()).retrieve(query) == []  # type: ignore[arg-type]
     assert seen == [False, False]
+
+
+async def test_the_llm_rewrite_uses_the_fast_model_a_short_deadline_and_a_token_cap(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import json as _json
+
+    import httpx
+
+    from app.core.config import settings
+    from app.services.retrieval.search import query_reformulation
+
+    sent: dict[str, Any] = {}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        sent.update(_json.loads(request.content))
+        reply = {"semantic_query": "quy chế làm việc", "keywords": ["quy chế"]}
+        delta = {"choices": [{"delta": {"content": _json.dumps(reply, ensure_ascii=False)}}]}
+        body = f"data: {_json.dumps(delta)}\n\ndata: [DONE]\n\n"
+        return httpx.Response(200, text=body)
+
+    real_client = httpx.AsyncClient
+    timeouts: list[Any] = []
+
+    def client(**kwargs: Any) -> httpx.AsyncClient:
+        timeouts.append(kwargs.get("timeout"))
+        return real_client(transport=httpx.MockTransport(handler))
+
+    monkeypatch.setattr(query_reformulation.httpx, "AsyncClient", client)
+    semantic, _ = await query_reformulation.areformulate_with_llm("cho mình hỏi về quy chế")
+    assert semantic == "quy chế làm việc"
+    assert sent["model"] == settings.llm.fast_model
+    assert sent["max_tokens"] == query_reformulation._REWRITE_MAX_TOKENS
+    assert query_reformulation._REWRITE_TIMEOUT_SECONDS <= 10
