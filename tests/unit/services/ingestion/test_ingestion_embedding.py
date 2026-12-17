@@ -231,3 +231,18 @@ class TestConcurrentLoad:
         for vectors in results:
             assert len(vectors) == 1
             assert len(vectors[0]) == 8
+
+
+def test_attention_groups_keep_order_and_fit_the_budget() -> None:
+    from app.services.ingestion.embedding import ATTENTION_BUDGET, attention_groups
+
+    assert attention_groups([512] * 64) == [list(range(64))]
+    assert [len(g) for g in attention_groups([512] * 65)] == [64, 1]
+    long_first = [900] * 30 + [300] * 30
+    groups = attention_groups(long_first)
+    assert [i for g in groups for i in g] == list(range(60))
+    for group in groups:
+        widest = max(long_first[i] for i in group)
+        assert len(group) == 1 or len(group) * widest * widest <= ATTENTION_BUDGET
+    assert attention_groups([5000, 10]) == [[0], [1]]
+    assert attention_groups([]) == []
