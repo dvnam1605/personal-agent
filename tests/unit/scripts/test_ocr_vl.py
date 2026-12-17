@@ -104,6 +104,23 @@ def test_page_markdown_groups_side_by_side_headers_and_drops_margins() -> None:
     assert markdown.page_markdown([Block("text", [0, 0, 1, 1])]) == ""
 
 
+def test_first_page_keeps_the_issuer_and_number_the_layout_calls_header() -> None:
+    blocks = [
+        Block("text", [790, 243, 1385, 297], order=1, text="Hà Nội, ngày 13 tháng 04 năm 2026"),
+        Block("doc_title", [288, 355, 1427, 459], order=2, text="QUYẾT ĐỊNH"),
+        Block("text", [224, 775, 1499, 2000], order=3, text="Điều 1. Tặng Bằng khen."),
+        Block("header", [239, 244, 571, 296], text="Số: 1119/QĐ-TNVN"),
+        Block("header", [149, 106, 1498, 209], text="ĐÀI TIẾNG NÓI VIỆT NAM"),
+        Block("header", [149, 2050, 1498, 2080], text="Trang 1/2"),
+    ]
+    first = markdown.page_markdown(blocks, first_page=True)
+    assert first.startswith("ĐÀI TIẾNG NÓI VIỆT NAM")
+    assert "<td>Số: 1119/QĐ-TNVN</td><td>Hà Nội, ngày 13 tháng 04 năm 2026</td>" in first
+    assert "Trang 1/2" not in first
+    later = markdown.page_markdown(blocks)
+    assert "1119/QĐ-TNVN" not in later and "ĐÀI TIẾNG NÓI" not in later
+
+
 def test_join_page_tables_repeated_header_data_row_and_unrelated_table() -> None:
     header = "<tr><td>STT</td><td>Tên</td></tr>"
     first = f"Mở đầu\n\n<table>{header}<tr><td>1</td><td>A</td></tr></table>"

@@ -219,7 +219,7 @@ class VlPipeline:
                 block.text = text
             self.recognizer.release_cache()
             for page in group:
-                markdown = page_markdown(page.blocks)
+                markdown = page_markdown(page.blocks, first_page=page.index == 0)
                 warnings = list(page.warnings)
                 if not markdown.strip():
                     warnings.append("empty page text")
