@@ -139,7 +139,10 @@ class WebMixin(MemoryMixin):
             return None
         if lookup.status != "completed":
             return "\n\n" + lookup.message, {}
-        heading = f"**Kết quả trên web** (từ khóa: “{inert_markdown(lookup.terms)}”)"
+        heading = (
+            "**Kết quả trên web** — thông tin chung trên Internet, không phải tài liệu "
+            f"nội bộ (từ khóa: “{inert_markdown(lookup.terms)}”)"
+        )
         return f"\n\n{heading}\n\n{lookup.message}", lookup.data
 
     async def _with_web_fallback(self, query: str, result: QueryResult) -> QueryResult:

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from datetime import date
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -385,3 +386,41 @@ async def test_book_title_comes_from_the_cover_not_the_contents(
     assert d.title == (
         "Designing Multi-Agent Systems Principles, Patterns, and Implementation for AI Agents"
     )
+
+
+GARBLED_TITLE_DECISION = """ĐÀI TIẾNG NÓI VIỆT NAM
+
+Số: 3398/QĐ-TNVN
+
+Hà Nội, ngày 09 tháng 10 năm 2025
+
+# QUYET ĐỊNH Phê duyệt Kế hoạch triển khai Quyết định số 505/QĐ-TTg ngày 22/4/2022 của Thủ tướng Chính phủ về Ngày Chuyển đổi số quốc gia năm 2025
+
+## TỔNG GIÁM ĐỐC ĐÀI TIẾNG NÓI VIỆT NAM
+
+Căn cứ Quyết định số 505/QĐ-TTg ngày 22 tháng 4 năm 2022 của Thủ tướng Chính phủ;
+
+## QUYẾT ĐỊNH:
+
+Điều 1. Văn phòng, các đơn vị trực thuộc thực hiện trình chiếu màn hình tuyên truyền.
+
+Điều 2. Quyết định này có hiệu lực kể từ ngày ký.
+"""
+
+
+async def test_the_label_before_the_articles_is_never_the_title(
+    profiler: DocumentProfiler, tmp_path: Path
+) -> None:
+    from app.services.ingestion.parsing.base import parse_source
+    from app.services.ingestion.source import build_local_source_document
+
+    # Through the parser, as ingestion profiles it: the garbled title line comes out
+    # too long to be a title candidate, which is what left the "QUYẾT ĐỊNH:" label.
+    path = tmp_path / "3398QD.md"
+    path.write_text(GARBLED_TITLE_DECISION, encoding="utf-8")
+    parsed = await parse_source(build_local_source_document(path), path.read_bytes())
+    assert parsed.document is not None
+    d = await profiler.aprofile(parsed.document)
+    assert d.title is not None
+    assert d.title.strip(" :") != "QUYẾT ĐỊNH"
+    assert "Phê duyệt Kế hoạch" in d.title or "phê duyệt Kế hoạch" in d.title

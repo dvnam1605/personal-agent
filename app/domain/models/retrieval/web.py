@@ -30,8 +30,12 @@ class WebSearchResultItem(BaseModel):
         default="web",
         description="Provider or vertical label (e.g. 'web', 'news').",
     )
+    published: str = Field(
+        default="",
+        description="Publication date as the provider reports it, when it does.",
+    )
 
-    @field_validator("title", "snippet", "source", mode="after")
+    @field_validator("title", "snippet", "source", "published", mode="after")
     @classmethod
     def strip_text(cls, value: str) -> str:
         """Normalize surrounding whitespace in provider text."""

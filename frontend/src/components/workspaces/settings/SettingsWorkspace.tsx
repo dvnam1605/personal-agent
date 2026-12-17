@@ -306,6 +306,13 @@ export const SettingsWorkspace: React.FC<SettingsWorkspaceProps> = ({ theme, onT
                     {readiness?.checks?.redis?.status === 'ok' ? 'Đã kết nối' : 'Đang kiểm tra...'}
                   </span>
                 </div>
+
+                <div className="diagnostic-item">
+                  <span className="diag-label">Mô hình tìm kiếm:</span>
+                  <span className="diag-val">
+                    {readiness?.checks?.models?.status === 'ok' ? 'Đã nạp' : 'Đang nạp...'}
+                  </span>
+                </div>
               </div>
             </div>
           </TabsContent>

@@ -34,9 +34,17 @@ class SufficiencyChecker:
         *,
         min_score_threshold: float = DEFAULT_MIN_SCORE_THRESHOLD,
         min_evidence_items: int = DEFAULT_MIN_EVIDENCE_ITEMS,
+        score_floor_modes: frozenset[RetrievalMode] | None = None,
     ) -> None:
+        """``score_floor_modes`` limits the score threshold to those retrieval modes.
+
+        A floor measured over the whole corpus says nothing about a search the user
+        scoped to named documents: there the model should read them and say what
+        they do or do not cover. ``None`` applies the threshold in every mode.
+        """
         self._min_score = min_score_threshold
         self._min_items = min_evidence_items
+        self._floor_modes = score_floor_modes
 
     def check(
         self,
@@ -84,7 +92,8 @@ class SufficiencyChecker:
                     reason="Requested document(s) missing from evidence",
                 )
 
-        if self._all_below_threshold(bundle):
+        floor_applies = self._floor_modes is None or query.mode in self._floor_modes
+        if floor_applies and self._all_below_threshold(bundle):
             return SufficiencyVerdict(
                 status=SufficiencyStatus.INSUFFICIENT,
                 reason=f"All evidence scores below threshold {self._min_score}",

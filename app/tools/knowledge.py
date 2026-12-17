@@ -136,7 +136,9 @@ def build_knowledge_tool_registry() -> ToolRegistry:
 class WebSearchProvider(Protocol):
     """Pluggable external search seam (tests use a mock transport)."""
 
-    async def search(self, query: str, *, max_results: int = 5) -> WebSearchPage: ...
+    async def search(
+        self, query: str, *, max_results: int = 5, recent: bool = False
+    ) -> WebSearchPage: ...
 
 
 class MockWebSearchProvider:
@@ -151,9 +153,13 @@ class MockWebSearchProvider:
         self._pages = dict(pages or {})
         self._default = default or WebSearchPage()
         self.queries: list[str] = []
+        self.recent = False
 
-    async def search(self, query: str, *, max_results: int = 5) -> WebSearchPage:
+    async def search(
+        self, query: str, *, max_results: int = 5, recent: bool = False
+    ) -> WebSearchPage:
         """Return the scripted page for the query, truncated to max_results."""
+        self.recent = recent
         normalized = query.strip()
         if not normalized:
             raise DomainValidationError("Web search query must be a non-blank string.")

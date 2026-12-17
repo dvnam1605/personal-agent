@@ -70,3 +70,22 @@ async def test_real_dependency_probes_return_bool_without_raising():
     redis_ok = await health_module.check_redis()
     assert isinstance(db_ok, bool)
     assert isinstance(redis_ok, bool)
+
+
+@pytest.mark.asyncio
+async def test_readiness_waits_for_the_models(async_client: AsyncClient, monkeypatch) -> None:
+    from app.core import warmup
+
+    async def ok() -> bool:
+        return True
+
+    monkeypatch.setattr(health_module, "check_database", ok)
+    monkeypatch.setattr(health_module, "check_redis", ok)
+    warmup.begin_warmup()
+    try:
+        loading = await async_client.get("/ready")
+        assert loading.status_code == 503
+        assert loading.json()["checks"]["models"]["status"] == "loading"
+    finally:
+        warmup.mark_warm()
+    assert (await async_client.get("/ready")).json()["checks"]["models"]["status"] == "ok"

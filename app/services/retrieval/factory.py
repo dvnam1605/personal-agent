@@ -22,6 +22,7 @@ from typing import Any
 
 from app.core.config import Settings
 from app.core.config import settings as global_settings
+from app.domain.models.retrieval import RetrievalMode
 from app.services.ingestion.embedding import (
     EmbeddingBackend,
     EmbeddingContract,
@@ -239,7 +240,8 @@ def build_retrieval_pipeline(
         elif first_stage == "dense" and isinstance(effective_reranker, IdentityReranker):
             # Dense order kept as is: the scores are cosine similarities.
             effective_sufficiency = SufficiencyChecker(
-                min_score_threshold=resolved.retrieval.dense_min_score
+                min_score_threshold=resolved.retrieval.dense_min_score,
+                score_floor_modes=frozenset({RetrievalMode.CORPUS_SEARCH}),
             )
         else:
             effective_sufficiency = SufficiencyChecker(

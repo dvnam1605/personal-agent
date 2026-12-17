@@ -27,15 +27,24 @@ class TavilyWebSearchProvider:
         self._settings = settings
         self._client = client
 
-    async def search(self, query: str, *, max_results: int = 5) -> WebSearchPage:
-        """Search the web and keep only results with an http(s) URL."""
+    async def search(
+        self, query: str, *, max_results: int = 5, recent: bool = False
+    ) -> WebSearchPage:
+        """Search the web and keep only results with an http(s) URL.
+
+        ``recent`` limits results to the past week, for questions whose answer changes
+        from day to day (prices, rates, weather, news): without it an old article about
+        "today's price" ranks as well as this week's.
+        """
         normalized = " ".join(query.split())[:MAX_QUERY_LEN]
-        payload = {
+        payload: dict[str, Any] = {
             "query": normalized,
             "max_results": min(max_results, self._settings.max_results),
             "search_depth": self._settings.search_depth,
             "include_answer": False,
         }
+        if recent:
+            payload["time_range"] = "week"
         try:
             data = await self._post("/search", payload)
         except (httpx.HTTPError, ValueError) as exc:
@@ -51,6 +60,7 @@ class TavilyWebSearchProvider:
                     title=str(raw.get("title") or ""),
                     snippet=str(raw.get("content") or "")[:MAX_SNIPPET_LEN],
                     source="tavily",
+                    published=str(raw.get("published_date") or ""),
                 )
             )
         return WebSearchPage(items=items, query=normalized)

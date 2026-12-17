@@ -364,7 +364,9 @@ class TestKnowledgeToolEdgeCases:
         assert result.error == "Retrieval tool execution failed."
 
         class _ExplodingProvider:
-            async def search(self, query: str, *, max_results: int = 5) -> Any:
+            async def search(
+                self, query: str, *, max_results: int = 5, recent: bool = False
+            ) -> Any:
                 raise RuntimeError("provider down")
 
         web = WebSearchTools(_ExplodingProvider())

@@ -229,6 +229,7 @@ export interface ReadinessResponse {
     database: { status: string };
     redis: { status: string };
     configuration: { status: string };
+    models?: { status: string };
   };
 }
 
