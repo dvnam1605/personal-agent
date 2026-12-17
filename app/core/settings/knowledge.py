@@ -18,6 +18,17 @@ class EmbeddingSettings(BaseModel):
     )
     dimensions: int = Field(default=1024, description="Embedding vector dimensions")
     batch_size: int = Field(default=64, description="Embedding generation batch size")
+    max_length: int = Field(
+        default=2048,
+        ge=128,
+        le=8192,
+        description=(
+            "Tokenizer truncation length for embedding inputs (the XLM-R model takes 8192). "
+            "Must cover the longest child: hard max + 'Section:' prefix + document header; "
+            "the longest real input measured on the corpus is ~0.9k tokens. Changing it "
+            "changes the vectors of long chunks, so re-ingest after a change."
+        ),
+    )
     local_path: str | None = Field(
         default=None,
         description=(

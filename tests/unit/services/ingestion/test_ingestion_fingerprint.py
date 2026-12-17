@@ -43,16 +43,24 @@ class TestFingerprintSensitivity:
         base = compute_fingerprint(_inputs()).fingerprint
         assert compute_fingerprint(_inputs(checksum="cd" * 32)).fingerprint != base
 
-    def test_modified_at_change_changes_fingerprint(self) -> None:
+    def test_touching_the_file_keeps_the_fingerprint(self) -> None:
         base = compute_fingerprint(_inputs()).fingerprint
-        changed = compute_fingerprint(
-            _inputs(modified_at=datetime(2026, 8, 23, tzinfo=UTC))
+        touched = compute_fingerprint(
+            _inputs(modified_at=datetime(2026, 8, 23, tzinfo=UTC), size_bytes=4096)
         ).fingerprint
-        assert changed != base
+        assert touched == base
 
-    def test_size_change_changes_fingerprint(self) -> None:
+    def test_enrichment_header_and_embedding_window_change_the_fingerprint(self) -> None:
         base = compute_fingerprint(_inputs()).fingerprint
-        assert compute_fingerprint(_inputs(size_bytes=4096)).fingerprint != base
+        for change in (
+            {"llm_enrichment": True},
+            {"document_header": True},
+            {"embedding_max_length": 2048},
+            {"embedding_revision": "abc"},
+            {"profile_extractor_version": "profile-v9"},
+            {"relations_extractor_version": "relations-v2"},
+        ):
+            assert compute_fingerprint(_inputs(**change)).fingerprint != base, change
 
     def test_parser_version_bump_changes_fingerprint(self) -> None:
         base = compute_fingerprint(_inputs()).fingerprint
@@ -91,29 +99,15 @@ class TestFingerprintSensitivity:
         assert compute_fingerprint(_inputs(source_id="src-2")).fingerprint != base
 
     def test_none_vs_value_differ(self) -> None:
-        with_value = compute_fingerprint(_inputs(checksum=None)).fingerprint
-        without_value = compute_fingerprint(
-            _inputs(checksum=None, modified_at=None, size_bytes=None)
-        ).fingerprint
+        with_value = compute_fingerprint(_inputs()).fingerprint
+        without_value = compute_fingerprint(_inputs(checksum=None)).fingerprint
         assert with_value != without_value
 
 
-def test_legacy_v1_fingerprint_matches_for_skip_compat() -> None:
-    from app.services.ingestion.fingerprint import (
-        compute_legacy_fingerprint_v1,
-        fingerprint_matches_stored,
-    )
+def test_only_the_current_fingerprint_matches() -> None:
+    from app.services.ingestion.fingerprint import fingerprint_matches_stored
 
     inputs = _inputs()
-    v1 = compute_legacy_fingerprint_v1(inputs)
-    current = compute_fingerprint(inputs).fingerprint
-    assert v1 != current
-    unchanged, is_legacy = fingerprint_matches_stored(v1, inputs)
-    assert unchanged is True
-    assert is_legacy is True
-    unchanged, is_legacy = fingerprint_matches_stored(current, inputs)
-    assert unchanged is True
-    assert is_legacy is False
-    unchanged, is_legacy = fingerprint_matches_stored(None, inputs)
-    assert unchanged is False
-    assert is_legacy is False
+    assert fingerprint_matches_stored(compute_fingerprint(inputs).fingerprint, inputs) is True
+    assert fingerprint_matches_stored("ab" * 32, inputs) is False
+    assert fingerprint_matches_stored(None, inputs) is False

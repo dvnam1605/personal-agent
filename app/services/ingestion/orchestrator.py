@@ -3,6 +3,11 @@
 Runs one source through the pipeline with typed job statuses, per-stage
 durations and atomic version activation. One failed file never raises past
 this layer; callers inspect the returned observability record.
+
+The parser (and PDF engine) is chosen once per file: the choice is part of the
+fingerprint and is reused for the parse. An unchanged fingerprint skips the file
+only while its document is active, so a file that comes back after being pruned
+is ingested again.
 """
 
 from __future__ import annotations
@@ -37,9 +42,11 @@ from app.services.ingestion.chunking.protocols import ChunkContext
 from app.services.ingestion.embedding import LocalEmbeddingService
 from app.services.ingestion.enrichment.images import adopt_captions, store_images
 from app.services.ingestion.fingerprint import compute_fingerprint, fingerprint_matches_stored
-from app.services.ingestion.parsing.base import parse_source, parser_identity
+from app.services.ingestion.parsing.base import ParserChoice, choose_parser, parse_source
 from app.services.ingestion.parsing.markdown_parser import MARKDOWN_PARSER_VERSION
 from app.services.ingestion.persistence import IngestionRepository, UnitOfWork
+from app.services.ingestion.profiling import EXTRACTOR_VERSION
+from app.services.ingestion.relations.types import RELATIONS_EXTRACTOR_VERSION
 
 logger = structlog.get_logger(__name__)
 
@@ -132,12 +139,13 @@ class IngestionOrchestrator:
         LLM work (profiling, relations) runs before the persistence transaction.
         """
         obs = _Obs(job_id or str(uuid4()), source, len(content))
+        choice: ParserChoice | None = None
         if parsed_result is not None and parsed_result.document is not None:
             meta = parsed_result.document.metadata
             identity = (meta.parser_name, meta.parser_version)
         else:
-            # The PDF engine depends on content and is part of the fingerprint.
-            identity = await asyncio.to_thread(parser_identity, source, content)
+            choice = await asyncio.to_thread(choose_parser, source, content)
+            identity = (choice.name, choice.version)
         obs.parser_name, obs.parser_version = identity
         started_stage = time.perf_counter()
 
@@ -157,32 +165,28 @@ class IngestionOrchestrator:
                     )
 
         def stage_elapsed() -> float:
-            return round(time.perf_counter() - started_stage, 6)
+            """Seconds since the last stage mark or lap; starts the next lap."""
+            nonlocal started_stage
+            now = time.perf_counter()
+            elapsed, started_stage = round(now - started_stage, 6), now
+            return elapsed
 
         try:
             await mark(IngestionStatus.RUNNING)
-            fingerprint = compute_fingerprint(
-                self._fingerprint_inputs(source, parser_version=identity[1])
-            ).fingerprint
+            inputs = self._fingerprint_inputs(source, parser_version=identity[1])
+            fingerprint = compute_fingerprint(inputs).fingerprint
             logical_id = logical_document_id_for(source.source_id)
 
             # Read outside the transaction; persist_candidate re-checks under a
             # row lock and resolves concurrent version races.
             state = await self._repository.latest_state(logical_id)
-            unchanged, is_legacy = (
-                fingerprint_matches_stored(
-                    state.fingerprint,
-                    self._fingerprint_inputs(source, parser_version=identity[1]),
-                )
-                if state is not None
-                else (False, False)
-            )
-            if state is not None and unchanged and not force_reindex:
+            if (
+                state is not None
+                and state.is_active
+                and fingerprint_matches_stored(state.fingerprint, inputs)
+                and not force_reindex
+            ):
                 obs.warnings.append("fingerprint unchanged; skipping reindex")
-                if is_legacy:
-                    obs.warnings.append(
-                        "fingerprint_v1_compat_skip; next content change emits fp_v2"
-                    )
                 await mark(IngestionStatus.SKIPPED)
                 return obs.freeze()
 
@@ -191,7 +195,7 @@ class IngestionOrchestrator:
 
             await mark(IngestionStatus.PARSING)
             # A pre-parsed result (e.g. parsed on another machine) skips parsing.
-            parsed = parsed_result or await parse_source(source, content)
+            parsed = parsed_result or await parse_source(source, content, choice=choice)
             obs.durations["parse"] = stage_elapsed()
             if parsed.quality is not None:
                 obs.warnings.extend(parsed.quality.parse_warnings)
@@ -222,6 +226,7 @@ class IngestionOrchestrator:
             tree = adopt_captions(tree)
             if self._image_describer is not None:
                 tree = await self._image_describer.adescribe(tree)
+            obs.durations["enrichment"] = stage_elapsed()
 
             # Profile before the transaction so an LLM call never holds it open.
             profile_draft = None
@@ -352,8 +357,7 @@ class IngestionOrchestrator:
         state = await self._repository.latest_state(logical_id)
         if state is None:
             return "NEW", None
-        unchanged, _is_legacy = fingerprint_matches_stored(state.fingerprint, inputs)
-        if unchanged:
+        if state.is_active and fingerprint_matches_stored(state.fingerprint, inputs):
             return "UNCHANGED", state
         return "MODIFIED", state
 
@@ -393,6 +397,36 @@ class IngestionOrchestrator:
             ocr_engine=ocr_engine,
             ocr_engine_version=ocr_engine_version,
             ocr_device=ocr_device,
+            document_header=chunking.document_header,
+            llm_enrichment=self._llm_enrichment(),
+            profile_extractor_version=EXTRACTOR_VERSION if self._profiles_enabled() else None,
+            relations_extractor_version=(
+                RELATIONS_EXTRACTOR_VERSION if self._relations_enabled() else None
+            ),
+            embedding_revision=embedding.revision,
+            embedding_max_length=embedding.max_length,
+        )
+
+    def _profiles_enabled(self) -> bool:
+        return self._profiler is not None and self._profiles is not None
+
+    def _relations_enabled(self) -> bool:
+        return (
+            self._profiles_enabled()
+            and self._relation_extractor is not None
+            and self._relations is not None
+        )
+
+    def _llm_enrichment(self) -> bool:
+        """Whether any stage may call an LLM: formulas, image descriptions, profile, relations."""
+        return (
+            self._formula_rebuilder is not None
+            or self._image_describer is not None
+            or (self._profiles_enabled() and bool(getattr(self._profiler, "use_llm", False)))
+            or (
+                self._relations_enabled()
+                and bool(getattr(self._relation_extractor, "use_llm", False))
+            )
         )
 
     def _chunk_context(self, source: SourceDocument, document_id: str) -> ChunkContext:
@@ -401,7 +435,7 @@ class IngestionOrchestrator:
             document_id=document_id,
             document_version_id=document_id,
             source_id=source.source_id,
-            title=source.filename,
+            title=source.display_title,
             filename=source.filename,
             mime_type=source.mime_type,
             source_type=source.source_type,
@@ -425,6 +459,9 @@ class _Obs:
         self.parser_version = _parser_version_for(source)
         self.durations: dict[str, float] = {
             "parse": 0.0,
+            "enrichment": 0.0,
+            "profile": 0.0,
+            "relations": 0.0,
             "parents": 0.0,
             "children": 0.0,
             "embedding": 0.0,
@@ -447,7 +484,10 @@ class _Obs:
             child_chunker_version=CHILD_CHUNKER_VERSION,
             embedding_model=embedding.model,
             parse_duration_seconds=self.durations["parse"],
+            enrichment_duration_seconds=self.durations["enrichment"],
+            profile_duration_seconds=self.durations["profile"],
             parent_build_duration_seconds=self.durations["parents"],
+            relations_duration_seconds=self.durations["relations"],
             child_build_duration_seconds=self.durations["children"],
             embedding_duration_seconds=self.durations["embedding"],
             persist_duration_seconds=self.durations["persist"],

@@ -105,6 +105,11 @@ class DocumentProfiler:
         self._use_llm = settings.profiling.llm_enabled if use_llm is None else use_llm
         self._classifier = classifier or RuleClassifier()
 
+    @property
+    def use_llm(self) -> bool:
+        """Whether an LLM may be called when the rules are unsure (part of the fingerprint)."""
+        return self._use_llm
+
     async def aprofile(
         self, document: ParsedDocument, *, overrides: dict[str, Any] | None = None
     ) -> DocumentProfileDraft:

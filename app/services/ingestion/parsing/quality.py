@@ -3,6 +3,11 @@
 Pure function over a ParsedDocument; no I/O and no engine knowledge. Broken
 parses get typed statuses (NEEDS_OCR / CORRUPT) so a batch continues with the
 remaining files instead of embedding corrupt output.
+
+A page counts as empty when no node on it carries text; an image reference
+alone does not count, since that is what a scanned page becomes. A PDF whose
+text layer covers only part of its pages (a typed decision with a scanned annex)
+is sent to OCR as well, instead of being indexed without the missing pages.
 """
 
 from __future__ import annotations
@@ -10,6 +15,7 @@ from __future__ import annotations
 import unicodedata
 
 from app.core.config import ParsingSettings
+from app.core.images import strip_images
 from app.domain.models.ingestion.parsed_document import (
     ParsedDocument,
     ParseQualityReport,
@@ -17,6 +23,10 @@ from app.domain.models.ingestion.parsed_document import (
 )
 
 _REPLACEMENT_CHARS = {"\ufffd", "\x00"}
+# Above this share of text-less pages, content is being lost, not a cover or a blank back page.
+EMPTY_PAGE_SHARE_FOR_OCR = 0.25
+# A single blank page (cover, separator) is normal even in a fully typed PDF.
+MIN_EMPTY_PAGES_FOR_OCR = 2
 
 
 def _garbage_ratio(text: str) -> float:
@@ -54,7 +64,9 @@ def evaluate_parse_quality(
     pages_with_content = {
         page
         for node in parsed.nodes
-        if node.anchor is not None and node.anchor.page_start is not None
+        if node.anchor is not None
+        and node.anchor.page_start is not None
+        and strip_images(node.text).strip()
         for page in range(
             node.anchor.page_start, (node.anchor.page_end or node.anchor.page_start) + 1
         )
@@ -84,5 +96,14 @@ def evaluate_parse_quality(
     if large_source_with_no_text:
         reason = f"large source ({source_size_bytes} bytes) with {text_length} useful chars"
         return report, ParseStatus.NEEDS_OCR if ocr_capable_parse else ParseStatus.CORRUPT, reason
+    if (
+        ocr_capable_parse
+        and not parsed.metadata.ocr_used
+        and pages_with_content
+        and empty_page_count >= MIN_EMPTY_PAGES_FOR_OCR
+        and empty_page_count / page_count > EMPTY_PAGE_SHARE_FOR_OCR
+    ):
+        reason = f"partly scanned: {empty_page_count} of {page_count} pages have no text layer"
+        return report, ParseStatus.NEEDS_OCR, reason
 
     return report, ParseStatus.PARSED, None

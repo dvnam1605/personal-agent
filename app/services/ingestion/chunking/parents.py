@@ -3,8 +3,9 @@
 Parents correspond to sections / logical section groups and never mix
 unrelated top-level headings. Oversized sections split greedily at node
 (paragraph-group) boundaries against exact joined sizes; a single oversized
-node falls back sentence-packing -> hard token cut. Smaller-than-target
-natural sections stay intact.
+node falls back sentence-packing -> hard token cut, except an oversized table,
+which is cut between rows into header-repeating groups. Smaller-than-target
+natural sections stay intact. Heading paths are NFC-normalised like the text.
 
 Provenance fidelity: every draft records ``segment_anchors`` —
 one ``(block_id, page_start, page_end)`` tuple per ``\\n\\n``-separated raw
@@ -14,6 +15,7 @@ node instead of the whole-parent union.
 
 from __future__ import annotations
 
+import unicodedata
 from typing import TYPE_CHECKING
 
 from app.core.config import ChunkingSettings
@@ -30,6 +32,7 @@ from app.services.ingestion.chunking.identity import (
     content_hash,
     parent_chunk_id,
 )
+from app.services.ingestion.chunking.tables import is_table_segment, table_row_groups
 from app.services.ingestion.chunking.tokens import (
     TextMetrics,
     estimate_from_metrics,
@@ -128,7 +131,10 @@ class SectionParentChunker:
 
                 if not current and estimate_tokens(text) > hard_max:
                     block_anchor = _anchor_of(node)
-                    for piece in self._split_oversized_node(text):
+                    table_groups = (
+                        table_row_groups(text, hard_max) if is_table_segment(text) else None
+                    )
+                    for piece in table_groups or self._split_oversized_node(text):
                         piece_text = normalize_text(piece)
                         if not piece_text:
                             continue
@@ -233,7 +239,7 @@ def _iter_sections(document: ParsedDocument) -> list[tuple[tuple[str, ...], list
     """Consecutive same-heading nodes form one candidate section."""
     sections: list[tuple[tuple[str, ...], list[ParsedNode]]] = []
     for node in document.nodes:
-        path = node.heading_path
+        path = tuple(unicodedata.normalize("NFC", title) for title in node.heading_path)
         if sections and sections[-1][0] == path:
             sections[-1][1].append(node)
         else:

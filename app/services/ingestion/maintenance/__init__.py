@@ -1,1 +1,2 @@
-"""Backfills that refresh stored documents without re-parsing or re-embedding."""
+"""Maintenance of stored documents: backfills that refresh them without re-parsing or
+re-embedding, and pruning of documents whose corpus file is gone."""

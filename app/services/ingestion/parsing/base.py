@@ -7,6 +7,7 @@ this module stays free of engine dependencies.
 
 from __future__ import annotations
 
+from dataclasses import dataclass
 from typing import TYPE_CHECKING, Protocol, runtime_checkable
 
 from app.core.config import ParsingSettings
@@ -14,7 +15,6 @@ from app.core.config import settings as app_settings
 from app.domain.models.ingestion.documents import (
     DetectedDocumentType,
     SourceDocument,
-    TypeDetectionResult,
 )
 from app.domain.models.ingestion.parsed_document import (
     ParsedDocument,
@@ -85,26 +85,32 @@ def build_parser_for_type(
     return DoclingDocumentParser()
 
 
-def parser_identity(
-    source: SourceDocument, content: bytes, *, settings: ParsingSettings | None = None
-) -> tuple[str, str]:
-    """(parser name, version) that ``parse_source`` will use; part of the fingerprint."""
-    if source.source_type == "preparsed_markdown":
+@dataclass(frozen=True)
+class ParserChoice:
+    """The parser picked for one source, decided once and reused for its identity and its parse.
+
+    Picking a PDF engine reads every page's text layer, so the orchestrator
+    decides once per file and hands the choice to ``parse_source``. ``parser`` is
+    None for an unsupported input.
+    """
+
+    parser: DocumentParser | None
+    name: str
+    version: str
+    document_type: DetectedDocumentType | None
+
+
+def _identity_of(parser: object) -> tuple[str, str]:
+    kind = type(parser).__name__
+    if kind == "MarkdownDocumentParser":
         from app.services.ingestion.parsing.markdown_parser import MARKDOWN_PARSER_VERSION
 
         return "markdown", MARKDOWN_PARSER_VERSION
-    detection = detect_document_type(source.filename, source.mime_type, content[:64])
-    parser = build_parser_for_type(
-        detection.document_type,
-        source_type=source.source_type,
-        content=content,
-        settings=settings,
-    )
-    if type(parser).__name__ == "XlsxDocumentParser":
+    if kind == "XlsxDocumentParser":
         from app.services.ingestion.parsing.xlsx_parser import openpyxl_version
 
         return "openpyxl", openpyxl_version()
-    if type(parser).__name__ == "PyMuPDFDocumentParser":
+    if kind == "PyMuPDFDocumentParser":
         from app.services.ingestion.parsing.pymupdf_parser import pymupdf_version
 
         return "pymupdf", pymupdf_version()
@@ -113,37 +119,58 @@ def parser_identity(
     return "docling", docling_version()
 
 
+def choose_parser(
+    source: SourceDocument, content: bytes, *, settings: ParsingSettings | None = None
+) -> ParserChoice:
+    """Detect the type and pick the adapter (and PDF engine) for one source."""
+    if source.source_type == "preparsed_markdown":
+        parser = build_parser_for_type(None, source_type=source.source_type)
+        return ParserChoice(parser, *_identity_of(parser), document_type=None)
+    detection = detect_document_type(source.filename, source.mime_type, content[:64])
+    if detection.document_type is None:
+        from app.services.ingestion.parsing.docling_parser import docling_version
+
+        return ParserChoice(None, "docling", docling_version(), document_type=None)
+    parser = build_parser_for_type(
+        detection.document_type,
+        source_type=source.source_type,
+        content=content,
+        settings=settings or app_settings.parsing,
+    )
+    return ParserChoice(parser, *_identity_of(parser), document_type=detection.document_type)
+
+
+def parser_identity(
+    source: SourceDocument, content: bytes, *, settings: ParsingSettings | None = None
+) -> tuple[str, str]:
+    """(parser name, version) that ``parse_source`` will use; part of the fingerprint."""
+    choice = choose_parser(source, content, settings=settings)
+    return choice.name, choice.version
+
+
 async def parse_source(
     source: SourceDocument,
     content: bytes,
     *,
     settings: ParsingSettings | None = None,
-    detection: TypeDetectionResult | None = None,
+    choice: ParserChoice | None = None,
 ) -> ParseResult:
-    """Detect -> parse -> quality-gate one source into a typed ParseResult."""
-    settings = settings or app_settings.parsing
+    """Detect -> parse -> quality-gate one source into a typed ParseResult.
 
-    if source.source_type == "preparsed_markdown":
-        # Preparsed sources are Markdown by definition; skip type detection.
-        parser = build_parser_for_type(None, source_type=source.source_type)
-        document_type = None
-    else:
-        detection = detection or detect_document_type(
-            source.filename, source.mime_type, content[:64]
-        )
-        document_type = detection.document_type
-        if document_type is None:
-            return ParseResult(
-                status=ParseStatus.UNSUPPORTED,
-                source_id=source.source_id,
-                failure_reason=f"unsupported input: {source.filename}",
-            )
-        parser = build_parser_for_type(
-            document_type, source_type=source.source_type, content=content, settings=settings
+    ``choice`` reuses a parser already picked by ``choose_parser`` for the same
+    source and content, so the PDF engine is not decided twice.
+    """
+    settings = settings or app_settings.parsing
+    choice = choice or choose_parser(source, content, settings=settings)
+    if choice.parser is None:
+        return ParseResult(
+            status=ParseStatus.UNSUPPORTED,
+            source_id=source.source_id,
+            failure_reason=f"unsupported input: {source.filename}",
         )
 
     try:
-        parsed = await parser.parse(source, content)
+        parsed = await choice.parser.parse(source, content)
     except DocumentParseError as exc:
         return ParseResult(
             status=ParseStatus.CORRUPT,
@@ -161,7 +188,7 @@ async def parse_source(
         parsed,
         source_size_bytes=len(content),
         settings=settings,
-        ocr_capable_parse=document_type is DetectedDocumentType.PDF,
+        ocr_capable_parse=choice.document_type is DetectedDocumentType.PDF,
     )
     if status is ParseStatus.NEEDS_OCR:
         if settings.ocr_fallback_enabled:
@@ -186,8 +213,10 @@ async def parse_source(
 __all__ = [
     "DocumentParseError",
     "DocumentParser",
+    "ParserChoice",
     "ParserUnavailableError",
     "build_parser_for_type",
+    "choose_parser",
     "parser_identity",
     "parse_source",
 ]
