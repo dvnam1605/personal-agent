@@ -20,6 +20,31 @@ from typing import Any, Protocol, runtime_checkable
 
 logger = logging.getLogger(__name__)
 
+# Attention memory grows with batch size x sequence length squared. This is the
+# batch that fits a 4 GB GPU next to the parser's models: 64 texts at 512 tokens.
+ATTENTION_BUDGET = 64 * 512 * 512
+
+
+def attention_groups(lengths: list[int], budget: int = ATTENTION_BUDGET) -> list[list[int]]:
+    """Split positions into consecutive groups whose ``size x longest²`` fits ``budget``.
+
+    Order is kept, so vectors computed group by group line up with the input. A text
+    too long for the budget on its own still gets a group of one.
+    """
+    groups: list[list[int]] = []
+    current: list[int] = []
+    longest = 0
+    for index, length in enumerate(lengths):
+        widest = max(longest, length)
+        if current and (len(current) + 1) * widest * widest > budget:
+            groups.append(current)
+            current, widest = [], length
+        current.append(index)
+        longest = widest
+    if current:
+        groups.append(current)
+    return groups
+
 
 class DimensionMismatchError(ValueError):
     """Raised when a backend returns vectors inconsistent with the contract."""
@@ -205,22 +230,29 @@ class TransformersPoolingBackend:
         return self._tokenizer, self._model
 
     def embed(self, texts: list[str]) -> list[list[float]]:
-        """CLS-token, L2-normalised vectors for ``texts`` from the transformers model."""
+        """L2-normalised vectors of the first (CLS) position, in sub-batches that fit GPU memory."""
         import torch
 
         tokenizer, model = self._ensure_loaded()
-        encoded = tokenizer(
-            texts,
-            padding=True,
-            truncation=True,
-            max_length=self._max_length,
-            return_tensors="pt",
-        )
-        if self._device != "cpu":
-            encoded = {k: v.to(self._device) for k, v in encoded.items()}
-        with torch.no_grad():
-            output = model(**encoded)
-        # CLS-token pooling per the snapshot's 1_Pooling config.
-        cls_embeddings = output.last_hidden_state[:, 0, :]
-        normalized = torch.nn.functional.normalize(cls_embeddings, p=2, dim=1)
-        return normalized.cpu().tolist()
+        lengths = [
+            len(ids)
+            for ids in tokenizer(texts, truncation=True, max_length=self._max_length)["input_ids"]
+        ]
+        vectors: list[list[float]] = []
+        for group in attention_groups(lengths):
+            encoded = tokenizer(
+                [texts[i] for i in group],
+                padding=True,
+                truncation=True,
+                max_length=self._max_length,
+                return_tensors="pt",
+            )
+            if self._device != "cpu":
+                encoded = {k: v.to(self._device) for k, v in encoded.items()}
+            with torch.no_grad():
+                output = model(**encoded)
+            # CLS-token pooling per the snapshot's 1_Pooling config.
+            cls_embeddings = output.last_hidden_state[:, 0, :]
+            normalized = torch.nn.functional.normalize(cls_embeddings, p=2, dim=1)
+            vectors.extend(normalized.cpu().tolist())
+        return vectors

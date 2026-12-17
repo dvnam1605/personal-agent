@@ -1,3 +1,4 @@
 # Known false positives (generic-api-key on prose), listed by fingerprint.
 ddf26014af21b6000aac5406a460da4a86675a2c:app/services/ingestion/embedding.py:generic-api-key:203
 e57142fd21ff9c49d64f138718d9995d616f1a83:.gitleaksignore:generic-api-key:1
+b9dbc3dd7234ab5c4f4c9ab4685f2423bb5f98bb:app/services/ingestion/embedding.py:generic-api-key:233
