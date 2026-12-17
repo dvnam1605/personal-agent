@@ -125,17 +125,20 @@ async def health_check() -> HealthResponse:
     summary="Readiness Probe",
 )
 async def readiness_check() -> ReadinessResponse | JSONResponse:
-    """Return readiness based on live database and Redis dependency checks."""
+    """Return readiness from live database and Redis checks and whether the models are loaded."""
     from app.core.config import Environment
+    from app.core.warmup import is_warm
 
     db_ok, redis_ok = await asyncio.gather(check_database(), check_redis())
     config_ok = check_configuration()
-    is_ready = db_ok and redis_ok and config_ok
+    models_ok = is_warm()
+    is_ready = db_ok and redis_ok and config_ok and models_ok
 
     checks = {
         "database": {"status": "ok" if db_ok else "error"},
         "redis": {"status": "ok" if redis_ok else "error"},
         "configuration": {"status": "ok" if config_ok else "error"},
+        "models": {"status": "ok" if models_ok else "loading"},
     }
     if is_ready:
         return ReadinessResponse(status="ready", checks=checks)

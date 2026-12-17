@@ -101,6 +101,9 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
 
     warmup_task: asyncio.Task[None] | None = None
     if settings.environment is not Environment.TESTING:
+        from app.core.warmup import begin_warmup, mark_warm
+
+        begin_warmup()
 
         async def _warmup() -> None:
             """Load what the first knowledge question would otherwise wait for.
@@ -129,6 +132,8 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
                 logger.info("knowledge.pipeline_warmup_complete")
             except Exception as exc:  # noqa: BLE001 - warmup error should not block boot
                 logger.warning("knowledge.warmup_failed", error=str(exc))
+            finally:
+                mark_warm()
 
         # Keep a reference: an unreferenced task can be garbage-collected mid-run.
         warmup_task = asyncio.create_task(_warmup(), name="knowledge-warmup")

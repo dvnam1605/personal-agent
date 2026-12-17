@@ -19,6 +19,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.agents.declarations import COMMUNICATION_AGENT_NAME, KNOWLEDGE_RESEARCH_AGENT_NAME
 from app.core.live_tokens import status_sink, token_sink
 from app.core.request_metrics import stage, start_request_metrics
+from app.core.warmup import is_warm
 from app.domain.enums import RouteType, RunStatus
 from app.domain.errors import (
     AuthenticationError,
@@ -331,7 +332,14 @@ class StreamMixin(SpecialistMixin):
             if direct and agent == KNOWLEDGE_RESEARCH_AGENT_NAME:
                 streamed: list[str] = []
                 outcome: dict[str, Any] = {}
-                yield _sse("status", {"message": "Đang tìm trong tài liệu…"})
+                yield _sse(
+                    "status",
+                    {
+                        "message": "Đang tìm trong tài liệu…"
+                        if is_warm()
+                        else "Hệ thống vừa khởi động, đang nạp mô hình tìm kiếm…"
+                    },
+                )
                 async for event in self._run_retrieval_stream(
                     effective_query, user_id, conversation_history=history
                 ):

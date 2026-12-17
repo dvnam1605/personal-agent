@@ -38,6 +38,10 @@ _INTERNAL = re.compile(
     r"\b(?:noi bo|tai lieu|van ban|quyet dinh|cong van|email|mail|hop thu|lich hop"
     r"|cuoc hop|file|drive|quy che|quy dinh|noi quy|chinh sach|cong ty)\b"
 )
+_RECENT = re.compile(
+    r"\b(?:hom nay|hien nay|hien tai|bay gio|moi nhat|gan day|tuan nay|thang nay|nam nay"
+    r"|vua qua|sang nay|toi nay|chieu nay)\b"
+)
 _INTERNAL_SCOPE = re.compile(r"\b(?:noi bo|trong kho|trong (?:cac )?(?:tai lieu|van ban))\b")
 _DOCUMENT_NUMBER = re.compile(r"\b\d+\s*/\s*[a-z]")
 _FILLER = frozenset(
@@ -66,6 +70,16 @@ def parse_web_request(query: str) -> str | None:
         words = [word for word in _CHANNEL.sub(" ", folded).split() if word not in _FILLER]
         return query.strip() if len(words) >= 2 else None
     return None
+
+
+def wants_recent(question: str) -> bool:
+    """Whether the answer changes from day to day, so only recent pages should count.
+
+    Live topics (prices, rates, weather, news) and questions that say "today", "now",
+    "latest" or "this week" qualify.
+    """
+    folded = unaccent_vietnamese(question)
+    return bool(_RECENT.search(folded) or _LIVE_TOPIC.search(folded))
 
 
 def allows_web_fallback(query: str) -> bool:

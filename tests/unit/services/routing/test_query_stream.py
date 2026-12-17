@@ -330,3 +330,27 @@ async def test_a_knowledge_answer_reports_its_steps_and_times_the_commands(
         True,
     ]
     assert "'commands'" in caplog.text
+
+
+async def test_a_question_during_warmup_says_the_models_are_loading(
+    db_session: AsyncSession,
+) -> None:
+    from app.core import warmup
+
+    orchestrator = QueryOrchestrator()
+
+    async def answered(*_args: Any, **_kwargs: Any) -> Any:
+        yield {"type": "citations", "citations": [], "status": "SUFFICIENT"}
+
+    orchestrator._run_retrieval_stream = answered  # type: ignore[method-assign]
+    warmup.begin_warmup()
+    try:
+        chunks = [
+            chunk
+            async for chunk in orchestrator.handle_stream(
+                db_session, "user_a", "Tài liệu nói gì về quy chế làm việc?"
+            )
+        ]
+    finally:
+        warmup.mark_warm()
+    assert any("đang nạp mô hình" in chunk for chunk in chunks if chunk.startswith("event: status"))

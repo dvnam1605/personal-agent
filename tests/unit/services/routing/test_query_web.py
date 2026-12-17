@@ -137,7 +137,8 @@ async def test_an_internal_miss_adds_a_web_section(
 
     assert result.route.target_agent == "KnowledgeResearchAgent"
     assert result.message.startswith(MISS)
-    assert "**Kết quả trên web** (từ khóa: “Tài liệu nói gì về giải Turing" in result.message
+    assert "**Kết quả trên web** — thông tin chung trên Internet" in result.message
+    assert "(từ khóa: “Tài liệu nói gì về giải Turing" in result.message
     assert result.data["web_sources"][0]["url"] == "https://a.vn/vang"
     assert result.data["sufficiency"] == SufficiencyStatus.INSUFFICIENT.value
 

@@ -102,7 +102,9 @@ async def test_answer_searches_the_keywords_and_answers_the_question(
     queries: list[str] = []
 
     class Recording(MockWebSearchProvider):
-        async def search(self, query: str, *, max_results: int = 5) -> WebSearchPage:
+        async def search(
+            self, query: str, *, max_results: int = 5, recent: bool = False
+        ) -> WebSearchPage:
             queries.append(query)
             return _page(("https://a.vn", "A", "x"))
 
@@ -200,3 +202,75 @@ def test_sources_markdown_links_sites_and_breaks_title_links() -> None:
         "- W1: [x] (http://evil) — [a.vn](https://www.a.vn/p)"
     )
     assert sources_markdown([]) == ""
+
+
+@pytest.mark.parametrize(
+    ("question", "recent"),
+    [
+        ("Giá vàng SJC hôm nay bao nhiêu?", True),
+        ("Tỷ giá USD", True),
+        ("Kết quả bầu cử mới nhất", True),
+        ("Giải Turing năm 2024 trao cho ai?", False),
+        ("Python 3.14 có gì mới?", False),
+    ],
+)
+def test_wants_recent(question: str, recent: bool) -> None:
+    from app.services.web import wants_recent
+
+    assert wants_recent(question) is recent
+
+
+async def test_tavily_limits_recent_questions_to_the_past_week_and_keeps_dates() -> None:
+    sent: list[dict[str, Any]] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        sent.append(json.loads(request.content))
+        return httpx.Response(
+            200,
+            json={
+                "results": [
+                    {
+                        "url": "https://a.vn/vang",
+                        "title": "Giá vàng 15/12",
+                        "content": "x",
+                        "published_date": "Mon, 14 Dec 2026 08:00:00 GMT",
+                    }
+                ]
+            },
+        )
+
+    provider = TavilyWebSearchProvider(
+        WebSearchSettings(api_key="tvly-test"), client=_transport(handler)
+    )
+    page = await provider.search("giá vàng", recent=True)
+    await provider.search("giải Turing")
+    assert sent[0]["time_range"] == "week" and "time_range" not in sent[1]
+    assert page.items[0].published == "Mon, 14 Dec 2026 08:00:00 GMT"
+
+
+async def test_the_web_answer_knows_today_and_each_source_date(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    prompts: list[str] = []
+
+    async def fake_llm(system: str, user: str, **_kwargs: Any) -> str:
+        prompts.append(system + "\n" + user)
+        return "Giá ngày 14/12 [W1]."
+
+    monkeypatch.setattr(answer_module, "llm_text", fake_llm)
+    monkeypatch.setattr(answer_module, "_today", lambda: "17/12/2026")
+    provider = MockWebSearchProvider(
+        default=WebSearchPage(
+            items=[
+                WebSearchResultItem(
+                    url="https://a.vn", title="Giá vàng", snippet="x", published="2026-12-14"
+                )
+            ]
+        )
+    )
+    await WebAnswerService(provider).answer("Giá vàng SJC hôm nay?")
+    assert provider.recent is True
+    assert "Hôm nay: 17/12/2026" in prompts[0]
+    assert 'published="2026-12-14"' in prompts[0]
+    assert "không gọi là 'hôm nay'" in prompts[0]
+    assert "không phải quy định riêng của tổ chức" in prompts[0]

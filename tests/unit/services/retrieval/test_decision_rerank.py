@@ -237,3 +237,22 @@ def test_a_dense_knowledge_pipeline_gates_on_the_cosine_floor() -> None:
     )
     assert dense._sufficiency._min_score == cfg.retrieval.dense_min_score == 0.30
     assert hybrid._sufficiency._min_score == 0.0
+
+
+def test_the_dense_floor_applies_to_corpus_search_only() -> None:
+    from app.domain.models.retrieval import RetrievalMode, RetrievalQuery
+    from app.domain.models.retrieval.sufficiency import SufficiencyStatus
+    from app.services.retrieval.evidence.sufficiency import SufficiencyChecker
+    from tests.unit.services.retrieval._policy_factories import make_bundle, make_evidence
+
+    checker = SufficiencyChecker(
+        min_score_threshold=0.30, score_floor_modes=frozenset({RetrievalMode.CORPUS_SEARCH})
+    )
+    weak = make_evidence(eid="a" * 32, content="x")
+    bundle = make_bundle([weak.model_copy(update={"score": 0.2})])
+    corpus = RetrievalQuery(original_query="q", search_query="q")
+    scoped = corpus.model_copy(
+        update={"mode": RetrievalMode.DOCUMENT_SEARCH, "document_ids": [weak.document_id]}
+    )
+    assert checker.check(bundle, corpus).status is SufficiencyStatus.INSUFFICIENT
+    assert checker.check(bundle, scoped).status is SufficiencyStatus.SUFFICIENT
