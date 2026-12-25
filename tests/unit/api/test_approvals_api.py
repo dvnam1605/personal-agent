@@ -7,13 +7,20 @@ from collections.abc import AsyncIterator
 import pytest
 from fastapi import FastAPI
 from httpx import ASGITransport, AsyncClient
-from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
+from sqlalchemy.ext.asyncio import (
+    AsyncEngine,
+    AsyncSession,
+    async_sessionmaker,
+    create_async_engine,
+)
+from starlette.types import Message, Receive, Scope, Send
 
 from app.api.dependencies import get_current_user_id
 from app.api.routes.approvals import get_approval_execution_service
 from app.api.routes.approvals import router as approvals_router
 from app.domain.enums import ActionRiskLevel
 from app.domain.models import ProposedAction, ToolExecutionMetadata, ToolInput, ToolResult
+from app.infrastructure.db import session as db_session_module
 from app.infrastructure.db.base import Base
 from app.infrastructure.db.models import User
 from app.infrastructure.db.session import get_db_session
@@ -426,3 +433,45 @@ async def test_approve_then_execute_endpoint(app: FastAPI, db_session: AsyncSess
     run = await RunPersistenceService.get_run(db_session, "run_exec_two_step")
     assert run is not None
     assert run.status == "completed"
+
+
+@pytest.mark.asyncio
+async def test_lost_response_after_execute_never_repeats_the_write(
+    app: FastAPI, db_engine: AsyncEngine, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """With the real session dependency, a response that cannot be sent keeps the decision."""
+    factory = async_sessionmaker(db_engine, expire_on_commit=False)
+    monkeypatch.setattr(db_session_module, "get_session_factory", lambda: factory)
+    del app.dependency_overrides[get_db_session]
+    async with factory() as session:
+        approval_id = (await _seed_calendar_approval(session, "run_lost_response")).id
+        await session.commit()
+    writes: list[str] = []
+
+    async def calendar_execute(tool_input: ToolInput, context) -> ToolResult:
+        writes.append(tool_input.tool_name)
+        return ToolResult(
+            tool_name=tool_input.tool_name,
+            success=True,
+            output={"id": "evt-3", "summary": "Họp"},
+            metadata=ToolExecutionMetadata(tool_name=tool_input.tool_name, latency_ms=1.0),
+        )
+
+    app.dependency_overrides[get_approval_execution_service] = lambda: ApprovalExecutionService(
+        calendar_execute=calendar_execute
+    )
+
+    async def lossy_app(scope: Scope, receive: Receive, send: Send) -> None:
+        async def broken_send(message: Message) -> None:
+            raise OSError("connection lost")
+
+        await app(scope, receive, broken_send)
+
+    url = f"/approvals/{approval_id}/approve"
+    async with AsyncClient(transport=ASGITransport(app=lossy_app), base_url="http://test") as lossy:
+        with pytest.raises(OSError, match="connection lost"):
+            await lossy.post(url, json={"execute": True})
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+        retry = await client.post(url, json={"execute": True})
+    assert retry.status_code == 409
+    assert writes == ["calendar.create_event"]
