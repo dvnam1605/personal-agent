@@ -18,7 +18,7 @@ from app.api.routes.telegram import router as telegram_router
 from app.core.settings.telegram import TelegramSettings
 from app.domain.errors import AppError, ExternalServiceError
 from app.infrastructure.db.base import Base
-from app.infrastructure.db.models import TelegramLink, User
+from app.infrastructure.db.models import ApprovalRequest, TelegramLink, User
 from app.infrastructure.db.session import get_db_session
 from app.integrations.google_tasks import TaskItem
 from app.integrations.telegram import TelegramClient
@@ -34,18 +34,28 @@ NOW = datetime(2026, 10, 27, 2, 0, tzinfo=UTC)
 
 
 class FakeClient:
+    """Record outgoing calls; the ones named in ``failing`` are rejected as Telegram would."""
+
     def __init__(self) -> None:
         self.sent: list[tuple[int, str, Any]] = []
         self.answers: list[str] = []
         self.cleared: list[int] = []
+        self.failing: set[str] = set()
+
+    def _check(self, method: str) -> None:
+        if method in self.failing:
+            raise ExternalServiceError(f"Telegram {method} was rejected.")
 
     async def send_message(self, chat_id: int, text: str, buttons: Any = None) -> None:
+        self._check("send_message")
         self.sent.append((chat_id, text, buttons))
 
     async def answer_callback(self, callback_id: str, text: str) -> None:
+        self._check("answer_callback")
         self.answers.append(text)
 
     async def clear_buttons(self, chat_id: int, message_id: int) -> None:
+        self._check("clear_buttons")
         self.cleared.append(message_id)
 
 
@@ -156,6 +166,67 @@ async def test_linking_chat_and_approving_from_buttons(
     await bot.handle_update(_message(100, "/unlink"))
     await bot.handle_update(_message(100, "việc cần làm?"))
     assert "chưa liên kết" in client.sent[-1][1]
+
+
+async def _proposed_task(
+    factory: async_sessionmaker[AsyncSession], bot: TelegramBot, client: FakeClient
+) -> tuple[str, str]:
+    """Link chat 100, propose one task and return its approve and deny button data."""
+    await bot.handle_update(_message(100, f"/link {await _code(factory, 'user_a')}"))
+    await bot.handle_update(_message(100, "Thêm việc: gửi hợp đồng hạn thứ 6"))
+    row = client.sent[-1][2][0]
+    client.sent.clear()
+    return row[0]["callback_data"], row[1]["callback_data"]
+
+
+async def _approval_status(factory: async_sessionmaker[AsyncSession], button: str) -> str:
+    async with factory() as session:
+        request = await session.get(ApprovalRequest, button.split(":", 1)[1])
+        assert request is not None
+        return request.status
+
+
+@pytest.mark.parametrize("failing", ["answer_callback", "clear_buttons", "send_message"])
+async def test_failed_reply_after_approval_never_repeats_the_write(
+    factory: async_sessionmaker[AsyncSession], failing: str
+) -> None:
+    """The decision survives a rejected reply, the other replies still go out."""
+    tasks = FakeTasks()
+    bot, client = _bot(factory, tasks)
+    approve, _ = await _proposed_task(factory, bot, client)
+
+    client.failing = {failing}
+    await bot.handle_update(_button(100, approve))
+    assert tasks.created == ["gửi hợp đồng"]
+    assert await _approval_status(factory, approve) == "approved"
+    delivered = {
+        "answer_callback": len(client.answers),
+        "clear_buttons": len(client.cleared),
+        "send_message": len(client.sent),
+    }
+    assert delivered == {name: int(name != failing) for name in delivered}
+
+    client.failing = set()
+    await bot.handle_update(_button(100, approve))
+    assert tasks.created == ["gửi hợp đồng"]
+    assert client.answers[-1] == "Yêu cầu này đã được duyệt trước đó."
+
+
+async def test_failed_reply_after_denial_keeps_the_request_rejected(
+    factory: async_sessionmaker[AsyncSession],
+) -> None:
+    tasks = FakeTasks()
+    bot, client = _bot(factory, tasks)
+    approve, deny = await _proposed_task(factory, bot, client)
+
+    client.failing = {"answer_callback"}
+    await bot.handle_update(_button(100, deny))
+    assert await _approval_status(factory, deny) == "rejected"
+
+    client.failing = set()
+    await bot.handle_update(_button(100, approve))
+    assert tasks.created == []
+    assert client.answers[-1] == "Yêu cầu này đã được xử lý hoặc hết hạn."
 
 
 async def test_link_attempts_are_rate_limited(factory: async_sessionmaker[AsyncSession]) -> None:
