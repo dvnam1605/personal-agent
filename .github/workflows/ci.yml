@@ -103,11 +103,15 @@ jobs:
       # PYSEC-2026-3804 (accelerate ≤1.14, path traversal when loading an untrusted
       # sharded checkpoint): no fixed release yet; the app only loads its own
       # revision-pinned model snapshots. Drop the ignore once a fix ships.
+      # CVE-2026-137940 (pillow ≤13.0.0, crash in ImageMath integer division/modulo by -1):
+      # no fixed release yet; neither the app nor any locked runtime package uses ImageMath.
+      # Drop the ignore once a Pillow release after 13.0.0 ships.
       - name: Python dependency audit (pip-audit)
         run: |
           uv export --frozen --no-dev --no-hashes --no-emit-project > requirements-audit.txt
           uvx pip-audit -r requirements-audit.txt --no-deps --disable-pip \
-            --progress-spinner off --ignore-vuln PYSEC-2026-3804
+            --progress-spinner off --ignore-vuln PYSEC-2026-3804 \
+            --ignore-vuln CVE-2026-137940
 
       - name: Python security lint (bandit)
         run: uvx bandit -r app scripts -q --severity-level medium --confidence-level medium

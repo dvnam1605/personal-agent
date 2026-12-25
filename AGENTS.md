@@ -22,7 +22,7 @@ uv run pytest --tb=short --cov --cov-report=term-missing      # coverage gate in
 
 # security
 uv export --frozen --no-dev --no-hashes --no-emit-project > requirements-audit.txt
-uvx pip-audit -r requirements-audit.txt --no-deps --disable-pip --ignore-vuln PYSEC-2026-3804
+uvx pip-audit -r requirements-audit.txt --no-deps --disable-pip --ignore-vuln PYSEC-2026-3804 --ignore-vuln CVE-2026-137940
 uvx bandit -r app scripts -q --severity-level medium --confidence-level medium
 docker run --rm -v "$PWD:/repo:ro" zricethezav/gitleaks:v8.28.0 detect --source /repo --config /repo/.gitleaks.toml --redact
 docker run --rm -v "$PWD:/repo:ro" aquasec/trivy:0.65.0 config --severity HIGH,CRITICAL --exit-code 1 /repo
