@@ -44,13 +44,21 @@ dependencies = [
 # from the assistant runtime per P9E-2 — they run on a separate strong-GPU
 # machine and are never imported by app/.
 override-dependencies = ["pillow>=11.0", "pyyaml>=6.0.3", "filelock>=4.2.1"]
+# The runtime needs transformers >=5.25 (CVE-2026-145808), hence
+# huggingface-hub 2.x; both OCR extras need older ones (surya-ocr caps
+# huggingface-hub<2, see ocr-paddle below). Declaring the extras as
+# conflicting gives each its own versions in the lock; they were never meant
+# to be installed together.
+conflicts = [
+    [{ extra = "ml" }, { extra = "ocr-paddle" }, { extra = "ocr-surya" }],
+]
 
 [project.optional-dependencies]
 # Local embedding/rerank backends (embedding.py, rerank.py) import these lazily.
 # Install with: uv sync --extra ml
 ml = [
     "torch>=2.2",
-    "transformers>=4.40",
+    "transformers>=5.25.0",
     "huggingface-hub>=0.23",
 ]
 dev = [
@@ -64,12 +72,14 @@ dev = [
 # P9E-2 dependency isolation: OCR engines NEVER enter the assistant runtime;
 # install these only on the external strong-GPU machine (see README, PDF scan).
 # Engine paddleocr_vl_1_6: PaddleOCR layout/orientation models on CPU plus the
-# fine-tuned PaddleOCR-VL checkpoint on torch (transformers, remote code).
+# fine-tuned PaddleOCR-VL checkpoint on torch (transformers, remote code). That
+# code fails in generate() on transformers 5.25.1 and works on 5.16.1; lift the
+# cap once the checkpoint's own code is updated.
 ocr-paddle = [
     "paddleocr>=3.7,<4",
     "paddlepaddle>=3.2.0",
     "torch>=2.6",
-    "transformers>=4.55",
+    "transformers>=4.55,<5.17",
     "einops>=0.8",
 ]
 ocr-surya = [
