@@ -31,7 +31,7 @@ from .layout import IMAGE_LABELS, Block, blocks_from_layout
 from .markdown import join_page_tables, page_markdown
 from .recognizer import MAX_PIXELS, VlRecognizer
 
-PIPELINE_VERSION = "scan-v1"
+PIPELINE_VERSION = "scan-v2"
 DPI = 200
 HI_DPI = 300
 TEXT_LAYER_MIN_CHARS = 20
