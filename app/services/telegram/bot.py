@@ -6,7 +6,7 @@ import asyncio
 import re
 import time
 from collections import defaultdict
-from collections.abc import Callable
+from collections.abc import Awaitable, Callable
 from datetime import UTC, datetime
 from typing import Any
 
@@ -153,6 +153,11 @@ class TelegramBot:
         return "Đã liên kết! Bạn có thể hỏi tôi ngay tại đây."
 
     async def _on_button(self, session: AsyncSession, callback: dict[str, Any]) -> None:
+        """Run the pressed button: a suggested query, or an approve/deny decision.
+
+        A decision may already have written to Google, so it is committed before Telegram
+        is told about it: a failed reply must never put the request back to pending.
+        """
         message = callback.get("message") or {}
         chat_id = (message.get("chat") or {}).get("id")
         data = str(callback.get("data") or "")
@@ -176,10 +181,19 @@ class TelegramBot:
             outcome = await deny(session, target, link.user_id)
         else:
             return
-        await self._client.answer_callback(callback_id, outcome.message)
+        await session.commit()
+        await self._try_reply(self._client.answer_callback, callback_id, outcome.message)
         if outcome.ok and isinstance(message.get("message_id"), int):
-            await self._client.clear_buttons(chat_id, message["message_id"])
-        await self._client.send_message(chat_id, outcome.message)
+            await self._try_reply(self._client.clear_buttons, chat_id, message["message_id"])
+        await self._try_reply(self._client.send_message, chat_id, outcome.message)
+
+    @staticmethod
+    async def _try_reply(call: Callable[..., Awaitable[None]], *args: Any) -> None:
+        """Make one Telegram call whose failure is logged, so the next reply still goes out."""
+        try:
+            await call(*args)
+        except ExternalServiceError as exc:
+            logger.warning("telegram_reply_failed", error=exc.message)
 
     async def _suggested(
         self,

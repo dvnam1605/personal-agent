@@ -219,7 +219,9 @@ async def approve_request(
 
     The plaintext token is issued once. A second approve of the same request
     returns HTTP 409 so clients cannot treat ``token: null`` as a usable retry.
-    Pass ``execute: true`` to consume the token immediately against Calendar/Gmail.
+    Pass ``execute: true`` to consume the token immediately against Calendar/Gmail. That
+    outcome is committed here: the session dependency commits only after the response is
+    sent, so a lost response would put an already executed request back to pending.
     """
     await _owned_request(session, id, user_id)
 
@@ -271,6 +273,7 @@ async def approve_request(
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail=str(exc),
             ) from exc
+        await session.commit()
         executed = result.success
         execution = _execution_payload(result)
         error = result.error
