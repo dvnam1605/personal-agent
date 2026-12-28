@@ -424,3 +424,27 @@ async def test_the_label_before_the_articles_is_never_the_title(
     assert d.title is not None
     assert d.title.strip(" :") != "QUYẾT ĐỊNH"
     assert "Phê duyệt Kế hoạch" in d.title or "phê duyệt Kế hoạch" in d.title
+
+
+async def test_a_long_type_led_line_beats_the_authority_heading(
+    profiler: DocumentProfiler, tmp_path: Path
+) -> None:
+    from app.services.ingestion.parsing.base import parse_source
+    from app.services.ingestion.source import build_local_source_document
+
+    text = (
+        "<table><tr><td>BAN CHẤP HÀNH TRUNG ƯƠNG<br>ĐÀI TIẾNG NÓI VIỆT NAM</td>"
+        "<td>ĐẢNG CỘNG SẢN VIỆT NAM</td></tr></table>\n\n"
+        "Hà Nội, ngày 21 tháng 4 năm 2026\n\nSố 23 - QĐ/TNVN\n\n"
+        "QUYẾT ĐỊNH\nvề chức năng, nhiệm vụ, tổ chức bộ máy\n"
+        "của Trung tâm Nghiên cứu và ứng dụng Công nghệ Truyền thông (R&D)\n\n"
+        "- Căn cứ Điều lệ Đảng;\n\n"
+        "## TỔNG GIÁM ĐỐC ĐÀI TIẾNG NÓI VIỆT NAM<br>QUYẾT ĐỊNH\n\n"
+        "Điều 1. Vị trí, chức năng\n\nTrung tâm là đơn vị sự nghiệp công lập.\n"
+    )
+    path = tmp_path / "23QD.md"
+    path.write_text(text, encoding="utf-8")
+    parsed = await parse_source(build_local_source_document(path), path.read_bytes())
+    assert parsed.document is not None
+    d = await profiler.aprofile(parsed.document)
+    assert d.title is not None and d.title.startswith("Quyết định về chức năng, nhiệm vụ")

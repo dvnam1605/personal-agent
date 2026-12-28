@@ -158,10 +158,38 @@ def side_by_side_rows(blocks: list[Block]) -> list[list[Block]]:
     return rows
 
 
-def page_markdown(blocks: list[Block], *, keep_margins: bool = False) -> str:
-    """Blocks of one page -> Markdown; rows of short side-by-side blocks share one table."""
-    visible = [
-        b for b in blocks if b.text is not None and (keep_margins or b.label not in MARGIN_LABELS)
+FIRST_PAGE_HEAD_SHARE = 0.3
+
+
+def _first_page_head(blocks: list[Block]) -> list[Block]:
+    """Header blocks at the top of a document's first page, top to bottom, left to right.
+
+    On the first page of an administrative document the layout model labels the
+    issuer, the national motto and the "Số: …/QĐ-…" line as ``header``. They are
+    the document's identity, not a running page header, so they are kept there.
+    """
+    bottom = max((b.box[3] for b in blocks), default=0.0)
+    head = [
+        b
+        for b in blocks
+        if b.label == "header" and b.text and b.box[3] <= FIRST_PAGE_HEAD_SHARE * bottom
+    ]
+    return sorted(head, key=lambda b: (b.box[1], b.box[0]))
+
+
+def page_markdown(
+    blocks: list[Block], *, keep_margins: bool = False, first_page: bool = False
+) -> str:
+    """Blocks of one page -> Markdown; rows of short side-by-side blocks share one table.
+
+    Margins (running headers, footers, page numbers) are dropped unless ``keep_margins``;
+    on the ``first_page`` the header blocks at the top are kept and read first.
+    """
+    head = _first_page_head(blocks) if first_page and not keep_margins else []
+    visible = head + [
+        b
+        for b in blocks
+        if b.text is not None and b not in head and (keep_margins or b.label not in MARGIN_LABELS)
     ]
     if not visible:
         return ""

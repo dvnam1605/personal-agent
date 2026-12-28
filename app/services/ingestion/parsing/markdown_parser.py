@@ -30,7 +30,7 @@ from app.services.ingestion.profiling.administrative_extractor import (
 
 MARKDOWN_PARSER_NAME = "markdown"
 # 1.1.0: NFC normalisation and HTML tables rewritten as pipe tables.
-MARKDOWN_PARSER_VERSION = "1.1.0"
+MARKDOWN_PARSER_VERSION = "1.2.0"
 
 _HEADING_RE = re.compile(r"^(#{1,6})\s+(.+?)\s*#*\s*$")
 _LIST_ITEM_RE = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s+(.*)$")
@@ -51,6 +51,11 @@ def _looks_like_table_row(line: str) -> bool:
 def _strip_pipes(row: str) -> str:
     stripped = row.strip().removeprefix("|")
     return stripped[:-1] if stripped.endswith("|") and not stripped.endswith("\\|") else stripped
+
+
+# OCR Markdown writes a multi-line title as one heading joined by <br>
+# ("# QUYẾT ĐỊNH<br>Về việc …"); the heading text is the lines joined by a space.
+_BREAK = re.compile(r"\s*<br\s*/?>\s*", re.IGNORECASE)
 
 
 class MarkdownDocumentParser:
@@ -103,7 +108,7 @@ class MarkdownDocumentParser:
             heading_match = _HEADING_RE.match(line)
             if heading_match:
                 level = len(heading_match.group(1))
-                title = heading_match.group(2).strip()
+                title = _BREAK.sub(" ", heading_match.group(2)).strip()
                 while heading_stack and heading_stack[-1][0] >= level:
                     heading_stack.pop()
                 nodes.append(

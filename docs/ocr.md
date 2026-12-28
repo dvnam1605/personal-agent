@@ -12,7 +12,7 @@ UV_PROJECT_ENVIRONMENT=~/.venvs/pai-ocr uv run --no-sync python scripts/ingestio
 ```
 
 - `--model-path` is required (or set `OCR_VL_MODEL_PATH`). `--model-name` is only a readable label; it defaults to the checkpoint folder name.
-- The `.ocr.json` sidecar records `engine_version` as `round11 sha256:dcdbc90e51ce; paddleocr 3.7.0; pipeline scan-v1`. The hash comes from the weight file, so switching checkpoints makes the next batch run OCR again and changes the ingestion fingerprint.
+- The `.ocr.json` sidecar records `engine_version` as `round11 sha256:dcdbc90e51ce; paddleocr 3.7.0; pipeline scan-v2`. The hash comes from the weight file, so switching checkpoints makes the next batch run OCR again and changes the ingestion fingerprint; so does raising `PIPELINE_VERSION`, which must happen whenever the Markdown output changes.
 - Images, stamps and page margins (headers, footers, page numbers, footnotes) are left out of the Markdown; a table that spans two pages is merged into one.
 - `--vram-gb` (default 5.5) caps the process's GPU memory, useful on a shared GPU. Ampere and newer GPUs run bf16; Turing (GTX 16xx, T4) runs fp16, as in the model's evaluation.
 - On Windows, PyPI only ships CPU builds of torch. After syncing, reinstall the CUDA build of the same version, for example `uv pip install --python ~/.venvs/pai-ocr torch==2.13.0 torchvision==0.28.0 --index-url https://download.pytorch.org/whl/cu126 --reinstall-package torch --reinstall-package torchvision`.
