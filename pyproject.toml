@@ -36,21 +36,19 @@ dependencies = [
 ]
 
 [tool.uv]
-# surya-ocr (optional `ocr-surya` extra) caps pillow<11 and filelock<4, and
-# paddleocr (optional `ocr-paddle` extra) pins pyyaml==6.0.2 exactly. Left
-# unchecked, uv's universal resolution forces those old versions into EVERY
-# split: no wheels for CPython 3.13+/3.14, and filelock<4 has known CVEs
-# (fixed in 4.2.1). Override the caps globally; the OCR extras are isolated
-# from the assistant runtime per P9E-2 — they run on a separate strong-GPU
-# machine and are never imported by app/.
-override-dependencies = ["pillow>=11.0", "pyyaml>=6.0.3", "filelock>=4.2.1"]
+# paddlex (pulled in by the optional `ocr-paddle` extra) pins pyyaml==6.0.2,
+# which has no CPython 3.14 wheels and conflicts with the floor above, so the
+# lock would fail. Override the pin globally; the OCR extra is isolated from
+# the assistant runtime per P9E-2 — it runs on a separate strong-GPU machine
+# and is never imported by app/.
+# docling-core 2.103 caps pillow<13, which would hold back security releases.
+override-dependencies = ["pillow>=11.0", "pyyaml>=6.0.3"]
 # The runtime needs transformers >=5.25 (CVE-2026-145808), hence
-# huggingface-hub 2.x; both OCR extras need older ones (surya-ocr caps
-# huggingface-hub<2, see ocr-paddle below). Declaring the extras as
-# conflicting gives each its own versions in the lock; they were never meant
-# to be installed together.
+# huggingface-hub 2.x; the OCR extra needs an older one (see ocr-paddle
+# below). Declaring the extras as conflicting gives each its own versions in
+# the lock; they were never meant to be installed together.
 conflicts = [
-    [{ extra = "ml" }, { extra = "ocr-paddle" }, { extra = "ocr-surya" }],
+    [{ extra = "ml" }, { extra = "ocr-paddle" }],
 ]
 
 [project.optional-dependencies]
@@ -81,9 +79,6 @@ ocr-paddle = [
     "torch>=2.6",
     "transformers>=4.55,<5.17",
     "einops>=0.8",
-]
-ocr-surya = [
-    "surya-ocr>=0.17.0",
 ]
 
 [build-system]

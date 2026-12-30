@@ -80,7 +80,14 @@ def test_parse_args_defaults_and_validation(tmp_path: Path) -> None:
     assert args.device == "cuda:0"
     with pytest.raises(SystemExit):
         ocr_batch.parse_args(
-            ["--input-dir", str(tmp_path / "missing"), "--output-dir", "o", "--engine", "surya_2"]
+            [
+                "--input-dir",
+                str(tmp_path / "missing"),
+                "--output-dir",
+                "o",
+                "--engine",
+                "paddle_ppstructurev3",
+            ]
         )
     with pytest.raises(SystemExit):
         make_args(tmp_path, ["--engine", "not_an_engine"])
@@ -213,7 +220,7 @@ def test_dry_run_plans_without_engine_or_markdown(
         "--output-dir",
         str(tmp_path / "out"),
         "--engine",
-        "surya_2",
+        "paddle_ppstructurev3",
         "--dry-run",
     ]
 
@@ -241,7 +248,7 @@ def test_main_wiring_exit_codes(tmp_path: Path, capsys: pytest.CaptureFixture[st
         "--output-dir",
         str(tmp_path / "out"),
         "--engine",
-        "surya_2",
+        "paddle_ppstructurev3",
         "--dry-run",
     ]
     assert ocr_batch.main(dry_argv) == 0
@@ -255,7 +262,7 @@ def test_main_wiring_exit_codes(tmp_path: Path, capsys: pytest.CaptureFixture[st
                 "--output-dir",
                 str(tmp_path / "out"),
                 "--engine",
-                "surya_2",
+                "paddle_ppstructurev3",
             ]
         )
     assert exc_info.value.code == 2
@@ -355,12 +362,14 @@ def test_engine_load_errors(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> 
     _installed(monkeypatch, {"paddleocr": "3.7.0"})
     with pytest.raises(RuntimeError, match="torch, transformers, einops"):
         ocr_batch.OcrEngine(VL_ENGINE, "cpu", model_path=ckpt).load()
-    with pytest.raises(RuntimeError, match="surya-ocr"):
-        ocr_batch.OcrEngine("surya_2", "cpu").load()
 
     structure = ocr_batch.OcrEngine("paddle_ppstructurev3", "cpu")
     structure.load()
     assert structure.version == "3.7.0"
+
+    _installed(monkeypatch, {})
+    with pytest.raises(RuntimeError, match="paddleocr; use"):
+        ocr_batch.OcrEngine("paddle_ppstructurev3", "cpu").load()
 
 
 def test_main_exit_code_2_for_invalid_checkpoint(

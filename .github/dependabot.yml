@@ -8,6 +8,25 @@ updates:
     groups:
       python-minor:
         update-types: [minor, patch]
+    # Held back on purpose, because CI cannot see what they break. Bump them by hand.
+    ignore:
+      # The fine-tuned OCR checkpoint runs on these; try new versions on the GPU machine first.
+      - dependency-name: "torch"
+        update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]
+      - dependency-name: "transformers"
+        update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]
+      - dependency-name: "huggingface-hub"
+        update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]
+      - dependency-name: "paddleocr"
+        update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]
+      - dependency-name: "paddlepaddle"
+        update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]
+      # 2.159 repeats table footnotes and shifts page numbers; lift once docling_parser.py copes.
+      - dependency-name: "docling"
+        update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]
+      # 2.3 splits some paragraphs mid-sentence, and the OCR script renders pages with it.
+      - dependency-name: "pymupdf"
+        update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]
 
   - package-ecosystem: npm
     directory: "/frontend"
