@@ -37,13 +37,20 @@ import type {
   QueryRequest,
   QueryResult,
   ReadinessResponse,
+  RecordingDetail,
+  RecordingList,
+  RecordingReportKind,
+  SpeechStatus,
+  Transcript,
   UserProfile,
   UserQuestionAnswer,
 } from '../types/api'
-import { ApiCore } from './core'
+import { ApiCore, errorFromResponse } from './core'
 import { streamNotifications, streamQuery, type QueryStreamCallbacks } from './sse'
 
 export type { QueryStreamCallbacks } from './sse'
+
+const recordingPath = (id: string) => `/recordings/${encodeURIComponent(id)}`
 
 class ApiClient extends ApiCore {
   /* 1. Natural Language Query */
@@ -210,6 +217,117 @@ class ApiClient extends ApiCore {
       method: 'POST',
       body: JSON.stringify(body),
     })
+  }
+
+  /* Voice input */
+  async getSpeechStatus(): Promise<SpeechStatus> {
+    return this.request<SpeechStatus>('/speech/status')
+  }
+
+  /* The user started talking: the server loads its models meanwhile */
+  async warmUpSpeech(): Promise<void> {
+    return this.request<void>('/speech/warm-up', { method: 'POST' })
+  }
+
+  async transcribe(recording: Blob): Promise<Transcript> {
+    return this.request<Transcript>('/speech/transcribe', {
+      method: 'POST',
+      headers: { 'Content-Type': recording.type || 'application/octet-stream' },
+      body: recording,
+    })
+  }
+
+  /* Recordings */
+  async listRecordings(): Promise<RecordingList> {
+    return this.request<RecordingList>('/recordings')
+  }
+
+  async createRecording(title: string, recordedAt: Date): Promise<RecordingDetail> {
+    return this.request<RecordingDetail>('/recordings', {
+      method: 'POST',
+      body: JSON.stringify({ title, recorded_at: recordedAt.toISOString() }),
+    })
+  }
+
+  /**
+   * Send one piece of audio and return how many bytes the server holds. A piece that does not
+   * start there is refused with the real size, so the caller simply continues from the answer.
+   */
+  async appendRecordingAudio(id: string, offset: number, piece: Blob): Promise<number> {
+    const response = await fetch(`${recordingPath(id)}/audio?offset=${offset}`, {
+      method: 'PUT',
+      headers: { ...this.getHeaders(), 'Content-Type': 'application/octet-stream' },
+      body: piece,
+    })
+    if (response.status === 409) {
+      const size = (await response.clone().json())?.error?.details?.size
+      if (typeof size === 'number') return size
+    }
+    if (!response.ok) throw await errorFromResponse(response)
+    return (await response.json()).size
+  }
+
+  async processRecording(id: string, speakers: number): Promise<RecordingDetail> {
+    return this.request<RecordingDetail>(`${recordingPath(id)}/process`, {
+      method: 'POST',
+      body: JSON.stringify({ speakers }),
+    })
+  }
+
+  async getRecording(id: string): Promise<RecordingDetail> {
+    return this.request<RecordingDetail>(recordingPath(id))
+  }
+
+  async updateRecording(
+    id: string,
+    changes: { title?: string; recorded_at?: string; names?: Record<string, string> }
+  ): Promise<RecordingDetail> {
+    return this.request<RecordingDetail>(recordingPath(id), {
+      method: 'PATCH',
+      body: JSON.stringify(changes),
+    })
+  }
+
+  async updateRecordingTurn(
+    id: string,
+    index: number,
+    changes: { text?: string; speaker?: number }
+  ): Promise<RecordingDetail> {
+    return this.request<RecordingDetail>(`${recordingPath(id)}/turns/${index}`, {
+      method: 'PATCH',
+      body: JSON.stringify(changes),
+    })
+  }
+
+  async mergeRecordingSpeakers(id: string, source: number, into: number): Promise<RecordingDetail> {
+    return this.request<RecordingDetail>(`${recordingPath(id)}/merge`, {
+      method: 'POST',
+      body: JSON.stringify({ source, into }),
+    })
+  }
+
+  async summariseRecording(id: string): Promise<RecordingDetail> {
+    return this.request<RecordingDetail>(`${recordingPath(id)}/summary`, { method: 'POST' })
+  }
+
+  async writeRecordingReport(
+    id: string,
+    kind: RecordingReportKind,
+    wishes: string
+  ): Promise<{ document_id: string; title: string }> {
+    return this.request(`${recordingPath(id)}/reports`, {
+      method: 'POST',
+      body: JSON.stringify({ kind, wishes }),
+    })
+  }
+
+  async deleteRecording(id: string): Promise<void> {
+    return this.request<void>(recordingPath(id), { method: 'DELETE' })
+  }
+
+  /* Audio needs the auth header, so it is fetched as an object URL (caller revokes it) */
+  async fetchRecordingAudio(id: string): Promise<string> {
+    return URL.createObjectURL(await this.fetchBlob(`${recordingPath(id)}/audio`))
   }
 
   /* Telegram */

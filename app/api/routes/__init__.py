@@ -18,7 +18,9 @@ from app.api.routes.memories import router as memories_router
 from app.api.routes.notifications import router as notifications_router
 from app.api.routes.query import router as query_router
 from app.api.routes.questions import router as questions_router
+from app.api.routes.recordings import router as recordings_router
 from app.api.routes.runs import router as runs_router
+from app.api.routes.speech import router as speech_router
 from app.api.routes.tasks import router as tasks_router
 from app.api.routes.telegram import router as telegram_router
 
@@ -34,6 +36,8 @@ ROUTERS: tuple[APIRouter, ...] = (
     notifications_router,
     memories_router,
     telegram_router,
+    speech_router,
+    recordings_router,
     tasks_router,
     query_router,
 )
@@ -50,7 +54,9 @@ __all__ = [
     "notifications_router",
     "query_router",
     "questions_router",
+    "recordings_router",
     "runs_router",
+    "speech_router",
     "tasks_router",
     "telegram_router",
 ]

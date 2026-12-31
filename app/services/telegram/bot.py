@@ -1,4 +1,4 @@
-"""Telegram bot: chat with the assistant, approve actions with buttons, receive notifications."""
+"""Telegram bot: chat by text or voice, approve actions with buttons, receive notifications."""
 
 from __future__ import annotations
 
@@ -18,6 +18,7 @@ from app.domain.errors import AppError, ExternalServiceError
 from app.infrastructure.db.models import Notification
 from app.services.approvals.decisions import approve_and_execute, deny
 from app.services.approvals.execution import ApprovalExecutionService
+from app.services.speech import SpeechTranscriber
 from app.services.telegram.linking import TelegramLinkService
 
 logger = structlog.get_logger(__name__)
@@ -26,10 +27,12 @@ HELP = (
     "Xin chào! Tôi là trợ lý Noat.\n"
     "1. Mở ứng dụng → Cài đặt → Telegram → “Tạo mã liên kết”.\n"
     "2. Gửi cho tôi: /link <mã 8 ký tự>.\n"
-    "Sau đó hỏi tôi như trong ứng dụng; việc cần duyệt sẽ có nút Duyệt / Từ chối.\n"
+    "Sau đó nhắn hoặc gửi tin nhắn thoại cho tôi như trong ứng dụng; "
+    "việc cần duyệt sẽ có nút Duyệt / Từ chối.\n"
     "/unlink để hủy liên kết."
 )
 NOT_LINKED = "Chat này chưa liên kết tài khoản. Gửi /start để xem cách liên kết."
+NO_VOICE = "Tôi chưa nghe được tin nhắn thoại. Bạn nhắn chữ giúp nhé."
 MAX_LINK_ATTEMPTS = 5
 # Failed /link attempts from all chats together; stops many accounts guessing in parallel.
 MAX_GLOBAL_LINK_FAILURES = 30
@@ -61,12 +64,14 @@ class TelegramBot:
         session_factory: async_sessionmaker[AsyncSession],
         execution_service: Callable[[], ApprovalExecutionService] = ApprovalExecutionService,
         clock: Callable[[], datetime] | None = None,
+        transcriber: SpeechTranscriber | None = None,
     ) -> None:
         self._client = client
         self._orchestrator = orchestrator
         self._session_factory = session_factory
         self._execution_service = execution_service
         self._clock = clock or (lambda: datetime.now(UTC))
+        self._transcriber = transcriber
         self._link_attempts: dict[int, list[float]] = defaultdict(list)
         self._link_failures: list[float] = []
 
@@ -86,7 +91,10 @@ class TelegramBot:
     async def _on_message(self, session: AsyncSession, message: dict[str, Any]) -> None:
         chat = message.get("chat") or {}
         chat_id, text = chat.get("id"), str(message.get("text") or "").strip()
-        if not isinstance(chat_id, int) or chat.get("type") != "private" or not text:
+        voice = message.get("voice") or message.get("audio")
+        if not isinstance(chat_id, int) or chat.get("type") != "private":
+            return
+        if not text and not isinstance(voice, dict):
             return
         if text.startswith(("/start", "/help")):
             await self._client.send_message(chat_id, HELP)
@@ -102,7 +110,38 @@ class TelegramBot:
             await TelegramLinkService.unlink(session, link.user_id)
             await self._client.send_message(chat_id, "Đã hủy liên kết.")
             return
+        if not text:
+            heard = await self._hear(chat_id, message, voice)
+            if heard is None:
+                return
+            text = heard
         await self._ask(session, chat_id, link.user_id, link.conversation_id, text)
+
+    async def _hear(self, chat_id: int, message: dict[str, Any], voice: Any) -> str | None:
+        """Transcribe a voice message and show what was heard; None when there is nothing to run.
+
+        A forwarded recording holds someone else's words, so it is written out and never
+        treated as a request.
+        """
+        if self._transcriber is None or not self._transcriber.available:
+            await self._client.send_message(chat_id, NO_VOICE)
+            return None
+        try:
+            data = await self._client.download(
+                str(voice.get("file_id") or ""), self._transcriber.max_bytes
+            )
+            heard = (await self._transcriber.transcribe(data)).text
+        except AppError as exc:
+            reason = NO_VOICE if isinstance(exc, ExternalServiceError) else exc.message
+            await self._client.send_message(chat_id, reason)
+            return None
+        await self._client.send_message(chat_id, f"🎙 “{heard}”")
+        if "forward_origin" in message:
+            await self._client.send_message(
+                chat_id, "Đây là tin nhắn thoại chuyển tiếp nên tôi chỉ chép lại, không làm theo."
+            )
+            return None
+        return heard
 
     async def _ask(
         self,

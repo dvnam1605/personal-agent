@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { Bell, CalendarCheck, CalendarClock, CheckCheck, Mail, Sunrise } from 'lucide-react'
+import { AudioLines, Bell, CalendarCheck, CalendarClock, CheckCheck, Mail, Sunrise } from 'lucide-react'
 import { apiClient } from '../../api/client'
 import type { NotificationItem } from '../../types/api'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/shadcn/popover'
@@ -16,12 +16,15 @@ const KIND_ICONS: Record<string, typeof Bell> = {
   meeting_prep: CalendarClock,
   meeting_followup: CalendarCheck,
   mail_alert: Mail,
+  recording_ready: AudioLines,
 }
 
 interface NotificationBellProps {
   enabled: boolean
   /** Send a suggested request to the assistant (opens the assistant workspace). */
   onAskAssistant?: (prompt: string) => void
+  /** Open the recording a notification is about. */
+  onOpenRecording?: (recordingId: string) => void
 }
 
 /**
@@ -31,7 +34,11 @@ interface NotificationBellProps {
  * notification is announced with a toast, opening one marks it read, and one that
  * carries a suggested request offers it as a button.
  */
-export const NotificationBell: React.FC<NotificationBellProps> = ({ enabled, onAskAssistant }) => {
+export const NotificationBell: React.FC<NotificationBellProps> = ({
+  enabled,
+  onAskAssistant,
+  onOpenRecording,
+}) => {
   const { showToast } = useToast()
   const [items, setItems] = useState<NotificationItem[]>([])
   const [unreadCount, setUnreadCount] = useState(0)
@@ -152,6 +159,8 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({ enabled, onA
               const isExpanded = expandedId === item.id
               const suggestedQuery =
                 typeof item.data.suggested_query === 'string' ? item.data.suggested_query : null
+              const recordingId =
+                typeof item.data.recording_id === 'string' ? item.data.recording_id : null
               const actionLabel =
                 typeof item.data.action_label === 'string' ? item.data.action_label : 'Hỏi trợ lý'
               return (
@@ -173,6 +182,14 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({ enabled, onA
                   {isExpanded && (
                     <div className="notification-item-body">
                       <MarkdownContent content={item.body} />
+                      {recordingId && onOpenRecording && (
+                        <button
+                          className="notification-item-action"
+                          onClick={() => onOpenRecording(recordingId)}
+                        >
+                          Mở bản ghi
+                        </button>
+                      )}
                       {suggestedQuery && onAskAssistant && (
                         <button
                           className="notification-item-action"

@@ -194,6 +194,61 @@ export interface TaskProposalResponse {
   description: string;
 }
 
+/* Voice input */
+export interface SpeechStatus {
+  available: boolean;
+}
+
+export interface Transcript {
+  text: string;
+  seconds: number;
+}
+
+/* Recordings */
+export interface RecordingSummary {
+  id: string;
+  title: string;
+  recorded_at: string;
+  status: 'uploading' | 'queued' | 'processing' | 'done' | 'failed';
+  percent: number;
+  step: string | null;
+  error: string | null;
+  seconds: number | null;
+}
+
+export interface RecordingTurn {
+  start: number;
+  end: number;
+  speaker: number;
+  text: string;
+}
+
+export interface RecordingDetail extends RecordingSummary {
+  has_audio: boolean;
+  can_process: boolean;
+  separated: boolean;
+  speakers_wanted: number;
+  turns: RecordingTurn[];
+  /** Speaker number → shown name ("Người 1" until the user names them). */
+  speakers: Record<string, string>;
+  summary: {
+    summary: string;
+    decisions: string[];
+    action_items: { task: string; owner: string; due: string }[];
+  } | null;
+  summary_stale: boolean;
+}
+
+export interface RecordingList {
+  available: boolean;
+  max_minutes: number;
+  max_bytes: number;
+  audio_retention_days: number;
+  items: RecordingSummary[];
+}
+
+export type RecordingReportKind = 'meeting_minutes' | 'conversation_report';
+
 /* Telegram channel */
 export interface TelegramStatus {
   enabled: boolean;

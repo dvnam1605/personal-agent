@@ -8,6 +8,8 @@ import { TasksWorkspace } from './components/workspaces/TasksWorkspace'
 import { MeetingsWorkspace } from './components/workspaces/MeetingsWorkspace'
 import { KnowledgeWorkspace } from './components/workspaces/knowledge/KnowledgeWorkspace'
 import { DocumentsWorkspace } from './components/workspaces/documents/DocumentsWorkspace'
+import { RecordingPill } from './components/workspaces/recordings/RecordingPill'
+import { RecordingsWorkspace } from './components/workspaces/recordings/RecordingsWorkspace'
 import { SettingsWorkspace } from './components/workspaces/settings/SettingsWorkspace'
 import { CitationDrawer, EmailDrawer } from './components/layout/DetailDrawers'
 import { ToastProvider } from './components/ui/Toast'
@@ -52,6 +54,8 @@ const AppContent: React.FC = () => {
   })
   const [selectedCitation, setSelectedCitation] = useState<RAGCitation | null>(null)
   const [selectedEmail, setSelectedEmail] = useState<GmailMessage | null>(null)
+  const [recordingId, setRecordingId] = useState<string | null>(null)
+  const [documentId, setDocumentId] = useState<string | null>(null)
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
     const saved = localStorage.getItem('personal_ai_theme')
     if (saved === 'light' || saved === 'dark') return saved
@@ -180,6 +184,8 @@ const AppContent: React.FC = () => {
     setConversations([])
     setActiveConversationId(null)
     setTurns([])
+    setRecordingId(null)
+    setDocumentId(null)
     showToast('Đã đăng xuất tài khoản.', 'info')
   }
 
@@ -289,6 +295,10 @@ const AppContent: React.FC = () => {
           setActiveWorkspace('assistant')
           handleSendMessage(prompt)
         }}
+        onOpenRecording={(id) => {
+          setRecordingId(id)
+          setActiveWorkspace('recordings')
+        }}
       />
 
       <div className="executive-app__body">
@@ -361,13 +371,28 @@ const AppContent: React.FC = () => {
             />
           )}
 
-          {activeWorkspace === 'documents' && <DocumentsWorkspace />}
+          {activeWorkspace === 'recordings' && (
+            <RecordingsWorkspace
+              selectedId={recordingId}
+              onSelect={setRecordingId}
+              onOpenDocument={(id) => {
+                setDocumentId(id)
+                setActiveWorkspace('documents')
+              }}
+            />
+          )}
+
+          {activeWorkspace === 'documents' && <DocumentsWorkspace openId={documentId} />}
 
           {activeWorkspace === 'settings' && (
             <SettingsWorkspace theme={theme} onToggleTheme={toggleTheme} />
           )}
         </main>
       </div>
+
+      {activeWorkspace !== 'recordings' && (
+        <RecordingPill onOpen={() => setActiveWorkspace('recordings')} />
+      )}
 
       <CitationDrawer citation={selectedCitation} onClose={() => setSelectedCitation(null)} />
 
