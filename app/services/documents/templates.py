@@ -171,6 +171,25 @@ TEMPLATES: tuple[DocTemplate, ...] = (
             _s("IV. Phương hướng, kiến nghị", "Nhiệm vụ tiếp theo và kiến nghị"),
         ),
     ),
+    # Written from a recording (services/recordings/report.py), never chosen by a chat request.
+    DocTemplate(
+        key="conversation_report",
+        label="Báo cáo tổng hợp",
+        category="report",
+        triggers=(),
+        sections=(
+            _s("I. Thông tin chung", "Thời gian, thời lượng, người tham gia"),
+            _s("II. Nội dung trao đổi", "Các vấn đề đã bàn, theo từng chủ đề; ai nêu ý gì"),
+            _s(
+                "III. Kết luận",
+                "Điều đã thống nhất và điều còn để ngỏ, mỗi điều một gạch đầu dòng, không kể lại",
+            ),
+            _s(
+                "IV. Việc cần làm, kiến nghị",
+                "Danh sách gạch đầu dòng: việc đã giao, người phụ trách, thời hạn; không kể lại",
+            ),
+        ),
+    ),
 )
 
 _DEFAULT_KEY = "summary_report"
@@ -204,6 +223,9 @@ STYLE_GUIDES: dict[str, str] = {
     "document_summary": _PROSE
     + "Giọng tóm lược trung thực: giữ đúng ý, đúng số liệu của tài liệu gốc, diễn đạt lại gọn hơn "
     "chứ không chép nguyên câu; nêu tài liệu theo đúng tên gọi, số hiệu, ngày.",
+    "conversation_report": _PROSE
+    + "Giọng báo cáo công việc khách quan, kể lại ở ngôi thứ ba và nêu rõ ai nói, ai nhận việc. "
+    "Mục Kết luận và mục Việc cần làm trình bày bằng danh sách ngắn.",
     "summary_report": _PROSE
     + "Giọng báo cáo tổng hợp hành chính: mở mục bằng một câu khái quát, sau đó đi vào các nội dung "
     "theo nhóm chủ đề, có nhận định ngắn rút ra từ chính các văn bản. Chỉ dùng danh sách khi "

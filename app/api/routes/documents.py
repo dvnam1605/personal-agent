@@ -26,6 +26,7 @@ from app.services.documents.service import (
     generated_docs_dir,
     outline_message,
 )
+from app.services.recordings.report import RecordingReportWriter
 from app.services.routing.query.parsing import retrieval_requester_id
 
 router = APIRouter(prefix="/documents", tags=["documents"])
@@ -249,8 +250,14 @@ async def rewrite_section(
     session: AsyncSession = Depends(get_db_session),  # noqa: B008
 ) -> dict[str, Any]:
     """Rewrite one section following feedback; 404 for a bad index, 409 when not finished."""
-    await _owned(session, user_id, doc_id)
+    owned = await _owned(session, user_id, doc_id)
     try:
+        if (owned.outline or {}).get("recording_id"):
+            row = await RecordingReportWriter().rewrite_section(
+                session, owned, index, body.feedback.strip()
+            )
+            await session.commit()
+            return _view(row)
         row = await _service().rewrite_section(
             session,
             user_id=user_id,

@@ -38,6 +38,8 @@ class DocumentOutline(BaseModel):
     multi_rows: bool = False
     source_document_ids: list[str] = Field(default_factory=list, max_length=TABLE_MAX_SOURCES)
     source_titles: list[str] = Field(default_factory=list)
+    # Set when the document was written from a recording instead of ingested documents.
+    recording_id: str | None = None
 
     @model_validator(mode="after")
     def _has_body(self) -> DocumentOutline:

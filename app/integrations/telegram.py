@@ -1,4 +1,4 @@
-"""Minimal Telegram Bot API client: long-poll updates, send messages, answer button presses."""
+"""Minimal Telegram Bot API client: updates, messages, button presses and voice downloads."""
 
 from __future__ import annotations
 
@@ -63,6 +63,33 @@ class TelegramClient:
             "editMessageReplyMarkup",
             {"chat_id": chat_id, "message_id": message_id, "reply_markup": {"inline_keyboard": []}},
         )
+
+    async def download(self, file_id: str, max_bytes: int) -> bytes:
+        """Fetch a file the user sent, giving up as soon as it exceeds ``max_bytes``."""
+        info = await self._call("getFile", {"file_id": file_id})
+        path = info.get("file_path") if isinstance(info, dict) else None
+        if not isinstance(path, str) or not path:
+            raise ExternalServiceError("Telegram getFile was rejected.")
+        url = f"{self._settings.api_base.rstrip('/')}/file/bot{self._settings.bot_token}/{path}"
+        try:
+            if self._client is not None:
+                return await self._read(self._client, url, max_bytes)
+            async with httpx.AsyncClient(timeout=httpx.Timeout(30.0, connect=5.0)) as client:
+                return await self._read(client, url, max_bytes)
+        except httpx.HTTPError as exc:
+            raise ExternalServiceError(f"Telegram download failed: {type(exc).__name__}") from exc
+
+    @staticmethod
+    async def _read(client: httpx.AsyncClient, url: str, max_bytes: int) -> bytes:
+        data = bytearray()
+        async with client.stream("GET", url) as response:
+            if response.status_code != 200:
+                raise ExternalServiceError("Telegram download was rejected.")
+            async for chunk in response.aiter_bytes():
+                data += chunk
+                if len(data) > max_bytes:
+                    raise ExternalServiceError("Telegram file is too large.")
+        return bytes(data)
 
     async def _call(self, method: str, payload: dict[str, Any], *, read: float = 15.0) -> Any:
         url = f"{self._settings.api_base.rstrip('/')}/bot{self._settings.bot_token}/{method}"

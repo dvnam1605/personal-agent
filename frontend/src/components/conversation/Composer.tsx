@@ -1,6 +1,10 @@
-import React, { useState, useRef, useEffect } from 'react'
-import { Send, Sparkles, Command, Square } from 'lucide-react'
+import React, { useState, useRef, useEffect, useCallback } from 'react'
+import { Check, Send, Sparkles, Command, LoaderCircle, Mic, Square, X } from 'lucide-react'
+import { useVoiceInput } from '../../hooks/useVoiceInput'
+import { clock } from '../../lib/time'
 import { Button } from '../ui/Button'
+import { Hint } from '../ui/Hint'
+import { useToast } from '../ui/toastContext'
 import './Composer.css'
 
 interface ComposerProps {
@@ -13,7 +17,8 @@ interface ComposerProps {
 /**
  * The message box under the conversation: auto-growing textarea, Enter to send, and a "/" menu of
  * quick prompts. While a reply is streaming (`isBusy`) sending is locked and, when `onStop` is
- * given, the send button becomes a stop button.
+ * given, the send button becomes a stop button. The microphone writes what it heard into the box,
+ * so a misheard word can be corrected before sending.
  */
 export const Composer: React.FC<ComposerProps> = ({
   onSendMessage,
@@ -24,6 +29,13 @@ export const Composer: React.FC<ComposerProps> = ({
   const [text, setText] = useState('')
   const [showSlashMenu, setShowSlashMenu] = useState(false)
   const textareaRef = useRef<HTMLTextAreaElement>(null)
+  const { showToast } = useToast()
+  const addHeard = useCallback((heard: string) => {
+    setText((current) => (current.trim() ? `${current.trim()} ${heard}` : heard))
+    textareaRef.current?.focus()
+  }, [])
+  const showVoiceError = useCallback((message: string) => showToast(message, 'error'), [showToast])
+  const voice = useVoiceInput(addHeard, showVoiceError)
 
   const slashCommands = [
     { label: '/lich', desc: 'Xem lịch hôm nay & ngày mai', prompt: 'Lịch của tôi hôm nay và ngày mai?' },
@@ -112,22 +124,65 @@ export const Composer: React.FC<ComposerProps> = ({
             </span>
           </div>
 
-          {isBusy && onStop ? (
-            <Button size="sm" variant="secondary" onClick={onStop} rightIcon={<Square size={12} />}>
-              Dừng
-            </Button>
-          ) : (
-            <Button
-              size="sm"
-              variant="primary"
-              onClick={handleSend}
-              disabled={!text.trim() || isBusy}
-              isLoading={isBusy}
-              rightIcon={<Send size={13} />}
-            >
-              Gửi
-            </Button>
-          )}
+          <div className="composer-actions">
+            {voice.available && voice.state === 'idle' && (
+              <Hint label="Nói thay vì gõ" side="top">
+                <button
+                  type="button"
+                  className="composer-mic"
+                  onClick={voice.start}
+                  disabled={isBusy}
+                  aria-label="Nói thay vì gõ"
+                >
+                  <Mic size={17} />
+                </button>
+              </Hint>
+            )}
+            {voice.state === 'recording' && (
+              <div className="composer-recording" role="status">
+                <span className="composer-recording__dot" />
+                <span className="composer-recording__time">{clock(voice.seconds)}</span>
+                <Hint label="Bỏ đoạn ghi" side="top">
+                  <button type="button" className="composer-mic" onClick={voice.cancel} aria-label="Bỏ đoạn ghi">
+                    <X size={16} />
+                  </button>
+                </Hint>
+                <Hint label="Xong, chuyển thành chữ" side="top">
+                  <button
+                    type="button"
+                    className="composer-mic composer-mic--done"
+                    onClick={voice.stop}
+                    aria-label="Xong, chuyển thành chữ"
+                  >
+                    <Check size={16} />
+                  </button>
+                </Hint>
+              </div>
+            )}
+            {voice.state === 'transcribing' && (
+              <span className="composer-recording" role="status">
+                <LoaderCircle size={15} className="spin-anim" />
+                Đang chuyển thành chữ…
+              </span>
+            )}
+
+            {isBusy && onStop ? (
+              <Button size="sm" variant="secondary" onClick={onStop} rightIcon={<Square size={12} />}>
+                Dừng
+              </Button>
+            ) : (
+              <Button
+                size="sm"
+                variant="primary"
+                onClick={handleSend}
+                disabled={!text.trim() || isBusy}
+                isLoading={isBusy}
+                rightIcon={<Send size={13} />}
+              >
+                Gửi
+              </Button>
+            )}
+          </div>
         </div>
       </div>
     </div>

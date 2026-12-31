@@ -33,6 +33,11 @@ dependencies = [
     "openpyxl>=3.1",
     "mathml2omml>=0.0.2",
     "latex2mathml>=3.77",
+    "sherpa-onnx>=2.0.4,<3",
+    "onnxruntime>=1.23",
+    "av>=16",
+    "numpy>=2.0",
+    "scipy>=1.14",
 ]
 
 [tool.uv]

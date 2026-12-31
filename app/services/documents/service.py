@@ -362,7 +362,7 @@ class DocumentGenerationService:
                 written = await self._writer.write(
                     outline, row.request, requester_id, formulas=formulas, figures=figures
                 )
-                self._store(
+                self.store_sections(
                     row,
                     outline,
                     _numbered(
@@ -418,7 +418,7 @@ class DocumentGenerationService:
         # Only the rewritten section is new; the others already carry the report's
         # own numbers, which must not be read as the sources' ones.
         sections = _with_formulas(sections, formulas, outline, only=index)
-        self._store(row, outline, _numbered(_unique_images(sections)), citations)
+        self.store_sections(row, outline, _numbered(_unique_images(sections)), citations)
         await session.flush()
         return row
 
@@ -440,7 +440,7 @@ class DocumentGenerationService:
         row.docx_path = str(path)
 
     @staticmethod
-    def _store(
+    def store_sections(
         row: GeneratedDocument,
         outline: DocumentOutline,
         sections: list[dict[str, Any]],

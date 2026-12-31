@@ -176,6 +176,9 @@ Add `--prune` to archive the documents under `--root` whose file was deleted, re
 
 - **API:** `POST /query` with `Authorization: Bearer <token>` or `X-API-Key`. A write returns `approval_id`; approve it with `POST /approvals/{id}/approve {"execute": true}`. Documents are generated with `POST /documents/outline` → `/documents/{id}/approve` → `/documents/{id}/download`.
 - **Telegram:** set `TELEGRAM__BOT_TOKEN`, then in the app open Cài đặt → Telegram → Tạo mã liên kết and send `/link <code>` to the bot. Approvals come as buttons. The bot uses long polling, so no public address is needed.
+- **Voice:** run `uv run python scripts/fetch_speech_models.py` once (about 280 MB into `models/speech/`), then press the microphone in the chat box or send a voice message to the bot. Speech is transcribed on this machine and the audio of these messages is never stored.
+- **Recordings ("Ghi âm" tab):** record in the browser or upload a file (up to `RECORDING__MAX_MINUTES`, 60 by default). A background process transcribes it by speaker; you can listen, correct words, name and merge speakers, then read the summary and create minutes or a report as Word (kept under "Tạo tài liệu"). The audio stays in `storage/recordings/` and is deleted after `RECORDING__AUDIO_RETENTION_DAYS` (30); the transcript stays until you delete it. Audio never leaves the machine; the transcript text goes to the configured language model for the summary and reports. Speaker separation needs Linux, which the backend image is; elsewhere the transcript has a single speaker.
+- **Speech models:** recognition uses [Gipformer 1.5](https://huggingface.co/g-group-ai-lab/gipformer1.5-68M-rnnt) (CC BY-NC 4.0, **non-commercial use only**); punctuation uses [CunCAPU](https://github.com/cun-research/CunCAPU) by Nguyễn Trung Nhẫn (Cún Research), CC BY-SA 4.0; speakers use [Nemotron-3-Diarization](https://huggingface.co/nvidia/Nemotron-3-Diarization) (OpenMDW 1.1) with [NeMo-Speech.cpp](https://github.com/NVIDIA/NeMo-Speech.cpp), and ERes2NetV2 from [3D-Speaker](https://github.com/modelscope/3D-Speaker) (Apache 2.0).
 - **MCP:** `scripts/mcp_server.py` is a stdio server (`ask_assistant`, `list_notifications`, `list_memories`, `remember`) for Claude Desktop and other agents. It has no approval tool, so writes still need your approval.
 - **Google Workspace MCP (optional):** with `GOOGLE_MCP__ENABLED=true` the agentic path reads Gmail, Calendar, Drive and Tasks through Google's MCP servers instead of REST (`app/integrations/google_mcp/`). Writes still go through your approval. See `docs/plans/google-workspace-agent-access.md` for the Google Cloud setup.
 - **Ask about a Drive file in chat:** "tóm tắt file X trên Google Drive" finds the file by name, reads it (MCP when enabled, else REST, read-only) and answers from its text; the next turns ("trong file đó, …") keep answering from the same file.
@@ -191,7 +194,7 @@ app/
     ingestion/    parsing/, profiling/, relations/, chunking/, enrichment/
     documents/    report and table generation, docx/xlsx rendering
     proactive/    worker and jobs/
-    approvals/, google/, context/, telegram/, …
+    approvals/, google/, context/, telegram/, speech/, recordings/, …
   harness/        LangGraph supervisor, live tool executor
   agents/         specialist agents and the ReAct runner
   tools/, integrations/   tool declarations and Google/Tavily/Telegram clients

@@ -45,7 +45,7 @@ const STATUS_LABEL: Record<string, string> = {
 }
 
 /** Generated documents workspace: request an outline, edit and approve it, follow generation, review or rewrite sections and download the .docx / .xlsx. */
-export const DocumentsWorkspace: React.FC = () => {
+export const DocumentsWorkspace: React.FC<{ openId?: string | null }> = ({ openId = null }) => {
   const [request, setRequest] = useState('')
   const [history, setHistory] = useState<GeneratedDocumentSummary[]>([])
   const [current, setCurrent] = useState<GeneratedDocumentView | null>(null)
@@ -77,14 +77,27 @@ export const DocumentsWorkspace: React.FC = () => {
     }
   }, [historyKey])
 
-  const show = (doc: GeneratedDocumentView) => {
+  const show = useCallback((doc: GeneratedDocumentView) => {
     setCurrent(doc)
     setTitle(doc.outline?.title || doc.title)
     setSections(doc.outline?.sections ? doc.outline.sections.map((s) => ({ ...s })) : [])
     setColumns(doc.outline?.columns ? doc.outline.columns.map((c) => ({ ...c })) : [])
     setRowUnit(doc.outline?.row_unit || '')
     setMultiRows(Boolean(doc.outline?.multi_rows))
-  }
+  }, [])
+
+  // A document written elsewhere (a report from a recording) opens here at once.
+  useEffect(() => {
+    if (!openId) return
+    let active = true
+    apiClient
+      .getGeneratedDocument(openId)
+      .then((doc) => active && show(doc))
+      .catch((err: Error) => active && setError(err.message || 'Không mở được tài liệu.'))
+    return () => {
+      active = false
+    }
+  }, [openId, show])
 
   const createOutline = async () => {
     if (request.trim().length < 3) return

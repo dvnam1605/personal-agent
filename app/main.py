@@ -79,13 +79,24 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
         worker_tasks.append(
             asyncio.create_task(proactive_worker.run(stop_event), name="proactive-worker")
         )
+    if settings.recording.enabled and settings.environment is not Environment.TESTING:
+        from app.services.recordings import RecordingWorker
+
+        recording_worker = RecordingWorker(session_factory)
+        worker_tasks.append(
+            asyncio.create_task(recording_worker.run(stop_event), name="recording-worker")
+        )
     if settings.telegram.bot_token and settings.environment is not Environment.TESTING:
         from app.api.routes.query import get_query_orchestrator
         from app.integrations.telegram import TelegramClient
+        from app.services.speech import get_shared_transcriber
         from app.services.telegram.bot import TelegramBot
 
         bot = TelegramBot(
-            TelegramClient(settings.telegram), get_query_orchestrator(), session_factory
+            TelegramClient(settings.telegram),
+            get_query_orchestrator(),
+            session_factory,
+            transcriber=get_shared_transcriber(),
         )
         worker_tasks.append(asyncio.create_task(bot.run(stop_event), name="telegram-bot"))
     if settings.auth_enforced and not settings.security.api_key:

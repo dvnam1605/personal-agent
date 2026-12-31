@@ -32,6 +32,7 @@ interface HeaderProps {
   onOpenAuth?: () => void
   onLogout?: () => void
   onAskAssistant?: (prompt: string) => void
+  onOpenRecording?: (recordingId: string) => void
 }
 
 /** Top bar: sidebar toggle, workspace navigation, Google connection status, notifications, theme switch and the account menu. */
@@ -45,6 +46,7 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenAuth,
   onLogout,
   onAskAssistant,
+  onOpenRecording,
 }) => {
   const { showToast } = useToast()
   const [googleStatus, setGoogleStatus] = useState<GoogleIntegrationStatus | null>(null)
@@ -157,7 +159,11 @@ export const Header: React.FC<HeaderProps> = ({
           )}
         </div>
 
-        <NotificationBell enabled={Boolean(currentUser)} onAskAssistant={onAskAssistant} />
+        <NotificationBell
+          enabled={Boolean(currentUser)}
+          onAskAssistant={onAskAssistant}
+          onOpenRecording={onOpenRecording}
+        />
 
         {/* User Identity Chip or Login Button */}
         {currentUser ? (

@@ -36,6 +36,7 @@ from app.core.settings.knowledge import (
 from app.core.settings.llm import LLMMode, LLMProviderSettings
 from app.core.settings.paths import PROJECT_ROOT, resolve_project_path
 from app.core.settings.proactive import ProactiveSettings
+from app.core.settings.speech import RecordingSettings, SpeechSettings
 from app.core.settings.telegram import TelegramSettings
 from app.core.settings.web import WebPageSettings, WebSearchSettings
 
@@ -61,6 +62,7 @@ __all__ = [
     "RouteBudget",
     "SecuritySettings",
     "Settings",
+    "SpeechSettings",
     "SupervisorBudgetSettings",
     "TelegramSettings",
     "TimeoutsSettings",
@@ -142,6 +144,8 @@ class Settings(BaseSettings):
     web_search: WebSearchSettings = Field(default_factory=WebSearchSettings)
     web_pages: WebPageSettings = Field(default_factory=WebPageSettings)
     telegram: TelegramSettings = Field(default_factory=TelegramSettings)
+    speech: SpeechSettings = Field(default_factory=SpeechSettings)
+    recording: RecordingSettings = Field(default_factory=RecordingSettings)
 
     @property
     def auth_enforced(self) -> bool:

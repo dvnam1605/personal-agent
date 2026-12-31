@@ -100,10 +100,20 @@ def _sentences(line: str) -> list[str]:
     return [s for s in _SENTENCE_SPLIT.split(line) if s.strip()]
 
 
-def apply_quality_gates(text: str, evidence_text: str) -> tuple[str, GateReport]:
-    """Drop meta-commentary and sentences with numbers absent from the evidence."""
+def apply_quality_gates(
+    text: str,
+    evidence_text: str,
+    *,
+    known_values: frozenset[int] = frozenset(),
+    drop_meta: bool = True,
+) -> tuple[str, GateReport]:
+    """Drop meta-commentary and sentences with numbers absent from the evidence.
+
+    ``known_values`` adds figures the evidence states in words. ``drop_meta`` is off for
+    conversations, where phrases such as "đối chiếu công nợ" are what people talked about.
+    """
     report = GateReport()
-    evidence_values = _number_values(evidence_text)
+    evidence_values = _number_values(evidence_text) | known_values
     out_lines: list[str] = []
     for line in text.splitlines():
         if not line.strip():
@@ -117,7 +127,7 @@ def apply_quality_gates(text: str, evidence_text: str) -> tuple[str, GateReport]
         kept: list[str] = []
         for sentence in _sentences(body):
             folded = unaccent_vietnamese(sentence)
-            if _META.search(folded):
+            if drop_meta and _META.search(folded):
                 report.removed_meta.append(sentence.strip()[:200])
                 continue
             claimed = _significant(_number_values(_BADGE.sub("", sentence)))
