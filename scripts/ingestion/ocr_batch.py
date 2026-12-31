@@ -13,12 +13,11 @@ Engines:
   ``engine_version`` names the checkpoint and its weight hash, so a new checkpoint changes the
   ingestion fingerprint and re-OCRs files on the next batch.
 - ``paddle_ppstructurev3``: stock PP-StructureV3 from ``paddleocr``.
-- ``surya_2``: Surya OCR.
 
-Dependency isolation: paddle/torch/surya live in optional groups
-(``pip install -e ".[ocr-paddle]"`` / ``".[ocr-surya]"``) installed only on the
-external machine; imports happen lazily inside engine constructors so CI and
-the runtime suite never touch them.
+Dependency isolation: paddle/torch live in an optional group
+(``pip install -e ".[ocr-paddle]"``) installed only on the external machine;
+imports happen lazily inside engine constructors so CI and the runtime suite
+never touch them.
 
 Usage::
 
@@ -59,11 +58,10 @@ from scripts.ingestion.ocr_vl import (  # noqa: E402
 SIDECAR_SUFFIX = ".ocr.json"
 SIDECAR_SCHEMA_VERSION = 1
 VL_ENGINE = "paddleocr_vl_1_6"
-ENGINES = (VL_ENGINE, "paddle_ppstructurev3", "surya_2")
+ENGINES = (VL_ENGINE, "paddle_ppstructurev3")
 ENGINE_DEPENDENCIES = {
     VL_ENGINE: ("paddleocr", "torch", "transformers", "einops"),
     "paddle_ppstructurev3": ("paddleocr",),
-    "surya_2": ("surya-ocr",),
 }
 MODEL_PATH_ENV = "OCR_VL_MODEL_PATH"
 DEFAULT_VRAM_GB = 5.5
@@ -153,8 +151,6 @@ class OcrEngine:
         """OCR every page of one PDF with the selected engine."""
         if self.name == VL_ENGINE:
             return self._vl_pages(pdf_path)
-        if self.name == "surya_2":
-            return _surya_pages(pdf_path, self.device)
         return _ppstructure_pages(pdf_path, self.device)
 
     def close(self) -> None:
@@ -186,9 +182,7 @@ def _dependency_versions(distributions: tuple[str, ...]) -> dict[str, str]:
         except importlib.metadata.PackageNotFoundError:
             missing.append(distribution)
     if missing:
-        msg = (
-            f"engine dependencies not installed: {', '.join(missing)}; use [ocr-paddle]/[ocr-surya]"
-        )
+        msg = f"engine dependencies not installed: {', '.join(missing)}; use [ocr-paddle]"
         raise RuntimeError(msg)
     return versions
 
@@ -211,27 +205,6 @@ def _ppstructure_pages(pdf_path: Path, device: str) -> list[PageResult]:
             text = str(markdown)
         warnings = ["empty page text"] if not text.strip() else []
         results.append(PageResult(index, text, ocr_used=True, warnings=warnings))
-    return results
-
-
-def _surya_pages(pdf_path: Path, device: str) -> list[PageResult]:
-    from surya.detection import DetectionPredictor
-    from surya.input.processing import get_page_images, open_pdf
-    from surya.recognition import RecognitionPredictor
-
-    det = DetectionPredictor()
-    rec = RecognitionPredictor()
-    doc = open_pdf(str(pdf_path))
-    results: list[PageResult] = []
-    try:
-        for index in range(len(doc)):
-            image = get_page_images(doc, indices=[index], render_device=device)[0]
-            prediction = rec([image], [["en"]], det, return_words=False)
-            text = "\n\n".join(line.text for line in prediction[0].text_lines)
-            warnings = ["empty page text"] if not text.strip() else []
-            results.append(PageResult(index, text, ocr_used=True, warnings=warnings))
-    finally:
-        doc.close()
     return results
 
 

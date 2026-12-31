@@ -5,7 +5,7 @@ Scanned (image-only) PDFs are processed **outside** the runtime, on a GPU machin
 Install into a separate venv, not the runtime one:
 
 ```bash
-UV_PROJECT_ENVIRONMENT=~/.venvs/pai-ocr uv sync --frozen --python 3.12 --extra ocr-paddle   # or --extra ocr-surya
+UV_PROJECT_ENVIRONMENT=~/.venvs/pai-ocr uv sync --frozen --python 3.12 --extra ocr-paddle
 UV_PROJECT_ENVIRONMENT=~/.venvs/pai-ocr uv run --no-sync python scripts/ingestion/ocr_batch.py \
   --input-dir ./scanned_pdfs --output-dir ./parsed_md \
   --engine paddleocr_vl_1_6 --model-path /path/to/round11/ckpt --model-name round11 --device cuda:0

@@ -49,8 +49,8 @@ retrieval, agents, and API contracts never see provider objects.
 primary parser      : Docling (born-digital PDF + DOCX, pipeline do_ocr=False)
 ocr fallback engine : PaddleOCR-VL-1.6 (pinned paddleocr>=3.7,<4; offline only)
 local backend       : llama-cpp-server GGUF Q4_K_M, GTX 1650 4GB, page-by-page
-strong-GPU path     : P9E offline batch script (engines: paddle / surya_2 /
-                      ppstructurev3) feeding source_type=preparsed_markdown
+strong-GPU path     : P9E offline batch script (engines: paddleocr_vl_1_6 /
+                      paddle_ppstructurev3) feeding source_type=preparsed_markdown
 config fallback     : PP-StructureV3 for CPU-only machines
 runtime V1 default  : scanned PDFs -> typed NEEDS_OCR, queued for the offline
                       path; inline OCR fallback config-gated OFF

@@ -93,7 +93,7 @@ def test_fingerprint_changes_when_ocr_sidecar_changes() -> None:
     assert fp_base.fingerprint != fp_pdf_changed.fingerprint
 
     # Change OCR engine -> fingerprint MUST change
-    inputs_engine_changed = base_inputs.model_copy(update={"ocr_engine": "surya_2"})
+    inputs_engine_changed = base_inputs.model_copy(update={"ocr_engine": "paddle_ppstructurev3"})
     fp_engine_changed = compute_fingerprint(inputs_engine_changed)
     assert fp_base.fingerprint != fp_engine_changed.fingerprint
 
